@@ -1,0 +1,18 @@
+# Local-only development output and sensitive environment values
+.env
+.env.*
+!.env.example
+node_modules/
+**/node_modules/
+target/
+**/target/
+dist/
+**/dist/
+coverage/
+**/coverage/
+.idea/
+.vscode/
+*.log
+*.local
+.local-backups/
+*.bundle
