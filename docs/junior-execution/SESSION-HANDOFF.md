@@ -1,10 +1,24 @@
-# JudgeIt: Session 02 running handoff
+# JudgeIt: self-contained Session 02 handoff (2026-11-06)
 
-- **Selected:** SESSION_NUMBER 02, original Phase 01B, JR-011–JR-020. No subagents.
-- **Branch:** `work/judgeit-phase-01`; prior Session 01 head `2baf3990e3d2e269ef29a4454c538e982e112c0e`. Latest JR checkpoint: JR-019 (SHA in GitHub history).
-- **Session 01:** JR-001/002/003/006/007/008 DONE; JR-004/005/009/010 IN REVIEW pending HTTP, DB/client runtime.
-- **Session 02:** JR-011, JR-013, JR-016, JR-018 DONE; JR-012, JR-014, JR-015, JR-017, JR-019 IN REVIEW. JR-020 NOT STARTED.
-- **Tests:** Python 3.13.5 14 local unit tests PASS (8 policy decision + 6 importer), compileall PASS, Draft2020-12 local 2 schema checks/3 synthetic fixtures PASS. Real owner approvals, PLogIt exporter, HTTP/DB, CI absent. Local earlier test authoring failures corrected and documented in STEP-LOG JR-019.
-- **New records:** SESSION-02-BASELINE.md and INT-001 in INTEGRATION-ASSUMPTIONS.md.
-- **Privacy/security:** No customer evidence; DEC-2026-04 remains PENDING. No production deployment. Do not merge phase until mandatory runtime and real contract acceptance.
-- **PR:** None. **Next:** JR-012 draft legacy contract. **Sign-off:** pending session boundary.
+**Selected session:** SESSION_NUMBER 02, original Phase 01B, **JR-011–JR-020 only**. **No subagents.**
+
+| Field | Evidence / status |
+|---|---|
+| Phase branch | `work/judgeit-phase-01`, preserves Session 01 commits through `JR-010`; final Session 02 checkpoint `JR-020` (see live GitHub branch head) |
+| Session 02 DONE | JR-011 (source inventory), JR-013 (provisional offline importer), JR-016 (product choice inventory), JR-018 (fail-closed local decision gate) |
+| Session 02 IN REVIEW | JR-012 (real PLogIt producer approval/fixtures), JR-014 (real producer normal flow), JR-015 (real producer hostile flow), JR-017 (owner-signed contract), JR-019 (real owner/API decision flow), JR-020 (real migration gate and phase acceptance) |
+| Carried Session 01 IN REVIEW | JR-004, JR-005, JR-009, JR-010 (HTTP auth/CSRF, DB/client/persistence runtime not built) |
+| New code | `tools/plogit_legacy.py`, `tools/decision_gate.py`, `tests/test_plogit_legacy.py`, `tests/test_decision_gate.py`, `contracts/*.schema.json`, `fixtures/*.json`, `scripts/test-session-02.sh`, `.github/workflows/phase-01-checks.yml` |
+| Actual tests | Python 3.13.5: `python3 -m unittest discover -s tests -v` 14/14 PASS, exit 0; `sh scripts/test-session-02.sh` 14/14 + 2 schemas + 3 synthetic fixtures PASS, exit 0; `python3 -m compileall -q tools tests` exit 0; bad issuer CLI exit 2, no output on stdout. Session 01 JDK21 37+16 assertions passed historically. |
+| Not verified | CI result for final head until it actually completes, real PLogIt producer export sample, complete attachment bytes/hash, Spring HTTP/CSRF, DB tenant persistence, Docker runtime, actual owner approvals, PatchIt consumer, production |
+| Provisional integration | `INTEGRATION-ASSUMPTIONS.md` INT-001. Producer version **unversioned**, consumer label legacy-v0; synthetic fixtures do not prove external interoperability |
+| Owner decisions | DEC-2026-04 sensitive evidence classification/retention remains PENDING; DEC-2026-06 finding cardinality, namespace, CVSS, SLA, report and privacy choices remain PENDING. DEC-2026-05/07 are reversible engineering decisions, not owner-signed product contracts |
+| PR and merge | [Draft PR #1](https://github.com/Edison3060/JudgeIt/pull/1), phase 01 acceptance NOT MET; **DO NOT MERGE** while original 20-JR gate and CI are incomplete |
+| Production deployment | Not performed and not authorized |
+| Session verdict | **READY WITH PROVISIONAL INTEGRATION** for independent, synthetic next-step development only; **NOT READY** for phase merge, customer evidence or deployment |
+| Next exact action | Upon user initiating **SESSION_NUMBER 03**, start **JR-021 Confirm Java project bootstrap prerequisites**. Base `work/judgeit-phase-02` on unmerged Phase 01 branch if PR #1 remains open (stacked ancestry), never silently base on stale main. |
+| User sign-off | Pending at numbered session boundary. STOP after session 02. |
+
+## Restart and acceptance boundary
+
+Read AGENTS.md, planning/README.md, mirrored Master Prompt, Phase02 roadmap and source, the latest SESSION-PROTOCOL, INDEX, REGISTER, LOG, DECISIONS, INTEGRATION-ASSUMPTIONS and this handoff. Inspect live GitHub branch/PR and CI before proceeding. Session 02 only establishes local provisional contracts and synthetic unit tests. It **does not** prove PLogIt→JudgeIt interoperability, authentic approvals, source attachment integrity, client access isolation or persistent state rollback. Complete mandatory real acceptance gates before changing this PR to merge-ready.

@@ -1,12 +1,18 @@
 # JudgeIt
 
-**Status (2026-11-06): planning/infrastructure scaffolding plus a narrow Java 21 domain-policy slice.** The Session 01 `AccessPolicy` and `OwnershipPolicy` classes and the provisional `OfflineAppHandoff` adapter have a synthetic JDK test runner. There is still **no runnable Spring Boot server, React frontend, database migration, CI workflow or deployed application**. Domain tests do not prove HTTP authorization, CSRF, database persistence or live inter-application isolation.
+**Status (2026-11-06): planning/infrastructure scaffolding plus Java 21 domain policies and provisional offline Python contract tools.** The Session 01 `AccessPolicy` and `OwnershipPolicy` classes and the provisional `OfflineAppHandoff` adapter have a synthetic JDK test runner. There is still **no runnable Spring Boot server, React frontend, database migration, CI workflow or deployed application**. Domain tests do not prove HTTP authorization, CSRF, database persistence or live inter-application isolation.
 
 This repository is the independent **JudgeIt application** in the RES suite. It is intentionally separate from the master planning repository and the other application codebases. Each app owns its own database, and the approved baseline exchanges JSON **offline and one-way**.
 
 ## Session 01 policy smoke test
 
 With a Java 21 JDK installed, run `sh scripts/test-session-01.sh` from the repository root. The script compiles the isolated policy classes and synthetic fixtures in a temporary directory; it does not start a server, use customer data or connect to PostgreSQL. The 2026-11-06 local run passed 37 domain policy assertions and 16 provisional offline-adapter assertions. See [Session 01 contracts](docs/junior-execution/SESSION-01-CONTRACTS.md), [provisional external-app assumptions](docs/junior-execution/EXTERNAL-APP-ASSUMPTIONS.md) and [handoff](docs/junior-execution/SESSION-HANDOFF.md) for remaining integration acceptance gates.
+
+## Session 02 synthetic import and decision contract checks
+
+With Python 3.13, JDK21 and `jsonschema==4.26.0`, run `sh scripts/test-session-01.sh` then `sh scripts/test-session-02.sh` at repository root. The second script runs 14 Python unit test methods and checks two Draft 2020-12 schemas against three **synthetic** fixtures. The new GitHub Actions workflow pins external actions to immutable SHAs and exercises both sessions on PRs/pushes; CI must be observed separately. The PLogIt consumer parser has a 2 MB bound and rejects unsupported states, duplicate UUIDs, unsafe filenames and unversioned contract violations, but cannot read image attachment bytes because the real producer does not include them.
+
+The six-owner decision register is a reviewable proposal, not actual owner-approved product policy. A JSON status field labelled APPROVED never suffices to unlock a migration: an independent trusted approval reference is required. There is still no running Spring Boot server, database migration, client or production deployment. [Session 02 handoff](docs/junior-execution/SESSION-HANDOFF.md) and [draft Phase 01 PR #1](https://github.com/Edison3060/JudgeIt/pull/1) track mandatory acceptance debt.
 
 ## Start here
 
