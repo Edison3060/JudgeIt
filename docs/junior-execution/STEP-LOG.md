@@ -43,3 +43,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Block until owner approves role/tenant/evidence permissions and executable app/test fixture exist; no speculative implementation.
 - **GitHub checkpoint:** Branch `work/judgeit-phase-01`; pushed commit with `JR-002` in message; see GitHub branch history.
 - **Learning and next safe JR:** Proceed to the next selected JR and record dependency status only.
+
+### 2026-11-06 | Session 01 | JR-003 | BLOCKED
+- **What / changed files:** Reviewed original phase acceptance and `SESSION-01-BASELINES.md`; updated JR-003 register row, appended log entry and rewrote handoff. No production/app code modified.
+- **Why / approach:** Implementation requires approved JR-002 and an application backend; the current tree contains no backend, migrations or controller. No product policy was invented.
+- **Previous state → new state:** NOT STARTED → BLOCKED, not tested/accepted.
+- **Exact acceptance:** Positive HTTP login/authorization and negative unknown-role tests cannot run with no service. Owner/approver: product owner; reviewer: Builder Lead.
+- **Executed evidence:** GitHub source tree review at main `7801248ec33ed879b3e9e7010fe6bc2adaca773a` and JR-001 checkpoint. Actual: no role service, approved permission matrix or API request path; expected testable behavior cannot be observed. Commands for Maven, HTTP, CSRF, tenant, rollback: NOT RUN (no backend/fixtures). Exit codes: N/A.
+- **Security and contract checks:** Deny-by-default, tenant boundaries, privilege escalation and evidence privacy are required but untestable; no claims of safe authorization.
+- **Decision / approval:** JR-002 contract pending; no app source or migration strategy.
+- **Roadblock / resolution:** Block until owner approves role/tenant/evidence permissions and executable app/test fixture exist; no speculative implementation.
+- **GitHub checkpoint:** Branch `work/judgeit-phase-01`; pushed commit with `JR-003` in message; see GitHub branch history.
+- **Learning and next safe JR:** Proceed to the next selected JR and record dependency status only.
