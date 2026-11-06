@@ -24,7 +24,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-016 | Confirm Decisions and priority register prerequisites | 02 | DONE | Six unapproved product decisions inventoried, owner/gate assigned in SESSION-02-DECISION-CONTRACT.md, DEC-2026-06. | 2026-11-06 |
 | JR-017 | Specify Decisions and priority register contract | 02 | IN REVIEW | Draft 2020-12 decision-register-v1 schema + six-row PROPOSED/BLOCKED synthetic fixture; real owner approvals absent (DEC-2026-06). | 2026-11-06 |
 | JR-018 | Implement Decisions and priority register slice | 02 | DONE | Fail-closed Python decision gate requires external approved_refs, rejects unresolved/duplicate/missing policy; no migration/customer data. | 2026-11-06 |
-| JR-019 | Demonstrate Decisions and priority register valid flow | 02 | NOT STARTED | — | — |
+| JR-019 | Demonstrate Decisions and priority register valid flow | 02 | IN REVIEW | 8 positive/negative decision unittest cases pass with synthetic approved mapping; no authenticated owner signoff or DB/API/client interpretation. | 2026-11-06 |
 | JR-020 | Reject Decisions and priority register hostile or failure flow | 02 | NOT STARTED | — | — |
 | JR-021 | Confirm Java project bootstrap prerequisites | 03 | NOT STARTED | — | — |
 | JR-022 | Specify Java project bootstrap contract | 03 | NOT STARTED | — | — |
