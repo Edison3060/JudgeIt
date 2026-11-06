@@ -18,7 +18,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-010 | Reject Standalone data ownership hostile or failure flow | 01 | IN REVIEW | Cross-app REST/DB rejected in policy, synthetic adapter hostile cases pass; 37+16 assertions; no runtime DB/API | 2026-11-06 |
 | JR-011 | Confirm Real PLogIt JSON baseline prerequisites | 02 | DONE | Canonical PLogIt JsonReportStrategy/ExportService inspected; source inventory and integration debt in SESSION-02-BASELINE.md and INT-001. | 2026-11-06 |
 | JR-012 | Specify Real PLogIt JSON baseline contract | 02 | IN REVIEW | Draft 2020-12 schema + synthetic nullable/empty/multilog fixtures validated locally; no producer approval or real export sample; INT-001. | 2026-11-06 |
-| JR-013 | Implement Real PLogIt JSON baseline slice | 02 | NOT STARTED | — | — |
+| JR-013 | Implement Real PLogIt JSON baseline slice | 02 | DONE | Provisional byte-bounded Python staging validator + CLI, source UUID/attachment limitations preserved; local CLI positive checks pass; Spring/DB not implemented. | 2026-11-06 |
 | JR-014 | Demonstrate Real PLogIt JSON baseline valid flow | 02 | NOT STARTED | — | — |
 | JR-015 | Reject Real PLogIt JSON baseline hostile or failure flow | 02 | NOT STARTED | — | — |
 | JR-016 | Confirm Decisions and priority register prerequisites | 02 | NOT STARTED | — | — |

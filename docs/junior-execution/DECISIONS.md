@@ -80,3 +80,11 @@ _No execution-session decisions are recorded yet._
 - **Unchanged internal gates:** A missing JudgeIt backend, actual persistence/auth checks, privacy controls or other unexecuted acceptance criterion remains IN REVIEW, not DONE. DEC-2026-04 retention/privacy remains deferred for real customer data and does not block synthetic development.
 - **Scope:** Session 01 only, JR-001–JR-010. No JR-011, phase merge or production work authorized in this follow-up.
 - **Branch:** `work/judgeit-phase-01`, checkpoint `JR-010` follow-up.
+
+### 2026-11-06 | Engineering decision | JR-011–JR-013 | DEC-2026-05
+- **Chosen:** Accept current unversioned PLogIt approved-log JSON via a consumer-labelled legacy-v0 schema, strict offline Python validator and local synthetic tests. No permanent customer data or production importer.
+- **Why:** The real PLogIt exporter is unversioned and changes log state. Python stdlib gives an isolated testable contract tool before the Spring implementation steps JR-021 onward. An imagined self-contained evidence-pack or immediate upstream schema migration would be inaccurate.
+- **Alternative / trade-off:** Use Jackson/Spring immediately, but the application build and signed tenancy/privacy requirements do not yet exist. Later port to a Java server-side adapter with equivalent negative tests.
+- **Effect and rollback:** Delete `tools/plogit_legacy.py`, provisional schema and fixtures. INT-001 tracks real exporter fixtures, issuer/attachment semantics and acceptance. No backend migrations.
+- **Security:** Imported source logs remain distinct from auditor-authored findings; source IDs preserved, no attachment bytes claimed. No URL/DB calls.
+- **Reference:** https://json-schema.org/draft/2020-12 checked 2026-11-06, canonical PLogIt JsonReportStrategy.java inspected 2026-11-06.
