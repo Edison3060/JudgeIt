@@ -91,3 +91,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Source/service absent and no Docker binary; cannot verify runtime isolation or credentials. No production action attempted.
 - **GitHub checkpoint:** `work/judgeit-phase-01` with pushed `JR-006` message (SHA in branch history).
 - **Learning and next safe JR:** JR-007 requires owner-approved typed data ownership interface where it intersects tenant scope, credential distribution, privacy and future schemas.
+
+### 2026-11-06 | Session 01 | JR-007 | BLOCKED
+- **What / changed files:** Inspected original phase requirement, source and design-only baseline; updated JR-007 register, appended log and rewrote handoff. Added pending owner decision DEC-2026-03 for local identity and persistence contract. No implementation source created.
+- **Why / approach:** The shared-nothing offline edges are source-approved at architectural level, but record-level tenant ownership, credential management, source namespace, data privacy and signed typed application interface are not approved. A draft architecture type and design fixtures are recorded in SESSION-01-BASELINES.md.
+- **Previous state → new state:** NOT STARTED → BLOCKED, not accepted or runtime tested.
+- **Exact acceptance:** Positive proposed: offline PLogIt export imported using JudgeIt-only credentials into JudgeIt-only records; negative proposed: cross-app REST or foreign DB JOIN rejected. Reviewer: Builder Lead; product approval: owner pending.
+- **Executed evidence:** GitHub source inventory (main `7801248ec33ed879b3e9e7010fe6bc2adaca773a` and branch checkpoints), reviewed `SESSION-01-BASELINES.md` and required specifications. Found only Compose/Caddy; no app controller, persistence model, import fixture, PostgreSQL connection or CI. Expected runtime evidence cannot be observed; Maven, HTTP, DB, negative/CSRF, schema and rollback commands NOT RUN, exit code N/A. Design fixtures are not executed tests.
+- **Security and contract checks:** Source UUID provenance, separate stores, no runtime cross-app REST, explicit isolated DB credentials and tenant authorization remain required. The Compose port correction from JR-006 is not evidence of working data isolation.
+- **Decision / approval:** DEC-2026-02 evidence/tenant access and DEC-2026-03 local record namespace/credential/schema policy pending.
+- **Roadblock / resolution:** Keep dependent runtime implementation and acceptance blocked pending decisions and runnable app. No guessed schema, false test results or production action.
+- **GitHub checkpoint:** `work/judgeit-phase-01`, pushed `JR-007` commit; SHA in GitHub branch history.
+- **Learning and next safe JR:** Assess JR-008 only, preserving unresolved contract gates.

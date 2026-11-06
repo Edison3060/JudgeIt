@@ -46,3 +46,12 @@ _No execution-session decisions are recorded yet._
 - **Why / rejected alternative:** Ordinary `ports: []` does not reliably clear published mappings under Compose merge; retaining `5432:5432` binds all host interfaces. Official Docker documentation accessed 2026-11-06: https://docs.docker.com/reference/compose-file/merge/ and https://docs.docker.com/reference/compose-file/services/ .
 - **Effect, tests and rollback:** Static pre/post text assertions passed; `docker compose config` not executable in current runtime, and no live ports were tested. Rollback can revert the two Compose edits if merging is incompatible, but restoring public host binding is not recommended. Validate minimum installed Docker Compose support for `!reset` before deploying.
 - **Source / GitHub commit:** `work/judgeit-phase-01`, JR-006 checkpoint.
+
+### DEC-2026-03 | PENDING | JR-007 | Local ownership interface and source namespace
+- **Required owner question:** For JudgeIt records, is the security boundary organization + client + engagement, which source issuer identity accompanies preserved PLogIt log UUIDs, and what secrets/credential ownership and retention model governs imported evidence?
+- **RECOMMENDED ANSWER (first):** Use a JudgeIt-owned database account with no grants to other app stores, preserve original log UUIDs as foreign provenance references under a separately approved tenant/issuer namespace, and give local findings distinct native IDs. Keep transfer offline and one-way. Exact namespace fields and retention durations still require owner approval, not auto-generation.
+- **Why:** Supports source UUID integrity, collision isolation and testable cross-tenant constraints without cross-application queries or producer changes.
+- **Alternatives and trade-offs:** A single shared namespace is easier but creates collisions and cross-client risk; separate per-customer databases increase operational costs; cross-app DB access contradicts Suite Master and is not an acceptable baseline.
+- **Blocked JR IDs:** JR-007–JR-010 plus later data-model and import tasks; DEC-2026-02 remains independently required.
+- **Owner answer / approval date:** Pending.
+- **GitHub issue / commit / PR:** Session 01 JR-007 checkpoint.
