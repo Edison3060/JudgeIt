@@ -96,3 +96,9 @@ _No execution-session decisions are recorded yet._
 - **Alternatives:** One-to-one finding/log simpler but loses multi-evidence reasoning; global namespace risks disclosure; hardcoded SLA holidays and indefinite retention are unsafe without approval.
 - **Affected:** JR-017–JR-020 for production acceptance and future JR-031–040, 061–080, 121–160, 161–200. Work independent synthetic gate now; do not merge phase/production data.
 - **Owner approval:** Pending. Source `SESSION-02-DECISION-CONTRACT.md` and `Suite - To Be Scoped.md`. No irreversible migration.
+
+### 2026-11-06 | Engineering decision | JR-018 | DEC-2026-07
+- **Chosen:** Versioned local JSON decision register with a fail-closed semantic gate. A separate independently verified `approved_refs` argument must match every required APPROVED row before enabling future migration. The authenticated owner verification service is future work and does not yet exist.
+- **Why:** Treating a user-edited `APPROVED` status as approval would bypass protected tenant/privacy/product choices. Reject implicit defaults, cross-app writes, unauthenticated self-approval, and schema migration in this Phase 01 slice.
+- **Alternatives/trade-offs:** A hard-coded owner-approved policy list is easier but cannot be proven from repo evidence. A new Spring approval API would be premature before the authentication foundation. Current JSON tool tests mechanics only.
+- **Effect/tests/rollback:** Python 3.13.5 14 synthetic unit test methods PASS; remove `tools/decision_gate.py` to roll back with no migrations. DEC-2026-06 remains PENDING.
