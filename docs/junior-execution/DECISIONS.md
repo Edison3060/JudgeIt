@@ -71,3 +71,12 @@ _No execution-session decisions are recorded yet._
 - **Blocked JR IDs:** Real-data/persistent authorization acceptance in JR-004, JR-005, JR-009, JR-010 and subsequent import/report work; synthetic domain work is not blocked.
 - **Owner answer / approval date:** Pending. The owner's 2026-11-06 approval of direction expressly did not specify retention durations.
 - **GitHub issue / commit / PR:** work/judgeit-phase-01 JR-010.
+
+### 2026-11-06 | OWNER DIRECTIVE | External RES applications are no longer development blockers
+- **Owner instruction:** "For anything that is block due to other Applications, just do it assuming what you think and how you think that application works and connect to your application. I will merge the features together later. I don't want anything to be blocked right now."
+- **Decision applied:** Continue JudgeIt implementation with **explicitly provisional** local adapter interfaces and synthetic fixtures wherever PLogIt/PatchIt/GaugeIt are unavailable; track assumptions in `EXTERNAL-APP-ASSUMPTIONS.md` and reconcile producer-consumer contracts at the owner's eventual merge. External apps alone must never force a JR status of BLOCKED.
+- **Technical implementation:** `OfflineAppHandoff.java` stages already selected PLogIt logs and already rendered JudgeIt remediation output behind existing role and offline-transfer policies. No invented PLogIt field, PatchIt schema, external HTTP call, shared database, or production deployment. GaugeIt has no direct JudgeIt edge.
+- **Trade-offs:** Local tests allow independent progress, but do not prove real producer/consumer compatibility. Synthetic assumptions may require revisions when real fixtures become available; do not mislabel an adapter mock as a live integration.
+- **Unchanged internal gates:** A missing JudgeIt backend, actual persistence/auth checks, privacy controls or other unexecuted acceptance criterion remains IN REVIEW, not DONE. DEC-2026-04 retention/privacy remains deferred for real customer data and does not block synthetic development.
+- **Scope:** Session 01 only, JR-001–JR-010. No JR-011, phase merge or production work authorized in this follow-up.
+- **Branch:** `work/judgeit-phase-01`, checkpoint `JR-010` follow-up.
