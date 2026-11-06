@@ -301,3 +301,12 @@ _Earlier Session 01 entries follow._
 - **Decision:** INT-001. Reconciliation action: obtain three real PLogIt exporter artifacts (empty, multi-log and nullable) and compare JSON canonical field types and date rendering.
 - **Roadblock:** Cannot mark original required real-producer normal scenario DONE. No Java Spring DB, HTTP/API/client interpretation, or producer-generated sample.
 - **GitHub:** work/judgeit-phase-01 JR-014. **Next:** JR-015 hostile cases and evidence limits.
+
+### 2026-11-06 | Session 02 | JR-015 | IN REVIEW (hostile local validation passed; external negative gate absent)
+- **What:** Independently reviewed existing parser/test source for false provenance assumptions and hostile inputs. No code changes needed; docs-only checkpoint, VERIFIED NO CHANGE for local validation logic.
+- **Why:** Prevent imported filename strings, local SHA-256, and `totalLogCount` from being advertised as complete image evidence, PLogIt-signed hash, or all source logs. Do not fetch URLs or resolve paths from attachment filenames.
+- **Expected / actual:** `cd /tmp/judgeit02 && python3 -m unittest discover -s tests -q` exit 0, 14 unit tests PASS including legacy negative variants for DRAFT, duplicate IDs/keys, invalid UUIDs, path traversal, invalid dates, fake attachment bytes, NaN, excess byte size and malformed UTF-8. CLI with `--issuer ../bad` exit 2, stderr `REJECTED INVALID_ISSUER_NAMESPACE`, stdout 0 bytes.
+- **Security / state:** Each rejected `stage()` call is a pure function with no DB/filesystem writes or source mutations; no actual persisted-state rollback or authenticated HTTP service has been tested. Imported Markdown retained as inert bytes; no rendering. Log SHA local-only. Negative external producer cases and storage isolation remain untested.
+- **Status rationale:** Original negative acceptance demands full evidence boundary proof against actual producer and application state; keep IN REVIEW, do not invent that evidence.
+- **Decision:** INT-001 / DEC-2026-05. No destructive operations.
+- **GitHub:** JR-015 docs-only checkpoint on work/judgeit-phase-01. **Next:** JR-016 inventory pending product decisions.
