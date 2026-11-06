@@ -1,9 +1,8 @@
-# JudgeIt Session 01 handoff, checkpoint JR-007
+# JudgeIt Session 01 handoff, checkpoint JR-008
 
-Branch: `work/judgeit-phase-01`. Selected: JR-001–JR-010. Current: JR-001/002/003/006/007 DONE for inventory/typed domain slice; JR-004/005 IN REVIEW for integration gaps; JR-008–010 next.
+Branch `work/judgeit-phase-01`; range JR-001–JR-010, stop JR-010.
+DONE JR-001/002/003/006/007/008 (inventories, contracts, JDK domain slices). IN REVIEW JR-004/005 (positive/negative domain tests, missing backend integration). Next JR-009.
 
-JDK21 `sh scripts/test-session-01.sh`: PASS 36 domain policy assertions, exit 0. No backend API, PostgreSQL, PLogIt parser, real handoff, CSRF or frontend.
+**Executed:** `sh scripts/test-session-01.sh` JDK 21 `PASS 36 domain policy assertions`, exit 0; `javac -Xlint:all --release 21` exit 0, no warnings; source scan no runtime HTTP/JDBC references. **NOT executed:** HTTP/DB/CSRF/migrations, Docker config, real PLogIt import/export, browser/CI. No claim of full isolation.
 
-Owner approved directions DEC-2026-01/02/03; no production approval, role matrix final sign-off, retention or evidence privacy policy. Typed standalone transfer and namespace policy at SESSION-01-CONTRACTS.md, code OwnershipPolicy.java. No PR/merge/deploy.
-
-Next: JR-008; stop at JR-010.
+DEC-2026-01/02/03 directions approved on current owner response; exact role matrix, privacy/retention and issuer registry still need production approval. No phase PR or deploy.

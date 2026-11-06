@@ -199,3 +199,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Planned Spring/DB and actual PLogIt JSON are not built here; not claimed as fully implemented. Rollback is code-only, no migration.
 - **GitHub checkpoint:** work/judgeit-phase-01 JR-007.
 - **Learning and next safe JR:** JR-008 review existing OwnershipPolicy implementation as the smallest scoped slice.
+
+### 2026-11-06 | Session 01 resumed | JR-008 | DONE (minimal standalone ownership policy implementation)
+- **What / changed files:** Independently reviewed already pushed `OwnershipPolicy.java`, its unit fixture and script; updated register/log/handoff only. JR-003 commit introduced implementation in shared policy module without separate data storage. No migration, HTTP interface or app-specific JSON fields.
+- **Why / approach:** The smallest useful ownership implementation is an explicit offline transport and local database guard with immutable source reference snapshots; avoid creating unsupported producer fields or a speculative persistent data schema.
+- **Previous state → new state:** BLOCKED → DONE for domain service slice; production integration and DB credentials not implemented.
+- **Exact acceptance:** Source compiles and guards allow only offline adjacent handoff edges, own-JudgeIt DB access, per-organization source references; block foreign DB and other transport. Reviewer checked `requireLocalDatabase` and defensive `producerSnapshot().clone()`.
+- **Executed evidence:** `sh scripts/test-session-01.sh` exit 0, stdout `PASS 36 domain policy assertions`. Independent Java 21 `javac -Xlint:all --release 21 ...` exit 0, no warnings. `grep -RnE 'java\.net\.http|DriverManager|getConnection|https?://|jdbc:' backend/src/main/java` yielded no matches (source scan only, not runtime). No PostgreSQL/Compose runtime or import/export roundtrip tests.
+- **Security and contract checks:** Deny foreign DB/REST at domain policy, source ID scoped under issuer and organization; cannot claim mandatory enforcement across not-yet-existing API/DB code. No secrets or PLogIt raw data included.
+- **Decision / approval:** Approved directional DEC-2026-02/03, pending retention and exact issuer governance.
+- **Roadblock / resolution:** Actual persistent schema and Spring integration are future sessions; no data to migrate, rollback is reverting Java source.
+- **GitHub checkpoint:** work/judgeit-phase-01 JR-008.
+- **Learning and next safe JR:** JR-009 records valid edge/identity behavior but marks DB/API/persistence validation IN REVIEW.
