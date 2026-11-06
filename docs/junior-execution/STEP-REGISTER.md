@@ -16,7 +16,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-008 | Implement Standalone data ownership slice | 01 | DONE | Compiled OwnershipPolicy plus provisional OfflineAppHandoff port; 37+16 JDK assertions; no database/HTTP wiring | 2026-11-06 |
 | JR-009 | Demonstrate Standalone data ownership valid flow | 01 | IN REVIEW | 7 static ownership checks and 16 synthetic offline adapter assertions; live DB/API/file import not yet tested | 2026-11-06 |
 | JR-010 | Reject Standalone data ownership hostile or failure flow | 01 | IN REVIEW | Cross-app REST/DB rejected in policy, synthetic adapter hostile cases pass; 37+16 assertions; no runtime DB/API | 2026-11-06 |
-| JR-011 | Confirm Real PLogIt JSON baseline prerequisites | 02 | NOT STARTED | — | — |
+| JR-011 | Confirm Real PLogIt JSON baseline prerequisites | 02 | DONE | Canonical PLogIt JsonReportStrategy/ExportService inspected; source inventory and integration debt in SESSION-02-BASELINE.md and INT-001. | 2026-11-06 |
 | JR-012 | Specify Real PLogIt JSON baseline contract | 02 | NOT STARTED | — | — |
 | JR-013 | Implement Real PLogIt JSON baseline slice | 02 | NOT STARTED | — | — |
 | JR-014 | Demonstrate Real PLogIt JSON baseline valid flow | 02 | NOT STARTED | — | — |

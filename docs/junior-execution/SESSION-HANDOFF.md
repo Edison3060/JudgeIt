@@ -1,26 +1,10 @@
-# JudgeIt: self-contained Session 01 handoff
+# JudgeIt: Session 02 running handoff
 
-**Session:** 01 / original phase 01A, JR-001–JR-010 only. **Branch:** `work/judgeit-phase-01`. **Base main:** `7801248ec33ed879b3e9e7010fe6bc2adaca773a`. **Latest checkpoint:** JR-010 external-app assumptions follow-up.
-
-| Field | Verified state |
-|---|---|
-| DONE | JR-001, JR-002, JR-003, JR-006, JR-007, JR-008 (6/10) |
-| IN REVIEW | JR-004, JR-005, JR-009, JR-010 (4/10, internal runtime integration acceptance pending) |
-| BLOCKED due to external applications | **None**; owner authorized provisional assumptions and later integration merge |
-| Code | AccessPolicy, OwnershipPolicy, OfflineAppHandoff, PolicyTest, OfflineAppHandoffTest and scripts/test-session-01.sh |
-| Executed tests | `sh scripts/test-session-01.sh` JDK21: PASS 37 original + PASS 16 adapter assertions, exit 0. `javac -Xlint:all --release 21`: PASS with zero warnings. Source scan: no runtime HTTP/JDBC references. |
-| Not yet tested | Spring/HTTP auth, CSRF, PostgreSQL persistence/tenant filtering, real PLogIt JSON parser, PatchIt consumer contract, Docker Compose runtime merge, frontend/browser, CI, rollback |
-| Assumptions | `EXTERNAL-APP-ASSUMPTIONS.md`; source UUID preserved, issuer from JudgeIt context; no invented PLogIt fields; outbound PatchIt bytes opaque |
-| Privacy | DEC-2026-04 retention/classification not yet defined; synthetic development continues, but real-data import or production use remains unauthorized |
-| Branch PR/merge | No PR and no merge; odd 10-JR session is not the original 20-JR phase acceptance gate |
-| Production | Not deployed and not authorized |
-| Next eligible | Finish JR-004/005/009/010 JudgeIt runtime acceptance when backend exists; a separately authorized Session 02 is needed for JR-011–020 |
-| Boundary | **STOP at JR-010**; no work beyond session range |
-
-## Verified source and integration distinction
-
-Read AGENTS.md, planning/README.md, original phase 01, mirrored suite and JudgeIt specs, Master Prompt, SESSION-PROTOCOL, SESSION-INDEX, STEP-REGISTER, STEP-LOG and DECISIONS on restart. The current plain-Java policy domain slice is not a running Spring Boot backend. The provisional adapter stages selected approved/exported PLogIt record bytes and producer-owned future PatchIt output in memory after authorization, but does not parse real JSON, write DB records, call foreign apps or establish interoperability. See `EXTERNAL-APP-ASSUMPTIONS.md` for merge-time evidence requirements.
-
-## Owner directive and continuation
-
-Owner explicitly instructed on 2026-11-06: assume other RES app details for independent local implementation and integrate the real apps later. External application readiness is not a development blocker. Do not mark unexecuted JudgeIt runtime tests as passed, guess future producer JSON fields, share DB credentials, deploy, or force a PR merge. Keep the 4 internal runtime steps IN REVIEW until verified. No JR-011 work without a new selected session.
+- **Selected:** SESSION_NUMBER 02, original Phase 01B, JR-011–JR-020. No subagents.
+- **Branch:** `work/judgeit-phase-01`; prior Session 01 head `2baf3990e3d2e269ef29a4454c538e982e112c0e`. Latest JR checkpoint: JR-011 (SHA in GitHub history).
+- **Session 01:** JR-001/002/003/006/007/008 DONE; JR-004/005/009/010 IN REVIEW pending HTTP, DB/client runtime.
+- **Session 02:** JR-011 DONE (verified source inventory). JR-012–020 NOT STARTED.
+- **Tests:** JR-011 source inspections only; no runtime test for this checkpoint. Historic Session01 JDK21 37 +16 synthetic assertions. No real exporter sample, HTTP/DB/CSRF, Docker, CI, PatchIt test.
+- **New records:** SESSION-02-BASELINE.md and INT-001 in INTEGRATION-ASSUMPTIONS.md.
+- **Privacy/security:** No customer evidence; DEC-2026-04 remains PENDING. No production deployment. Do not merge phase until mandatory runtime and real contract acceptance.
+- **PR:** None. **Next:** JR-012 draft legacy contract. **Sign-off:** pending session boundary.

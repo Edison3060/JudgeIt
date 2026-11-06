@@ -1,0 +1,38 @@
+# JudgeIt: provisional cross-application integration ledger
+
+This is the persistent reconciliation backlog for **PLogIt evidence import and JudgeIt → PatchIt tasks export**. The owner authorizes implementation using reasoned provisional assumptions while other apps are unfinished. **No entries are confirmed until the real producer and consumer are tested together.** Provisional contracts are not approval to rewrite producer-owned semantics or break deployed behavior.
+
+After every JR involving another app, append/update the relevant entry and reference its ID from `STEP-LOG.md` and `SESSION-HANDOFF.md`. Carry the unverified integration obligation into the final session readiness verdict. A synthetic passing fixture is real evidence for *local fixture behavior only*, never for external interoperability.
+
+## Entry template
+
+### INT-001 | PROVISIONAL | JR-XXX | Interface or behavior
+
+- **Scope:** PLogIt evidence import and JudgeIt → PatchIt tasks export
+- **Producer / consumer:** PLogIt → PatchIt
+- **Current ground truth:** Repo, file paths, commit SHAs and JSON examples actually inspected; state what is verified and what is inferred
+- **Recommended assumption chosen:** Explain the interim behavior and why it is reasonable
+- **Assumed contract:** Version, schema path, fields, identifiers, units, null/error behavior, UTC rules and ownership
+- **Replaceable integration boundary:** Adapter/validator module and tests; never direct shared database writes
+- **Fixture paths:** Synthetic producer/consumer input and expected output with reproducible commands
+- **Actual local test outcome:** Command, environment, exit code, expected versus observed
+- **Real producer/consumer verification:** PENDING until tested with real output; link evidence when eventually confirmed
+- **Reconciliation task:** Specific future adaptation and owners, applicable JR IDs or GitHub issue
+- **Status:** PROVISIONAL / CONFIRMED / SUPERSEDED, never implicitly upgraded
+- **References:** STEP-LOG JR, decision ID, commit SHA and PR
+
+## Existing provisional entries
+
+_None recorded yet. Creation of this ledger does not mean any JR was attempted._
+
+### INT-001 | PROVISIONAL | JR-011–JR-015 | Legacy PLogIt approved-log JSON
+
+- **Producer / consumer:** PLogIt `JsonReportStrategy` / JudgeIt local-only importer.
+- **Verified:** Canonical PLogIt `JsonReportStrategy.java`, `ExportService.java` inspected 2026-11-06; research source snapshot `28aa1561cb59637e954a08caf2a2ed068178a9fb`. Unversioned legacy JSON with numeric `engagementId`, `engagementName`, `exportedAt`, `totalLogCount`, `logs`. Log fields `id`, `createdAt`, `reviewState`, `tags`, `attachmentFilenames` and content/author fields. Only APPROVED and optionally EXPORTED logs. Filename `*-evidence.json`. No attachment bytes, manifests or producer-originated content hashes. Leader-only export modifies source state.
+- **Assumption / version:** Consumer contract `plogit-legacy-v0.schema.json` documents the existing *unversioned* producer shape. The `judgeit.plogit.legacy.v0` marker is JudgeIt-local, not a field the producer supplies. Local context IDs `organization_id`, `client_id`, `engagement_id` are UUID strings and `issuer_namespace` matches `[A-Za-z0-9][A-Za-z0-9._:-]{0,79}`. They are never taken from the JSON. `source_log_id` equals producer log UUID. All event timestamps require an offset. Null text fields allowed where source fields are nullable. Parser treats unknown producer version as unsupported. `totalLogCount - len(logs)` is known excluded-count only and must not imply the content of omitted logs.
+- **Replaceable boundary:** `tools/plogit_legacy.py` consumer-only byte validator and isolated tests. Planned Spring Boot adapter later; never a shared database/network call. A file-level SHA-256 and local canonical-log hash are JudgeIt computations, not producer-originated signatures, immutable attachment hashes or external chain-of-custody proof.
+- **Limits:** 2,000,000 bytes, 1,000 logs, 100 attachment filenames per log, duplicate-key/UUID/path checks. Preserve untrusted Markdown without rendering. No evidence bytes for filenames. No persistence, HTTP/CSRF or import audit.
+- **Synthetic fixtures:** `fixtures/plogit-empty.json` and `fixtures/plogit-multilog.json` are **authored synthetic examples**, not exporter-generated fixtures.
+- **Real producer verification:** PENDING. Obtain real empty, multi-log, nullable, re-export samples including real Jackson serialization, compare field-by-field, align schema/adapter and re-run security regression.
+- **Reconciliation / owner:** PLogIt producer owner and JudgeIt consumer owner at JR-014 and later JR-061–080. Resolve provenance/privacy before real-data import. Do not label a local fixture pass as real interoperability.
+- **Reference:** Session 02 STEP-LOG JR-011 through JR-015, DEC-2026-05.

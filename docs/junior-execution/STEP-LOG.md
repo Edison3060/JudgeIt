@@ -18,7 +18,7 @@ Update this file **after every attempted JR**, whether DONE, BLOCKED, IN REVIEW,
 
 ## Actual JR entries
 
-_None yet. These planning files do not prove application JR work or test acceptance._
+_Earlier Session 01 entries follow._
 
 ### 2026-11-06 | Session 01 | JR-001 | DONE (prerequisites inventoried)
 - **What / changed files:** Inspected actual branch/root and mandatory specifications; added `SESSION-01-BASELINES.md`; registered pending owner decisions DEC-2026-01 and DEC-2026-02. Updated STEP-REGISTER, STEP-LOG and SESSION-HANDOFF.
@@ -261,3 +261,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Rollback:** Remove new adapter and test classes, restore script references and this assumption documentation. No migrations, customer data or external application changes.
 - **GitHub checkpoint:** work/judgeit-phase-01, JR-010 follow-up; SHA in branch history.
 - **Learning / next eligible:** No external-app blockers. Remain at JR-010 boundary, resume in-review internal runtime acceptance when JudgeIt backend exists. Do not start JR-011 without a separately numbered session.
+
+### 2026-11-06 | Session 02 | JR-011 | DONE (source/prerequisite inventory only)
+- **What / changed files:** Read canonical PLogIt `JsonReportStrategy.java` and `ExportService.java`, mirrored suite and phase specs, previous session code/history. Added `SESSION-02-BASELINE.md`, INT-001; synced main's latest session autonomy policies onto the phase branch while preserving Session 01 history.
+- **Why / approach:** Model existing unversioned producer, not the hypothetical self-contained `evidence-pack.json`. Alternative of inventing schemaVersion, attachment hashes or omitted log data rejected.
+- **Previous state → new state:** JR-011 NOT STARTED → DONE for inventory. Existing JR-004/005/009/010 remain IN REVIEW. No actual PLogIt exporter fixture was obtained.
+- **Exact acceptance:** Verified source inventory, owners and missing prerequisites in SESSION-02-BASELINE.md; no migration, schema or API currently shipped.
+- **Executed evidence:** Direct source fetch and branch tree inspection succeeded. No executable JR-011 code change, no JR-011 test invocation; JDK policy suite was not rerun in this checkpoint. Source `https://github.com/Edison3060/PLogIt/blob/main/backend/src/main/java/io/muzoo/ssc/plogit/service/export/JsonReportStrategy.java`, `.../service/ExportService.java`.
+- **Security and contract checks:** Source UUID and missing attachments explicitly acknowledged. Local organization/client/issuer context must be trusted server-side in a future runtime.
+- **Decision / approval:** INT-001 provisional; DEC-2026-04 privacy still unresolved. No irreversible operation.
+- **Roadblock / resolution:** No real producer JSON or JudgeIt runtime. Continue isolated schema/fixtures without claiming compatibility.
+- **GitHub checkpoint:** `work/judgeit-phase-01`, JR-011 commit (see GitHub history).
+- **Learning / next:** JR-012 consumer-owned draft schema with synthetic examples, not an upstream contract approval.
