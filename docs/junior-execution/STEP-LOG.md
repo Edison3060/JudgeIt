@@ -211,3 +211,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Actual persistent schema and Spring integration are future sessions; no data to migrate, rollback is reverting Java source.
 - **GitHub checkpoint:** work/judgeit-phase-01 JR-008.
 - **Learning and next safe JR:** JR-009 records valid edge/identity behavior but marks DB/API/persistence validation IN REVIEW.
+
+### 2026-11-06 | Session 01 resumed | JR-009 | IN REVIEW (design and domain positive tests pass; runtime flow absent)
+- **What / changed files:** Reviewed offline-only architecture contract, JudgeIt-only source reference and `docker-compose*.yml`; updated register, append-only log, handoff. No new application source or data migration.
+- **Why / approach:** Separate approved architecture design from actual evidence that an offline JSON round trip persists in a dedicated database, which cannot be manufactured without a backend.
+- **Previous state → new state:** BLOCKED → IN REVIEW; positive policy edge and configuration checks exist, but persistence/client/API and distinct credentials not run.
+- **Exact acceptance:** Expected local database with own credentials, manual PLogIt → JudgeIt and JudgeIt → PatchIt JSON boundaries, no cross-app live access; source ID/tenant scoped. Current approved architecture diagram is in SESSION-01-BASELINES.md; actual implementation fixture only checks domain transfer.
+- **Executed evidence:** 7/7 independent static assertions on retrieved GitHub branch contents: one JudgeIt DB service/config, loopback dev port, prod !reset mapping, env-fed JudgeIt DB credentials, offline-only transfer guard, distinct source/finding ID types, documented offline contract. `sh scripts/test-session-01.sh`: `PASS 36 domain policy assertions`, exit 0. There is no `docker` or app backend, so real `docker compose config`, SQL ownership, JSON import, API, persistence and browser tests NOT RUN. Expected/actual runtime N/A.
+- **Security and contract checks:** Config shows only intended local database credentials but does not establish they are distinct from credentials used in another app. No PLogIt live API call appears in implemented Java policy. Treat design and static checks as insufficient for deployment.
+- **Decision / approval:** Owner approved offline-only direction; exact issuer/retention handling and future producer contract remain not implemented.
+- **Roadblock / resolution:** Backend/PostgreSQL/runtime absent, keep IN REVIEW. No state or rollback effects.
+- **GitHub checkpoint:** work/judgeit-phase-01 JR-009.
+- **Learning and next safe JR:** JR-010 negative guard evidence, stop at selected session boundary.
