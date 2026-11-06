@@ -35,7 +35,7 @@ Odd sessions (A) open/resume a 20-JR phase branch; even sessions (B) continue th
 
 ## Exact per-session task lists
 
-### Session 01 | JR-001–JR-010
+### Session 01: JR-001–JR-010
 Original phase 1A: [Requirements and approved interface baseline](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/01-REQUIREMENTS-AND-APPROVED-INTERFACE-BASELINE.md)
 
 - **JR-001**: Confirm User and role taxonomy prerequisites
@@ -49,7 +49,7 @@ Original phase 1A: [Requirements and approved interface baseline](../../planning
 - **JR-009**: Demonstrate Standalone data ownership valid flow
 - **JR-010**: Reject Standalone data ownership hostile or failure flow
 
-### Session 02 | JR-011–JR-020
+### Session 02: JR-011–JR-020
 Original phase 1B: [Requirements and approved interface baseline](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/01-REQUIREMENTS-AND-APPROVED-INTERFACE-BASELINE.md)
 
 - **JR-011**: Confirm Real PLogIt JSON baseline prerequisites
@@ -63,7 +63,7 @@ Original phase 1B: [Requirements and approved interface baseline](../../planning
 - **JR-019**: Demonstrate Decisions and priority register valid flow
 - **JR-020**: Reject Decisions and priority register hostile or failure flow
 
-### Session 03 | JR-021–JR-030
+### Session 03: JR-021–JR-030
 Original phase 2A: [Backend foundation and persistent schema](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/02-BACKEND-FOUNDATION-AND-PERSISTENT-SCHEMA.md)
 
 - **JR-021**: Confirm Java project bootstrap prerequisites
@@ -77,7 +77,7 @@ Original phase 2A: [Backend foundation and persistent schema](../../planning/RES
 - **JR-029**: Demonstrate PostgreSQL and Flyway valid flow
 - **JR-030**: Reject PostgreSQL and Flyway hostile or failure flow
 
-### Session 04 | JR-031–JR-040
+### Session 04: JR-031–JR-040
 Original phase 2B: [Backend foundation and persistent schema](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/02-BACKEND-FOUNDATION-AND-PERSISTENT-SCHEMA.md)
 
 - **JR-031**: Confirm Evidence and finding data model prerequisites
@@ -91,7 +91,7 @@ Original phase 2B: [Backend foundation and persistent schema](../../planning/RES
 - **JR-039**: Demonstrate API and error conventions valid flow
 - **JR-040**: Reject API and error conventions hostile or failure flow
 
-### Session 05 | JR-041–JR-050
+### Session 05: JR-041–JR-050
 Original phase 3A: [Authentication, client foundation and isolation](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/03-AUTHENTICATION-CLIENT-FOUNDATION-AND-ISOLATION.md)
 
 - **JR-041**: Confirm Auth and session service prerequisites
@@ -105,7 +105,7 @@ Original phase 3A: [Authentication, client foundation and isolation](../../plann
 - **JR-049**: Demonstrate Tenant authorization middleware valid flow
 - **JR-050**: Reject Tenant authorization middleware hostile or failure flow
 
-### Session 06 | JR-051–JR-060
+### Session 06: JR-051–JR-060
 Original phase 3B: [Authentication, client foundation and isolation](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/03-AUTHENTICATION-CLIENT-FOUNDATION-AND-ISOLATION.md)
 
 - **JR-051**: Confirm CSRF, rate and upload controls prerequisites
@@ -119,7 +119,7 @@ Original phase 3B: [Authentication, client foundation and isolation](../../plann
 - **JR-059**: Demonstrate Accessible app shell valid flow
 - **JR-060**: Reject Accessible app shell hostile or failure flow
 
-### Session 07 | JR-061–JR-070
+### Session 07: JR-061–JR-070
 Original phase 4A: [Legacy PLogIt ingestion and provenance](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/04-LEGACY-PLOGIT-INGESTION-AND-PROVENANCE.md)
 
 - **JR-061**: Confirm Legacy envelope parser prerequisites
@@ -133,7 +133,7 @@ Original phase 4A: [Legacy PLogIt ingestion and provenance](../../planning/RES-a
 - **JR-069**: Demonstrate Source identity and import journal valid flow
 - **JR-070**: Reject Source identity and import journal hostile or failure flow
 
-### Session 08 | JR-071–JR-080
+### Session 08: JR-071–JR-080
 Original phase 4B: [Legacy PLogIt ingestion and provenance](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/04-LEGACY-PLOGIT-INGESTION-AND-PROVENANCE.md)
 
 - **JR-071**: Confirm Safe upload and evidence references prerequisites
@@ -147,7 +147,7 @@ Original phase 4B: [Legacy PLogIt ingestion and provenance](../../planning/RES-a
 - **JR-079**: Demonstrate Import UI and audit valid flow
 - **JR-080**: Reject Import UI and audit hostile or failure flow
 
-### Session 09 | JR-081–JR-090
+### Session 09: JR-081–JR-090
 Original phase 5A: [Immutable evidence and review queue](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/05-IMMUTABLE-EVIDENCE-AND-REVIEW-QUEUE.md)
 
 - **JR-081**: Confirm Read-only source log model prerequisites
@@ -161,7 +161,7 @@ Original phase 5A: [Immutable evidence and review queue](../../planning/RES-appl
 - **JR-089**: Demonstrate Evidence sanitation and display valid flow
 - **JR-090**: Reject Evidence sanitation and display hostile or failure flow
 
-### Session 10 | JR-091–JR-100
+### Session 10: JR-091–JR-100
 Original phase 5B: [Immutable evidence and review queue](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/05-IMMUTABLE-EVIDENCE-AND-REVIEW-QUEUE.md)
 
 - **JR-091**: Confirm Review queue and disposition prerequisites
@@ -175,7 +175,7 @@ Original phase 5B: [Immutable evidence and review queue](../../planning/RES-appl
 - **JR-099**: Demonstrate Evidence-to-finding association valid flow
 - **JR-100**: Reject Evidence-to-finding association hostile or failure flow
 
-### Session 11 | JR-101–JR-110
+### Session 11: JR-101–JR-110
 Original phase 6A: [Finding authoring and lifecycle](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/06-FINDING-AUTHORING-AND-LIFECYCLE.md)
 
 - **JR-101**: Confirm Finding entity and stable IDs prerequisites
@@ -189,7 +189,7 @@ Original phase 6A: [Finding authoring and lifecycle](../../planning/RES-applicat
 - **JR-109**: Demonstrate Finding create/edit permissions valid flow
 - **JR-110**: Reject Finding create/edit permissions hostile or failure flow
 
-### Session 12 | JR-111–JR-120
+### Session 12: JR-111–JR-120
 Original phase 6B: [Finding authoring and lifecycle](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/06-FINDING-AUTHORING-AND-LIFECYCLE.md)
 
 - **JR-111**: Confirm Finding review transition prerequisites
@@ -203,7 +203,7 @@ Original phase 6B: [Finding authoring and lifecycle](../../planning/RES-applicat
 - **JR-119**: Demonstrate Deduplication across assets/engagements valid flow
 - **JR-120**: Reject Deduplication across assets/engagements hostile or failure flow
 
-### Session 13 | JR-121–JR-130
+### Session 13: JR-121–JR-130
 Original phase 7A: [CVSS scoring and prioritization](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/07-CVSS-SCORING-AND-PRIORITIZATION.md)
 
 - **JR-121**: Confirm CVSS v4.0 schema and validation prerequisites
@@ -217,7 +217,7 @@ Original phase 7A: [CVSS scoring and prioritization](../../planning/RES-applicat
 - **JR-129**: Demonstrate CVSS calculator integration valid flow
 - **JR-130**: Reject CVSS calculator integration hostile or failure flow
 
-### Session 14 | JR-131–JR-140
+### Session 14: JR-131–JR-140
 Original phase 7B: [CVSS scoring and prioritization](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/07-CVSS-SCORING-AND-PRIORITIZATION.md)
 
 - **JR-131**: Confirm CVE/CWE/OWASP references prerequisites
@@ -231,7 +231,7 @@ Original phase 7B: [CVSS scoring and prioritization](../../planning/RES-applicat
 - **JR-139**: Demonstrate Risk priority and override audit valid flow
 - **JR-140**: Reject Risk priority and override audit hostile or failure flow
 
-### Session 15 | JR-141–JR-150
+### Session 15: JR-141–JR-150
 Original phase 8A: [SLA engine and finding governance](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/08-SLA-ENGINE-AND-FINDING-GOVERNANCE.md)
 
 - **JR-141**: Confirm SLA policy version model prerequisites
@@ -245,7 +245,7 @@ Original phase 8A: [SLA engine and finding governance](../../planning/RES-applic
 - **JR-149**: Demonstrate Deadline calculation service valid flow
 - **JR-150**: Reject Deadline calculation service hostile or failure flow
 
-### Session 16 | JR-151–JR-160
+### Session 16: JR-151–JR-160
 Original phase 8B: [SLA engine and finding governance](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/08-SLA-ENGINE-AND-FINDING-GOVERNANCE.md)
 
 - **JR-151**: Confirm Manual exceptions and change audit prerequisites
@@ -259,7 +259,7 @@ Original phase 8B: [SLA engine and finding governance](../../planning/RES-applic
 - **JR-159**: Demonstrate SLA UI and export fields valid flow
 - **JR-160**: Reject SLA UI and export fields hostile or failure flow
 
-### Session 17 | JR-161–JR-170
+### Session 17: JR-161–JR-170
 Original phase 9A: [Report assembly and review](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/09-REPORT-ASSEMBLY-AND-REVIEW.md)
 
 - **JR-161**: Confirm Report scope and structure prerequisites
@@ -273,7 +273,7 @@ Original phase 9A: [Report assembly and review](../../planning/RES-application-p
 - **JR-169**: Demonstrate Safe rendered finding content valid flow
 - **JR-170**: Reject Safe rendered finding content hostile or failure flow
 
-### Session 18 | JR-171–JR-180
+### Session 18: JR-171–JR-180
 Original phase 9B: [Report assembly and review](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/09-REPORT-ASSEMBLY-AND-REVIEW.md)
 
 - **JR-171**: Confirm Report reviewer approval prerequisites
@@ -287,7 +287,7 @@ Original phase 9B: [Report assembly and review](../../planning/RES-application-p
 - **JR-179**: Demonstrate Report export integrity valid flow
 - **JR-180**: Reject Report export integrity hostile or failure flow
 
-### Session 19 | JR-181–JR-190
+### Session 19: JR-181–JR-190
 Original phase 10A: [JudgeIt → PatchIt remediation contract](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/10-JUDGEIT-PATCHIT-REMEDIATION-CONTRACT.md)
 
 - **JR-181**: Confirm Producer JSON schema prerequisites
@@ -301,7 +301,7 @@ Original phase 10A: [JudgeIt → PatchIt remediation contract](../../planning/RE
 - **JR-189**: Demonstrate Asset/finding cardinality valid flow
 - **JR-190**: Reject Asset/finding cardinality hostile or failure flow
 
-### Session 20 | JR-191–JR-200
+### Session 20: JR-191–JR-200
 Original phase 10B: [JudgeIt → PatchIt remediation contract](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/10-JUDGEIT-PATCHIT-REMEDIATION-CONTRACT.md)
 
 - **JR-191**: Confirm Score, priority and SLA serialization prerequisites
@@ -315,7 +315,7 @@ Original phase 10B: [JudgeIt → PatchIt remediation contract](../../planning/RE
 - **JR-199**: Demonstrate Finalized-only export and audit valid flow
 - **JR-200**: Reject Finalized-only export and audit hostile or failure flow
 
-### Session 21 | JR-201–JR-210
+### Session 21: JR-201–JR-210
 Original phase 11A: [Application security, reliability and accessibility](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/11-APPLICATION-SECURITY-RELIABILITY-AND-ACCESSIBILITY.md)
 
 - **JR-201**: Confirm Import attack surface prerequisites
@@ -329,7 +329,7 @@ Original phase 11A: [Application security, reliability and accessibility](../../
 - **JR-209**: Demonstrate Authorization and CSRF matrix valid flow
 - **JR-210**: Reject Authorization and CSRF matrix hostile or failure flow
 
-### Session 22 | JR-211–JR-220
+### Session 22: JR-211–JR-220
 Original phase 11B: [Application security, reliability and accessibility](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/11-APPLICATION-SECURITY-RELIABILITY-AND-ACCESSIBILITY.md)
 
 - **JR-211**: Confirm Backup, rollback and audit retention prerequisites
@@ -343,7 +343,7 @@ Original phase 11B: [Application security, reliability and accessibility](../../
 - **JR-219**: Demonstrate Accessible responsive client valid flow
 - **JR-220**: Reject Accessible responsive client hostile or failure flow
 
-### Session 23 | JR-221–JR-230
+### Session 23: JR-221–JR-230
 Original phase 12A: [End-to-end fixtures and release](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-END-TO-END-FIXTURES-AND-RELEASE.md)
 
 - **JR-221**: Confirm PLogIt → JudgeIt authentic fixture prerequisites
@@ -357,7 +357,7 @@ Original phase 12A: [End-to-end fixtures and release](../../planning/RES-applica
 - **JR-229**: Demonstrate JudgeIt → PatchIt contract fixture valid flow
 - **JR-230**: Reject JudgeIt → PatchIt contract fixture hostile or failure flow
 
-### Session 24 | JR-231–JR-240
+### Session 24: JR-231–JR-240
 Original phase 12B: [End-to-end fixtures and release](../../planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-END-TO-END-FIXTURES-AND-RELEASE.md)
 
 - **JR-231**: Confirm Full CI and deployment gates prerequisites
