@@ -1,0 +1,248 @@
+# JudgeIt: authoritative 240-JR task register
+
+All entries begin NOT STARTED. **Update every JR row** on start, completion, review or blockage. Also append a full entry to `STEP-LOG.md`, update `SESSION-HANDOFF.md`, commit and push it after **every** JR. Never treat scaffolding or a planning document as verification.
+
+Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an existing satisfied requirement, record VERIFIED NO CHANGE as the result with real evidence.
+
+| JR | Exact original JR title | Session | Status | Result / evidence / commit | Updated UTC |
+|---|---|---:|---|---|---|
+| JR-001 | Confirm User and role taxonomy prerequisites | 01 | NOT STARTED | — | — |
+| JR-002 | Specify User and role taxonomy contract | 01 | NOT STARTED | — | — |
+| JR-003 | Implement User and role taxonomy slice | 01 | NOT STARTED | — | — |
+| JR-004 | Demonstrate User and role taxonomy valid flow | 01 | NOT STARTED | — | — |
+| JR-005 | Reject User and role taxonomy hostile or failure flow | 01 | NOT STARTED | — | — |
+| JR-006 | Confirm Standalone data ownership prerequisites | 01 | NOT STARTED | — | — |
+| JR-007 | Specify Standalone data ownership contract | 01 | NOT STARTED | — | — |
+| JR-008 | Implement Standalone data ownership slice | 01 | NOT STARTED | — | — |
+| JR-009 | Demonstrate Standalone data ownership valid flow | 01 | NOT STARTED | — | — |
+| JR-010 | Reject Standalone data ownership hostile or failure flow | 01 | NOT STARTED | — | — |
+| JR-011 | Confirm Real PLogIt JSON baseline prerequisites | 02 | NOT STARTED | — | — |
+| JR-012 | Specify Real PLogIt JSON baseline contract | 02 | NOT STARTED | — | — |
+| JR-013 | Implement Real PLogIt JSON baseline slice | 02 | NOT STARTED | — | — |
+| JR-014 | Demonstrate Real PLogIt JSON baseline valid flow | 02 | NOT STARTED | — | — |
+| JR-015 | Reject Real PLogIt JSON baseline hostile or failure flow | 02 | NOT STARTED | — | — |
+| JR-016 | Confirm Decisions and priority register prerequisites | 02 | NOT STARTED | — | — |
+| JR-017 | Specify Decisions and priority register contract | 02 | NOT STARTED | — | — |
+| JR-018 | Implement Decisions and priority register slice | 02 | NOT STARTED | — | — |
+| JR-019 | Demonstrate Decisions and priority register valid flow | 02 | NOT STARTED | — | — |
+| JR-020 | Reject Decisions and priority register hostile or failure flow | 02 | NOT STARTED | — | — |
+| JR-021 | Confirm Java project bootstrap prerequisites | 03 | NOT STARTED | — | — |
+| JR-022 | Specify Java project bootstrap contract | 03 | NOT STARTED | — | — |
+| JR-023 | Implement Java project bootstrap slice | 03 | NOT STARTED | — | — |
+| JR-024 | Demonstrate Java project bootstrap valid flow | 03 | NOT STARTED | — | — |
+| JR-025 | Reject Java project bootstrap hostile or failure flow | 03 | NOT STARTED | — | — |
+| JR-026 | Confirm PostgreSQL and Flyway prerequisites | 03 | NOT STARTED | — | — |
+| JR-027 | Specify PostgreSQL and Flyway contract | 03 | NOT STARTED | — | — |
+| JR-028 | Implement PostgreSQL and Flyway slice | 03 | NOT STARTED | — | — |
+| JR-029 | Demonstrate PostgreSQL and Flyway valid flow | 03 | NOT STARTED | — | — |
+| JR-030 | Reject PostgreSQL and Flyway hostile or failure flow | 03 | NOT STARTED | — | — |
+| JR-031 | Confirm Evidence and finding data model prerequisites | 04 | NOT STARTED | — | — |
+| JR-032 | Specify Evidence and finding data model contract | 04 | NOT STARTED | — | — |
+| JR-033 | Implement Evidence and finding data model slice | 04 | NOT STARTED | — | — |
+| JR-034 | Demonstrate Evidence and finding data model valid flow | 04 | NOT STARTED | — | — |
+| JR-035 | Reject Evidence and finding data model hostile or failure flow | 04 | NOT STARTED | — | — |
+| JR-036 | Confirm API and error conventions prerequisites | 04 | NOT STARTED | — | — |
+| JR-037 | Specify API and error conventions contract | 04 | NOT STARTED | — | — |
+| JR-038 | Implement API and error conventions slice | 04 | NOT STARTED | — | — |
+| JR-039 | Demonstrate API and error conventions valid flow | 04 | NOT STARTED | — | — |
+| JR-040 | Reject API and error conventions hostile or failure flow | 04 | NOT STARTED | — | — |
+| JR-041 | Confirm Auth and session service prerequisites | 05 | NOT STARTED | — | — |
+| JR-042 | Specify Auth and session service contract | 05 | NOT STARTED | — | — |
+| JR-043 | Implement Auth and session service slice | 05 | NOT STARTED | — | — |
+| JR-044 | Demonstrate Auth and session service valid flow | 05 | NOT STARTED | — | — |
+| JR-045 | Reject Auth and session service hostile or failure flow | 05 | NOT STARTED | — | — |
+| JR-046 | Confirm Tenant authorization middleware prerequisites | 05 | NOT STARTED | — | — |
+| JR-047 | Specify Tenant authorization middleware contract | 05 | NOT STARTED | — | — |
+| JR-048 | Implement Tenant authorization middleware slice | 05 | NOT STARTED | — | — |
+| JR-049 | Demonstrate Tenant authorization middleware valid flow | 05 | NOT STARTED | — | — |
+| JR-050 | Reject Tenant authorization middleware hostile or failure flow | 05 | NOT STARTED | — | — |
+| JR-051 | Confirm CSRF, rate and upload controls prerequisites | 06 | NOT STARTED | — | — |
+| JR-052 | Specify CSRF, rate and upload controls contract | 06 | NOT STARTED | — | — |
+| JR-053 | Implement CSRF, rate and upload controls slice | 06 | NOT STARTED | — | — |
+| JR-054 | Demonstrate CSRF, rate and upload controls valid flow | 06 | NOT STARTED | — | — |
+| JR-055 | Reject CSRF, rate and upload controls hostile or failure flow | 06 | NOT STARTED | — | — |
+| JR-056 | Confirm Accessible app shell prerequisites | 06 | NOT STARTED | — | — |
+| JR-057 | Specify Accessible app shell contract | 06 | NOT STARTED | — | — |
+| JR-058 | Implement Accessible app shell slice | 06 | NOT STARTED | — | — |
+| JR-059 | Demonstrate Accessible app shell valid flow | 06 | NOT STARTED | — | — |
+| JR-060 | Reject Accessible app shell hostile or failure flow | 06 | NOT STARTED | — | — |
+| JR-061 | Confirm Legacy envelope parser prerequisites | 07 | NOT STARTED | — | — |
+| JR-062 | Specify Legacy envelope parser contract | 07 | NOT STARTED | — | — |
+| JR-063 | Implement Legacy envelope parser slice | 07 | NOT STARTED | — | — |
+| JR-064 | Demonstrate Legacy envelope parser valid flow | 07 | NOT STARTED | — | — |
+| JR-065 | Reject Legacy envelope parser hostile or failure flow | 07 | NOT STARTED | — | — |
+| JR-066 | Confirm Source identity and import journal prerequisites | 07 | NOT STARTED | — | — |
+| JR-067 | Specify Source identity and import journal contract | 07 | NOT STARTED | — | — |
+| JR-068 | Implement Source identity and import journal slice | 07 | NOT STARTED | — | — |
+| JR-069 | Demonstrate Source identity and import journal valid flow | 07 | NOT STARTED | — | — |
+| JR-070 | Reject Source identity and import journal hostile or failure flow | 07 | NOT STARTED | — | — |
+| JR-071 | Confirm Safe upload and evidence references prerequisites | 08 | NOT STARTED | — | — |
+| JR-072 | Specify Safe upload and evidence references contract | 08 | NOT STARTED | — | — |
+| JR-073 | Implement Safe upload and evidence references slice | 08 | NOT STARTED | — | — |
+| JR-074 | Demonstrate Safe upload and evidence references valid flow | 08 | NOT STARTED | — | — |
+| JR-075 | Reject Safe upload and evidence references hostile or failure flow | 08 | NOT STARTED | — | — |
+| JR-076 | Confirm Import UI and audit prerequisites | 08 | NOT STARTED | — | — |
+| JR-077 | Specify Import UI and audit contract | 08 | NOT STARTED | — | — |
+| JR-078 | Implement Import UI and audit slice | 08 | NOT STARTED | — | — |
+| JR-079 | Demonstrate Import UI and audit valid flow | 08 | NOT STARTED | — | — |
+| JR-080 | Reject Import UI and audit hostile or failure flow | 08 | NOT STARTED | — | — |
+| JR-081 | Confirm Read-only source log model prerequisites | 09 | NOT STARTED | — | — |
+| JR-082 | Specify Read-only source log model contract | 09 | NOT STARTED | — | — |
+| JR-083 | Implement Read-only source log model slice | 09 | NOT STARTED | — | — |
+| JR-084 | Demonstrate Read-only source log model valid flow | 09 | NOT STARTED | — | — |
+| JR-085 | Reject Read-only source log model hostile or failure flow | 09 | NOT STARTED | — | — |
+| JR-086 | Confirm Evidence sanitation and display prerequisites | 09 | NOT STARTED | — | — |
+| JR-087 | Specify Evidence sanitation and display contract | 09 | NOT STARTED | — | — |
+| JR-088 | Implement Evidence sanitation and display slice | 09 | NOT STARTED | — | — |
+| JR-089 | Demonstrate Evidence sanitation and display valid flow | 09 | NOT STARTED | — | — |
+| JR-090 | Reject Evidence sanitation and display hostile or failure flow | 09 | NOT STARTED | — | — |
+| JR-091 | Confirm Review queue and disposition prerequisites | 10 | NOT STARTED | — | — |
+| JR-092 | Specify Review queue and disposition contract | 10 | NOT STARTED | — | — |
+| JR-093 | Implement Review queue and disposition slice | 10 | NOT STARTED | — | — |
+| JR-094 | Demonstrate Review queue and disposition valid flow | 10 | NOT STARTED | — | — |
+| JR-095 | Reject Review queue and disposition hostile or failure flow | 10 | NOT STARTED | — | — |
+| JR-096 | Confirm Evidence-to-finding association prerequisites | 10 | NOT STARTED | — | — |
+| JR-097 | Specify Evidence-to-finding association contract | 10 | NOT STARTED | — | — |
+| JR-098 | Implement Evidence-to-finding association slice | 10 | NOT STARTED | — | — |
+| JR-099 | Demonstrate Evidence-to-finding association valid flow | 10 | NOT STARTED | — | — |
+| JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | NOT STARTED | — | — |
+| JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | NOT STARTED | — | — |
+| JR-102 | Specify Finding entity and stable IDs contract | 11 | NOT STARTED | — | — |
+| JR-103 | Implement Finding entity and stable IDs slice | 11 | NOT STARTED | — | — |
+| JR-104 | Demonstrate Finding entity and stable IDs valid flow | 11 | NOT STARTED | — | — |
+| JR-105 | Reject Finding entity and stable IDs hostile or failure flow | 11 | NOT STARTED | — | — |
+| JR-106 | Confirm Finding create/edit permissions prerequisites | 11 | NOT STARTED | — | — |
+| JR-107 | Specify Finding create/edit permissions contract | 11 | NOT STARTED | — | — |
+| JR-108 | Implement Finding create/edit permissions slice | 11 | NOT STARTED | — | — |
+| JR-109 | Demonstrate Finding create/edit permissions valid flow | 11 | NOT STARTED | — | — |
+| JR-110 | Reject Finding create/edit permissions hostile or failure flow | 11 | NOT STARTED | — | — |
+| JR-111 | Confirm Finding review transition prerequisites | 12 | NOT STARTED | — | — |
+| JR-112 | Specify Finding review transition contract | 12 | NOT STARTED | — | — |
+| JR-113 | Implement Finding review transition slice | 12 | NOT STARTED | — | — |
+| JR-114 | Demonstrate Finding review transition valid flow | 12 | NOT STARTED | — | — |
+| JR-115 | Reject Finding review transition hostile or failure flow | 12 | NOT STARTED | — | — |
+| JR-116 | Confirm Deduplication across assets/engagements prerequisites | 12 | NOT STARTED | — | — |
+| JR-117 | Specify Deduplication across assets/engagements contract | 12 | NOT STARTED | — | — |
+| JR-118 | Implement Deduplication across assets/engagements slice | 12 | NOT STARTED | — | — |
+| JR-119 | Demonstrate Deduplication across assets/engagements valid flow | 12 | NOT STARTED | — | — |
+| JR-120 | Reject Deduplication across assets/engagements hostile or failure flow | 12 | NOT STARTED | — | — |
+| JR-121 | Confirm CVSS v4.0 schema and validation prerequisites | 13 | NOT STARTED | — | — |
+| JR-122 | Specify CVSS v4.0 schema and validation contract | 13 | NOT STARTED | — | — |
+| JR-123 | Implement CVSS v4.0 schema and validation slice | 13 | NOT STARTED | — | — |
+| JR-124 | Demonstrate CVSS v4.0 schema and validation valid flow | 13 | NOT STARTED | — | — |
+| JR-125 | Reject CVSS v4.0 schema and validation hostile or failure flow | 13 | NOT STARTED | — | — |
+| JR-126 | Confirm CVSS calculator integration prerequisites | 13 | NOT STARTED | — | — |
+| JR-127 | Specify CVSS calculator integration contract | 13 | NOT STARTED | — | — |
+| JR-128 | Implement CVSS calculator integration slice | 13 | NOT STARTED | — | — |
+| JR-129 | Demonstrate CVSS calculator integration valid flow | 13 | NOT STARTED | — | — |
+| JR-130 | Reject CVSS calculator integration hostile or failure flow | 13 | NOT STARTED | — | — |
+| JR-131 | Confirm CVE/CWE/OWASP references prerequisites | 14 | NOT STARTED | — | — |
+| JR-132 | Specify CVE/CWE/OWASP references contract | 14 | NOT STARTED | — | — |
+| JR-133 | Implement CVE/CWE/OWASP references slice | 14 | NOT STARTED | — | — |
+| JR-134 | Demonstrate CVE/CWE/OWASP references valid flow | 14 | NOT STARTED | — | — |
+| JR-135 | Reject CVE/CWE/OWASP references hostile or failure flow | 14 | NOT STARTED | — | — |
+| JR-136 | Confirm Risk priority and override audit prerequisites | 14 | NOT STARTED | — | — |
+| JR-137 | Specify Risk priority and override audit contract | 14 | NOT STARTED | — | — |
+| JR-138 | Implement Risk priority and override audit slice | 14 | NOT STARTED | — | — |
+| JR-139 | Demonstrate Risk priority and override audit valid flow | 14 | NOT STARTED | — | — |
+| JR-140 | Reject Risk priority and override audit hostile or failure flow | 14 | NOT STARTED | — | — |
+| JR-141 | Confirm SLA policy version model prerequisites | 15 | NOT STARTED | — | — |
+| JR-142 | Specify SLA policy version model contract | 15 | NOT STARTED | — | — |
+| JR-143 | Implement SLA policy version model slice | 15 | NOT STARTED | — | — |
+| JR-144 | Demonstrate SLA policy version model valid flow | 15 | NOT STARTED | — | — |
+| JR-145 | Reject SLA policy version model hostile or failure flow | 15 | NOT STARTED | — | — |
+| JR-146 | Confirm Deadline calculation service prerequisites | 15 | NOT STARTED | — | — |
+| JR-147 | Specify Deadline calculation service contract | 15 | NOT STARTED | — | — |
+| JR-148 | Implement Deadline calculation service slice | 15 | NOT STARTED | — | — |
+| JR-149 | Demonstrate Deadline calculation service valid flow | 15 | NOT STARTED | — | — |
+| JR-150 | Reject Deadline calculation service hostile or failure flow | 15 | NOT STARTED | — | — |
+| JR-151 | Confirm Manual exceptions and change audit prerequisites | 16 | NOT STARTED | — | — |
+| JR-152 | Specify Manual exceptions and change audit contract | 16 | NOT STARTED | — | — |
+| JR-153 | Implement Manual exceptions and change audit slice | 16 | NOT STARTED | — | — |
+| JR-154 | Demonstrate Manual exceptions and change audit valid flow | 16 | NOT STARTED | — | — |
+| JR-155 | Reject Manual exceptions and change audit hostile or failure flow | 16 | NOT STARTED | — | — |
+| JR-156 | Confirm SLA UI and export fields prerequisites | 16 | NOT STARTED | — | — |
+| JR-157 | Specify SLA UI and export fields contract | 16 | NOT STARTED | — | — |
+| JR-158 | Implement SLA UI and export fields slice | 16 | NOT STARTED | — | — |
+| JR-159 | Demonstrate SLA UI and export fields valid flow | 16 | NOT STARTED | — | — |
+| JR-160 | Reject SLA UI and export fields hostile or failure flow | 16 | NOT STARTED | — | — |
+| JR-161 | Confirm Report scope and structure prerequisites | 17 | NOT STARTED | — | — |
+| JR-162 | Specify Report scope and structure contract | 17 | NOT STARTED | — | — |
+| JR-163 | Implement Report scope and structure slice | 17 | NOT STARTED | — | — |
+| JR-164 | Demonstrate Report scope and structure valid flow | 17 | NOT STARTED | — | — |
+| JR-165 | Reject Report scope and structure hostile or failure flow | 17 | NOT STARTED | — | — |
+| JR-166 | Confirm Safe rendered finding content prerequisites | 17 | NOT STARTED | — | — |
+| JR-167 | Specify Safe rendered finding content contract | 17 | NOT STARTED | — | — |
+| JR-168 | Implement Safe rendered finding content slice | 17 | NOT STARTED | — | — |
+| JR-169 | Demonstrate Safe rendered finding content valid flow | 17 | NOT STARTED | — | — |
+| JR-170 | Reject Safe rendered finding content hostile or failure flow | 17 | NOT STARTED | — | — |
+| JR-171 | Confirm Report reviewer approval prerequisites | 18 | NOT STARTED | — | — |
+| JR-172 | Specify Report reviewer approval contract | 18 | NOT STARTED | — | — |
+| JR-173 | Implement Report reviewer approval slice | 18 | NOT STARTED | — | — |
+| JR-174 | Demonstrate Report reviewer approval valid flow | 18 | NOT STARTED | — | — |
+| JR-175 | Reject Report reviewer approval hostile or failure flow | 18 | NOT STARTED | — | — |
+| JR-176 | Confirm Report export integrity prerequisites | 18 | NOT STARTED | — | — |
+| JR-177 | Specify Report export integrity contract | 18 | NOT STARTED | — | — |
+| JR-178 | Implement Report export integrity slice | 18 | NOT STARTED | — | — |
+| JR-179 | Demonstrate Report export integrity valid flow | 18 | NOT STARTED | — | — |
+| JR-180 | Reject Report export integrity hostile or failure flow | 18 | NOT STARTED | — | — |
+| JR-181 | Confirm Producer JSON schema prerequisites | 19 | NOT STARTED | — | — |
+| JR-182 | Specify Producer JSON schema contract | 19 | NOT STARTED | — | — |
+| JR-183 | Implement Producer JSON schema slice | 19 | NOT STARTED | — | — |
+| JR-184 | Demonstrate Producer JSON schema valid flow | 19 | NOT STARTED | — | — |
+| JR-185 | Reject Producer JSON schema hostile or failure flow | 19 | NOT STARTED | — | — |
+| JR-186 | Confirm Asset/finding cardinality prerequisites | 19 | NOT STARTED | — | — |
+| JR-187 | Specify Asset/finding cardinality contract | 19 | NOT STARTED | — | — |
+| JR-188 | Implement Asset/finding cardinality slice | 19 | NOT STARTED | — | — |
+| JR-189 | Demonstrate Asset/finding cardinality valid flow | 19 | NOT STARTED | — | — |
+| JR-190 | Reject Asset/finding cardinality hostile or failure flow | 19 | NOT STARTED | — | — |
+| JR-191 | Confirm Score, priority and SLA serialization prerequisites | 20 | NOT STARTED | — | — |
+| JR-192 | Specify Score, priority and SLA serialization contract | 20 | NOT STARTED | — | — |
+| JR-193 | Implement Score, priority and SLA serialization slice | 20 | NOT STARTED | — | — |
+| JR-194 | Demonstrate Score, priority and SLA serialization valid flow | 20 | NOT STARTED | — | — |
+| JR-195 | Reject Score, priority and SLA serialization hostile or failure flow | 20 | NOT STARTED | — | — |
+| JR-196 | Confirm Finalized-only export and audit prerequisites | 20 | NOT STARTED | — | — |
+| JR-197 | Specify Finalized-only export and audit contract | 20 | NOT STARTED | — | — |
+| JR-198 | Implement Finalized-only export and audit slice | 20 | NOT STARTED | — | — |
+| JR-199 | Demonstrate Finalized-only export and audit valid flow | 20 | NOT STARTED | — | — |
+| JR-200 | Reject Finalized-only export and audit hostile or failure flow | 20 | NOT STARTED | — | — |
+| JR-201 | Confirm Import attack surface prerequisites | 21 | NOT STARTED | — | — |
+| JR-202 | Specify Import attack surface contract | 21 | NOT STARTED | — | — |
+| JR-203 | Implement Import attack surface slice | 21 | NOT STARTED | — | — |
+| JR-204 | Demonstrate Import attack surface valid flow | 21 | NOT STARTED | — | — |
+| JR-205 | Reject Import attack surface hostile or failure flow | 21 | NOT STARTED | — | — |
+| JR-206 | Confirm Authorization and CSRF matrix prerequisites | 21 | NOT STARTED | — | — |
+| JR-207 | Specify Authorization and CSRF matrix contract | 21 | NOT STARTED | — | — |
+| JR-208 | Implement Authorization and CSRF matrix slice | 21 | NOT STARTED | — | — |
+| JR-209 | Demonstrate Authorization and CSRF matrix valid flow | 21 | NOT STARTED | — | — |
+| JR-210 | Reject Authorization and CSRF matrix hostile or failure flow | 21 | NOT STARTED | — | — |
+| JR-211 | Confirm Backup, rollback and audit retention prerequisites | 22 | NOT STARTED | — | — |
+| JR-212 | Specify Backup, rollback and audit retention contract | 22 | NOT STARTED | — | — |
+| JR-213 | Implement Backup, rollback and audit retention slice | 22 | NOT STARTED | — | — |
+| JR-214 | Demonstrate Backup, rollback and audit retention valid flow | 22 | NOT STARTED | — | — |
+| JR-215 | Reject Backup, rollback and audit retention hostile or failure flow | 22 | NOT STARTED | — | — |
+| JR-216 | Confirm Accessible responsive client prerequisites | 22 | NOT STARTED | — | — |
+| JR-217 | Specify Accessible responsive client contract | 22 | NOT STARTED | — | — |
+| JR-218 | Implement Accessible responsive client slice | 22 | NOT STARTED | — | — |
+| JR-219 | Demonstrate Accessible responsive client valid flow | 22 | NOT STARTED | — | — |
+| JR-220 | Reject Accessible responsive client hostile or failure flow | 22 | NOT STARTED | — | — |
+| JR-221 | Confirm PLogIt → JudgeIt authentic fixture prerequisites | 23 | NOT STARTED | — | — |
+| JR-222 | Specify PLogIt → JudgeIt authentic fixture contract | 23 | NOT STARTED | — | — |
+| JR-223 | Implement PLogIt → JudgeIt authentic fixture slice | 23 | NOT STARTED | — | — |
+| JR-224 | Demonstrate PLogIt → JudgeIt authentic fixture valid flow | 23 | NOT STARTED | — | — |
+| JR-225 | Reject PLogIt → JudgeIt authentic fixture hostile or failure flow | 23 | NOT STARTED | — | — |
+| JR-226 | Confirm JudgeIt → PatchIt contract fixture prerequisites | 23 | NOT STARTED | — | — |
+| JR-227 | Specify JudgeIt → PatchIt contract fixture contract | 23 | NOT STARTED | — | — |
+| JR-228 | Implement JudgeIt → PatchIt contract fixture slice | 23 | NOT STARTED | — | — |
+| JR-229 | Demonstrate JudgeIt → PatchIt contract fixture valid flow | 23 | NOT STARTED | — | — |
+| JR-230 | Reject JudgeIt → PatchIt contract fixture hostile or failure flow | 23 | NOT STARTED | — | — |
+| JR-231 | Confirm Full CI and deployment gates prerequisites | 24 | NOT STARTED | — | — |
+| JR-232 | Specify Full CI and deployment gates contract | 24 | NOT STARTED | — | — |
+| JR-233 | Implement Full CI and deployment gates slice | 24 | NOT STARTED | — | — |
+| JR-234 | Demonstrate Full CI and deployment gates valid flow | 24 | NOT STARTED | — | — |
+| JR-235 | Reject Full CI and deployment gates hostile or failure flow | 24 | NOT STARTED | — | — |
+| JR-236 | Confirm Release evidence and handoff prerequisites | 24 | NOT STARTED | — | — |
+| JR-237 | Specify Release evidence and handoff contract | 24 | NOT STARTED | — | — |
+| JR-238 | Implement Release evidence and handoff slice | 24 | NOT STARTED | — | — |
+| JR-239 | Demonstrate Release evidence and handoff valid flow | 24 | NOT STARTED | — | — |
+| JR-240 | Reject Release evidence and handoff hostile or failure flow | 24 | NOT STARTED | — | — |
