@@ -62,3 +62,12 @@ _No execution-session decisions are recorded yet._
 - **Still pending explicit owner decisions:** Retention/deletion durations, evidence classifications and client-sharing exceptions, canonical issuer registry, finding-to-evidence cardinality, any PLogIt producer schema changes, and production authorization. Do not infer fields in the unversioned producer export.
 - **Decision register resolution:** DEC-2026-01/02/03 original PENDING entries above are superseded **for their recommended directions only** by this record; undecided details remain open.
 - **GitHub checkpoint:** work/judgeit-phase-01 JR-002.
+
+### DEC-2026-04 | PENDING | JR-004, JR-005, JR-009, JR-010 (integration) | Data retention and real-evidence authorization before live use
+- **Required owner question:** Which source evidence classifications, sharing permissions, lawful retention periods, redaction/deletion triggers and record-level issuer registry apply before real customer imports?
+- **RECOMMENDED ANSWER (first):** Do not process real customer evidence until the owner signs a classification-specific retention and client-sharing policy. Implement it later as a configurable, versioned policy with audit evidence. Continue synthetic domain tests meanwhile.
+- **Why:** Neither unlimited retention nor an arbitrary expiration period can be inferred from the currently approved architecture. Customer evidence can be highly sensitive.
+- **Alternatives and trade-offs:** Indefinite retention is easier but creates privacy risk; an arbitrary fixed 30/90-day purge may destroy evidence prematurely; per-customer policy adds complexity but best reflects business/legal requirements.
+- **Blocked JR IDs:** Real-data/persistent authorization acceptance in JR-004, JR-005, JR-009, JR-010 and subsequent import/report work; synthetic domain work is not blocked.
+- **Owner answer / approval date:** Pending. The owner's 2026-11-06 approval of direction expressly did not specify retention durations.
+- **GitHub issue / commit / PR:** work/judgeit-phase-01 JR-010.

@@ -223,3 +223,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Backend/PostgreSQL/runtime absent, keep IN REVIEW. No state or rollback effects.
 - **GitHub checkpoint:** work/judgeit-phase-01 JR-009.
 - **Learning and next safe JR:** JR-010 negative guard evidence, stop at selected session boundary.
+
+### 2026-11-06 | Session 01 resumed | JR-010 | IN REVIEW (hostile ownership policy tests pass)
+- **What / changed files:** Updated `PolicyTest.java` with negative runtime-transfer simulated-write assertion. Updated register, append-only log, handoff and DECISIONS with outstanding privacy/retention approval.
+- **Why / approach:** Reject PLogIt HTTP calls and cross-app database access with stable domain errors and verify that enforcement precedes simulated side effects. Do not assert nonexistent HTTP/DB tests.
+- **Previous state → new state:** BLOCKED → IN REVIEW: domain negative tests observed, end-to-end and DB state checks unavailable.
+- **Exact acceptance:** PLogIt → JudgeIt HTTP rejected with `CROSS_APP_TRANSFER_REJECTED`, backwards and skip edges rejected similarly; foreign DB rejected with `FOREIGN_DATABASE_ACCESS_REJECTED`. Synthetic transfer sink count stays zero after denial. Source snapshot remains defensively immutable.
+- **Executed evidence:** Locally `sh scripts/test-session-01.sh` on OpenJDK 21.0.12.1 -> stdout `PASS 37 domain policy assertions`, exit 0. `javac -Xlint:all --release 21` compiled all current local source/test files with exit 0 and no warnings. Static source scan in JR-008 found no actual HTTP/JDBC calls. **NOT RUN**: real HTTP, PostgreSQL, Docker Compose merge, schema/producer import, rollback/audit trail, runtime tenant isolation. No live database state exists to assert unchanged.
+- **Security and contract checks:** Test rejects explicitly enumerated forbidden transfer types. Policy function cannot stop a future code path that bypasses it; real backend enforcement must be separately checked in integration/negative tests. No sensitive producer fields invented.
+- **Decision / approval:** DEC-2026-01/02/03 direction approved by owner 2026-11-06. Added DEC-2026-04 PENDING evidence classification and retention before real customer data; matrix final signoff also outstanding.
+- **Roadblock / resolution:** No backend/DB. IN REVIEW until actual endpoint and database negative tests pass. Rollback: revert test and policy source, no schema/data migrations.
+- **GitHub checkpoint:** work/judgeit-phase-01 JR-010, commit SHA in GitHub history.
+- **Learning and next safe JR:** STOP at session 01 boundary. Resume unfinished in-review integration/security acceptance in session 01 when prerequisites exist; do not start JR-011 without a new SESSION_NUMBER and prerequisite completion.

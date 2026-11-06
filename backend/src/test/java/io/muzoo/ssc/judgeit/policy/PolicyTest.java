@@ -77,6 +77,15 @@ public final class PolicyTest {
                 OwnershipPolicy.Transport.OFFLINE_JSON)), "CROSS_APP_TRANSFER_REJECTED");
         reject(() -> OwnershipPolicy.requireLocalDatabase(OwnershipPolicy.Application.JUDGEIT,
                 OwnershipPolicy.Application.PLOGIT), "FOREIGN_DATABASE_ACCESS_REJECTED");
+        int[] ownershipWrites = new int[] {0};
+        try {
+            OwnershipPolicy.requireTransfer(new OwnershipPolicy.Transfer(
+                    OwnershipPolicy.Application.PLOGIT, OwnershipPolicy.Application.JUDGEIT,
+                    OwnershipPolicy.Transport.HTTP));
+            ownershipWrites[0]++;
+        } catch (SecurityException denied) {
+            check(ownershipWrites[0] == 0, "rejected live transfer cannot reach simulated write");
+        }
         UUID logId = UUID.randomUUID();
         var source = new OwnershipPolicy.SourceReference(org, "plogit-local", logId);
         check(source.originalLogId().equals(logId), "preserved source id");
