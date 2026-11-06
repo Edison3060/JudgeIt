@@ -235,3 +235,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** No backend/DB. IN REVIEW until actual endpoint and database negative tests pass. Rollback: revert test and policy source, no schema/data migrations.
 - **GitHub checkpoint:** work/judgeit-phase-01 JR-010, commit SHA in GitHub history.
 - **Learning and next safe JR:** STOP at session 01 boundary. Resume unfinished in-review integration/security acceptance in session 01 when prerequisites exist; do not start JR-011 without a new SESSION_NUMBER and prerequisite completion.
+
+### 2026-11-06 | Session 01 | JR-010 | REFINE follow-up (README status accuracy)
+- **What / changed files:** Updated root README to acknowledge the newly added Java domain-policy classes, synthetic test runner and current test result, without implying a built Spring Boot application or CI; updated STEP-LOG and handoff.
+- **Why / approach:** Independent branch review found the dated scaffold description mentioned no tests even after JR-003–JR-010 added tests. Correct the repository's discoverable status instead of leaving a misleading root entry point.
+- **Previous state → new state:** JR-010 remains IN REVIEW; session boundary and acceptance limitations unchanged.
+- **Exact acceptance:** README distinguishes domain tests from live HTTP/DB integrations and links owner decisions/handoff.
+- **Executed evidence:** Verified branch HEAD `497ba9d33eb5333b2124f7cf88fa23932dffd266`, 18 commits ahead of main prior to refinement; 6 DONE and 4 IN REVIEW in ten selected rows; 8 resumed JR logs; current pushed test source matches uploaded test snapshot. `sh scripts/test-session-01.sh` local output `PASS 37 domain policy assertions`, exit 0. CI statuses 0, PR count 0. No production deployment or runtime integration checks.
+- **Security and contract checks:** No source logic/security policy changed. README describes unimplemented server protections truthfully.
+- **Decision / approval:** Owner authorized bounded Session 01 direction; privacy/retention and matrix production signoff outstanding.
+- **Roadblock / resolution:** Backend/DB integrations unavailable, remains IN REVIEW.
+- **GitHub checkpoint:** work/judgeit-phase-01, JR-010 README refinement commit.
+- **Learning and next safe JR:** STOP. Do not start JR-011 or merge phase 01.

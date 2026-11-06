@@ -1,8 +1,12 @@
 # JudgeIt
 
-**Status (2026-11-02): planning and infrastructure scaffolding only.** No Java backend, React frontend, tests, CI workflow or deployed application has been verified in this repository.
+**Status (2026-11-06): planning/infrastructure scaffolding plus a narrow Java 21 domain-policy slice.** The Session 01 `AccessPolicy` and `OwnershipPolicy` classes have a synthetic JDK test runner. There is still **no runnable Spring Boot server, React frontend, database migration, CI workflow or deployed application**. Domain tests do not prove HTTP authorization, CSRF, database persistence or live inter-application isolation.
 
 This repository is the independent **JudgeIt application** in the RES suite. It is intentionally separate from the master planning repository and the other application codebases. Each app owns its own database, and the approved baseline exchanges JSON **offline and one-way**.
+
+## Session 01 policy smoke test
+
+With a Java 21 JDK installed, run `sh scripts/test-session-01.sh` from the repository root. The script compiles the isolated policy classes and synthetic fixtures in a temporary directory; it does not start a server, use customer data or connect to PostgreSQL. The 2026-11-06 local run passed 37 domain policy assertions. See [Session 01 contracts](docs/junior-execution/SESSION-01-CONTRACTS.md) and [handoff](docs/junior-execution/SESSION-HANDOFF.md) for remaining integration acceptance gates.
 
 ## Start here
 

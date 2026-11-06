@@ -1,13 +1,13 @@
 # JudgeIt: self-contained Session 01 handoff
 
-**Selected session:** 01, original phase 01A, exactly JR-001–JR-010. **Branch:** `work/judgeit-phase-01`. **Last checkpoint:** JR-010. **Base main:** `7801248ec33ed879b3e9e7010fe6bc2adaca773a`.
+**Selected session:** 01, original phase 01A, exactly JR-001–JR-010. **Branch:** `work/judgeit-phase-01`. **Last checkpoint:** JR-010 (README accuracy refinement). **Base main:** `7801248ec33ed879b3e9e7010fe6bc2adaca773a`.
 
 | Field | Verified value |
 |---|---|
 | DONE | JR-001, JR-002, JR-003, JR-006, JR-007, JR-008 (6 prerequisite/contract/domain steps) |
 | IN REVIEW | JR-004, JR-005, JR-009, JR-010 (4 runtime integration acceptance steps) |
 | BLOCKED | None at the domain-slice level; integration acceptance remains unavailable |
-| Code changes | `AccessPolicy.java`, `OwnershipPolicy.java`, `PolicyTest.java`, `scripts/test-session-01.sh`, Compose hardening from JR-006 |
+| Root README | Refreshed 2026-11-06 to describe JDK policy tests but no runnable app |\n| Code changes | `AccessPolicy.java`, `OwnershipPolicy.java`, `PolicyTest.java`, `scripts/test-session-01.sh`, Compose hardening from JR-006 |
 | Verified tests | OpenJDK21 `sh scripts/test-session-01.sh`: `PASS 37 domain policy assertions`, exit 0; `javac -Xlint:all --release 21` exit 0 no warnings; JR-009 static checks 7/7 |
 | Tests not run | Maven/Spring/HTTP auth, DB isolation, Postgres persistence, CSRF, Docker Compose merged config, real PLogIt JSON, consumer exports, frontend, CI, rollback |
 | Decisions | Owner approved recommended DEC-2026-01/02/03 direction on 2026-11-06; exact role-cell signoff, issuer registry and DEC-2026-04 retention/privacy remain unresolved |
