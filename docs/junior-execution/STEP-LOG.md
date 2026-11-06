@@ -163,3 +163,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Lacking app scaffolding, keep domain slice separate from future auth/DB. Rollback: revert these paths, no migration data.
 - **GitHub checkpoint:** `work/judgeit-phase-01`, JR-003 pushed commit.
 - **Learning and next safe JR:** JR-004 validate positive-case assertions and explicitly assess unverified API/persistence acceptance.
+
+### 2026-11-06 | Session 01 resumed | JR-004 | IN REVIEW (positive domain tests pass; end-to-end unavailable)
+- **What / changed files:** Reviewed and matched all four pushed Java/test/script source files byte-for-byte against the exported source snapshots. Updated register/log/handoff.
+- **Why / approach:** Demonstrate positive role-action choices at the only currently executable domain boundary, do not claim persistent authorization or approved customer policy from a method unit test.
+- **Previous state → new state:** BLOCKED → IN REVIEW. Requirements include owner-signed matrix and, where applicable, persisted/API/client observations; current repo lacks API/DB/client.
+- **Exact acceptance:** Synthetic authorized organization/client/engagement. Auditor may import/score, lead approve/export, viewer/client-viewer only read finalized report, administrator manage membership within organization; observe return truth values.
+- **Executed evidence:** `sh scripts/test-session-01.sh`, JDK 21, stdout `PASS 35 domain policy assertions`, exit 0. GitHub `fetch_file` content equality with four generated local file snapshots: 4/4. Runtime database/API/client tests NOT RUN, exit code N/A. Note: transport of local source to Github normalized away final LF; matched exported source representation exactly; Java syntax and behavior unchanged.
+- **Security and contract checks:** Positive permissions require scoped grants and cannot prove that future handlers call policy for every request; DB-level tenant filters and CSRF remain integration work.
+- **Decision / approval:** Recommended role direction approved 2026-11-06; exact action-by-action matrix pending final owner signature before real data.
+- **Roadblock / resolution:** No Spring Boot, DB migrations, trusted auth session or UI; preserve IN REVIEW until execution exists. No source or database rollback required.
+- **GitHub checkpoint:** `work/judgeit-phase-01`, JR-004 commit.
+- **Learning and next safe JR:** JR-005 negative role and state-intact evidence with an enhanced synthetic fixture.
