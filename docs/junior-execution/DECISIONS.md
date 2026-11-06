@@ -88,3 +88,11 @@ _No execution-session decisions are recorded yet._
 - **Effect and rollback:** Delete `tools/plogit_legacy.py`, provisional schema and fixtures. INT-001 tracks real exporter fixtures, issuer/attachment semantics and acceptance. No backend migrations.
 - **Security:** Imported source logs remain distinct from auditor-authored findings; source IDs preserved, no attachment bytes claimed. No URL/DB calls.
 - **Reference:** https://json-schema.org/draft/2020-12 checked 2026-11-06, canonical PLogIt JsonReportStrategy.java inspected 2026-11-06.
+
+### DEC-2026-06 | PENDING | JR-016–JR-020 | Product decisions before persistent schema
+- **Required owner question:** Approve finding-to-log cardinality; customer/issuer namespace; CVSS v4.0 vs v3.1 representation and risk priority; SLA calendar/exception rules; lead-approved reports and redaction; evidence classification, retention and sharing.
+- **RECOMMENDED ANSWER:** Separate finding UUID from multiple source log UUIDs, scoped organization/client/engagement issuer namespace, exact CVSS version/vector and score, versioned UTC SLA policy, lead-reviewed report/export, and fail-closed real-evidence processing until privacy approval. These are reversible *proposals for synthetic tests*, not approvals for a database schema or legal retention.
+- **Why:** Prevent silent tenant-policy, severity, clock and privacy changes. These owner-owned decisions can materially change migrations, API and downstream PatchIt payloads.
+- **Alternatives:** One-to-one finding/log simpler but loses multi-evidence reasoning; global namespace risks disclosure; hardcoded SLA holidays and indefinite retention are unsafe without approval.
+- **Affected:** JR-017–JR-020 for production acceptance and future JR-031–040, 061–080, 121–160, 161–200. Work independent synthetic gate now; do not merge phase/production data.
+- **Owner approval:** Pending. Source `SESSION-02-DECISION-CONTRACT.md` and `Suite - To Be Scoped.md`. No irreversible migration.

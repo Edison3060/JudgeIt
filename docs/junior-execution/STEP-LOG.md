@@ -310,3 +310,11 @@ _Earlier Session 01 entries follow._
 - **Status rationale:** Original negative acceptance demands full evidence boundary proof against actual producer and application state; keep IN REVIEW, do not invent that evidence.
 - **Decision:** INT-001 / DEC-2026-05. No destructive operations.
 - **GitHub:** JR-015 docs-only checkpoint on work/judgeit-phase-01. **Next:** JR-016 inventory pending product decisions.
+
+### 2026-11-06 | Session 02 | JR-016 | DONE (inventory of unresolved product prerequisites)
+- **What:** Read actual `JudgeIt - Planning Questions.md`, `Suite - To Be Scoped.md`, JudgeIt Product Spec, Session01 decisions and source state. Created `SESSION-02-DECISION-CONTRACT.md` prerequisites inventory with owners, possible defaults and missing approvals.
+- **Why:** Distinguish owner-approved directional isolation from unresolved finding cardinality, tenant naming, CVSS vector/scoring policy, SLA calendar, report review and sensitive evidence retention. Do not lock a persistent migration on guesses.
+- **Expected / actual:** Six decision areas enumerated with owner and status, source paths and no fabricated approvals. Source/document audit succeeded; no new executable JR-016 code, so no new JR-016 runtime test. Existing synthetic test run `python3 -m unittest discover -s tests -q` 14 PASS, exit 0 as baseline only.
+- **Security:** Privacy classification and retention remain DEC-2026-04 PENDING; no migration/customer data. Customer namespace and report sharing remain unapproved, block real data processing but not local contract work.
+- **Decision:** DEC-2026-06 PENDING (specific policy choices). Proposed defaults documented as examples, not actual owner answers.
+- **GitHub:** JR-016 checkpoint on work/judgeit-phase-01. **Next:** JR-017 versioned decision register schema and synthetic statuses.

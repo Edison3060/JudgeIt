@@ -21,7 +21,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-013 | Implement Real PLogIt JSON baseline slice | 02 | DONE | Provisional byte-bounded Python staging validator + CLI, source UUID/attachment limitations preserved; local CLI positive checks pass; Spring/DB not implemented. | 2026-11-06 |
 | JR-014 | Demonstrate Real PLogIt JSON baseline valid flow | 02 | IN REVIEW | Synthetic empty/multilog/nullable importer tests pass (6 test methods); real producer JSON and DB/API/client flow unavailable. | 2026-11-06 |
 | JR-015 | Reject Real PLogIt JSON baseline hostile or failure flow | 02 | IN REVIEW | 14 synthetic unit cases + hostile bad issuer CLI exit 2/no stdout; no real producer/runtime state verification; VERIFIED NO CHANGE. | 2026-11-06 |
-| JR-016 | Confirm Decisions and priority register prerequisites | 02 | NOT STARTED | — | — |
+| JR-016 | Confirm Decisions and priority register prerequisites | 02 | DONE | Six unapproved product decisions inventoried, owner/gate assigned in SESSION-02-DECISION-CONTRACT.md, DEC-2026-06. | 2026-11-06 |
 | JR-017 | Specify Decisions and priority register contract | 02 | NOT STARTED | — | — |
 | JR-018 | Implement Decisions and priority register slice | 02 | NOT STARTED | — | — |
 | JR-019 | Demonstrate Decisions and priority register valid flow | 02 | NOT STARTED | — | — |
