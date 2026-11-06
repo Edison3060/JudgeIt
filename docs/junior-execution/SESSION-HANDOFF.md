@@ -1,12 +1,12 @@
 # JudgeIt: latest self-contained session handoff
 
-**Active selected session:** 01 / phase 01A / JR-001–JR-010. **Phase branch:** `work/judgeit-phase-01`, HEAD checkpoint `JR-008`. **Baseline main SHA:** `7801248ec33ed879b3e9e7010fe6bc2adaca773a`.
+**Active selected session:** 01 / phase 01A / JR-001–JR-010. **Phase branch:** `work/judgeit-phase-01`, HEAD checkpoint `JR-009`. **Baseline main SHA:** `7801248ec33ed879b3e9e7010fe6bc2adaca773a`.
 
 | Field | Current value |
 |---|---|
-| Last attempted JR | JR-008 Implement Standalone data ownership slice: BLOCKED |
+| Last attempted JR | JR-009 Demonstrate Standalone data ownership valid flow: BLOCKED |
 | DONE prerequisites | JR-001, JR-006 (inventory; JR-006 also hardened Compose) |
-| BLOCKED JR IDs | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008 |
+| BLOCKED JR IDs | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008, JR-009 |
 | Source files | Dev DB mapped only to 127.0.0.1; prod mapping uses !reset; no backend/frontend or schema |
 | Tests actually executed | GitHub tree/source read; static before/after Compose strings. No actual Maven, DB, Docker Compose merge, auth/CSRF, HTTP, schema import or rollback tests |
 | Required owner decisions | DEC-2026-01 permissions, DEC-2026-02 tenancy/evidence privacy, DEC-2026-03 record namespace/credential model |

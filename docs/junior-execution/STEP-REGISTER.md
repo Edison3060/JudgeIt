@@ -14,7 +14,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-006 | Confirm Standalone data ownership prerequisites | 01 | DONE | Verified data ownership prerequisites; hardened DB host mapping and prod reset; merge/test unavailable | 2026-11-06 |
 | JR-007 | Specify Standalone data ownership contract | 01 | BLOCKED | DEC-2026-02 evidence/tenant access and DEC-2026-03 local record namespace/credential/schema policy pending.; no executable tests | 2026-11-06 |
 | JR-008 | Implement Standalone data ownership slice | 01 | BLOCKED | JR-007 contract and app foundation pending.; no executable tests | 2026-11-06 |
-| JR-009 | Demonstrate Standalone data ownership valid flow | 01 | NOT STARTED | — | — |
+| JR-009 | Demonstrate Standalone data ownership valid flow | 01 | BLOCKED | JR-007–JR-008 incomplete; Docker Compose / DB / HTTP tests unavailable.; no executable tests | 2026-11-06 |
 | JR-010 | Reject Standalone data ownership hostile or failure flow | 01 | NOT STARTED | — | — |
 | JR-011 | Confirm Real PLogIt JSON baseline prerequisites | 02 | NOT STARTED | — | — |
 | JR-012 | Specify Real PLogIt JSON baseline contract | 02 | NOT STARTED | — | — |
