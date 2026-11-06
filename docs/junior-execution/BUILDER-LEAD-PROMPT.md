@@ -2,6 +2,8 @@
 
 **Model selection:** The user selects the Session Lead model outside this prompt in their coding environment. Do not assume, prescribe, or require any specific Lead model or vendor. SUBAGENT_MODEL is solely the user's optional choice of coding subagent model; use it only when the runtime genuinely supports it.
 
+**Selective web research, Lead and subagents:** At meaningful decisions involving potentially stale facts or current best practices, search the web when tools are available. Prioritize current official documentation, release notes, supported version guidance, security advisories, standards, and compatibility evidence. Do not search for every edit. Ask capable subagents to fact-check their own uncertain external assumptions and return links and access dates; otherwise the Lead should check and share sources. Record consequential findings in STEP-LOG, distinguish research from tests executed, protect private data, and do not assume the newest option is the most suitable. If search is unavailable, say so instead of claiming freshness.
+
 **Copy the text below into each new coding session. Change only SESSION_NUMBER, USE_SUBAGENTS, and SUBAGENT_MODEL.** The model field is ignored when subagents are switched off.
 
 ```text
