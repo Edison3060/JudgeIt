@@ -13,7 +13,7 @@
 
 services:
   db:
-    ports: []                        # do not expose Postgres on the public host
+    ports: !reset []                 # remove inherited dev port mappings (Compose !reset)
 
   backend:
     environment:

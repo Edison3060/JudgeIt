@@ -40,3 +40,9 @@ _No execution-session decisions are recorded yet._
 - **Blocked JR IDs:** JR-002–JR-005 and the detailed tenancy/credential portions of JR-007–JR-010.
 - **Owner answer / approval date:** Pending.
 - **GitHub issue / commit / PR:** Session 01 branch, JR-001 checkpoint.
+
+### 2026-11-06 | Engineering decision | JR-006
+- **Chosen approach:** Keep the existing JudgeIt-only Postgres service; bind dev DB host port to `127.0.0.1`; clear the inherited mapping in production with Compose `ports: !reset []`. No app data schema or foreign integration introduced.
+- **Why / rejected alternative:** Ordinary `ports: []` does not reliably clear published mappings under Compose merge; retaining `5432:5432` binds all host interfaces. Official Docker documentation accessed 2026-11-06: https://docs.docker.com/reference/compose-file/merge/ and https://docs.docker.com/reference/compose-file/services/ .
+- **Effect, tests and rollback:** Static pre/post text assertions passed; `docker compose config` not executable in current runtime, and no live ports were tested. Rollback can revert the two Compose edits if merging is incompatible, but restoring public host binding is not recommended. Validate minimum installed Docker Compose support for `!reset` before deploying.
+- **Source / GitHub commit:** `work/judgeit-phase-01`, JR-006 checkpoint.

@@ -11,7 +11,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-003 | Implement User and role taxonomy slice | 01 | BLOCKED | JR-002 contract pending; no app source or migration strategy.; no executable tests | 2026-11-06 |
 | JR-004 | Demonstrate User and role taxonomy valid flow | 01 | BLOCKED | JR-002–JR-003 and owner signature required.; no executable tests | 2026-11-06 |
 | JR-005 | Reject User and role taxonomy hostile or failure flow | 01 | BLOCKED | JR-002–JR-003 and runtime fixtures required.; no executable tests | 2026-11-06 |
-| JR-006 | Confirm Standalone data ownership prerequisites | 01 | NOT STARTED | — | — |
+| JR-006 | Confirm Standalone data ownership prerequisites | 01 | DONE | Verified data ownership prerequisites; hardened DB host mapping and prod reset; merge/test unavailable | 2026-11-06 |
 | JR-007 | Specify Standalone data ownership contract | 01 | NOT STARTED | — | — |
 | JR-008 | Implement Standalone data ownership slice | 01 | NOT STARTED | — | — |
 | JR-009 | Demonstrate Standalone data ownership valid flow | 01 | NOT STARTED | — | — |
