@@ -20,7 +20,7 @@
 
 ## Mandatory restart reads
 
-A new Work chat must read AGENTS.md; SESSION-PROTOCOL.md; SESSION-INDEX.md; STEP-REGISTER.md; STEP-LOG.md; DECISIONS.md; this HANDOFF; the original phase file; project specs and actual code/test status. Verify the GitHub branch and last pushed commit before continuing.
+A new coding session must read AGENTS.md; SESSION-PROTOCOL.md; SESSION-INDEX.md; STEP-REGISTER.md; STEP-LOG.md; DECISIONS.md; this HANDOFF; the original phase file; project specs and actual code/test status. Verify the GitHub branch and last pushed commit before continuing.
 
 ## Previous session summary
 

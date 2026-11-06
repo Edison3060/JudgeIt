@@ -1,6 +1,8 @@
-# JudgeIt: reusable GitHub Work Builder Lead session prompt
+# JudgeIt: reusable GitHub-connected Builder Lead session prompt
 
-**Copy the text below into each new Work chat. Change only SESSION_NUMBER, USE_SUBAGENTS, and SUBAGENT_MODEL.** The model field is ignored when subagents are switched off.
+**Model selection:** The user selects the Session Lead model outside this prompt in their coding environment. Do not assume, prescribe, or require any specific Lead model or vendor. SUBAGENT_MODEL is solely the user's optional choice of coding subagent model; use it only when the runtime genuinely supports it.
+
+**Copy the text below into each new coding session. Change only SESSION_NUMBER, USE_SUBAGENTS, and SUBAGENT_MODEL.** The model field is ignored when subagents are switched off.
 
 ```text
 SESSION_NUMBER: 01

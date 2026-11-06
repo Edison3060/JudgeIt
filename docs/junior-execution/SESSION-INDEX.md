@@ -1,8 +1,8 @@
-# JudgeIt: 24 numbered Work sessions (10 JRs each)
+# JudgeIt: 24 numbered development sessions (10 JRs each)
 
 **This file partitions but does not replace the existing 12-phase, 240-JR roadmap.** The exact original requirements and acceptance criteria live in the referenced phase files.
 
-Run one SESSION_NUMBER in one fresh Work chat. Source of truth at every restart: GitHub branch + `STEP-REGISTER.md` + `STEP-LOG.md` + `SESSION-HANDOFF.md` + `DECISIONS.md`, plus the original phase file. Do not assume the prior chat survives.
+Run one SESSION_NUMBER in one fresh coding session. Source of truth at every restart: GitHub branch + `STEP-REGISTER.md` + `STEP-LOG.md` + `SESSION-HANDOFF.md` + `DECISIONS.md`, plus the original phase file. Do not assume the prior chat survives.
 
 Odd sessions (A) open/resume a 20-JR phase branch; even sessions (B) continue the SAME branch and gate the 20-step phase PR. Never automatically start the next numbered 10-step session. Do not skip unmet prerequisite JRs.
 

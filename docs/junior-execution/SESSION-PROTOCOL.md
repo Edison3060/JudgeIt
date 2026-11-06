@@ -1,4 +1,4 @@
-# JudgeIt: Work session constitution and execution procedure
+# JudgeIt: development session constitution and execution procedure
 
 ## One fresh chat = one authorized 10-step session
 
@@ -6,9 +6,11 @@
 - The owner chooses SESSION_NUMBER 01–24; the corresponding exact JR range is defined in SESSION-INDEX. The old 12 phases of 20 tasks remain authoritative. Never work on the next 10-JR batch without a new explicit SESSION_NUMBER.
 - Begin in **Intake**: verify real repo/branch/status, classify the work, summarize a concise plan, dependencies, verification approach and the expected single 10-step checkpoint. The user's selection of the session number authorizes routine implementation inside that scope. Keep the original Master Prompt's Strategy, Build, Refine and Handoff awareness.
 - At session end, present the original Master Prompt's sign-off checklist, **stop**, and wait for the owner to start the next session. Do not stop after each of the 10 individual steps merely to request routine approval.
-- If interrupted, rerun the **same** session number and resume unfinished work using committed and pushed evidence. A fresh Work chat has no prior context.
+- If interrupted, rerun the **same** session number and resume unfinished work using committed and pushed evidence. A fresh coding session has no prior context.
 
 ## Subagent configuration
+
+The user selects the Session Lead model outside this prompt. Do not prescribe a Lead model or platform. The optional subagent model comes only from the user's SUBAGENT_MODEL value.
 
 - `USE_SUBAGENTS: YES`: delegate implementation and tests to real available subagents. Use `SUBAGENT_MODEL` if the environment actually supports selecting it. If unavailable, report the fallback and perform the work directly as Lead; never pretend delegation or model selection occurred.
 - `USE_SUBAGENTS: NO`: perform implementation and testing directly. The model-name placeholder is ignored.
