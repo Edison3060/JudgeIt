@@ -318,3 +318,11 @@ _Earlier Session 01 entries follow._
 - **Security:** Privacy classification and retention remain DEC-2026-04 PENDING; no migration/customer data. Customer namespace and report sharing remain unapproved, block real data processing but not local contract work.
 - **Decision:** DEC-2026-06 PENDING (specific policy choices). Proposed defaults documented as examples, not actual owner answers.
 - **GitHub:** JR-016 checkpoint on work/judgeit-phase-01. **Next:** JR-017 versioned decision register schema and synthetic statuses.
+
+### 2026-11-06 | Session 02 | JR-017 | IN REVIEW (typed decision register; owners have not approved rules)
+- **What:** Added `contracts/decision-register-v1.schema.json` with `judgeit.decisions.v1` and `fixtures/decisions-proposed.json` with versioned six-row key/owner/status/choice data. Includes explicit APPROVED, PROPOSED, BLOCKED vocabulary and owner/approval reference fields.
+- **Why:** Version and type-check a reviewable proposed policy contract without turning an unsigned planning document into a production migration instruction. Rejected implicit APPROVED defaults or frozen finding-to-log, tenant, CVSS, SLA, report rules.
+- **Expected / actual:** Python 3.13.5 `jsonschema.Draft202012Validator.check_schema(schema)` and `Draft202012Validator(...).validate(decisions-proposed.json)` both passed locally, exit 0. The fixture has 6 unique keys, two BLOCKED and four PROPOSED, no APPROVED. No true owner signatures.
+- **Security / failure:** Future gate must deny unresolved privacy or conflicting decisions. JSON Schema does not prove owners signed approvals or guarantee duplicate semantic-key rejection; implement runtime validator JR-018.
+- **Decision:** DEC-2026-06 PENDING; no irreversible migration or public data access. Rollback is deleting schema + fixture.
+- **GitHub:** work/judgeit-phase-01 JR-017. **Next:** JR-018 fail-closed semantic gate.
