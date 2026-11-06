@@ -4,7 +4,7 @@
 
 | Field | Evidence / status |
 |---|---|
-| Phase branch | `work/judgeit-phase-01`, preserves Session 01 commits through `JR-010`; final Session 02 checkpoint `JR-020` (see live GitHub branch head) |
+| Phase branch | `work/judgeit-phase-01`, preserves Session 01 commits through `JR-010`; final Session 02 checkpoint `JR-020` plus CI-evidence/ancestry reconciliation commits (see live GitHub branch head) |
 | Session 02 DONE | JR-011 (source inventory), JR-013 (provisional offline importer), JR-016 (product choice inventory), JR-018 (fail-closed local decision gate) |
 | Session 02 IN REVIEW | JR-012 (real PLogIt producer approval/fixtures), JR-014 (real producer normal flow), JR-015 (real producer hostile flow), JR-017 (owner-signed contract), JR-019 (real owner/API decision flow), JR-020 (real migration gate and phase acceptance) |
 | Carried Session 01 IN REVIEW | JR-004, JR-005, JR-009, JR-010 (HTTP auth/CSRF, DB/client/persistence runtime not built) |
@@ -13,7 +13,7 @@
 | Not verified | Real PLogIt producer export sample, complete attachment bytes/hash, Spring HTTP/CSRF, DB tenant persistence, Docker runtime, actual owner approvals, PatchIt consumer, production |
 | Provisional integration | `INTEGRATION-ASSUMPTIONS.md` INT-001. Producer version **unversioned**, consumer label legacy-v0; synthetic fixtures do not prove external interoperability |
 | Owner decisions | DEC-2026-04 sensitive evidence classification/retention remains PENDING; DEC-2026-06 finding cardinality, namespace, CVSS, SLA, report and privacy choices remain PENDING. DEC-2026-05/07 are reversible engineering decisions, not owner-signed product contracts |
-| PR and merge | [Draft PR #1](https://github.com/Edison3060/JudgeIt/pull/1), phase 01 acceptance NOT MET; **DO NOT MERGE** while original 20-JR gate and CI are incomplete |
+| PR and merge | [Draft PR #1](https://github.com/Edison3060/JudgeIt/pull/1) remains unmerged because Phase01 acceptance NOT MET. Branch documentation was reconciled with main's four policy-only commits via explicit two-parent feature-branch merge; subsequent CI must be checked. **DO NOT MERGE PR** while real gates are incomplete. |
 | Production deployment | Not performed and not authorized |
 | Session verdict | **READY WITH PROVISIONAL INTEGRATION** for independent, synthetic next-step development only; **NOT READY** for phase merge, customer evidence or deployment |
 | Next exact action | Upon user initiating **SESSION_NUMBER 03**, start **JR-021 Confirm Java project bootstrap prerequisites**. Base `work/judgeit-phase-02` on unmerged Phase 01 branch if PR #1 remains open (stacked ancestry), never silently base on stale main. |
