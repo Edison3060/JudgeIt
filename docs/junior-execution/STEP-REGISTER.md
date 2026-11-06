@@ -6,7 +6,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 
 | JR | Exact original JR title | Session | Status | Result / evidence / commit | Updated UTC |
 |---|---|---:|---|---|---|
-| JR-001 | Confirm User and role taxonomy prerequisites | 01 | NOT STARTED | — | — |
+| JR-001 | Confirm User and role taxonomy prerequisites | 01 | DONE | Verified source and blocking approvals; inventory in SESSION-01-BASELINES.md; no executable app/tests. | work/judgeit-phase-01 / JR-001 checkpoint |
 | JR-002 | Specify User and role taxonomy contract | 01 | NOT STARTED | — | — |
 | JR-003 | Implement User and role taxonomy slice | 01 | NOT STARTED | — | — |
 | JR-004 | Demonstrate User and role taxonomy valid flow | 01 | NOT STARTED | — | — |

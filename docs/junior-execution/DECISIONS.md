@@ -22,3 +22,21 @@ The source Suite - To Be Scoped and Planning Questions contain **open** matters;
 - **Source / GitHub commit:**
 
 _No execution-session decisions are recorded yet._
+
+### DEC-2026-01 | PENDING | JR-002 | JudgeIt role and permission taxonomy
+- **Required owner question:** Which explicit roles exist (including who may administer users), which user actions each role may perform (import, review, score, approve, report, export, manage memberships), and are assignments organization-wide, per engagement, or per client?
+- **RECOMMENDED ANSWER (first):** A small organization-scoped role set with separately authorized lead approval and client-scoped read-only access; server-side default-deny capabilities and explicit administrator authority. This is a proposal only, not an approved role enum.
+- **Why:** Makes high-risk review and export permissions explicit and testable without relying on client UI restrictions.
+- **Alternatives and trade-offs:** Global roles are simpler but weak for client isolation; engagement-only roles resemble PLogIt but complicate cross-engagement findings; a custom-permission model is flexible but much harder to audit.
+- **Blocked JR IDs:** JR-002, JR-003, JR-004, JR-005; also role-dependent JR-007–JR-010.
+- **Owner answer / approval date:** Pending.
+- **GitHub issue / commit / PR:** Session 01 branch, JR-001 checkpoint.
+
+### DEC-2026-02 | PENDING | JR-002, JR-007 | Tenant boundary, sensitive evidence and record-access policy
+- **Required owner question:** What organization/client/engagement tenancy boundary applies, who may see pentest evidence and final reports, and what retention/redaction/deletion rules govern imported evidence?
+- **RECOMMENDED ANSWER (first):** Separate organization-owned tenant data with explicit client/engagement access grants; deny cross-tenant reads/writes/exports on the server. Defer retention durations and evidence classifications until the owner selects them.
+- **Why:** Avoids silent cross-customer visibility, protects source provenance, and permits meaningful negative authorization fixtures.
+- **Alternatives and trade-offs:** Single-tenant deployment simplifies data isolation but limits hosted multi-customer use; a shared global client namespace is lower effort but risks disclosure; hard-coded retention is unsafe without privacy approval.
+- **Blocked JR IDs:** JR-002–JR-005 and the detailed tenancy/credential portions of JR-007–JR-010.
+- **Owner answer / approval date:** Pending.
+- **GitHub issue / commit / PR:** Session 01 branch, JR-001 checkpoint.
