@@ -31,3 +31,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** JR-002 onward depends on owner-reserved choices. Kept decision proposals explicitly non-operative.
 - **GitHub checkpoint:** `work/judgeit-phase-01`, commit whose message contains `JR-001` (query branch history; no self-referential SHA in commit contents).
 - **Learning and next safe JR:** Record JR-002 contract gate honestly; JR-006 can independently inventory fixed architecture.
+
+### 2026-11-06 | Session 01 | JR-002 | BLOCKED
+- **What / changed files:** Reviewed original phase acceptance and `SESSION-01-BASELINES.md`; updated JR-002 register row, appended log entry and rewrote handoff. No production/app code modified.
+- **Why / approach:** Explicit server-enforced permission matrix and typed identity/tenant contract have no owner-approved role names, scope or privacy policy. No product policy was invented.
+- **Previous state → new state:** NOT STARTED → BLOCKED, not tested/accepted.
+- **Exact acceptance:** Positive sketch: approved auditor may perform an allowed action in authorized tenant. Negative sketch: unknown role or wrong tenant is denied with no state change. Owner/approver: product owner; reviewer: Builder Lead.
+- **Executed evidence:** GitHub source tree review at main `7801248ec33ed879b3e9e7010fe6bc2adaca773a` and JR-001 checkpoint. Actual: no role service, approved permission matrix or API request path; expected testable behavior cannot be observed. Commands for Maven, HTTP, CSRF, tenant, rollback: NOT RUN (no backend/fixtures). Exit codes: N/A.
+- **Security and contract checks:** Deny-by-default, tenant boundaries, privilege escalation and evidence privacy are required but untestable; no claims of safe authorization.
+- **Decision / approval:** DEC-2026-01 roles and DEC-2026-02 tenancy/evidence policy, both pending; no signed contract.
+- **Roadblock / resolution:** Block until owner approves role/tenant/evidence permissions and executable app/test fixture exist; no speculative implementation.
+- **GitHub checkpoint:** Branch `work/judgeit-phase-01`; pushed commit with `JR-002` in message; see GitHub branch history.
+- **Learning and next safe JR:** Proceed to the next selected JR and record dependency status only.
