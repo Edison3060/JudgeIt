@@ -151,3 +151,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** No complete backend, authentication, persistence or CSRF yet. Contract deliberately limits this phase to pure policy.
 - **GitHub checkpoint:** work/judgeit-phase-01 JR-002; commit SHA in branch history.
 - **Learning and next safe JR:** JR-003, add source-only policy module with pure JDK test harness, no Spring framework bootstrap or migrations.
+
+### 2026-11-06 | Session 01 resumed | JR-003 | DONE (minimal domain authorization slice)
+- **What / changed files:** Added `backend/src/main/java/io/muzoo/ssc/judgeit/policy/AccessPolicy.java`, `OwnershipPolicy.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/policy/PolicyTest.java`, `scripts/test-session-01.sh`. Updated register, log and handoff. No build framework or API route created; preserved phase 02 backend bootstrap.
+- **Why / approach:** A plain Java 21 policy module is the smallest dependency-free server-side decision layer that can be compiled and independently tested without inventing Spring authentication or schema. Explicit organization/client/engagement checks and deny-by-default isolate report and raw evidence permission.
+- **Previous state → new state:** BLOCKED → DONE for a compiled *domain slice*, not a functioning HTTP authorizer. No data migration or deployment.
+- **Exact acceptance:** Principal/Resource/Action/Role typed policy compiles with Java 21. Known auditor can import/score in scope, lead can approve/export, viewers read only finalized reports in scope, admin manages membership only in own org. Unknown role and foreign scope rejected.
+- **Executed evidence:** Scratch file fixture: `PolicyTest.java` with generated UUID synthetic data; `sh scripts/test-session-01.sh` -> stdout `PASS 35 domain policy assertions`, exit code 0. Compiled with `javac --release 21` and executed JDK Java 21.0.12.1. GitHub source blobs are byte-for-byte exported local scratch source. Docker, Maven, Postgres, frontend, HTTP, CSRF, service authorization and DB persistence tests NOT RUN because those components do not exist.
+- **Security and contract checks:** Unknown/missing role fails; immutable grants copied; organization+client+engagement match required; no inherited admin evidence access. Java exceptions expose stable codes within domain only, not HTTP responses. Future service MUST derive principal from trusted session and authorize every DB operation and endpoint.
+- **Decision / approval:** Owner approved recommended DEC directions on 2026-11-06, but detail matrix and retention need review before deployment.
+- **Roadblock / resolution:** Lacking app scaffolding, keep domain slice separate from future auth/DB. Rollback: revert these paths, no migration data.
+- **GitHub checkpoint:** `work/judgeit-phase-01`, JR-003 pushed commit.
+- **Learning and next safe JR:** JR-004 validate positive-case assertions and explicitly assess unverified API/persistence acceptance.

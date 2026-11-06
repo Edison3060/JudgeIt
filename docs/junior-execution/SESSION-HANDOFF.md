@@ -1,15 +1,9 @@
 # JudgeIt: Session 01 resume handoff
 
-**Selected session:** 01 (JR-001–JR-010), branch `work/judgeit-phase-01`, checkpoint JR-002.
-**Approved on 2026-11-06:** Recommended direction in DEC-2026-01/02/03; sensitive-data retention periods and detailed production permissions still require review.
+Session 01, branch `work/judgeit-phase-01`, last checkpoint JR-003. JR-001, JR-002, JR-003 and JR-006 DONE at prerequisites/contract/domain slice level. JR-004–005 and JR-007–010 to review.
 
-| Field | Current |
-|---|---|
-| JR progress | JR-001, JR-002, JR-006 DONE; JR-003–005, JR-007–010 remain to review |
-| Source status | Pure Java policy service/tests prepared locally, not yet committed; no Spring backend or DB |
-| Tests | Locally `sh scripts/test-session-01.sh` exit 0, `PASS 35 domain policy assertions`; HTTP/DB/Maven/CSRF not run |
-| Branch / PR | work/judgeit-phase-01; no phase PR, no merge |
-| Next | JR-003 source implementation and exact test review |
-| Boundary | Stop at JR-010, no deployment |
+**Test:** locally `sh scripts/test-session-01.sh` using JDK 21, stdout `PASS 35 domain policy assertions`, exit 0. No Spring backend, DB, HTTP, CSRF, CI or container tests. New Java policy module is not wired to a server.
 
-Read SESSION-01-CONTRACTS.md, DECISIONS.md, STEP-LOG.md, original phase and approved source specification before resuming.
+**Decisions:** owner accepted recommended roles and ownership direction, action-level matrix and retention still need deployment sign-off. See SESSION-01-CONTRACTS.md and DECISIONS.md. No PLogIt schema extensions.
+
+**Next:** JR-004 positive-case review; preserve JR checkpoints and stop at JR-010. No phase PR or deploy.
