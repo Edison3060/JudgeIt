@@ -139,3 +139,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Keep dependent runtime implementation and acceptance blocked pending decisions and runnable app. No guessed schema, false test results or production action.
 - **GitHub checkpoint:** `work/judgeit-phase-01`, pushed `JR-010` commit; SHA in GitHub branch history.
 - **Learning and next safe JR:** STOP at session 01 boundary; next eligible work is approval of JR-002 and JR-007, not JR-011.
+
+### 2026-11-06 | Session 01 resumed | JR-002 | DONE (typed reviewable policy contract)
+- **What / changed files:** Added docs/junior-execution/SESSION-01-CONTRACTS.md with five candidate roles, eight actions, exact conservative grant matrix, organization/client/engagement policy, positive and negative synthetic fixtures; appended recorded owner response in DECISIONS and updated register/handoff.
+- **Why / approach:** Owner approved recommended direction; prefer deny-by-default, explicit grants, no implicit administrator access to evidence. The exact matrix is an engineering starting point, pending pre-production owner cell-level ratification.
+- **Previous state → new state:** BLOCKED → DONE for a typed reviewable domain contract, not a complete deployed auth interface. No producer JSON modifications.
+- **Exact acceptance:** Principal/Resource/Action/Role types defined in contract and implementation plan. Fixture input: generated organization/client/engagement UUIDs, known/unknown role and approved/draft report. Expected: permitted roles succeed, unknown roles and cross-scope access deny with stable error.
+- **Executed evidence:** Local Java 21 source/test suite prepared in clean scratch working folder; `sh scripts/test-session-01.sh` yielded `PASS 35 domain policy assertions` (exit 0) in scratch. This checkpoint creates contract document; source code will be pushed in JR-003. Maven/HTTP/DB tests NOT RUN.
+- **Security and contract checks:** Role policy requires server-side trusted principal, deny by default, checked tenant and per-resource grants; actual HTTP integration remains future work. Research 2026-11-06: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html and https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html ; research is separate from executed tests.
+- **Decision / approval:** Owner's current turn approves previously recommended directions, not unspecified retention durations or exact later application API.
+- **Roadblock / resolution:** No complete backend, authentication, persistence or CSRF yet. Contract deliberately limits this phase to pure policy.
+- **GitHub checkpoint:** work/judgeit-phase-01 JR-002; commit SHA in branch history.
+- **Learning and next safe JR:** JR-003, add source-only policy module with pure JDK test harness, no Spring framework bootstrap or migrations.

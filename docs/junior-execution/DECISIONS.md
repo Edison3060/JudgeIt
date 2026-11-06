@@ -55,3 +55,10 @@ _No execution-session decisions are recorded yet._
 - **Blocked JR IDs:** JR-007–JR-010 plus later data-model and import tasks; DEC-2026-02 remains independently required.
 - **Owner answer / approval date:** Pending.
 - **GitHub issue / commit / PR:** Session 01 JR-007 checkpoint.
+
+### 2026-11-06 | OWNER APPROVED RECOMMENDED DIRECTION | DEC-2026-01, DEC-2026-02, DEC-2026-03
+- **Owner response:** "Do what you recommend, then proceed until the step you are supposed to." Applied to the three previously presented recommendations for organization-scoped roles, explicit client/engagement grants, standalone JudgeIt database and provenance namespacing.
+- **Scope of approval:** Direction and a bounded synthetic test implementation within Session 01, JR-001–JR-010 only. Conservative proposed role-action matrix in SESSION-01-CONTRACTS.md is an engineering policy baseline, not authorization to deploy or handle real customer evidence without separate policy review.
+- **Still pending explicit owner decisions:** Retention/deletion durations, evidence classifications and client-sharing exceptions, canonical issuer registry, finding-to-evidence cardinality, any PLogIt producer schema changes, and production authorization. Do not infer fields in the unversioned producer export.
+- **Decision register resolution:** DEC-2026-01/02/03 original PENDING entries above are superseded **for their recommended directions only** by this record; undecided details remain open.
+- **GitHub checkpoint:** work/judgeit-phase-01 JR-002.

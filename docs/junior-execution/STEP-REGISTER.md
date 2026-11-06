@@ -7,7 +7,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR | Exact original JR title | Session | Status | Result / evidence / commit | Updated UTC |
 |---|---|---:|---|---|---|
 | JR-001 | Confirm User and role taxonomy prerequisites | 01 | DONE | Verified source and blocking approvals; inventory in SESSION-01-BASELINES.md; no executable app/tests. | 2026-11-06 |
-| JR-002 | Specify User and role taxonomy contract | 01 | BLOCKED | DEC-2026-01 roles and DEC-2026-02 tenancy/evidence policy, both pending; no signed contract.; no executable tests | 2026-11-06 |
+| JR-002 | Specify User and role taxonomy contract | 01 | DONE | Owner approved direction 2026-11-06; typed role/tenant and fixture contract in SESSION-01-CONTRACTS.md; production signoff deferred | 2026-11-06 |
 | JR-003 | Implement User and role taxonomy slice | 01 | BLOCKED | JR-002 contract pending; no app source or migration strategy.; no executable tests | 2026-11-06 |
 | JR-004 | Demonstrate User and role taxonomy valid flow | 01 | BLOCKED | JR-002–JR-003 and owner signature required.; no executable tests | 2026-11-06 |
 | JR-005 | Reject User and role taxonomy hostile or failure flow | 01 | BLOCKED | JR-002–JR-003 and runtime fixtures required.; no executable tests | 2026-11-06 |
