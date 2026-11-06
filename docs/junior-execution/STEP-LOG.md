@@ -292,3 +292,12 @@ _Earlier Session 01 entries follow._
 - **Security:** CLI prints summary, not raw sensitive Markdown; unknown version, duplicate IDs and unsafe names must be tested in JR-015. SHA-256 here is local integrity metadata, not evidence of PLogIt-signed provenance. No import persistence, HTTP/CSRF, file attachment access or authorization server tested.
 - **Decision:** INT-001 / DEC-2026-05. Rollback removes `tools/plogit_legacy.py` with no migrations.
 - **GitHub:** branch work/judgeit-phase-01, JR-013 checkpoint in history. **Next:** JR-014 verify normal empty/multi/nullable local fixtures, but leave real producer verification IN REVIEW.
+
+### 2026-11-06 | Session 02 | JR-014 | IN REVIEW (synthetic valid flow only)
+- **Changed:** Added `tests/test_plogit_legacy.py` to test zero-log and multi-log nullable scenarios and source UUID preservation. A full real PLogIt JSON sample is still unavailable.
+- **Why:** Deterministic synthetic tests exercise the current consumer contract before integrating real producer data. This does not certify the producer's Jackson serialization or prove persistence.
+- **Expected / actual:** `cd /tmp/judgeit02 && python3 -m unittest discover -s tests -v` (Python 3.13.5) ran 14 tests (6 legacy + 8 decision tests in isolated local working copy), all PASS, exit 0. Relevant `test_empty` saw selected=0 and omitted=0. `test_multilog_preserves_uuid_and_missing_attachments` saw selected=2, omitted=2, unchanged source UUID and one filename-only attachment. CLI stdout matched these counts; no real PLogIt file was read.
+- **Security/negative:** Test file includes duplicate and state/path/invalid-date rejection cases; detailed JR-015 review follows. Local-only context is a synthetic UUID, no tenant identity service.
+- **Decision:** INT-001. Reconciliation action: obtain three real PLogIt exporter artifacts (empty, multi-log and nullable) and compare JSON canonical field types and date rendering.
+- **Roadblock:** Cannot mark original required real-producer normal scenario DONE. No Java Spring DB, HTTP/API/client interpretation, or producer-generated sample.
+- **GitHub:** work/judgeit-phase-01 JR-014. **Next:** JR-015 hostile cases and evidence limits.
