@@ -187,3 +187,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** No backend DB/API, cannot satisfy runtime state-intact acceptance. Keep IN REVIEW.
 - **GitHub checkpoint:** `work/judgeit-phase-01`, JR-005 commit.
 - **Learning and next safe JR:** JR-006 already verified; proceed JR-007 typed standalone ownership contract.
+
+### 2026-11-06 | Session 01 resumed | JR-007 | DONE (typed standalone boundary contract)
+- **What / changed files:** Re-evaluated approved offline architecture in Suite Master with `SESSION-01-CONTRACTS.md` and Java `OwnershipPolicy.java` typed contract; updated register/log/handoff. No additional JSON envelope fields or persistence migrations added.
+- **Why / approach:** Preserve upstream UUIDs under JudgeIt-local organization and separately selected issuer namespace, keep local findings distinct; allow exactly PLogIt → JudgeIt → PatchIt through manually handled offline JSON, own DB only. Exact issuer registry, retention and later app field schema remain out of scope.
+- **Previous state → new state:** BLOCKED → DONE for typed *boundary policy contract*, not a complete producer-consumer JSON Schema or live importer.
+- **Exact acceptance:** Typed Transfer(sender,receiver,transport), SourceReference(owningOrganizationId,issuerNamespace,originalLogId), ImportedEvidence and FindingIdentity. Positive fixtures: two approved offline edges; preserved source UUID. Negative: HTTP, backward/skip, cross-DB and foreign tenant rejected.
+- **Executed evidence:** Local JDK21 `sh scripts/test-session-01.sh` returned `PASS 36 domain policy assertions` (exit 0) with generated UUIDs. Checked existing JR-006 static Compose loopback config. No DB runtime, parser, real PLogIt producer fixture, or PostgreSQL credential grant check.
+- **Security and contract checks:** No PLogIt schemaVersion/exportId invented; issuer namespace is JudgeIt import context, not producer JSON. Null/unsafe issuer rejected, imported byte snapshot cloned defensively. Backend resource authorization and storage encryption not yet implemented.
+- **Decision / approval:** Owner accepted DEC-2026-02/03 recommended direction on 2026-11-06. Privacy retention, classification, final issuer policy and record-level cardinality still pending separate approval before storing sensitive data.
+- **Roadblock / resolution:** Planned Spring/DB and actual PLogIt JSON are not built here; not claimed as fully implemented. Rollback is code-only, no migration.
+- **GitHub checkpoint:** work/judgeit-phase-01 JR-007.
+- **Learning and next safe JR:** JR-008 review existing OwnershipPolicy implementation as the smallest scoped slice.

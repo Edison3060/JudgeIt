@@ -12,7 +12,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-004 | Demonstrate User and role taxonomy valid flow | 01 | IN REVIEW | Positive domain assertions passed; no owner signature on full action matrix or HTTP/DB/client flow | 2026-11-06 |
 | JR-005 | Reject User and role taxonomy hostile or failure flow | 01 | IN REVIEW | Unknown roles and unauthorized actions denied; 36 domain assertions pass; no real state/HTTP tests | 2026-11-06 |
 | JR-006 | Confirm Standalone data ownership prerequisites | 01 | DONE | Verified data ownership prerequisites; hardened DB host mapping and prod reset; merge/test unavailable | 2026-11-06 |
-| JR-007 | Specify Standalone data ownership contract | 01 | BLOCKED | DEC-2026-02 evidence/tenant access and DEC-2026-03 local record namespace/credential/schema policy pending.; no executable tests | 2026-11-06 |
+| JR-007 | Specify Standalone data ownership contract | 01 | DONE | Typed SourceReference, Transfer, local-only DB rules; approved offline direction; later storage/retention details open | 2026-11-06 |
 | JR-008 | Implement Standalone data ownership slice | 01 | BLOCKED | JR-007 contract and app foundation pending.; no executable tests | 2026-11-06 |
 | JR-009 | Demonstrate Standalone data ownership valid flow | 01 | BLOCKED | JR-007–JR-008 incomplete; Docker Compose / DB / HTTP tests unavailable.; no executable tests | 2026-11-06 |
 | JR-010 | Reject Standalone data ownership hostile or failure flow | 01 | BLOCKED | JR-007–JR-008 incomplete and runtime test environment absent.; no executable tests | 2026-11-06 |
