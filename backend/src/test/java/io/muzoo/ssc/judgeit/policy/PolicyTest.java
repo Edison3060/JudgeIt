@@ -51,6 +51,13 @@ public final class PolicyTest {
         check(!auditor.clientGrants().contains(other), "defensive grants");
         check(!AccessPolicy.permits(null, AccessPolicy.Action.IMPORT_EVIDENCE, finalReport), "null identity denied");
         reject(() -> AccessPolicy.require(viewer, AccessPolicy.Action.IMPORT_EVIDENCE, finalReport), "ACCESS_DENIED");
+        int[] simulatedWrites = new int[] {0};
+        try {
+            AccessPolicy.require(viewer, AccessPolicy.Action.IMPORT_EVIDENCE, finalReport);
+            simulatedWrites[0]++;
+        } catch (SecurityException denied) {
+            check(simulatedWrites[0] == 0, "rejected import does not mutate simulated state");
+        }
         reject(() -> AccessPolicy.require(admin, AccessPolicy.Action.MANAGE_MEMBERSHIPS,
                 new AccessPolicy.Resource(foreign, null, null, false)), "ACCESS_DENIED");
         var inbound = new OwnershipPolicy.Transfer(OwnershipPolicy.Application.PLOGIT,

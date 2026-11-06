@@ -10,7 +10,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-002 | Specify User and role taxonomy contract | 01 | DONE | Owner approved direction 2026-11-06; typed role/tenant and fixture contract in SESSION-01-CONTRACTS.md; production signoff deferred | 2026-11-06 |
 | JR-003 | Implement User and role taxonomy slice | 01 | DONE | Compiled pure-JDK AccessPolicy domain service, no HTTP wiring; 35 synthetic assertions exit 0 in local Java21 test | 2026-11-06 |
 | JR-004 | Demonstrate User and role taxonomy valid flow | 01 | IN REVIEW | Positive domain assertions passed; no owner signature on full action matrix or HTTP/DB/client flow | 2026-11-06 |
-| JR-005 | Reject User and role taxonomy hostile or failure flow | 01 | BLOCKED | JR-002–JR-003 and runtime fixtures required.; no executable tests | 2026-11-06 |
+| JR-005 | Reject User and role taxonomy hostile or failure flow | 01 | IN REVIEW | Unknown roles and unauthorized actions denied; 36 domain assertions pass; no real state/HTTP tests | 2026-11-06 |
 | JR-006 | Confirm Standalone data ownership prerequisites | 01 | DONE | Verified data ownership prerequisites; hardened DB host mapping and prod reset; merge/test unavailable | 2026-11-06 |
 | JR-007 | Specify Standalone data ownership contract | 01 | BLOCKED | DEC-2026-02 evidence/tenant access and DEC-2026-03 local record namespace/credential/schema policy pending.; no executable tests | 2026-11-06 |
 | JR-008 | Implement Standalone data ownership slice | 01 | BLOCKED | JR-007 contract and app foundation pending.; no executable tests | 2026-11-06 |

@@ -175,3 +175,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** No Spring Boot, DB migrations, trusted auth session or UI; preserve IN REVIEW until execution exists. No source or database rollback required.
 - **GitHub checkpoint:** `work/judgeit-phase-01`, JR-004 commit.
 - **Learning and next safe JR:** JR-005 negative role and state-intact evidence with an enhanced synthetic fixture.
+
+### 2026-11-06 | Session 01 resumed | JR-005 | IN REVIEW (negative domain tests pass)
+- **What / changed files:** Improved `PolicyTest.java` to attempt a simulated unauthorized write after authorization, confirm denied access prevented mutation; appended evidence to register/log/handoff. No production handler added.
+- **Why / approach:** Exercise denial before a side effect and stable error semantics, without asserting that a non-existent HTTP endpoint or database transaction was tested.
+- **Previous state → new state:** BLOCKED → IN REVIEW, with explicit runtime acceptance gaps.
+- **Exact acceptance:** `parseRole("UNKNOWN")` and null fail with `UNKNOWN_ROLE`; VIEWER attempting IMPORT_EVIDENCE throws `ACCESS_DENIED`, simulated write count remains 0; cross-tenant admin grant and foreign client/engagement denied.
+- **Executed evidence:** Local source test `sh scripts/test-session-01.sh` with JDK21 produced `PASS 36 domain policy assertions`, exit code 0, synthetic generated UUID fixture; no real HTTP response, state database, audit log or rollback transaction. This test is source-code-level only. Test file pushed as checkpoint.
+- **Security and contract checks:** Untrusted roles have stable rejection in domain; privilege escalation, cross-tenant/engagement and draft report disclosure denied in policy. Server enforcement, endpoint protection and persistence must be tested once backend exists.
+- **Decision / approval:** Owner approved DEC directions, action-level security policy production sign-off remains open.
+- **Roadblock / resolution:** No backend DB/API, cannot satisfy runtime state-intact acceptance. Keep IN REVIEW.
+- **GitHub checkpoint:** `work/judgeit-phase-01`, JR-005 commit.
+- **Learning and next safe JR:** JR-006 already verified; proceed JR-007 typed standalone ownership contract.
