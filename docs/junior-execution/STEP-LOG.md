@@ -127,3 +127,15 @@ _None yet. These planning files do not prove application JR work or test accepta
 - **Roadblock / resolution:** Keep dependent runtime implementation and acceptance blocked pending decisions and runnable app. No guessed schema, false test results or production action.
 - **GitHub checkpoint:** `work/judgeit-phase-01`, pushed `JR-009` commit; SHA in GitHub branch history.
 - **Learning and next safe JR:** Assess JR-010 only, preserving unresolved contract gates.
+
+### 2026-11-06 | Session 01 | JR-010 | BLOCKED
+- **What / changed files:** Inspected original phase requirement, source and design-only baseline; updated JR-010 register, appended log and rewrote handoff.  No implementation source created.
+- **Why / approach:** No executable JudgeIt source or service is available to test runtime REST calls, cross-app database joins or state rollback; static design rejection alone would be false acceptance.
+- **Previous state → new state:** NOT STARTED → BLOCKED, not accepted or runtime tested.
+- **Exact acceptance:** Negative proposed: runtime PLogIt REST call or cross-app DB JOIN cannot be made; no state change or disclosure. Not observable without a service. Reviewer: Builder Lead; product approval: owner pending.
+- **Executed evidence:** GitHub source inventory (main `7801248ec33ed879b3e9e7010fe6bc2adaca773a` and branch checkpoints), reviewed `SESSION-01-BASELINES.md` and required specifications. Found only Compose/Caddy; no app controller, persistence model, import fixture, PostgreSQL connection or CI. Expected runtime evidence cannot be observed; Maven, HTTP, DB, negative/CSRF, schema and rollback commands NOT RUN, exit code N/A. Design fixtures are not executed tests.
+- **Security and contract checks:** Source UUID provenance, separate stores, no runtime cross-app REST, explicit isolated DB credentials and tenant authorization remain required. The Compose port correction from JR-006 is not evidence of working data isolation.
+- **Decision / approval:** JR-007–JR-008 incomplete and runtime test environment absent.
+- **Roadblock / resolution:** Keep dependent runtime implementation and acceptance blocked pending decisions and runnable app. No guessed schema, false test results or production action.
+- **GitHub checkpoint:** `work/judgeit-phase-01`, pushed `JR-010` commit; SHA in GitHub branch history.
+- **Learning and next safe JR:** STOP at session 01 boundary; next eligible work is approval of JR-002 and JR-007, not JR-011.
