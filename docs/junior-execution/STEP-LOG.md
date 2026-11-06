@@ -273,3 +273,13 @@ _Earlier Session 01 entries follow._
 - **Roadblock / resolution:** No real producer JSON or JudgeIt runtime. Continue isolated schema/fixtures without claiming compatibility.
 - **GitHub checkpoint:** `work/judgeit-phase-01`, JR-011 commit (see GitHub history).
 - **Learning / next:** JR-012 consumer-owned draft schema with synthetic examples, not an upstream contract approval.
+
+### 2026-11-06 | Session 02 | JR-012 | IN REVIEW (provisional typed contract)
+- **Changed:** `contracts/plogit-legacy-v0.schema.json`, `fixtures/plogit-empty.json`, `fixtures/plogit-multilog.json`, `SESSION-02-PLOGIT-CONTRACT.md`, register, log, handoff.
+- **Why:** Consumer-only Draft 2020-12 validation anchored to inspected producer fields. Do not force a producer schemaVersion or pretend filenames contain attachment bytes. Additive fields allowed; explicit unsupported producer version.
+- **Previous state → new state:** NOT STARTED → IN REVIEW. Schema and fixtures exist but mandatory upstream contract sign-off and real samples absent.
+- **Expected / actual:** In local Python 3.13.5 with jsonschema 4.26.0, `Draft202012Validator.check_schema` returned success for this schema and `FormatChecker().validate` returned success for both synthetic fixtures, exit 0 (3 total checks). No real PLogIt producer test run.
+- **Security/negative:** `schemaVersion` is rejected; allowed review states are APPROVED/EXPORTED, count cannot be asserted equal to `totalLogCount`. Consumer parser will add bounded byte/duplicate/path checks at JR-013–015. No customer payload or attachment bytes.
+- **Decision:** INT-001. Alternative of creating a new PLogIt version discarded without producer approval. Official https://json-schema.org/draft/2020-12 checked 2026-11-06: `format` assertions require explicit validator configuration.
+- **Roadblock:** Real empty/multilog/nullable exporter fixtures and source sign-off pending; acceptance remains IN REVIEW, continue isolated importer.
+- **GitHub:** work/judgeit-phase-01 JR-012 checkpoint in branch history. **Next:** JR-013 minimal local staging validator.
