@@ -400,3 +400,11 @@ _Earlier Session 01 entries follow._
 - **Security / decision:** Same-origin HTTP health has no imported evidence; private and POST negatives are included in positive-flow suite. Separate JR-025 explicitly exercises failed DB startup. No product owner approval inferred; DEC-2026-08 is engineering-only.
 - **Research:** Boot official @LocalServerPort reference https://docs.spring.io/spring-boot/api/java/org/springframework/boot/test/web/server/LocalServerPort.html, checked 2026-11-07.
 - **Next:** Inspect CI and rectify compile/runtime faults; JR-025 add fail-closed missing DB test. GitHub JR-024 checkpoint this commit.
+
+### 2026-11-07 | Session 03 | JR-025 | IN REVIEW (invalid DB and JDK guard specified in executable tests)
+- **Acceptance:** Missing JDBC endpoint cannot start a Spring context; no H2 fallback. Added MissingDatabaseStartupTest launching with CLI highest-priority unreachable localhost:1, 1s connection timeout, zero Flyway retries, expecting RuntimeException under 15s, no synthetic credential in failure message. Added Maven Enforcer requireJavaVersion [21,22), requireMavenVersion >=3.9 so unsupported JDK fails before packaging.
+- **Changed paths:** backend/pom.xml, backend/src/test/java/io/muzoo/ssc/judgeit/MissingDatabaseStartupTest.java and register/log/handoff.
+- **Expected/actual:** CI real execution pending at this JR checkpoint; local Maven absent (`command -v mvn` exit 1), so never claim startup test passed yet. Open original Phase02 workflow runs on GitHub under branch work/judgeit-phase-02. No existing test fixture/customer data touched by test.
+- **Security:** Unknown routes denied by BootstrapSecurity; no DB write in missing-DB test; no exception content returned over HTTP. The JVM log may contain standard host diagnostics, which must not be interpreted as a sanitized production log guarantee. No live secrets used.
+- **Research:** Official Java21/Boot4.1.2 compatibility https://docs.spring.io/spring-boot/system-requirements.html 2026-11-07. Enforcer version pinned for deterministic failure; only CI can verify dependency resolution.
+- **Next:** JR-026 inventory PostgreSQL and Flyway, then JR-027 schema contract. GitHub JR-025 commit this checkpoint.

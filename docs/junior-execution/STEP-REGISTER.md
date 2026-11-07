@@ -30,7 +30,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-022 | Specify Java project bootstrap contract | 03 | DONE | SESSION-03-BOOTSTRAP-CONTRACT.md + two synthetic HTTP fixtures; engineering decision DEC-2026-08, no product schema | 2026-11-07 |
 | JR-023 | Implement Java project bootstrap slice | 03 | IN REVIEW | Spring Boot 4.1.2 protected health/JDBC skeleton, Dockerfile, Phase02 CI committed; Maven build pending CI (not installed locally) | 2026-11-07 |
 | JR-024 | Demonstrate Java project bootstrap valid flow | 03 | IN REVIEW | Real JUnit HTTP/JDBC/context/version tests committed; awaiting CI run with PostgreSQL16 (local Maven unavailable) | 2026-11-07 |
-| JR-025 | Reject Java project bootstrap hostile or failure flow | 03 | NOT STARTED | — | — |
+| JR-025 | Reject Java project bootstrap hostile or failure flow | 03 | IN REVIEW | Missing database JUnit negative startup, JDK21 Maven enforcer committed; CI execution pending | 2026-11-07 |
 | JR-026 | Confirm PostgreSQL and Flyway prerequisites | 03 | NOT STARTED | — | — |
 | JR-027 | Specify PostgreSQL and Flyway contract | 03 | NOT STARTED | — | — |
 | JR-028 | Implement PostgreSQL and Flyway slice | 03 | NOT STARTED | — | — |
