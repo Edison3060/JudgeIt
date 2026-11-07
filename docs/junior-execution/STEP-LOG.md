@@ -377,3 +377,10 @@ _Earlier Session 01 entries follow._
 - **Ownership/security:** JudgeIt-only PostgreSQL and backend; no PLogIt/PatchIt direct DB or network. Product privacy/tenant decisions DEC-2026-04/06 pending. No production data or deploy.
 - **Research:** Official Spring Boot 4.1.2 announcement https://spring.io/blog/2026/10/23/spring-boot-4-1-2-available-now/ and requirements https://docs.spring.io/spring-boot/system-requirements.html accessed 2026-11-07; 3.5.16 is past final OSS release https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/.
 - **Next:** JR-022 reviewable bootstrap contract, isolate missing Maven into GitHub CI; owner approval still required for tenant/privacy, not the source-only skeleton. GitHub JR-021 commit is this checkpoint.
+
+### 2026-11-07 | Session 03 | JR-022 | DONE (reversible engineering bootstrap specification)
+- **Original acceptance:** Typed Maven/HTTP runtime contract plus positive and denied synthetic fixtures committed in SESSION-03-BOOTSTRAP-CONTRACT.md and fixtures/bootstrap-*.json. Decision DEC-2026-08 records approved session-level routine approach, not unapproved product policy.
+- **Changed paths:** SESSION-03-BOOTSTRAP-CONTRACT.md, fixtures/bootstrap-health-ok.json, fixtures/bootstrap-denied.json, DECISIONS.md, STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md.
+- **Expected vs actual:** Documents specify Java21/Boot4.1.2, health GET 200/UP with database and nonhealth requests 403, fail-closed no DB. Synthetic fixtures authored; executable app not built yet, hence NO HTTP or Maven test run at this JR (mvn command unavailable locally). This is specification evidence only, not runtime acceptance.
+- **Research:** https://spring.io/blog/2026/10/23/spring-boot-4-1-2-available-now/; https://docs.spring.io/spring-boot/system-requirements.html; https://docs.spring.io/spring-boot/reference/using/build-systems.html; https://docs.spring.io/spring-boot/tutorial/first-application/ accessed 2026-11-07.
+- **Risk/next:** No persistent domain schema or customer data; DEC-2026-04/06 still pending. JR-023 implements protected skeleton, CI must confirm real behavior. GitHub JR-022 commit this checkpoint.
