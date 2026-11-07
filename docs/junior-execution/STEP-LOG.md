@@ -392,3 +392,11 @@ _Earlier Session 01 entries follow._
 - **Expected vs actual/tests:** Maven `mvn -B -ntp -f backend/pom.xml verify` and the real postgres service CI are configured but NOT YET OBSERVED at this checkpoint; local `command -v mvn` exit 1, `docker` exit 1. Java21 available, no claim of successful compile or request. CI result must be checked and corrected before DONE.
 - **Security/rollback:** Disable public nonhealth paths; Spring's CSRF remains enabled. Secrets are env placeholders, CI password is non-production synthetic. No DB write, no deployment. Git revert of this JR restores source. Research official Boot4.1.2 Maven/build docs 2026-11-07.
 - **Next:** JR-024 actual context/HTTP/version tests; JR-025 invalid startup; review CI after push. GitHub JR-023 commit this checkpoint.
+
+### 2026-11-07 | Session 03 | JR-024 | IN REVIEW (positive runtime tests committed, CI observation pending)
+- **Acceptance target:** `mvn -B -ntp -f backend/pom.xml verify` on Java21 with isolated PostgreSQL16; JUnit `BootstrapHttpTest` asserts Spring context, Java21/Boot4.1.2 versions, SELECT1, HTTP200 exact `{\"status\":\"UP\"}`, unknown URL HTTP403 and POST denied. Fixture `fixtures/bootstrap-health-ok.json` is synthetic.
+- **Changed paths:** backend/src/test/java/io/muzoo/ssc/judgeit/BootstrapHttpTest.java, STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md.
+- **Expected/actual:** Source test class and workflow exist, but Maven is not installed locally (`command -v mvn` exit 1); GitHub workflow `phase-02-checks.yml` launched from JR-023 commit run 42338607432, in_progress at last observation. No fabricated pass. Contract response, DB result and assertions will be reported only after actual run completes.
+- **Security / decision:** Same-origin HTTP health has no imported evidence; private and POST negatives are included in positive-flow suite. Separate JR-025 explicitly exercises failed DB startup. No product owner approval inferred; DEC-2026-08 is engineering-only.
+- **Research:** Boot official @LocalServerPort reference https://docs.spring.io/spring-boot/api/java/org/springframework/boot/test/web/server/LocalServerPort.html, checked 2026-11-07.
+- **Next:** Inspect CI and rectify compile/runtime faults; JR-025 add fail-closed missing DB test. GitHub JR-024 checkpoint this commit.
