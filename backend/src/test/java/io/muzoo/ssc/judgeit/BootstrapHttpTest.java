@@ -12,10 +12,13 @@ import org.springframework.boot.SpringBootVersion;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class BootstrapHttpTest {
@@ -24,6 +27,9 @@ class BootstrapHttpTest {
 
     @Autowired
     JdbcTemplate jdbc;
+
+    @Autowired
+    UserDetailsService noBootstrapUsers;
 
     private HttpResponse<String> request(String method, String path) throws Exception {
         HttpRequest req = HttpRequest.newBuilder()
@@ -42,6 +48,11 @@ class BootstrapHttpTest {
         assertEquals(21, Runtime.version().feature());
         assertEquals("4.1.2", SpringBootVersion.getVersion());
         assertEquals(1, jdbc.queryForObject("SELECT 1", Integer.class));
+    }
+
+    @Test
+    void noDefaultGeneratedDevelopmentIdentityIsCreated() {
+        assertThrows(UsernameNotFoundException.class, () -> noBootstrapUsers.loadUserByUsername("user"));
     }
 
     @Test
