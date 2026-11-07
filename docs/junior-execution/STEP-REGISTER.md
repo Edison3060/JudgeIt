@@ -28,7 +28,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-020 | Reject Decisions and priority register hostile or failure flow | 02 | IN REVIEW | GitHub Actions run 42228354311 PASS on 77dc062 (JDK21 37+16 policy assertions, 14 Python methods, 2 schemas/3 synthetic fixtures); owner/HTTP/DB/real producer gates still pending. PR #1 draft/unmerged. | 2026-11-06 |
 | JR-021 | Confirm Java project bootstrap prerequisites | 03 | DONE | Source/owner inventory in SESSION-03-FOUNDATION.md; Java 21.0.12.1 found, Maven/Docker/PostgreSQL tools absent locally; 2026-11-07 | 2026-11-07 |
 | JR-022 | Specify Java project bootstrap contract | 03 | DONE | SESSION-03-BOOTSTRAP-CONTRACT.md + two synthetic HTTP fixtures; engineering decision DEC-2026-08, no product schema | 2026-11-07 |
-| JR-023 | Implement Java project bootstrap slice | 03 | NOT STARTED | — | — |
+| JR-023 | Implement Java project bootstrap slice | 03 | IN REVIEW | Spring Boot 4.1.2 protected health/JDBC skeleton, Dockerfile, Phase02 CI committed; Maven build pending CI (not installed locally) | 2026-11-07 |
 | JR-024 | Demonstrate Java project bootstrap valid flow | 03 | NOT STARTED | — | — |
 | JR-025 | Reject Java project bootstrap hostile or failure flow | 03 | NOT STARTED | — | — |
 | JR-026 | Confirm PostgreSQL and Flyway prerequisites | 03 | NOT STARTED | — | — |
