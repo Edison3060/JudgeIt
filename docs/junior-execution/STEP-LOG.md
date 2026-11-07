@@ -423,3 +423,11 @@ _Earlier Session 01 entries follow._
 - **Ownership/security:** Only internal marker metadata, no tenant/customer IDs or source evidence; product schema/retention DEC-2026-04/06 still pending. No live DB touched. Git revert before release, forward migrations after release.
 - **Research:** https://docs.spring.io/spring-boot/how-to/data-initialization.html and https://github.com/flyway/flyway/blob/main/documentation/Reference/Database%20Driver%20Reference/PostgreSQL%20Database.md checked 2026-11-07.
 - **Next:** JR-028 implement SQL V1, preserve ordered immutable migrations. GitHub JR-027 checkpoint this commit.
+
+### 2026-11-07 | Session 03 | JR-028 | IN REVIEW (internal Flyway migration committed, CI pending)
+- **Original acceptance:** Implemented ordered, immutable PostgreSQL V1 `backend/src/main/resources/db/migration/V1__bootstrap_marker.sql`: marker_id SMALLINT primary key/check=1, schema_revision int check=1, timestamptz created_at, one seeded internal row. Flyway history tracks migration; no app-owned evidence/finding or tenant tables, no duplicate import keys or PLogIt DB grants. `backend/README.md` documents ownership/recovery.
+- **Changed paths:** V1__bootstrap_marker.sql, backend/README.md, STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md. Existing application.yml validation, clean-disabled and no auto schema remain in place.
+- **Expected vs actual:** CI Maven `verify` with temporary PostgreSQL16 now re-runs startup migrations automatically after push, but results NOT YET observed at this checkpoint. Local Maven/Docker/psql absent; no local SQL executed. JR-029 will assert table/index/history and second pass directly.
+- **Relevant reviewed test completion:** JR-025 CI run 42338701803 at SHA 48502b7 SUCCESS (all steps, including JUnit missing-database startup failure expectation and supported JDK Maven guard); register updated JR-025 DONE. That is a synthetic missing-server probe, not proof of production startup or log-scrubbing policy.
+- **Security:** No real source evidence or user data, Flyway.clean=false, irreversible schema change avoided by synthetic-only marker. On released database: forward migration, never remove V1; rollback from backup requires separate owner approval.
+- **Next:** JR-029 add real first/repeat SQL index/row assertions, await CI result. GitHub JR-028 commit this checkpoint.

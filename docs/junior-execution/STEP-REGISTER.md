@@ -30,10 +30,10 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-022 | Specify Java project bootstrap contract | 03 | DONE | SESSION-03-BOOTSTRAP-CONTRACT.md + two synthetic HTTP fixtures; engineering decision DEC-2026-08, no product schema | 2026-11-07 |
 | JR-023 | Implement Java project bootstrap slice | 03 | DONE | CI run 42338607432 Maven verify Java21/PostgreSQL16 success on 54fb0ca; source build + previous regression passed; domain gates pending | 2026-11-07 |
 | JR-024 | Demonstrate Java project bootstrap valid flow | 03 | DONE | CI 42338656530 Java21/PostgreSQL16 Maven verify success on c584865; JUnit health/context/version/deny cases passed in job | 2026-11-07 |
-| JR-025 | Reject Java project bootstrap hostile or failure flow | 03 | IN REVIEW | Missing database JUnit negative startup, JDK21 Maven enforcer committed; CI execution pending | 2026-11-07 |
+| JR-025 | Reject Java project bootstrap hostile or failure flow | 03 | DONE | CI run 42338701803 success on 48502b7; missing DB negative JUnit and JDK21 enforcer included, no real credentials | 2026-11-07 |
 | JR-026 | Confirm PostgreSQL and Flyway prerequisites | 03 | DONE | DB/Compose/Flyway inventory appended to SESSION-03-FOUNDATION.md; local psql/docker unavailable; CI postgres16 worked JR023/JR024 | 2026-11-07 |
 | JR-027 | Specify PostgreSQL and Flyway contract | 03 | DONE | SESSION-03-FLYWAY-CONTRACT.md plus positive/invalid synthetic fixtures; internal V1 marker only, DEC-2026-08 | 2026-11-07 |
-| JR-028 | Implement PostgreSQL and Flyway slice | 03 | NOT STARTED | — | — |
+| JR-028 | Implement PostgreSQL and Flyway slice | 03 | IN REVIEW | V1__bootstrap_marker.sql immutable metadata-only DDL committed; PostgreSQL16 CI rerun pending | 2026-11-07 |
 | JR-029 | Demonstrate PostgreSQL and Flyway valid flow | 03 | NOT STARTED | — | — |
 | JR-030 | Reject PostgreSQL and Flyway hostile or failure flow | 03 | NOT STARTED | — | — |
 | JR-031 | Confirm Evidence and finding data model prerequisites | 04 | NOT STARTED | — | — |
