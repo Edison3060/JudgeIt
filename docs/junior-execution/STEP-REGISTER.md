@@ -32,7 +32,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-024 | Demonstrate Java project bootstrap valid flow | 03 | DONE | CI 42338656530 Java21/PostgreSQL16 Maven verify success on c584865; JUnit health/context/version/deny cases passed in job | 2026-11-07 |
 | JR-025 | Reject Java project bootstrap hostile or failure flow | 03 | IN REVIEW | Missing database JUnit negative startup, JDK21 Maven enforcer committed; CI execution pending | 2026-11-07 |
 | JR-026 | Confirm PostgreSQL and Flyway prerequisites | 03 | DONE | DB/Compose/Flyway inventory appended to SESSION-03-FOUNDATION.md; local psql/docker unavailable; CI postgres16 worked JR023/JR024 | 2026-11-07 |
-| JR-027 | Specify PostgreSQL and Flyway contract | 03 | NOT STARTED | — | — |
+| JR-027 | Specify PostgreSQL and Flyway contract | 03 | DONE | SESSION-03-FLYWAY-CONTRACT.md plus positive/invalid synthetic fixtures; internal V1 marker only, DEC-2026-08 | 2026-11-07 |
 | JR-028 | Implement PostgreSQL and Flyway slice | 03 | NOT STARTED | — | — |
 | JR-029 | Demonstrate PostgreSQL and Flyway valid flow | 03 | NOT STARTED | — | — |
 | JR-030 | Reject PostgreSQL and Flyway hostile or failure flow | 03 | NOT STARTED | — | — |

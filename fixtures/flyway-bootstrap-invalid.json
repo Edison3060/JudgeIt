@@ -1,0 +1,27 @@
+{
+  "kind": "judgeit.flyway.bootstrap.negative.v1",
+  "database": "postgresql16 disposable CI",
+  "cases": [
+    {
+      "mutation": "Flyway V1 checksum changed in isolated schema history",
+      "expected": "validation-failure",
+      "preserve": {
+        "marker_id": 1,
+        "schema_revision": 1
+      }
+    },
+    {
+      "mutation": "V2 attempts INSERT into nonexistent relation after successful V1",
+      "expected": "migration-failure",
+      "preserve": {
+        "marker_id": 1,
+        "schema_revision": 1
+      }
+    }
+  ],
+  "forbidden": [
+    "flyway clean",
+    "automatic repair",
+    "production schema mutation"
+  ]
+}
