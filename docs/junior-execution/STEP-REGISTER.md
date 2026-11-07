@@ -26,7 +26,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-018 | Implement Decisions and priority register slice | 02 | DONE | Fail-closed Python decision gate requires external approved_refs, rejects unresolved/duplicate/missing policy; no migration/customer data. | 2026-11-06 |
 | JR-019 | Demonstrate Decisions and priority register valid flow | 02 | IN REVIEW | 8 positive/negative decision unittest cases pass with synthetic approved mapping; no authenticated owner signoff or DB/API/client interpretation. | 2026-11-06 |
 | JR-020 | Reject Decisions and priority register hostile or failure flow | 02 | IN REVIEW | GitHub Actions run 42228354311 PASS on 77dc062 (JDK21 37+16 policy assertions, 14 Python methods, 2 schemas/3 synthetic fixtures); owner/HTTP/DB/real producer gates still pending. PR #1 draft/unmerged. | 2026-11-06 |
-| JR-021 | Confirm Java project bootstrap prerequisites | 03 | NOT STARTED | — | — |
+| JR-021 | Confirm Java project bootstrap prerequisites | 03 | DONE | Source/owner inventory in SESSION-03-FOUNDATION.md; Java 21.0.12.1 found, Maven/Docker/PostgreSQL tools absent locally; 2026-11-07 | 2026-11-07 |
 | JR-022 | Specify Java project bootstrap contract | 03 | NOT STARTED | — | — |
 | JR-023 | Implement Java project bootstrap slice | 03 | NOT STARTED | — | — |
 | JR-024 | Demonstrate Java project bootstrap valid flow | 03 | NOT STARTED | — | — |
