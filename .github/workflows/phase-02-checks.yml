@@ -28,6 +28,7 @@ jobs:
       SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/judgeit_ci
       SPRING_DATASOURCE_USERNAME: judgeit_ci
       SPRING_DATASOURCE_PASSWORD: synthetic-ci-only
+      JUDGEIT_EPHEMERAL_SCHEMA_TESTS: 'true'
     steps:
       - name: Checkout exact branch head
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

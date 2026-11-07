@@ -35,7 +35,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-027 | Specify PostgreSQL and Flyway contract | 03 | DONE | SESSION-03-FLYWAY-CONTRACT.md plus positive/invalid synthetic fixtures; internal V1 marker only, DEC-2026-08 | 2026-11-07 |
 | JR-028 | Implement PostgreSQL and Flyway slice | 03 | DONE | Flyway V1 applied by CI PostgreSQL16 on 2bb83c6 run 42338894501 Maven verify SUCCESS; marker-only migration | 2026-11-07 |
 | JR-029 | Demonstrate PostgreSQL and Flyway valid flow | 03 | IN REVIEW | Real JUnit SQL checks of marker/history/PK index and repeat migrate committed; CI pending | 2026-11-07 |
-| JR-030 | Reject PostgreSQL and Flyway hostile or failure flow | 03 | NOT STARTED | — | — |
+| JR-030 | Reject PostgreSQL and Flyway hostile or failure flow | 03 | IN REVIEW | Disposable PostgreSQL CI isolated-schema Flyway checksum/revision/transaction rollback tests committed; pending CI run | 2026-11-07 |
 | JR-031 | Confirm Evidence and finding data model prerequisites | 04 | NOT STARTED | — | — |
 | JR-032 | Specify Evidence and finding data model contract | 04 | NOT STARTED | — | — |
 | JR-033 | Implement Evidence and finding data model slice | 04 | NOT STARTED | — | — |
