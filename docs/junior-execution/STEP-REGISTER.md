@@ -45,7 +45,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-037 | Specify API and error conventions contract | 04 | IN REVIEW | SESSION-04-API-CONTRACT.md, synthetic v1 positive/invalid fixtures and DEC-2026-10; final auth/endpoint approval still pending | 2026-11-08 |
 | JR-038 | Implement API and error conventions slice | 04 | IN REVIEW | Non-routable v1 DTO/paging/body/enum classes and Spring safe exception advice, OpenAPI draft; compilation/CI pending; no new HTTP exposure | 2026-11-08 |
 | JR-039 | Demonstrate API and error conventions valid flow | 04 | IN REVIEW | ApiContractTest Jackson3 v1 DTO JSON roundtrip, pagination, safe error and HTTP 200 legacy health/403 private; CI verification pending | 2026-11-08 |
-| JR-040 | Reject API and error conventions hostile or failure flow | 04 | NOT STARTED | — | — |
+| JR-040 | Reject API and error conventions hostile or failure flow | 04 | IN REVIEW | ApiContractHostileTest size/invalid-UTF8/unknown enum/page bounds/sanitized 500 and status mapping source; CI not yet inspected, no live authenticated endpoint | 2026-11-08 |
 | JR-041 | Confirm Auth and session service prerequisites | 05 | NOT STARTED | — | — |
 | JR-042 | Specify Auth and session service contract | 05 | NOT STARTED | — | — |
 | JR-043 | Implement Auth and session service slice | 05 | NOT STARTED | — | — |
