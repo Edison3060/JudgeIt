@@ -114,3 +114,9 @@ _No execution-session decisions are recorded yet._
 - **Reason:** Tests can prove cross-tenant isolation and integrity without silently approving owner-owned issuer, tenancy, retention or cardinality policies. A production V2 would be an unauthorized potentially irreversible data decision.
 - **Alternatives:** Insert V2 into normal Flyway migrations (rejected until signed policy); avoid all SQL (rejected because cannot verify integrity); shared PLogIt DB (prohibited).
 - **Owner decisions:** DEC-2026-04 and DEC-2026-06 remain PENDING for real data and production. Future reconciliation: owner-approved policy, migration/backup review and true PLogIt export test. INT-001 PROVISIONAL unchanged.
+
+### 2026-11-08 | DEC-2026-10 | PROVISIONAL API v1 convention | JR-037–JR-040
+- **Choice:** Stable `version/data/error` JSON envelope for future authenticated `/api/v1` endpoints, limited page 0–100000/size 1–100, 1MiB UTF-8 body cap, explicit 400/401/403/404/409/422 and generic unexpected 500. Keep existing GET health unchanged and all non-health HTTP denied.
+- **Why:** Reversible DTO/validation code can be tested now, while exposing a new route before role/CSRF/tenant review would weaken security. The authentic API consumers and approval are not known.
+- **Alternatives:** New public v1 test endpoint (rejected: unauthorized exposure), changing legacy health path/response (rejected: regression), exposing exception strings (rejected: leak).
+- **Approval debt:** DEC-2026-04/06, auth and true endpoint semantics, ingress body-size enforcement, published OpenAPI and security scans remain gates; no runtime privilege expanded.
