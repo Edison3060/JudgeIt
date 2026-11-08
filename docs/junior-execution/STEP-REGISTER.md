@@ -43,7 +43,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-035 | Reject Evidence and finding data model hostile or failure flow | 04 | IN REVIEW | CI-guarded JUnit rejects duplicate scoped key, orphan/cross-tenant refs, direct mutation/TRUNCATE; genuine PG16 execution pending | 2026-11-08 |
 | JR-036 | Confirm API and error conventions prerequisites | 04 | DONE | Source inventory SESSION-04-INVENTORY.md: only GET health, no API dto/advice/OpenAPI; default deny, no real auth; DEC-2026-04/06 pending | 2026-11-08 |
 | JR-037 | Specify API and error conventions contract | 04 | IN REVIEW | SESSION-04-API-CONTRACT.md, synthetic v1 positive/invalid fixtures and DEC-2026-10; final auth/endpoint approval still pending | 2026-11-08 |
-| JR-038 | Implement API and error conventions slice | 04 | NOT STARTED | — | — |
+| JR-038 | Implement API and error conventions slice | 04 | IN REVIEW | Non-routable v1 DTO/paging/body/enum classes and Spring safe exception advice, OpenAPI draft; compilation/CI pending; no new HTTP exposure | 2026-11-08 |
 | JR-039 | Demonstrate API and error conventions valid flow | 04 | NOT STARTED | — | — |
 | JR-040 | Reject API and error conventions hostile or failure flow | 04 | NOT STARTED | — | — |
 | JR-041 | Confirm Auth and session service prerequisites | 05 | NOT STARTED | — | — |
