@@ -23,3 +23,6 @@ JR-033 IN REVIEW, Java typed identity records + test-only Flyway V2 added withou
 
 ### Session 04 | JR-034 checkpoint
 Positive real-PG JUnit test committed, **CI pending**; JR034 IN REVIEW. Guarded ephemeral schema, original source UUID preservation and finding cross-engagement within one synthetic client. Next JR035 hostile tests; no product V2 migration.
+
+### Session 04 | JR-035 checkpoint
+Hostile PostgreSQL/JDBC test committed for duplicate/orphan/cross-client/mutation, CI pending; JR-032–035 IN REVIEW until genuine tests and owner data decisions, JR031 DONE. Next JR036 API inventory. Test-only V2 is not a production migration.
