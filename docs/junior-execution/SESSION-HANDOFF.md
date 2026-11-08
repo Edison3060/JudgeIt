@@ -38,3 +38,6 @@ JR038 IN REVIEW; v1 DTO, safe exception handler, strict pages/body/enum validato
 
 ### Session 04 | JR-039 checkpoint
 JR039 IN REVIEW; JSON serialization/roundtrip and real health/403 denied HTTP test written using Boot4 Jackson3 mapper. Await actual CI. Next JR040 hostile validation tests then review CI, final reconciliation and controller advancement only if all assessed/pushed.
+
+### Session 04 | JR-040 initial checkpoint
+All ten JR-031–040 have been **assessed and logged/pushed at least once**, but JR032–035 and JR037–040 still IN REVIEW pending CI and owner/policy gates. Hostile API validator test committed; no runtime route or production migration. Next: inspect latest CI, fix compile/test issues under JR040 review, run final full regression, update exact statuses and final self-contained handoff, then advance controller only if safe; do not start JR041 here.
