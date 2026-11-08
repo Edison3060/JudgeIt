@@ -26,3 +26,6 @@ Positive real-PG JUnit test committed, **CI pending**; JR034 IN REVIEW. Guarded 
 
 ### Session 04 | JR-035 checkpoint
 Hostile PostgreSQL/JDBC test committed for duplicate/orphan/cross-client/mutation, CI pending; JR-032–035 IN REVIEW until genuine tests and owner data decisions, JR031 DONE. Next JR036 API inventory. Test-only V2 is not a production migration.
+
+### Session 04 | JR-036 checkpoint
+JR036 DONE verified existing health-only API, no DTO/advice or auth. JR031,036 DONE inventories; JR032–035 in review pending CI+owner. Continue JR037 specification; no live new route.
