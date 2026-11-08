@@ -1,43 +1,42 @@
-# JudgeIt: Session 03 final self-contained handoff (2026-11-07)
+# JudgeIt: Session 04 final self-contained handoff (2026-11-08)
 
-**Authoritative controller:** Read `docs/junior-execution/SESSION-CONTROL.md` on `control/session-state` at the start of the next chat. Session03 JR-021–JR-030 have been fully assessed/logged/pushed; controller is to point at **Session 04, JR-031–JR-040, STATE READY**, when this final handoff/control commit succeeds. Do not infer pointer from this handoff if GitHub control differs. **No work on JR-031–040 was started by Session03.**
+**Always start by reading the live `docs/junior-execution/SESSION-CONTROL.md` on `control/session-state`, `BUILDER-LEAD-PLAYBOOK.md` and `AGENTS.md`.** This handoff records Session 04 completed work, **not** the controller pointer. Session 04's ten assigned original Phase02B JRs were JR-031–JR-040; **do not execute JR-041–JR-050 in this chat**. Claimed by `GPT-6-S04-20261108T0947Z`; controller should next show `NEXT_SESSION=05`, `STATE=READY`, JR-041–JR-050, once the independent controller write is verified.
 
-**Development:** `work/judgeit-phase-02` stacked on unmerged `work/judgeit-phase-01` at `71e1d139a9766921039fca9f649b8e2fae7506d3`. [Phase02 PR #2](https://github.com/Edison3060/JudgeIt/pull/2) DRAFT to `work/judgeit-phase-01`; [Phase01 PR #1](https://github.com/Edison3060/JudgeIt/pull/1) DRAFT to main; both **not merged**. No deployments.
+## Actual development branch and phase relationship
 
-**Status:** JR-021–JR-030 **all DONE for scoped technical acceptance**. Individual commit/checkpoints, original criteria and real outcomes: `SESSION-03-VALIDATION.md`, `STEP-REGISTER.md`, append-only `STEP-LOG.md`. Source inventory `SESSION-03-FOUNDATION.md`, accepted engineering contract `SESSION-03-BOOTSTRAP-CONTRACT.md`, bootstrap-only schema `SESSION-03-FLYWAY-CONTRACT.md`, decision DEC-2026-08. This session built Boot 4.1.2 / Java21 service with default-deny, no default Spring user, only `GET /api/health` public backed by DB, Postgres16/Flyway V1 metadata table (one marker, not customer/domain records), ephemeral isolated positive/negative migration tests and nonroot Dockerfile. Historical policy/Python importer remain intact.
+**Branch:** `work/judgeit-phase-02`, originally at Session04 start `74f890a21c226ca1f74153e112504426f69223d0`, stacked on previous unmerged `work/judgeit-phase-01` at `71e1d139a9766921039fca9f649b8e2fae7506d3`. [Phase01 PR #1](https://github.com/Edison3060/JudgeIt/pull/1) DRAFT to main, [Phase02 PR #2](https://github.com/Edison3060/JudgeIt/pull/2) DRAFT to phase01. **Neither merged; no production deployment**. User starts next independent session by opening a new chat; Session05 should create `work/judgeit-phase-03` based on still-unmerged phase02 to preserve ancestry, not stale main.
 
-**Real tests (final code 607bac592):** GitHub Actions push [42339247689](https://github.com/Edison3060/JudgeIt/actions/runs/42339247689) and PR [42339252152](https://github.com/Edison3060/JudgeIt/actions/runs/42339252152) SUCCESS. Java21.0.13/Maven3.10.0, 10/10 JUnit methods success on real ephemeral PostgreSQL16 including negative missing DB, blocked revision/checksum and transactional failed V2, no generated Spring identity. 37 Java policy +16 adapter assertions, 14 Python methods, 2 schema/3 synthetic fixtures success. Exact commands/log observations in VALIDATION. Local Maven/Docker/psql absent, no local Compose test.
+## Final Session 04 register statuses
 
-**Outstanding obligations:** DEC-2026-04/06 sensitive evidence retention, tenant/issuer/finding cardinality/CVSS/SLA/report rules need actual approval before real records/schema. INT-001 PLogIt legacy JSON remains PROVISIONAL (unversioned producer with filenames only, not attachment bytes), synthetic fixtures do not prove real producer; PatchIt downstream schema not verified. No real auth/CSRF import service, browser/frontend, cross-app test, Docker image scan, full Semgrep/Trivy phase gates or deployment. Do not treat technical tests as real customer acceptance.
+- JR-031 **DONE**, source/owner/prerequisite inventory.
+- JR-032 **IN REVIEW**, provisional evidence/finding schema and fixtures; tenant/cardinality/privacy approval missing.
+- JR-033 **IN REVIEW**, typed Java identities and test-only Flyway V2; not released as production migration.
+- JR-034 **DONE (synthetic technical flow)**, PostgreSQL16 persists and re-queries two original source UUIDs with separate finding UUID across engagements.
+- JR-035 **DONE (synthetic security flow)**, PostgreSQL16 refuses orphan source reference, duplicate compound import key, cross-client FK and source mutation/truncate, preserving prior rows.
+- JR-036 **DONE**, existing API/security source inventory.
+- JR-037 **IN REVIEW**, provisional v1 DTO/error/HTTP conventions and synthetic fixtures, no owner-signed live contract.
+- JR-038 **IN REVIEW**, compiled versioned DTO, bounded parsing/paging/error advice and OpenAPI offline draft, no live new data routes.
+- JR-039 **DONE (scoped API test)**, Jackson3 DTO JSON round-trip, actual GET health 200 and private /api/v1/findings 403.
+- JR-040 **IN REVIEW**, hostile DTO size/enum/UTF8/page/error tests passed, but no real HTTP ingress enforcement until auth/CSRF routes exist.
 
-**Next authorized increment only when owner opens a new session:** SESSION 04 original Phase02B **JR-031–JR-040**, continue SAME `work/judgeit-phase-02` branch; JR031–035 evidence/finding data model and JR036–040 versioned API/error conventions. Original Phase02 acceptance roadmap, owner decisions and current branch source control; use safe provisional isolated contracts when approvals unavailable, keep real-data gates IN REVIEW. Do not merge Phase01 or Phase02 until acceptance/CI/security/owner gates truly pass. **Session03 verdict READY WITH PROVISIONAL INTEGRATION. STOP after controller checkpoint.**
+**Total: 5 DONE, 5 IN REVIEW, 0 BLOCKED**; all ten individually assessed/logged and pushed with JR-numbered commits. Full detail and initial defect correction in `SESSION-04-VALIDATION.md`, append-only `STEP-LOG.md`, register and DEC-2026-09/10. **No real imported PLogIt evidence**, only immutable synthetic source records in test-only PostgreSQL schemas. Main runtime Flyway remains V1 bootstrap marker alone.
 
-## Session 04 live checkpoint | 2026-11-08 | JR-031
-Controller claim GPT-6-S04-20261108T0947Z, current ten JR-031–040 only. JR-031 DONE source inventory in SESSION-04-INVENTORY.md; domain package absent/V1 only, privacy/cardinality and source namespace not signed, so isolate provisional domain SQL under tests, preserve default-deny. Current branch `work/judgeit-phase-02`; PR #2 draft/stacked, #1 draft. Next JR-032. No production actions.
+## Proven tests and known limits
 
-### Session 04 | JR-032 checkpoint | 2026-11-08
-JR-032 IN REVIEW; typed synthetic contract/fixtures in SESSION-04-DOMAIN-CONTRACT.md, DEC-2026-09 CI-only V2 design. Owner DEC-2026-04/06 not signed, no production schema/app integration. Next JR-033 isolated SQL/typed model, then tests. Prior JR031 DONE.
+**Last executable source/workflow SHA:** `57de00cc59524b14f040ac9f5c60bd25b4765c89` (subsequent final docs checkpoints contain no executable changes). [Push CI 42469892200](https://github.com/Edison3060/JudgeIt/actions/runs/42469892200) **SUCCESS**, [PR CI 42469894677](https://github.com/Edison3060/JudgeIt/actions/runs/42469894677) **SUCCESS**; full steps observed: Java21.0.13, Maven3.10.0, PostgreSQL16.15, Python3.13; `mvn -B -ntp -f backend/pom.xml verify` **17 JUnit PASS**, `python3 scripts/test-session-04-fixtures.py` **5 Python PASS**, prior Session01 37+16 Java checks, Session02 14 Python + schema/fixture checks PASS. One intermediate CI failure at run 42469739793 counted an extra Flyway schema history row; fixed filter to versioned V1/V2 (commit `2681bd1a`), retested green in final runs. Do not erase that failure or suggest it was not encountered.
 
-### Session 04 | JR-033 checkpoint | 2026-11-08
-JR-033 IN REVIEW, Java typed identity records + test-only Flyway V2 added without touching production V1. Isolated PostgreSQL assertions are JR-034–035, no signed owner data model. JR-031 DONE, JR-032 IN REVIEW. Next JR-034.
+Local Maven/Docker/psql unavailable; no local `docker compose config`, public deployment, image scans, Semgrep/Trivy complete release gates, live PLogIt exporter, actual PatchIt consumer, authenticated import, session cookies, CSRF, tenant-wide REST endpoints, auditor UI or customer evidence. Real/production readiness **not** established.
 
-### Session 04 | JR-034 checkpoint
-Positive real-PG JUnit test committed, **CI pending**; JR034 IN REVIEW. Guarded ephemeral schema, original source UUID preservation and finding cross-engagement within one synthetic client. Next JR035 hostile tests; no product V2 migration.
+## What is implemented and what remains provisional
 
-### Session 04 | JR-035 checkpoint
-Hostile PostgreSQL/JDBC test committed for duplicate/orphan/cross-client/mutation, CI pending; JR-032–035 IN REVIEW until genuine tests and owner data decisions, JR031 DONE. Next JR036 API inventory. Test-only V2 is not a production migration.
+- Evidence: CI-only `backend/src/test/resources/db/migration-provisional/V2__ci_domain_model.sql` has organization/client/engagement scoped composites, original `source_log_id` UUID, local `issuer_namespace`, separate finding UUID and link relations. SQL protects synthetic sources from UPDATE/DELETE/TRUNCATE. Typed `domain/` Java records prevent cross-client links; **not an approved production migration, no authentication or actual imports**.
+- API: `web/dto/`, `web/exception/` add non-public v1 envelope, errors and validators; draft `contracts/judgeit-api-v1-provisional.openapi.json`. Actual HTTP remains only GET `/api/health` permitted, all other routes denied. Future 401 semantics cannot be inferred from current private 403.
+- Provisional integration INT-001 unchanged: real PLogIt export is unversioned, includes approved/exported logs and attachment filenames only, no attachment bytes or producer hashes; `tools/plogit_legacy.py` still offline consumer adapter; Session04 did not connect it to DB or modify another repo. Source log UUID must remain unchanged; native finding UUID independent. PatchIt remediation-task payload remains unapproved/unbuilt; no network or shared DB.
+- Owner policy: DEC-2026-04 retention/classification/sharing and DEC-2026-06 issuer registry, tenant and finding-to-log cardinality, CVSS/SLA/report still pending approval for real customer data. DEC-2026-09/10 are **reversible CI-only engineering choices**. Phase acceptance requires owner/security/CI scan/true integration gates, even with local successful CI. Maintain PR #1/#2 draft/unmerged.
+- Rollback: revert optional Java DTOs, types and test-only SQL on development branch; do **not** mutate released Flyway V1, auto repair or clean any real database. Later authorized live V2 requires signed schema/policy, verified backup and forward migration recovery. No production deployment is allowed by this session.
 
-### Session 04 | JR-036 checkpoint
-JR036 DONE verified existing health-only API, no DTO/advice or auth. JR031,036 DONE inventories; JR032–035 in review pending CI+owner. Continue JR037 specification; no live new route.
+## Next authorized increment, ONLY after a new session
 
-### Session 04 | JR-037 checkpoint
-JR037 IN REVIEW, versioned success/error/paging policy and synthetic fixtures documented, no real auth/endpoint sign-off. DEC-2026-10. JR036 DONE inventory. Next JR038 non-public DTO/exception implementation and tests.
+**Session 05, JR-041–JR-050**, original Phase03A **authentication, client foundation and isolation**: first map controller/roadmap tasks, then inventory auth/session prerequisites and tenant middleware against current source, with fail-closed grants, CSRF planning and disposable test identity; do not infer product user sharing or access rights without approval. Create `work/judgeit-phase-03` stacked on unmerged phase02 if still unaccepted and open draft PR with proper base. Continue using per-JR register/log/hand-off/commit/push, owner decisions in DECISIONS and integration ledger.
 
-### Session 04 | JR-038 checkpoint
-JR038 IN REVIEW; v1 DTO, safe exception handler, strict pages/body/enum validators and draft OpenAPI contract added without exposing any new path. CI pending. Next JR039 roundtrip/live health tests and JR040 hostile tests. DEC-2026-10.
-
-### Session 04 | JR-039 checkpoint
-JR039 IN REVIEW; JSON serialization/roundtrip and real health/403 denied HTTP test written using Boot4 Jackson3 mapper. Await actual CI. Next JR040 hostile validation tests then review CI, final reconciliation and controller advancement only if all assessed/pushed.
-
-### Session 04 | JR-040 initial checkpoint
-All ten JR-031–040 have been **assessed and logged/pushed at least once**, but JR032–035 and JR037–040 still IN REVIEW pending CI and owner/policy gates. Hostile API validator test committed; no runtime route or production migration. Next: inspect latest CI, fix compile/test issues under JR040 review, run final full regression, update exact statuses and final self-contained handoff, then advance controller only if safe; do not start JR041 here.
+**Readiness:** **READY WITH PROVISIONAL INTEGRATION** for safely starting Session05 in a fresh chat after controller advances. This is not phase acceptance or authorization to merge/deploy. **STOP at this ten-JR boundary.**
