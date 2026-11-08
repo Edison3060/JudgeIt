@@ -20,3 +20,6 @@ JR-032 IN REVIEW; typed synthetic contract/fixtures in SESSION-04-DOMAIN-CONTRAC
 
 ### Session 04 | JR-033 checkpoint | 2026-11-08
 JR-033 IN REVIEW, Java typed identity records + test-only Flyway V2 added without touching production V1. Isolated PostgreSQL assertions are JR-034–035, no signed owner data model. JR-031 DONE, JR-032 IN REVIEW. Next JR-034.
+
+### Session 04 | JR-034 checkpoint
+Positive real-PG JUnit test committed, **CI pending**; JR034 IN REVIEW. Guarded ephemeral schema, original source UUID preservation and finding cross-engagement within one synthetic client. Next JR035 hostile tests; no product V2 migration.
