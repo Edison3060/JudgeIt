@@ -40,7 +40,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-032 | Specify Evidence and finding data model contract | 04 | IN REVIEW | SESSION-04-DOMAIN-CONTRACT.md typed composite-key proposal, 2 synthetic fixtures, DEC-2026-09; final owner tenancy/cardinality/privacy approval pending | 2026-11-08 |
 | JR-033 | Implement Evidence and finding data model slice | 04 | IN REVIEW | Typed Java domain identity records and isolated test-only Flyway V2 model committed; CI not yet observed; production V2 requires owner policy DEC-2026-04/06 | 2026-11-08 |
 | JR-034 | Demonstrate Evidence and finding data model valid flow | 04 | IN REVIEW | ProvisionalDomainPersistenceTest inserts 2 scoped synthetic source UUIDs across engagements, finding link, re-query in isolated PG16; CI pending | 2026-11-08 |
-| JR-035 | Reject Evidence and finding data model hostile or failure flow | 04 | NOT STARTED | — | — |
+| JR-035 | Reject Evidence and finding data model hostile or failure flow | 04 | IN REVIEW | CI-guarded JUnit rejects duplicate scoped key, orphan/cross-tenant refs, direct mutation/TRUNCATE; genuine PG16 execution pending | 2026-11-08 |
 | JR-036 | Confirm API and error conventions prerequisites | 04 | NOT STARTED | — | — |
 | JR-037 | Specify API and error conventions contract | 04 | NOT STARTED | — | — |
 | JR-038 | Implement API and error conventions slice | 04 | NOT STARTED | — | — |
