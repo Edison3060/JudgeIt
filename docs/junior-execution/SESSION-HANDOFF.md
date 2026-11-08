@@ -35,3 +35,6 @@ JR037 IN REVIEW, versioned success/error/paging policy and synthetic fixtures do
 
 ### Session 04 | JR-038 checkpoint
 JR038 IN REVIEW; v1 DTO, safe exception handler, strict pages/body/enum validators and draft OpenAPI contract added without exposing any new path. CI pending. Next JR039 roundtrip/live health tests and JR040 hostile tests. DEC-2026-10.
+
+### Session 04 | JR-039 checkpoint
+JR039 IN REVIEW; JSON serialization/roundtrip and real health/403 denied HTTP test written using Boot4 Jackson3 mapper. Await actual CI. Next JR040 hostile validation tests then review CI, final reconciliation and controller advancement only if all assessed/pushed.
