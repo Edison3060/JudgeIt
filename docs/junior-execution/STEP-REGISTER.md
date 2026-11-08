@@ -41,7 +41,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-033 | Implement Evidence and finding data model slice | 04 | IN REVIEW | Typed Java domain identity records and isolated test-only Flyway V2 model committed; CI not yet observed; production V2 requires owner policy DEC-2026-04/06 | 2026-11-08 |
 | JR-034 | Demonstrate Evidence and finding data model valid flow | 04 | IN REVIEW | ProvisionalDomainPersistenceTest inserts 2 scoped synthetic source UUIDs across engagements, finding link, re-query in isolated PG16; CI pending | 2026-11-08 |
 | JR-035 | Reject Evidence and finding data model hostile or failure flow | 04 | IN REVIEW | CI-guarded JUnit rejects duplicate scoped key, orphan/cross-tenant refs, direct mutation/TRUNCATE; genuine PG16 execution pending | 2026-11-08 |
-| JR-036 | Confirm API and error conventions prerequisites | 04 | NOT STARTED | — | — |
+| JR-036 | Confirm API and error conventions prerequisites | 04 | DONE | Source inventory SESSION-04-INVENTORY.md: only GET health, no API dto/advice/OpenAPI; default deny, no real auth; DEC-2026-04/06 pending | 2026-11-08 |
 | JR-037 | Specify API and error conventions contract | 04 | NOT STARTED | — | — |
 | JR-038 | Implement API and error conventions slice | 04 | NOT STARTED | — | — |
 | JR-039 | Demonstrate API and error conventions valid flow | 04 | NOT STARTED | — | — |
