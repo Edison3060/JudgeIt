@@ -13,10 +13,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.dao.DataAccessException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 @SpringBootTest
@@ -111,4 +113,55 @@ class ProvisionalDomainPersistenceTest {
         assertTrue(jdbc.queryForObject("SELECT raw_log->>'reviewState' FROM " + schema
                 + ".ci_source_logs WHERE source_log_id=?", String.class, sourceA).equals("APPROVED"));
     }
+    @Test
+    void rejectDuplicateOrphanCrossTenantAndMutationWithoutLosingRows() {
+        String schema = freshSchema();
+        UUID orgA = UUID.randomUUID(), orgB = UUID.randomUUID();
+        UUID clientA = UUID.randomUUID(), clientB = UUID.randomUUID();
+        UUID engagementA = UUID.randomUUID(), engagementB = UUID.randomUUID();
+        UUID sourceId = UUID.randomUUID(), findingId = UUID.randomUUID();
+        insertOrganizationClient(schema, orgA, clientA);
+        insertOrganizationClient(schema, orgB, clientB);
+        insertEngagement(schema, orgA, clientA, engagementA);
+        insertEngagement(schema, orgB, clientB, engagementB);
+
+        SourceLogIdentity original = new SourceLogIdentity(orgA, clientA, engagementA, "source-test", sourceId);
+        FindingIdentity ownFinding = new FindingIdentity(orgA, clientA, findingId);
+        insertSource(schema, original);
+        insertFinding(schema, ownFinding);
+        insertLink(schema, new FindingSourceLink(ownFinding, original));
+
+        assertThrows(DataAccessException.class, () -> insertSource(schema, original));
+        assertThrows(DataAccessException.class, () -> jdbc.update(
+                "INSERT INTO " + schema + ".ci_finding_source_links VALUES (?, ?, ?, ?, ?, ?)",
+                orgA, clientA, findingId, engagementA, "source-test", UUID.randomUUID()));
+        assertThrows(DataAccessException.class, () -> jdbc.update(
+                "INSERT INTO " + schema + ".ci_finding_source_links VALUES (?, ?, ?, ?, ?, ?)",
+                orgB, clientB, findingId, engagementA, "source-test", sourceId));
+        assertThrows(DataAccessException.class, () -> jdbc.update(
+                "INSERT INTO " + schema + ".ci_findings VALUES (?, ?, ?, ?)",
+                orgA, clientB, UUID.randomUUID(), "Forbidden scope"));
+        assertThrows(IllegalArgumentException.class,
+                () -> new FindingSourceLink(
+                    new FindingIdentity(orgB, clientB, UUID.randomUUID()), original));
+        assertThrows(DataAccessException.class, () -> jdbc.update(
+                "UPDATE " + schema + ".ci_source_logs SET raw_log='{}'::jsonb WHERE source_log_id=?",
+                sourceId));
+        assertThrows(DataAccessException.class, () -> jdbc.update(
+                "DELETE FROM " + schema + ".ci_source_logs WHERE source_log_id=?", sourceId));
+        assertThrows(DataAccessException.class, () -> jdbc.execute(
+                "TRUNCATE " + schema + ".ci_source_logs"));
+
+        assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_source_logs",
+                Long.class));
+        assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_finding_source_links", Long.class));
+        assertEquals(sourceId, jdbc.queryForObject("SELECT source_log_id FROM " + schema
+                + ".ci_source_logs WHERE organization_id=? AND client_id=?",
+                UUID.class, orgA, clientA));
+        assertEquals("{\"reviewState\": \"APPROVED\"}", jdbc.queryForObject(
+                "SELECT raw_log::text FROM " + schema + ".ci_source_logs WHERE source_log_id=?",
+                String.class, sourceId));
+    }
+
 }
