@@ -14,3 +14,6 @@
 
 ## Session 04 live checkpoint | 2026-11-08 | JR-031
 Controller claim GPT-6-S04-20261108T0947Z, current ten JR-031–040 only. JR-031 DONE source inventory in SESSION-04-INVENTORY.md; domain package absent/V1 only, privacy/cardinality and source namespace not signed, so isolate provisional domain SQL under tests, preserve default-deny. Current branch `work/judgeit-phase-02`; PR #2 draft/stacked, #1 draft. Next JR-032. No production actions.
+
+### Session 04 | JR-032 checkpoint | 2026-11-08
+JR-032 IN REVIEW; typed synthetic contract/fixtures in SESSION-04-DOMAIN-CONTRACT.md, DEC-2026-09 CI-only V2 design. Owner DEC-2026-04/06 not signed, no production schema/app integration. Next JR-033 isolated SQL/typed model, then tests. Prior JR031 DONE.
