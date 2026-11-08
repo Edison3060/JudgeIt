@@ -37,7 +37,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-029 | Demonstrate PostgreSQL and Flyway valid flow | 03 | DONE | CI 42339034709 and 42339247689: 2 JUnit Postgres16 SQL checks confirm single V1 row/history/PK index and rerun 0, exit 0 | 2026-11-07 |
 | JR-030 | Reject PostgreSQL and Flyway hostile or failure flow | 03 | DONE | CI 42339247689 + PR 42339252152 success; 2 JUnit isolated-schema negative cases reject revision/checksum and roll back V2; no default user | 2026-11-07 |
 | JR-031 | Confirm Evidence and finding data model prerequisites | 04 | DONE | 2026-11-08 source tree SHA 74f890a, missing domain/V2, owner DEC-2026-04/06, explicit CI-only scope in SESSION-04-INVENTORY.md; local Java21 confirmed | 2026-11-08 |
-| JR-032 | Specify Evidence and finding data model contract | 04 | NOT STARTED | — | — |
+| JR-032 | Specify Evidence and finding data model contract | 04 | IN REVIEW | SESSION-04-DOMAIN-CONTRACT.md typed composite-key proposal, 2 synthetic fixtures, DEC-2026-09; final owner tenancy/cardinality/privacy approval pending | 2026-11-08 |
 | JR-033 | Implement Evidence and finding data model slice | 04 | NOT STARTED | — | — |
 | JR-034 | Demonstrate Evidence and finding data model valid flow | 04 | NOT STARTED | — | — |
 | JR-035 | Reject Evidence and finding data model hostile or failure flow | 04 | NOT STARTED | — | — |
