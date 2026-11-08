@@ -29,3 +29,6 @@ Hostile PostgreSQL/JDBC test committed for duplicate/orphan/cross-client/mutatio
 
 ### Session 04 | JR-036 checkpoint
 JR036 DONE verified existing health-only API, no DTO/advice or auth. JR031,036 DONE inventories; JR032–035 in review pending CI+owner. Continue JR037 specification; no live new route.
+
+### Session 04 | JR-037 checkpoint
+JR037 IN REVIEW, versioned success/error/paging policy and synthetic fixtures documented, no real auth/endpoint sign-off. DEC-2026-10. JR036 DONE inventory. Next JR038 non-public DTO/exception implementation and tests.
