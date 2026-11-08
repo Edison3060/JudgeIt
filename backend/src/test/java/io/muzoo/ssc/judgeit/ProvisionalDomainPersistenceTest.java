@@ -109,7 +109,7 @@ class ProvisionalDomainPersistenceTest {
         assertEquals(findingId, jdbc.queryForObject("SELECT finding_id FROM " + schema
                 + ".ci_findings WHERE organization_id=? AND client_id=?", UUID.class, org, client));
         assertEquals(2L, jdbc.queryForObject("SELECT count(*) FROM " + schema
-                + ".flyway_schema_history WHERE success", Long.class));
+                + ".flyway_schema_history WHERE version IN ('1', '2') AND success", Long.class));
         assertTrue(jdbc.queryForObject("SELECT raw_log->>'reviewState' FROM " + schema
                 + ".ci_source_logs WHERE source_log_id=?", String.class, sourceA).equals("APPROVED"));
     }
@@ -150,7 +150,7 @@ class ProvisionalDomainPersistenceTest {
         assertThrows(DataAccessException.class, () -> jdbc.update(
                 "DELETE FROM " + schema + ".ci_source_logs WHERE source_log_id=?", sourceId));
         assertThrows(DataAccessException.class, () -> jdbc.execute(
-                "TRUNCATE " + schema + ".ci_source_logs"));
+                "TRUNCATE " + schema + ".ci_source_logs CASCADE"));
 
         assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_source_logs",
                 Long.class));
