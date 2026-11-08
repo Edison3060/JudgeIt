@@ -17,3 +17,6 @@ Controller claim GPT-6-S04-20261108T0947Z, current ten JR-031–040 only. JR-031
 
 ### Session 04 | JR-032 checkpoint | 2026-11-08
 JR-032 IN REVIEW; typed synthetic contract/fixtures in SESSION-04-DOMAIN-CONTRACT.md, DEC-2026-09 CI-only V2 design. Owner DEC-2026-04/06 not signed, no production schema/app integration. Next JR-033 isolated SQL/typed model, then tests. Prior JR031 DONE.
+
+### Session 04 | JR-033 checkpoint | 2026-11-08
+JR-033 IN REVIEW, Java typed identity records + test-only Flyway V2 added without touching production V1. Isolated PostgreSQL assertions are JR-034–035, no signed owner data model. JR-031 DONE, JR-032 IN REVIEW. Next JR-034.
