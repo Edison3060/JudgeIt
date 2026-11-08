@@ -468,3 +468,8 @@ _Earlier Session 01 entries follow._
 - **Real checks:** GitHub tree for code SHA 74f890a; local `java -version` exit 0 OpenJDK 21.0.12.1. Local `mvn` not installed; git clone failed DNS, no local DB. Prior baseline CI 42339247689 was green but is not a test of this new schema.
 - **Research:** PostgreSQL16 composite FK documentation https://www.postgresql.org/docs/16/ddl-constraints.html (accessed 2026-11-08); composite constraints chosen to reject cross-client relationships, but no SQL released.
 - **Decisions/assumptions:** DEC-2026-04/06 pending; INT-001 provisional legacy PLogIt; no live imports. **Next:** JR-032 write synthetic typed contract/negative fixtures without authorizing production V2.
+
+### 2026-11-08 | Session 04 | JR-032 | IN REVIEW | provisional domain contract
+- **Original:** Owner-approved typed immutable evidence vs finding model, UUID and tenant/issuer namespace, positive and hostile fixtures. **Expected:** separate immutable imported UUID and auditor finding UUID with scoped FK; **actual:** design and synthetic JSON examples written; no real SQL or authorization test yet.
+- **Changed:** SESSION-04-DOMAIN-CONTRACT.md, domain-valid/invalid-provisional.json, DECISIONS.md DEC-2026-09, register/log/handoff. The domain SQL belongs only in CI test resources until signed policy; PLogIt legacy-v0 untouched.
+- **Real evidence:** Read original requirements, developer branch code and PostgreSQL16 composite FK docs; fixture JSON authored, NOT producer-verified and NOT executed as SQL. No Maven/psql locally. **Next:** JR-033 implement isolated SQL and typed records; JR-034/035 test against real ephemeral PostgreSQL, keep original JR-032 IN REVIEW for owner policy.
