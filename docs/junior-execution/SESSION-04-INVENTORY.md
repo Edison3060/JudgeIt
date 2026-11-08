@@ -15,3 +15,11 @@ Actual source/check: GitHub branch tree for 74f890a and named files read 2026-11
 ## JR-036 API prerequisite inventory (to be assessed at JR-036)
 
 The phase branch has only `web/HealthController.java`, which returns `{"status":"UP"|"DOWN"}` at `GET /api/health`; no `web/dto`, `web/exception`, OpenAPI or versioned secured API, no validation starter. `application.yml` excludes stack traces/messages from Spring error output. Authentication/tenant grants remain future phase. Original JR-036–040 require versioned DTO/error envelope, bounded paging, 400/401/403/404/409/422 classification and actual hostile probes. A non-routable contract/test slice is safer than adding public data APIs before auth and policy approval.
+
+## JR-036 verified API/error inventory (assessed 2026-11-08)
+
+Actual code SHA 74f890a baseline: `web/HealthController.java` only `GET /api/health`, status up or down; `security/BootstrapSecurity.java` explicit no-users provider, rejects every other HTTP route with 403 until authentication exists. `application.yml` sets server.error.include-message, binding-errors, stacktrace = never. `backend/pom.xml` lacks validation starter, OpenAPI and web DTO/exception packages. Tests `BootstrapHttpTest` verify 200 health and 403 private/POST; `FlywayBootstrapTest` verifies real PostgreSQL16. This is **not** general API error policy or authentication.
+
+Owner pending: DEC-2026-06 actual audience/tenant policy and DEC-2026-04 real-data classification; no production API exposing evidence. Technical maintainer may define a versioned contract for **non-routable** DTOs, structured errors, bounds and safe mapping using existing Spring libraries, and exercise it through isolated unit/MockMvc without opening new endpoints. 401 means unauthenticated when a future authentication entry point exists, 403 means authenticated but unauthorized or bootstrap-denied; do not assert the current bootstrap's 403 is proof of login handling. No accidental public `/api/v1` route.
+
+Expected acceptance: JSON response shape and validation limits, 400 malformed, 401 unauthenticated (future), 403 forbidden, 404 hidden/not-found, 409 conflicting, 422 semantic validation, bounded pagination and no internal/stack text. Observe actual CI tests; private route remains denied by Spring Security. No UI/client shipped in Phase02.
