@@ -51,6 +51,8 @@ jobs:
         run: sh scripts/test-session-01.sh
       - name: Previous offline JSON and decision test suite
         run: sh scripts/test-session-02.sh
+      - name: Session 04 fixture and OpenAPI checks
+        run: python3 scripts/test-session-04-fixtures.py
       - name: Show Java and Maven versions
         run: java -version && mvn -version
       - name: Maven verify against isolated PostgreSQL16
