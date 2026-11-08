@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "invalidCases": [
+    {
+      "name": "hugeUtf8Payload",
+      "bytes": 1048577,
+      "expectedStatus": 400,
+      "code": "BAD_REQUEST"
+    },
+    {
+      "name": "unknownEnum",
+      "value": "SUPERADMIN",
+      "expectedStatus": 400,
+      "code": "BAD_REQUEST"
+    },
+    {
+      "name": "negativePage",
+      "page": -1,
+      "size": 20,
+      "expectedStatus": 400,
+      "code": "BAD_REQUEST"
+    },
+    {
+      "name": "unboundedPageSize",
+      "page": 0,
+      "size": 101,
+      "expectedStatus": 400,
+      "code": "BAD_REQUEST"
+    },
+    {
+      "name": "semanticMissingEvidence",
+      "expectedStatus": 422,
+      "code": "UNPROCESSABLE_ENTITY"
+    },
+    {
+      "name": "unexpectedInternalException",
+      "expectedStatus": 500,
+      "code": "INTERNAL_ERROR",
+      "forbiddenMessageFragments": [
+        "SQLException",
+        "password",
+        "stacktrace",
+        "jdbc:"
+      ]
+    }
+  ]
+}
