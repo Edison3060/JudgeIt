@@ -32,3 +32,6 @@ JR036 DONE verified existing health-only API, no DTO/advice or auth. JR031,036 D
 
 ### Session 04 | JR-037 checkpoint
 JR037 IN REVIEW, versioned success/error/paging policy and synthetic fixtures documented, no real auth/endpoint sign-off. DEC-2026-10. JR036 DONE inventory. Next JR038 non-public DTO/exception implementation and tests.
+
+### Session 04 | JR-038 checkpoint
+JR038 IN REVIEW; v1 DTO, safe exception handler, strict pages/body/enum validators and draft OpenAPI contract added without exposing any new path. CI pending. Next JR039 roundtrip/live health tests and JR040 hostile tests. DEC-2026-10.
