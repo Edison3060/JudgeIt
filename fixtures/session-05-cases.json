@@ -1,0 +1,46 @@
+{
+  "contract": "judgeit.auth.s05.v0",
+  "synthetic": true,
+  "positive": [
+    {
+      "case": "authorized-session",
+      "expected": "opaque-session-resolves"
+    },
+    {
+      "case": "rotate",
+      "expected": "old-handle-invalid-new-valid"
+    },
+    {
+      "case": "tenant-a",
+      "expected": "allowed"
+    }
+  ],
+  "negative": [
+    {
+      "case": "wrong-password",
+      "expected": "UNAUTHENTICATED"
+    },
+    {
+      "case": "expired",
+      "expected": "UNAUTHENTICATED"
+    },
+    {
+      "case": "replay-old-handle",
+      "expected": "UNAUTHENTICATED"
+    },
+    {
+      "case": "tampered-organization",
+      "expected": "ACCESS_DENIED"
+    },
+    {
+      "case": "foreign-uuid",
+      "expected": "ACCESS_DENIED"
+    },
+    {
+      "case": "sequential-object-id",
+      "expected": "ACCESS_DENIED"
+    }
+  ],
+  "realProducer": false,
+  "ownerApproved": false
+}

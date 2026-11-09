@@ -120,3 +120,9 @@ _No execution-session decisions are recorded yet._
 - **Why:** Reversible DTO/validation code can be tested now, while exposing a new route before role/CSRF/tenant review would weaken security. The authentic API consumers and approval are not known.
 - **Alternatives:** New public v1 test endpoint (rejected: unauthorized exposure), changing legacy health path/response (rejected: regression), exposing exception strings (rejected: leak).
 - **Approval debt:** DEC-2026-04/06, auth and true endpoint semantics, ingress body-size enforcement, published OpenAPI and security scans remain gates; no runtime privilege expanded.
+
+### 2026-11-09 | DEC-2026-11 | ENGINEERING-ONLY AUTH PROTOTYPE | JR-042–JR-050
+- **Recommended reversible choice:** Use Spring BCrypt verifier with no preloaded users, a bounded 30-minute in-memory server-side opaque session registry with rotation and revocation, and tenant grants resolved only through a server-owned membership interface. Keep all non-health HTTP routes denied and no production migration; use synthetic fixtures.
+- **Reason:** Real auth/tenancy signup policy is unapproved; this permits meaningful unit-level security verification without creating a privileged public route or permanent customer data. It is neither a production session store nor cross-instance session support.
+- **Alternatives rejected:** Anonymous public signup; trusted posted tenantId/userId; browser localStorage role/token; direct shared PLogIt DB; production V3 identity migration without privacy/owner approval.
+- **Owner decisions:** Approve invitation/login/recovery/MFA, session/cookie/CSRF/lockout and active membership/storage and access model; DEC-2026-04/06 remain PENDING. Never treat this DEC as external signoff.

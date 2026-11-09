@@ -1,3 +1,5 @@
 # JudgeIt Session 05 working handoff (2026-11-09)
 
 Controller on `control/session-state` claimed Session05 JR-041–050, do NOT advance until all ten assessed/pushed. Branch `work/judgeit-phase-03` stacked from `c0532ac44f9ef0469cb162585be148ed878dbb45` (Phase02 draft PR #2, Phase01 draft #1 unmerged). Current checkpoint JR-041 DONE, remaining JR-042–050 NOT STARTED. `SESSION-05-INVENTORY.md` details actual prerequisites and owner gates; `STEP-LOG.md` per-JR evidence. Keep GET health only, no live auth/tenant routes, no schema migration, no production deploy. DEC-2026-04/06 and INT-001 PROVISIONAL remain pending. Future work: JR-042 contract, JR-043 minimal auth/session prototype and isolated tests, JR-046–050 tenant guard synthetic tests; record all failures and CI. Baseline source CI 42469892200 SUCCESS is historical, not proof of Session05. Review/owner: Builder Lead for routine prototype; product/privacy owner for real grants.
+
+- 2026-11-09T18:28:27.670Z JR-042 **IN REVIEW**: provisional v0 contract/fixture, DEC-2026-11, no signed policy or route; JR-043 next.
