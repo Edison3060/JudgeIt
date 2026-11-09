@@ -46,7 +46,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-038 | Implement API and error conventions slice | 04 | IN REVIEW | 7 Java v1 DTO/error/validator/advice classes compile, OpenAPI 3.1 draft; CI 42469892200 PASS; no live authorized routes or ingress size filter | 2026-11-08 |
 | JR-039 | Demonstrate API and error conventions valid flow | 04 | DONE | CI 42469892200 Jackson3 JSON round-trip + actual GET /api/health 200 UP, private /api/v1/findings 403 (2/2 tests); scoped API checks | 2026-11-08 |
 | JR-040 | Reject API and error conventions hostile or failure flow | 04 | IN REVIEW | CI 42469892200 3/3 hostile DTO tests, 5/5 Python fixtures, 17/17 JUnit overall; no full HTTP ingress validation before future auth routes | 2026-11-08 |
-| JR-041 | Confirm Auth and session service prerequisites | 05 | NOT STARTED | — | — |
+| JR-041 | Confirm Auth and session service prerequisites | 05 | DONE | SESSION-05-INVENTORY.md, actual branch c0532ac, security default-deny, no auth/session/login/UI/membership production schema; DEC-2026-04/06 pending | 2026-11-09 |
 | JR-042 | Specify Auth and session service contract | 05 | NOT STARTED | — | — |
 | JR-043 | Implement Auth and session service slice | 05 | NOT STARTED | — | — |
 | JR-044 | Demonstrate Auth and session service valid flow | 05 | NOT STARTED | — | — |
