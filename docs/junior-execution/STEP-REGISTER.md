@@ -53,7 +53,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-045 | Reject Auth and session service hostile or failure flow | 05 | IN REVIEW | SessionLifecycleTest wrong/missing/disabled, expired/rotated replay, malformed token, capacity; HTTP 401 unimplemented, CI pending | 2026-11-09 |
 | JR-046 | Confirm Tenant authorization middleware prerequisites | 05 | DONE | SESSION-05-INVENTORY.md live source read: AccessPolicy, OwnershipPolicy, domain IDs and CI-only V2, no membership/HTTP tenant query | 2026-11-09 |
 | JR-047 | Specify Tenant authorization middleware contract | 05 | IN REVIEW | SESSION-05-TENANT-CONTRACT.md + tenant-05-cases.json; typed server-owned membership and scoped resource, owner privacy role signoff missing | 2026-11-09 |
-| JR-048 | Implement Tenant authorization middleware slice | 05 | NOT STARTED | — | — |
+| JR-048 | Implement Tenant authorization middleware slice | 05 | IN REVIEW | security/TenantGuard.java compiled in future CI; requires server session + active membership + scoped resource; no live HTTP/repository wiring | 2026-11-09 |
 | JR-049 | Demonstrate Tenant authorization middleware valid flow | 05 | NOT STARTED | — | — |
 | JR-050 | Reject Tenant authorization middleware hostile or failure flow | 05 | NOT STARTED | — | — |
 | JR-051 | Confirm CSRF, rate and upload controls prerequisites | 06 | NOT STARTED | — | — |

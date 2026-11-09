@@ -13,3 +13,5 @@ Controller on `control/session-state` claimed Session05 JR-041–050, do NOT adv
 - 2026-11-09T18:31:39.494Z JR-046 **DONE** as actual tenant source inventory; CI-only domain V2, no memberships/HTTP. JR047 contract next; phase03 branch remains stacked/unmerged.
 
 - 2026-11-09T18:32:26.175Z JR-047 **IN REVIEW**, typed tenant v0 and synthetic A/B expected decisions; unsigned, no live data endpoints or SQL. JR048 guarded implementation next.
+
+- 2026-11-09T18:32:55.552Z JR-048 **IN REVIEW**, TenantGuard.java no-route fail-closed session/membership/resource guard committed, compile/CI pending. JR049 positive synthetic tests next.
