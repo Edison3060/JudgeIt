@@ -49,7 +49,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-041 | Confirm Auth and session service prerequisites | 05 | DONE | SESSION-05-INVENTORY.md, actual branch c0532ac, security default-deny, no auth/session/login/UI/membership production schema; DEC-2026-04/06 pending | 2026-11-09 |
 | JR-042 | Specify Auth and session service contract | 05 | IN REVIEW | SESSION-05-SECURITY-CONTRACT.md + fixtures/session-05-cases.json v0; unsigned signup/invite, tenant/cookie/CSRF/TTL policy | 2026-11-09 |
 | JR-043 | Implement Auth and session service slice | 05 | IN REVIEW | security/SessionRegistry.java and CredentialAuthenticator.java: opaque random tokens, SHA-256 index, rotation, BCrypt and no routes; CI tests pending JR044/045 | 2026-11-09 |
-| JR-044 | Demonstrate Auth and session service valid flow | 05 | NOT STARTED | — | — |
+| JR-044 | Demonstrate Auth and session service valid flow | 05 | IN REVIEW | SessionLifecycleTest valid JUnit lifecycle, phase03 CI workflow; actual browser/cookie/HTTP persistence not available, CI verification pending | 2026-11-09 |
 | JR-045 | Reject Auth and session service hostile or failure flow | 05 | NOT STARTED | — | — |
 | JR-046 | Confirm Tenant authorization middleware prerequisites | 05 | NOT STARTED | — | — |
 | JR-047 | Specify Tenant authorization middleware contract | 05 | NOT STARTED | — | — |

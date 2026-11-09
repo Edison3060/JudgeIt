@@ -5,3 +5,5 @@ Controller on `control/session-state` claimed Session05 JR-041–050, do NOT adv
 - 2026-11-09T18:28:27.670Z JR-042 **IN REVIEW**: provisional v0 contract/fixture, DEC-2026-11, no signed policy or route; JR-043 next.
 
 - 2026-11-09T18:29:34.209Z JR-043 **IN REVIEW**, created non-routable BCrypt directory verifier and rotating opaque in-memory session registry. Main denyAll remains. Maven/HTTP test outstanding until JR044/045 + CI. No production identity persistence.
+
+- 2026-11-09T18:30:17.298Z JR-044 **IN REVIEW**, positive BCrypt/session lifecycle JUnit + phase03 CI workflow committed; browser/HTTP/persistence unbuilt, CI expected on push, next JR045 negative tests.
