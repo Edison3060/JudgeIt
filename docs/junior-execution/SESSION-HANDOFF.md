@@ -15,3 +15,5 @@ Controller on `control/session-state` claimed Session05 JR-041–050, do NOT adv
 - 2026-11-09T18:32:26.175Z JR-047 **IN REVIEW**, typed tenant v0 and synthetic A/B expected decisions; unsigned, no live data endpoints or SQL. JR048 guarded implementation next.
 
 - 2026-11-09T18:32:55.552Z JR-048 **IN REVIEW**, TenantGuard.java no-route fail-closed session/membership/resource guard committed, compile/CI pending. JR049 positive synthetic tests next.
+
+- 2026-11-09T18:33:40.016Z JR-049 **IN REVIEW**, positive A-only synthetic guard JUnit added; actual SQL/HTTP tenant read remains pending. JR050 negative guard tests next.
