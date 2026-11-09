@@ -126,3 +126,6 @@ _No execution-session decisions are recorded yet._
 - **Reason:** Real auth/tenancy signup policy is unapproved; this permits meaningful unit-level security verification without creating a privileged public route or permanent customer data. It is neither a production session store nor cross-instance session support.
 - **Alternatives rejected:** Anonymous public signup; trusted posted tenantId/userId; browser localStorage role/token; direct shared PLogIt DB; production V3 identity migration without privacy/owner approval.
 - **Owner decisions:** Approve invitation/login/recovery/MFA, session/cookie/CSRF/lockout and active membership/storage and access model; DEC-2026-04/06 remain PENDING. Never treat this DEC as external signoff.
+
+### 2026-11-09 | Session 05 final DEC-2026-11 verification checkpoint
+- Chosen engineering-only BCrypt and SHA-256-indexed in-memory session/tenant guard compilation and synthetic tests verified by push CI 42675206317 and PR CI 42675266615 on executable SHA 60f79fd20b48f14a5f03ea069af9a84cca669c45. Maven 23 JUnit PASS. This is **not owner acceptance** of tenancy, signup, session duration, cookie policy, server-scoped data access or release gates. No production schema, public HTTP auth route or shared DB access. Phase03 PR #3 remains draft. Owner DEC-2026-04/06 still PENDING.
