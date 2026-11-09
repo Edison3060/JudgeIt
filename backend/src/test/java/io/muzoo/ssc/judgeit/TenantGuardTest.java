@@ -41,4 +41,48 @@ class TenantGuardTest {
         assertEquals(1, sessions.activeCount());
         assertEquals(USER_A, sessions.resolve(token).orElseThrow().userId());
     }
+
+    @Test
+    void foreignTenantTamperedHandleWrongGrantsAndPrivilegeEscalationFailClosed() {
+        SessionRegistry sessions = registry();
+        AccessPolicy.Principal aMember = new AccessPolicy.Principal(
+                ORG_A, AccessPolicy.Role.AUDITOR, Set.of(CLIENT_A), Set.of(ENGAGEMENT_A));
+        TenantGuard guard = new TenantGuard(sessions, user -> USER_A.equals(user) ? aMember : null);
+        String token = sessions.issue(new SessionRegistry.Identity(USER_A, ORG_A)).token();
+        AccessPolicy.Resource a = new AccessPolicy.Resource(ORG_A, CLIENT_A, ENGAGEMENT_A, false);
+        AccessPolicy.Resource b = new AccessPolicy.Resource(ORG_B, CLIENT_B, ENGAGEMENT_B, false);
+        AccessPolicy.Resource foreignClient = new AccessPolicy.Resource(ORG_A, CLIENT_B, ENGAGEMENT_B, false);
+        AccessPolicy.Resource foreignEngagement = new AccessPolicy.Resource(ORG_A, CLIENT_A, ENGAGEMENT_B, false);
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> guard.require(token, AccessPolicy.Action.READ_SOURCE_EVIDENCE, b)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> guard.require(token, AccessPolicy.Action.READ_SOURCE_EVIDENCE, foreignClient)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> guard.require(token, AccessPolicy.Action.READ_SOURCE_EVIDENCE, foreignEngagement)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> guard.require(token, AccessPolicy.Action.APPROVE_REPORT, a)).getMessage());
+        assertEquals("UNAUTHENTICATED", assertThrows(SecurityException.class,
+                () -> guard.require(token + "a", AccessPolicy.Action.READ_SOURCE_EVIDENCE, a)).getMessage());
+        assertEquals("UNAUTHENTICATED", assertThrows(SecurityException.class,
+                () -> guard.require(null, AccessPolicy.Action.READ_SOURCE_EVIDENCE, a)).getMessage());
+        assertThrows(IllegalArgumentException.class, () -> UUID.fromString("42"));
+        assertEquals(1, sessions.activeCount());
+        assertSame(aMember, guard.require(token, AccessPolicy.Action.READ_SOURCE_EVIDENCE, a));
+    }
+
+    @Test
+    void missingOrCrossOrganizationMemberCannotTurnSessionIntoAuthority() {
+        SessionRegistry sessions = registry();
+        String token = sessions.issue(new SessionRegistry.Identity(USER_A, ORG_A)).token();
+        AccessPolicy.Resource a = new AccessPolicy.Resource(ORG_A, CLIENT_A, ENGAGEMENT_A, false);
+        TenantGuard absent = new TenantGuard(sessions, ignored -> null);
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> absent.require(token, AccessPolicy.Action.READ_SOURCE_EVIDENCE, a)).getMessage());
+        AccessPolicy.Principal forgedMembership = new AccessPolicy.Principal(
+                ORG_B, AccessPolicy.Role.LEAD_AUDITOR, Set.of(CLIENT_A), Set.of(ENGAGEMENT_A));
+        TenantGuard mismatched = new TenantGuard(sessions, ignored -> forgedMembership);
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> mismatched.require(token, AccessPolicy.Action.READ_SOURCE_EVIDENCE, a)).getMessage());
+        assertEquals(1, sessions.activeCount());
+    }
 }

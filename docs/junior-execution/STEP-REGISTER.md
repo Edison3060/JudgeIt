@@ -55,7 +55,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-047 | Specify Tenant authorization middleware contract | 05 | IN REVIEW | SESSION-05-TENANT-CONTRACT.md + tenant-05-cases.json; typed server-owned membership and scoped resource, owner privacy role signoff missing | 2026-11-09 |
 | JR-048 | Implement Tenant authorization middleware slice | 05 | IN REVIEW | security/TenantGuard.java compiled in future CI; requires server session + active membership + scoped resource; no live HTTP/repository wiring | 2026-11-09 |
 | JR-049 | Demonstrate Tenant authorization middleware valid flow | 05 | IN REVIEW | TenantGuardTest authorized A auditor READ_SOURCE_EVIDENCE/REVIEW_FINDING, local synthetic membership; SQL/HTTP/A-vs-B data absent, CI pending | 2026-11-09 |
-| JR-050 | Reject Tenant authorization middleware hostile or failure flow | 05 | NOT STARTED | — | — |
+| JR-050 | Reject Tenant authorization middleware hostile or failure flow | 05 | IN REVIEW | TenantGuardTest B UUID/foreign client+engagement/privilege/tampered token/missing member rejects; real SQL HTTP IDOR/CSRF and CI pending | 2026-11-09 |
 | JR-051 | Confirm CSRF, rate and upload controls prerequisites | 06 | NOT STARTED | — | — |
 | JR-052 | Specify CSRF, rate and upload controls contract | 06 | NOT STARTED | — | — |
 | JR-053 | Implement CSRF, rate and upload controls slice | 06 | NOT STARTED | — | — |
