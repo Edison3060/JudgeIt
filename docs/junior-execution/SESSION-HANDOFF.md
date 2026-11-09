@@ -9,3 +9,5 @@ Controller on `control/session-state` claimed Session05 JR-041–050, do NOT adv
 - 2026-11-09T18:30:17.298Z JR-044 **IN REVIEW**, positive BCrypt/session lifecycle JUnit + phase03 CI workflow committed; browser/HTTP/persistence unbuilt, CI expected on push, next JR045 negative tests.
 
 - 2026-11-09T18:30:51.968Z JR-045 **IN REVIEW**, hostile synthetic credential/session JUnit added; actual CI and HTTP 401/browser evidence still absent. JR046 next.
+
+- 2026-11-09T18:31:39.494Z JR-046 **DONE** as actual tenant source inventory; CI-only domain V2, no memberships/HTTP. JR047 contract next; phase03 branch remains stacked/unmerged.

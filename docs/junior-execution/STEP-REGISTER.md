@@ -51,7 +51,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-043 | Implement Auth and session service slice | 05 | IN REVIEW | security/SessionRegistry.java and CredentialAuthenticator.java: opaque random tokens, SHA-256 index, rotation, BCrypt and no routes; CI tests pending JR044/045 | 2026-11-09 |
 | JR-044 | Demonstrate Auth and session service valid flow | 05 | IN REVIEW | SessionLifecycleTest valid JUnit lifecycle, phase03 CI workflow; actual browser/cookie/HTTP persistence not available, CI verification pending | 2026-11-09 |
 | JR-045 | Reject Auth and session service hostile or failure flow | 05 | IN REVIEW | SessionLifecycleTest wrong/missing/disabled, expired/rotated replay, malformed token, capacity; HTTP 401 unimplemented, CI pending | 2026-11-09 |
-| JR-046 | Confirm Tenant authorization middleware prerequisites | 05 | NOT STARTED | — | — |
+| JR-046 | Confirm Tenant authorization middleware prerequisites | 05 | DONE | SESSION-05-INVENTORY.md live source read: AccessPolicy, OwnershipPolicy, domain IDs and CI-only V2, no membership/HTTP tenant query | 2026-11-09 |
 | JR-047 | Specify Tenant authorization middleware contract | 05 | NOT STARTED | — | — |
 | JR-048 | Implement Tenant authorization middleware slice | 05 | NOT STARTED | — | — |
 | JR-049 | Demonstrate Tenant authorization middleware valid flow | 05 | NOT STARTED | — | — |
