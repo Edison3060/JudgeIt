@@ -8,3 +8,5 @@ Created 2026-11-11T19:30:17.775Z, JR-064. All figures below must be updated with
 - 2026-11-11T19:31:18.074Z, JR065 hostile test added (4 JUnit methods), expected safe code for offset/type/JSON duplicate/UUID collision/path/truncation/size, CI not yet observed; no DB state can change in offline parser.
 
 - **Historical failed run 43087827326** on JR064 SHA 592ad5a: prior Python scripts succeeded but Maven compiler failed exit 1, wrong Jackson3 import `tools.jackson.core.JsonFactory` (no class), downstream frontend skipped. JR066 corrected import to `tools.jackson.core.json.JsonFactory` based on official Jackson3 Javadoc, unverified until next CI. JR065 run 43087995663 pending when correction committed; no false pass.
+
+- Historical CI **43088245363**, JR066 executable SHA 6512034321d4: Maven 34 total JUnit, **1 failure** at LegacyPLogItParserHostileTest.java:40 (startDate:null replacement not in fixture; no InvalidPayload thrown), 33 passed. Positive parser 2/2 PASS. JR068 fixes test mutation; no downstream frontend on failed run. Corrected in JR068, next CI result pending. No erased history.

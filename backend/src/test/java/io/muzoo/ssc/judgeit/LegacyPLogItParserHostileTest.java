@@ -37,7 +37,8 @@ class LegacyPLogItParserHostileTest {
                 "INVALID_TAGS");
         rejects(original.replace("\"result\":null", "\"result\":{\"unsafe\":\"nested\"}"),
                 "INVALID_LOG_METADATA");
-        rejects(original.replace("\"startDate\":null", "\"startDate\":3"),
+        rejects(original.replace("\"engagementName\":\"Synthetic engagement\",",
+                "\"engagementName\":\"Synthetic engagement\",\"startDate\":3,"),
                 "INVALID_METADATA");
     }
 
