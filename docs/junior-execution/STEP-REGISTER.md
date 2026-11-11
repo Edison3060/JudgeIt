@@ -58,7 +58,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-050 | Reject Tenant authorization middleware hostile or failure flow | 05 | IN REVIEW | TenantGuardTest B UUID/foreign client+engagement/privilege/tampered token/missing member rejects; real SQL HTTP IDOR/CSRF and CI 42675206317 PASS (23 JUnit, 0 failures), still no live auth/tenant HTTP | 2026-11-09 |
 | JR-051 | Confirm CSRF, rate and upload controls prerequisites | 06 | DONE | SESSION-06-INVENTORY.md: verified Boot4.1.2 default-deny, SessionRegistry/TenantGuard, no CSRF/rate/upload filter or frontend; DEC-2026-04/06 owner gates | 2026-11-11 |
 | JR-052 | Specify CSRF, rate and upload controls contract | 06 | IN REVIEW | SESSION-06-REQUEST-CONTROLS-CONTRACT.md + synthetic request fixtures v0; owner cookie/upload/quota signoff absent, production route denyAll | 2026-11-11 |
-| JR-053 | Implement CSRF, rate and upload controls slice | 06 | NOT STARTED | — | — |
+| JR-053 | Implement CSRF, rate and upload controls slice | 06 | IN REVIEW | SessionMutationGate.java isolated session-bound HMAC CSRF / actor limit / bounded stream; compile/CI and approved HTTP/upload gate pending | 2026-11-11 |
 | JR-054 | Demonstrate CSRF, rate and upload controls valid flow | 06 | NOT STARTED | — | — |
 | JR-055 | Reject CSRF, rate and upload controls hostile or failure flow | 06 | NOT STARTED | — | — |
 | JR-056 | Confirm Accessible app shell prerequisites | 06 | NOT STARTED | — | — |
