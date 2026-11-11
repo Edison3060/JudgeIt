@@ -12,3 +12,5 @@ Created 2026-11-11T19:30:17.775Z, JR-064. All figures below must be updated with
 - Historical CI **43088245363**, JR066 executable SHA 6512034321d4: Maven 34 total JUnit, **1 failure** at LegacyPLogItParserHostileTest.java:40 (startDate:null replacement not in fixture; no InvalidPayload thrown), 33 passed. Positive parser 2/2 PASS. JR068 fixes test mutation; no downstream frontend on failed run. Corrected in JR068, next CI result pending. No erased history.
 
 - 2026-11-11T19:39:26.325Z JR069 positive PostgreSQL16 synthetic tests (2 methods) added. Expected first/second same batch, one batch/two source rows, 2 omitted; different exportedAt creates second batch and reuses source UUID. Observed PG CI still pending; not real PLogIt-produced input or public HTTP.
+
+- 2026-11-11T19:41:47.743Z JR070 hostile PG16 test authored (4 methods) for exact-file cross-scope replay, content conflict rollback, immutable SQL, concurrent same-file writes. Expected one batch/no duplicates and safe retry, observed CI pending. Ten JR checkpoints pushed but no producer acceptance. Phase04 PR and final validation outstanding.

@@ -75,7 +75,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-067 | Specify Source identity and import journal contract | 07 | IN REVIEW | SESSION-07-JOURNAL-CONTRACT.md and fixture cases, owner issuer/privacy and real producer approval pending | 2026-11-11 |
 | JR-068 | Implement Source identity and import journal slice | 07 | IN REVIEW | ImportRepository/ImportService and V3 test-only PG journal pushed; PG CI, producer/owner gate pending | 2026-11-11 |
 | JR-069 | Demonstrate Source identity and import journal valid flow | 07 | IN REVIEW | PostgreSQL16 JUnit repeat idempotence and changed-envelope tests; CI/real producer still pending | 2026-11-11 |
-| JR-070 | Reject Source identity and import journal hostile or failure flow | 07 | NOT STARTED | — | — |
+| JR-070 | Reject Source identity and import journal hostile or failure flow | 07 | IN REVIEW | PG16 JUnit cross-scope replay, content conflict atomicity, immutable SQL and concurrent duplicate; real CI pending | 2026-11-11 |
 | JR-071 | Confirm Safe upload and evidence references prerequisites | 08 | NOT STARTED | — | — |
 | JR-072 | Specify Safe upload and evidence references contract | 08 | NOT STARTED | — | — |
 | JR-073 | Implement Safe upload and evidence references slice | 08 | NOT STARTED | — | — |
