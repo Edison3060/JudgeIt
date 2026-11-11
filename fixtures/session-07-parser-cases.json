@@ -1,0 +1,31 @@
+{
+  "version": "judgeit.plogit.legacy.v0",
+  "syntheticOnly": true,
+  "positive": [
+    {
+      "fixture": "fixtures/plogit-multilog.json",
+      "accepted": 2,
+      "total": 4,
+      "omitted": 2,
+      "missingAttachmentBytes": true
+    },
+    {
+      "fixture": "fixtures/plogit-empty.json",
+      "accepted": 0,
+      "total": 0,
+      "omitted": 0,
+      "missingAttachmentBytes": false
+    }
+  ],
+  "negative": [
+    "malformed-timestamp",
+    "wrong-field-type",
+    "duplicate-json-key",
+    "duplicate-uuid",
+    "nested-tags",
+    "truncated-json",
+    "unsupported-version",
+    "attachment-path",
+    "oversized-input"
+  ]
+}

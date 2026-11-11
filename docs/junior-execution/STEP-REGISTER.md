@@ -67,7 +67,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-059 | Demonstrate Accessible app shell valid flow | 06 | IN REVIEW | positive UI tests and JUnit compilation fix; local CI passed, real HTTP/browser/owner gate pending; validation SESSION-06-VALIDATION.md, commit 85b574cfe216 | 2026-11-11 |
 | JR-060 | Reject Accessible app shell hostile or failure flow | 06 | IN REVIEW | hostile UI tests and skip-link correction; local CI passed, real HTTP/browser/owner gate pending; validation SESSION-06-VALIDATION.md, commit bf6b40a36d49 | 2026-11-11 |
 | JR-061 | Confirm Legacy envelope parser prerequisites | 07 | DONE | verified Phase03 SHA df25c561 source inventory, 2 synthetic fixtures, absent Java parser, owner DEC-2026-04/06, 2026-11-11T19:26:23.282Z; JR-061 commit | 2026-11-11 |
-| JR-062 | Specify Legacy envelope parser contract | 07 | NOT STARTED | — | — |
+| JR-062 | Specify Legacy envelope parser contract | 07 | IN REVIEW | SESSION-07-PARSER-CONTRACT.md and fixture cases; provisional contract, real exporter and owner signatures absent | 2026-11-11 |
 | JR-063 | Implement Legacy envelope parser slice | 07 | NOT STARTED | — | — |
 | JR-064 | Demonstrate Legacy envelope parser valid flow | 07 | NOT STARTED | — | — |
 | JR-065 | Reject Legacy envelope parser hostile or failure flow | 07 | NOT STARTED | — | — |

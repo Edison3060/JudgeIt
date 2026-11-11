@@ -138,3 +138,8 @@ _No execution-session decisions are recorded yet._
 ### 2026-11-11T12:58:53.139Z | DEC-2026-12 Session 06 reviewed verification and gates
 - Engineering-only prototype code SHA bf6b40a36d490cd5051db5ba9e82ea0073ae34ae; push CI 43024239200 and PR CI 43024249043 SUCCESS (28 JUnit, 9 Vitest, TS/Vite build). Tests verify isolated code and synthetic browser replies, not approved public HTTP cookies, data authorization, AV uploads or real producer ingestion.
 - Maintain Spring health-only denyAll and no production migration. Owner DEC-2026-04/06 privacy/tenancy/issuer and signed session/cookie/CSRF/rate/upload scanning still pending. No phase merge or release. Design DEC-2026-12 is **not owner sign-off**.
+
+### 2026-11-11T19:27:36.512Z | DEC-2026-13 | PROVISIONAL offline Java parser | JR-062–065
+- **Recommended engineering choice:** Mirror PLogIt's unversioned legacy approved-log JSON in a standalone bounded Java 21/Jackson3 parser, preserving original log UUIDs, locale-independent offset timestamps, nullable fields and excluded-count caveat. Keep all HTTP private routes denied and production Flyway V1 only.
+- **Why / rejected alternatives:** Do not require a future producer schemaVersion, fabricate attachment evidence, assume tenant IDs from untrusted JSON or enable imports before privacy/auth policy; no cross-app DB or network.
+- **Gates:** Real producer fixtures, retention/security review and issuer/tenant authorization DEC-2026-04/06 pending. This is not owner approval. Synthetic tests planned JR064/065. Rollback remove isolated Java adapter.
