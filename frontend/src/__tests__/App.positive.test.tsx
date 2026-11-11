@@ -55,6 +55,7 @@ describe('Session 06 protected shell positive fixture only', () => {
   })
 
   it('validates the server session response shape before showing protected content', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network offline')))
     const resolved = await loadSession()
     expect(resolved.kind).toBe('error')
   })

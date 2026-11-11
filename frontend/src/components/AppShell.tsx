@@ -28,7 +28,6 @@ export function AppShell({ viewer, onSignOut }: {
 
   return (
     <div className="workspace">
-      <a href="#main" className="skip-link">Skip to main content</a>
       <header className="topbar">
         <div>
           <span className="wordmark">JudgeIt</span>
