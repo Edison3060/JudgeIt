@@ -70,7 +70,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-062 | Specify Legacy envelope parser contract | 07 | IN REVIEW | SESSION-07-PARSER-CONTRACT.md and fixture cases; provisional contract, real exporter and owner signatures absent | 2026-11-11 |
 | JR-063 | Implement Legacy envelope parser slice | 07 | IN REVIEW | Java LegacyPLogItParser strict offline parser; Maven CI and owner/producer validation pending | 2026-11-11 |
 | JR-064 | Demonstrate Legacy envelope parser valid flow | 07 | IN REVIEW | positive JUnit fixture tests staged, Phase04 workflow configured; actual CI and authentic producer sample pending | 2026-11-11 |
-| JR-065 | Reject Legacy envelope parser hostile or failure flow | 07 | NOT STARTED | — | — |
+| JR-065 | Reject Legacy envelope parser hostile or failure flow | 07 | IN REVIEW | hostile JUnit malformed/truncated/duplicate/path/type/unsupported version tests; observed CI pending | 2026-11-11 |
 | JR-066 | Confirm Source identity and import journal prerequisites | 07 | NOT STARTED | — | — |
 | JR-067 | Specify Source identity and import journal contract | 07 | NOT STARTED | — | — |
 | JR-068 | Implement Source identity and import journal slice | 07 | NOT STARTED | — | — |

@@ -4,3 +4,5 @@ Created 2026-11-11T19:30:17.775Z, JR-064. All figures below must be updated with
 
 - JR061 inventory, JR062 synthetic contract, JR063 parser implementation, JR064 positive test: no new observed Maven/CI runs yet. Positive expected multilog selected=2/total=4/omitted=2/filename-only and empty 0/0. Negative suite JR065 pending.
 - Real producer samples, approved issuer/privacy/auth, authenticated HTTP/SQL import and actual browser/AV checks absent. Phase04 draft stacked PR intended, no merge or release.
+
+- 2026-11-11T19:31:18.074Z, JR065 hostile test added (4 JUnit methods), expected safe code for offset/type/JSON duplicate/UUID collision/path/truncation/size, CI not yet observed; no DB state can change in offline parser.
