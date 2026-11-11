@@ -129,3 +129,8 @@ _No execution-session decisions are recorded yet._
 
 ### 2026-11-09 | Session 05 final DEC-2026-11 verification checkpoint
 - Chosen engineering-only BCrypt and SHA-256-indexed in-memory session/tenant guard compilation and synthetic tests verified by push CI 42675206317 and PR CI 42675266615 on executable SHA 60f79fd20b48f14a5f03ea069af9a84cca669c45. Maven 23 JUnit PASS. This is **not owner acceptance** of tenancy, signup, session duration, cookie policy, server-scoped data access or release gates. No production schema, public HTTP auth route or shared DB access. Phase03 PR #3 remains draft. Owner DEC-2026-04/06 still PENDING.
+
+### 2026-11-11T12:39:13.991Z | DEC-2026-12 | ENGINEERING-ONLY request guard and client shell | JR-052–060
+- **Choice:** Stage fail-closed session-bound HMAC CSRF, 8/min per server-resolved actor and bounded stream validation (1MiB JSON, 2MiB raw upload), plus a React18/Vite6 protected shell with safe offline/unauthenticated fallbacks. These are testable provisional contracts, not production values or an authorization bypass.
+- **Why:** No owner-signed cookie/login, tenancy, upload scanner, evidence retention, real HTTP auth or client route exists. Keep default denyAll while testing independent controls. Alternative unrestricted upload or a fixture login API would broaden the attack surface prematurely.
+- **Owner gates:** DEC-2026-04/06 privacy and tenant policies; actual auth/cookie/CSRF/origin, login/signup/recovery, quota and upload policy; client brand/accessibility acceptance and end-to-end browser/HTTP. No production migration; INT-001 remains provisional.
