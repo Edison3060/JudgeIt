@@ -56,7 +56,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-048 | Implement Tenant authorization middleware slice | 05 | IN REVIEW | security/TenantGuard.java CI 42675206317 PASS; requires server session + active membership + scoped resource; no live HTTP/repository wiring | 2026-11-09 |
 | JR-049 | Demonstrate Tenant authorization middleware valid flow | 05 | IN REVIEW | TenantGuardTest authorized A auditor READ_SOURCE_EVIDENCE/REVIEW_FINDING, local synthetic membership; SQL/HTTP/A-vs-B data absent, CI 42675206317 PASS (23 JUnit, 0 failures), still no live auth/tenant HTTP | 2026-11-09 |
 | JR-050 | Reject Tenant authorization middleware hostile or failure flow | 05 | IN REVIEW | TenantGuardTest B UUID/foreign client+engagement/privilege/tampered token/missing member rejects; real SQL HTTP IDOR/CSRF and CI 42675206317 PASS (23 JUnit, 0 failures), still no live auth/tenant HTTP | 2026-11-09 |
-| JR-051 | Confirm CSRF, rate and upload controls prerequisites | 06 | NOT STARTED | — | — |
+| JR-051 | Confirm CSRF, rate and upload controls prerequisites | 06 | DONE | SESSION-06-INVENTORY.md: verified Boot4.1.2 default-deny, SessionRegistry/TenantGuard, no CSRF/rate/upload filter or frontend; DEC-2026-04/06 owner gates | 2026-11-11 |
 | JR-052 | Specify CSRF, rate and upload controls contract | 06 | NOT STARTED | — | — |
 | JR-053 | Implement CSRF, rate and upload controls slice | 06 | NOT STARTED | — | — |
 | JR-054 | Demonstrate CSRF, rate and upload controls valid flow | 06 | NOT STARTED | — | — |
