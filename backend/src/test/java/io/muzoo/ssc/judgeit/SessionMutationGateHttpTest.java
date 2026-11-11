@@ -27,7 +27,7 @@ class SessionMutationGateHttpTest {
         return new SessionRegistry(CLOCK, Duration.ofMinutes(30));
     }
 
-    private static SessionRegistry.Identity actor() {
+    static SessionRegistry.Identity actor() {
         return new SessionRegistry.Identity(
                 java.util.UUID.fromString("eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"),
                 java.util.UUID.fromString("11111111-1111-4111-8111-111111111111"));

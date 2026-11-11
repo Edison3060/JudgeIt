@@ -57,3 +57,14 @@ jobs:
         run: java -version && mvn -version
       - name: Maven verify against isolated PostgreSQL16
         run: mvn -B -ntp -f backend/pom.xml verify
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install frontend dependencies
+        run: npm --prefix frontend install --no-audit --no-fund
+      - name: Test frontend synthetic session and fallback
+        run: npm --prefix frontend test
+      - name: Build and typecheck frontend
+        run: npm --prefix frontend run build

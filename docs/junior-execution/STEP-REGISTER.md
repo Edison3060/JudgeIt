@@ -64,7 +64,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-056 | Confirm Accessible app shell prerequisites | 06 | DONE | SESSION-06-FRONTEND-INVENTORY.md: source tree confirms no frontend; Boot security health-only, sign-in/session client not built; approved React18/Vite6 direction | 2026-11-11 |
 | JR-057 | Specify Accessible app shell contract | 06 | IN REVIEW | SESSION-06-UI-CONTRACT.md + fixtures/session-06-ui-cases.json; provisional /api/session identity shape, owner browser/cookie approval absent | 2026-11-11 |
 | JR-058 | Implement Accessible app shell slice | 06 | IN REVIEW | frontend/ React18/Vite6 router, loading/error/denied route, focus and mobile CSS, session adapter, no fake login; Node build/browser CI pending | 2026-11-11 |
-| JR-059 | Demonstrate Accessible app shell valid flow | 06 | NOT STARTED | — | — |
+| JR-059 | Demonstrate Accessible app shell valid flow | 06 | IN REVIEW | frontend positive React Testing Library/Vitest fixture, Node22 CI build; fixed JR055 JUnit private helper compile failure; real browser/login/CI outcome pending | 2026-11-11 |
 | JR-060 | Reject Accessible app shell hostile or failure flow | 06 | NOT STARTED | — | — |
 | JR-061 | Confirm Legacy envelope parser prerequisites | 07 | NOT STARTED | — | — |
 | JR-062 | Specify Legacy envelope parser contract | 07 | NOT STARTED | — | — |
