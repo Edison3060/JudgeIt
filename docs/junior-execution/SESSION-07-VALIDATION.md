@@ -6,3 +6,5 @@ Created 2026-11-11T19:30:17.775Z, JR-064. All figures below must be updated with
 - Real producer samples, approved issuer/privacy/auth, authenticated HTTP/SQL import and actual browser/AV checks absent. Phase04 draft stacked PR intended, no merge or release.
 
 - 2026-11-11T19:31:18.074Z, JR065 hostile test added (4 JUnit methods), expected safe code for offset/type/JSON duplicate/UUID collision/path/truncation/size, CI not yet observed; no DB state can change in offline parser.
+
+- **Historical failed run 43087827326** on JR064 SHA 592ad5a: prior Python scripts succeeded but Maven compiler failed exit 1, wrong Jackson3 import `tools.jackson.core.JsonFactory` (no class), downstream frontend skipped. JR066 corrected import to `tools.jackson.core.json.JsonFactory` based on official Jackson3 Javadoc, unverified until next CI. JR065 run 43087995663 pending when correction committed; no false pass.
