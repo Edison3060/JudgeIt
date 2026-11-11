@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "judgeit.ui.s06.v0",
+  "syntheticOnly": true,
+  "sessionResponse": {
+    "authenticated": true,
+    "displayName": "Synthetic Auditor",
+    "csrfToken": "runtime-generated"
+  },
+  "cases": [
+    {
+      "id": "loading",
+      "given": "session request pending",
+      "expected": "accessible status, no protected content"
+    },
+    {
+      "id": "valid",
+      "given": "200 valid server response",
+      "expected": "protected empty evidence queue and links"
+    },
+    {
+      "id": "logout",
+      "given": "204 after CSRF POST",
+      "expected": "unauthenticated and redirected to login"
+    },
+    {
+      "id": "401",
+      "given": "401 session",
+      "expected": "redirect to login and no protected content"
+    },
+    {
+      "id": "deep-link",
+      "given": "direct /evidence without session",
+      "expected": "login fallback"
+    },
+    {
+      "id": "network",
+      "given": "network failed",
+      "expected": "role=alert and retry, no protected content"
+    },
+    {
+      "id": "invalid-200",
+      "given": "200 malformed JSON",
+      "expected": "role=alert, no protected content"
+    },
+    {
+      "id": "logout-failed",
+      "given": "500 or missing CSRF",
+      "expected": "show error, do not assert server revocation"
+    }
+  ]
+}
