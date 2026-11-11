@@ -1,0 +1,6 @@
+# Session 07 CI, fixture and gate ledger
+
+Created 2026-11-11T19:30:17.775Z, JR-064. All figures below must be updated with **observed** CI results before advancing the controller. Java21/Maven3.9+/PostgreSQL16, Python3.13 and Node22 CI configured in .github/workflows/phase-04-checks.yml. Existing Phase03 CI last known green on bf6b40a36d49 (28 JUnit/9 Vitest), not Session07 evidence.
+
+- JR061 inventory, JR062 synthetic contract, JR063 parser implementation, JR064 positive test: no new observed Maven/CI runs yet. Positive expected multilog selected=2/total=4/omitted=2/filename-only and empty 0/0. Negative suite JR065 pending.
+- Real producer samples, approved issuer/privacy/auth, authenticated HTTP/SQL import and actual browser/AV checks absent. Phase04 draft stacked PR intended, no merge or release.
