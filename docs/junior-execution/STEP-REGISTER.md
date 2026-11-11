@@ -63,7 +63,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-055 | Reject CSRF, rate and upload controls hostile or failure flow | 06 | IN REVIEW | SessionMutationGateHostileTest missing/rotated CSRF, real-stream oversize, media/length, 429 actor limit; CI pending; no live DB/browser | 2026-11-11 |
 | JR-056 | Confirm Accessible app shell prerequisites | 06 | DONE | SESSION-06-FRONTEND-INVENTORY.md: source tree confirms no frontend; Boot security health-only, sign-in/session client not built; approved React18/Vite6 direction | 2026-11-11 |
 | JR-057 | Specify Accessible app shell contract | 06 | IN REVIEW | SESSION-06-UI-CONTRACT.md + fixtures/session-06-ui-cases.json; provisional /api/session identity shape, owner browser/cookie approval absent | 2026-11-11 |
-| JR-058 | Implement Accessible app shell slice | 06 | NOT STARTED | — | — |
+| JR-058 | Implement Accessible app shell slice | 06 | IN REVIEW | frontend/ React18/Vite6 router, loading/error/denied route, focus and mobile CSS, session adapter, no fake login; Node build/browser CI pending | 2026-11-11 |
 | JR-059 | Demonstrate Accessible app shell valid flow | 06 | NOT STARTED | — | — |
 | JR-060 | Reject Accessible app shell hostile or failure flow | 06 | NOT STARTED | — | — |
 | JR-061 | Confirm Legacy envelope parser prerequisites | 07 | NOT STARTED | — | — |
