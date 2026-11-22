@@ -152,3 +152,7 @@ _No execution-session decisions are recorded yet._
 
 ### 2026-11-11T19:46:58.297Z | Session07 final reviewed engineering-only validation | DEC-2026-13/14
 - After JR066 Jackson3 import repair and JR068 hostile-fixture correction, final executable SHA 9e24e8096bab202399f2b78f25dd2c2e0d08cd2a, push CI 43089617526 SUCCESS (40 JUnit and 9 Vitest, Vite/TypeScript build). The local SQL V3 remains test-only, Spring Boot denies all private endpoints, source UUID and unversioned producer contract preserved. Owner DEC-2026-04/06 and real producer samples unresolved, INT-001 PROVISIONAL. Draft PR #4 open/unmerged, no production or external acceptance signed. Engineering-only design may change after policy decisions.
+
+### DEC-2026-15 | PROVISIONAL | JR-072–075 | Bounded upload boundary
+
+Use the existing session mutation gate and tenant guard with an explicitly server-resolved engagement, issuer namespace and expected producer engagement ID. Keep upload code detached from Spring request routing until issuer, membership, transport and privacy controls are approved. A raw JSON byte stream keeps this independent of multipart and storage vendor decisions. Attachment references are metadata only. See SESSION-08-UPLOAD-CONTRACT.md.

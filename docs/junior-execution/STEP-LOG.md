@@ -736,3 +736,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `docs/junior-execution/SESSION-08-INVENTORY.md`. Register, append-only log and handoff updated.
 - Expected and observed: Verified actual phase paths and missing route/storage against the roadmap, specs and existing V1/test V2/V3. Prior phase head push and PR checks succeeded. Local shell regression attempted with workspace TMPDIR, exit 127 because javac is unavailable. Inventory acceptance is source evidence.
 - Reviewer: Builder Lead. Baseline/parent: `dcd5a9f781bf53dc05a3628f6fc9fec00e629ed6`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T06:59:15.825Z | Session 08 | JR-072 | IN REVIEW
+
+- Specified a bounded upload contract and synthetic acceptance cases
+- Changed paths: `docs/junior-execution/SESSION-08-UPLOAD-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Register, append-only log and handoff updated.
+- Expected and observed: Reviewed the synthetic fixture, guard and parser limits. Compared filename, size, authorization and CSRF controls against OWASP File Upload Cheat Sheet on 2026-11-22. Contract is engineering-only. Owner-approved binding, policies and real producer outputs pending.
+- Reviewer: Builder Lead. Baseline/parent: `e27b24a96eb5466376822c1e9fcad6b66cc523cf`. Privacy, issuer, real producer and production acceptance remain open.
