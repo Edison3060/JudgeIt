@@ -1,6 +1,8 @@
 package io.muzoo.ssc.judgeit;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.List;
@@ -28,6 +30,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 @SpringBootTest
@@ -97,6 +100,61 @@ class ImportUploadTest {
         assertEquals(List.of(FIRST, SECOND), jdbc.query("SELECT source_log_id FROM "
                 + schema + ".ci_import_batch_sources WHERE batch_id=? ORDER BY source_log_id",
                 (rs, row) -> rs.getObject(1, UUID.class), receipt.counts().batchId()));
+    }
+
+    @Test
+    void unsafeRequestsAreRejectedBeforeReadingOrWriting() {
+        InputStream unreadable = new InputStream() {
+            @Override
+            public int read() {
+                throw new AssertionError("REQUEST_BODY_WAS_READ");
+            }
+        };
+
+        for (String unsafe : List.of("../evidence.json", "upload.js", "upload.js.json",
+                "a".repeat(116) + ".json")) {
+            var rejected = assertThrows(IllegalArgumentException.class, () ->
+                    controller.upload(target, session, csrf, unsafe, MEDIA_TYPE, 1, unreadable));
+            assertEquals("INVALID_UPLOAD_FILENAME", rejected.getMessage());
+        }
+        assertEquals("PAYLOAD_TOO_LARGE", assertThrows(IllegalArgumentException.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                        LegacyPLogItParser.MAX_BYTES + 1L, unreadable)).getMessage());
+        assertEquals("CSRF_INVALID", assertThrows(SecurityException.class, () ->
+                controller.upload(target, session, "invalid", FILENAME, MEDIA_TYPE, 1, unreadable))
+                .getMessage());
+        assertEquals("UNAUTHENTICATED", assertThrows(SecurityException.class, () ->
+                controller.upload(target, "invalid", csrf, FILENAME, MEDIA_TYPE, 1, unreadable))
+                .getMessage());
+        principal = new Principal(scope.organizationId(), Role.VIEWER, Set.of(scope.clientId()),
+                Set.of(scope.engagementId()));
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE, 1, unreadable))
+                .getMessage());
+        assertNothingPersisted();
+    }
+
+    @Test
+    void malformedPayloadsAndWrongProducerLeaveNoJournalRows() throws Exception {
+        byte[] file = ImportJournalPositiveTest.fixture();
+        assertEquals("SOURCE_ENGAGEMENT_MISMATCH", assertThrows(IllegalArgumentException.class, () ->
+                controller.upload(new ServerTarget(scope, 99L), session, csrf, FILENAME, MEDIA_TYPE,
+                        file.length, new ByteArrayInputStream(file))).getMessage());
+        byte[] nested = ("[".repeat(40) + "0" + "]".repeat(40)).getBytes(StandardCharsets.UTF_8);
+        assertEquals("INVALID_JSON", assertThrows(IllegalArgumentException.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                        nested.length, new ByteArrayInputStream(nested))).getMessage());
+        assertEquals("PAYLOAD_TOO_LARGE", assertThrows(IllegalArgumentException.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE, -1,
+                        new ByteArrayInputStream(new byte[SessionMutationGate.MAX_UPLOAD_BYTES + 1])))
+                .getMessage());
+        assertNothingPersisted();
+    }
+
+    private void assertNothingPersisted() {
+        assertEquals(0L, count("ci_import_batches"));
+        assertEquals(0L, count("ci_source_logs"));
+        assertEquals(0L, count("ci_import_batch_sources"));
     }
 
     long count(String table) {

@@ -757,3 +757,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`. Register, append-only log and handoff updated.
 - Expected and observed: The test expects source engagement 42, two new, zero reused and two omitted with original UUIDs and a filename-only media reference. It asserts the committed batch and source link rows. Local five Python fixture/schema checks passed. The new Java test awaits exact-head PostgreSQL CI. Registered HTTP, producer fixture and owner acceptance remain pending.
 - Reviewer: Builder Lead. Baseline/parent: `53d1c6b993353e0cc4e5790ea305028b37535e98`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:00:56.908Z | Session 08 | JR-075 | IN REVIEW
+
+- Added negative upload boundary and no-write checks
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`. Register, append-only log and handoff updated.
+- Expected and observed: Added typed rejection and empty-journal assertions for path-like and script names, size, depth, invalid session/CSRF, unauthorized role and incorrect producer binding. The body sentinel fails the test if rejected authorization, token, filename or declared size causes a read. New JUnit test execution awaits CI.
+- Reviewer: Builder Lead. Baseline/parent: `37db95f22036933f19bade6f5a627a57398ea085`. Privacy, issuer, real producer and production acceptance remain open.
