@@ -81,7 +81,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-073 | Implement Safe upload and evidence references slice | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-074 | Demonstrate Safe upload and evidence references valid flow | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-075 | Reject Safe upload and evidence references hostile or failure flow | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
-| JR-076 | Confirm Import UI and audit prerequisites | 08 | NOT STARTED | — | — |
+| JR-076 | Confirm Import UI and audit prerequisites | 08 | DONE | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-077 | Specify Import UI and audit contract | 08 | NOT STARTED | — | — |
 | JR-078 | Implement Import UI and audit slice | 08 | NOT STARTED | — | — |
 | JR-079 | Demonstrate Import UI and audit valid flow | 08 | NOT STARTED | — | — |

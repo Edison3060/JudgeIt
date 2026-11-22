@@ -764,3 +764,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`. Register, append-only log and handoff updated.
 - Expected and observed: Added typed rejection and empty-journal assertions for path-like and script names, size, depth, invalid session/CSRF, unauthorized role and incorrect producer binding. The body sentinel fails the test if rejected authorization, token, filename or declared size causes a read. New JUnit test execution awaits CI.
 - Reviewer: Builder Lead. Baseline/parent: `37db95f22036933f19bade6f5a627a57398ea085`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:01:11.865Z | Session 08 | JR-076 | DONE
+
+- Inventoried import UI and audit prerequisites
+- Changed paths: `docs/junior-execution/SESSION-08-INVENTORY.md`. Register, append-only log and handoff updated.
+- Expected and observed: Read the routed application shell, JS session contract, upload receipt, and V3 journal. Verified the Imports page, authenticated transport and actor audit were absent. Identified named ownership and missing approvals. Source inventory meets this JR's acceptance.
+- Reviewer: Builder Lead. Baseline/parent: `47e452e6ec917a0eaa3d8f3e1a0227e2027faa77`. Privacy, issuer, real producer and production acceptance remain open.
