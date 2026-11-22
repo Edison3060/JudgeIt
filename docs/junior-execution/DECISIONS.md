@@ -156,3 +156,7 @@ _No execution-session decisions are recorded yet._
 ### DEC-2026-15 | PROVISIONAL | JR-072–075 | Bounded upload boundary
 
 Use the existing session mutation gate and tenant guard with an explicitly server-resolved engagement, issuer namespace and expected producer engagement ID. Keep upload code detached from Spring request routing until issuer, membership, transport and privacy controls are approved. A raw JSON byte stream keeps this independent of multipart and storage vendor decisions. Attachment references are metadata only. See SESSION-08-UPLOAD-CONTRACT.md.
+
+### DEC-2026-16 | PROVISIONAL | JR-077–080 | Atomic import receipt and actor audit
+
+Put successful attempt audit rows in the same disposable PostgreSQL transaction as the import batch and source links. Give replay a distinct event so idempotent evidence and actor attribution remain independent. Defer durable rejected-attempt logging, real identity directory and activity visibility until DEC-2026-04/06. Use an isolated UI with injected submit handler to avoid enabling private HTTP before authorization review. See SESSION-08-AUDIT-CONTRACT.md.

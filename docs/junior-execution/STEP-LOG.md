@@ -771,3 +771,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `docs/junior-execution/SESSION-08-INVENTORY.md`. Register, append-only log and handoff updated.
 - Expected and observed: Read the routed application shell, JS session contract, upload receipt, and V3 journal. Verified the Imports page, authenticated transport and actor audit were absent. Identified named ownership and missing approvals. Source inventory meets this JR's acceptance.
 - Reviewer: Builder Lead. Baseline/parent: `47e452e6ec917a0eaa3d8f3e1a0227e2027faa77`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:01:56.274Z | Session 08 | JR-077 | IN REVIEW
+
+- Specified scoped audit and receipt contracts
+- Changed paths: `docs/junior-execution/SESSION-08-AUDIT-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `fixtures/session-08-receipt.json`, `fixtures/session-08-invalid-receipt.json`. Register, append-only log and handoff updated.
+- Expected and observed: Validated both JSON fixtures. The two-record receipt reconciled with two selected rows, while the incomplete receipt failed the count invariant as expected. Owner approval of audit visibility and retention is pending.
+- Reviewer: Builder Lead. Baseline/parent: `fdf2d73472db2fef3c0d33f44f5b3aa07a4bf822`. Privacy, issuer, real producer and production acceptance remain open.

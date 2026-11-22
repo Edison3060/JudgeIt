@@ -89,3 +89,5 @@ _None recorded yet. Creation of this ledger does not mean any JR was attempted._
 ### INT-001 | Session 08 provisional upload assumptions
 
 The consumer uses the legacy unversioned PLogIt export and isolated fixtures. A server-managed binding must associate the target JudgeIt scope and issuer with the expected producer engagement number before importing. This only checks the number in the file and does not authenticate exporter origin. Replace the binding and reconcile name/size/attachment handling with real PLogIt artifacts and owner-approved tenant, issuer and retention policy before any HTTP activation. File bytes are streamed into bounded memory for parsing, and attachment filenames are never resolved. Verify empty, nullable, repeat and multi-record exporter output and confirm excluded-state semantics with the producer.
+
+Session 08 receipt and actor audit are JudgeIt-local and do not alter the PLogIt producer schema. Test V4 models successful attempts only and the receipt UI uses an injected submit handler in jsdom. Confirm actor visibility, audit retention and genuine authenticated transport before connecting it to any customer evidence flow.

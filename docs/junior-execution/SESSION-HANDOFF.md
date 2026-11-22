@@ -2,6 +2,6 @@
 
 Read the control playbook and live controller, then the phase branch register, append-only log and Session 08 specifications. Session 08 is JR-071 through JR-080 on `work/judgeit-phase-04`, stacked over draft phase 03. Claim `Codex-S08-2026-11-22T06:56:57.619Z`.
 
-Latest assessed step is JR-076 (DONE). Inventoried import UI and audit prerequisites Read the routed application shell, JS session contract, upload receipt, and V3 journal. Verified the Imports page, authenticated transport and actor audit were absent. Identified named ownership and missing approvals. Source inventory meets this JR's acceptance. See STEP-LOG.md for earlier checkpoints and evidence.
+Latest assessed step is JR-077 (IN REVIEW). Specified scoped audit and receipt contracts Validated both JSON fixtures. The two-record receipt reconciled with two selected rows, while the incomplete receipt failed the count invariant as expected. Owner approval of audit visibility and retention is pending. See STEP-LOG.md for earlier checkpoints and evidence.
 
-Phase draft PR #4 remains open. Owner DEC-2026-04/06, genuine PLogIt exporter output and production auth, privacy, security, schema and release checks remain open. Work is synthetic. Next step is JR-077.
+Phase draft PR #4 remains open. Owner DEC-2026-04/06, genuine PLogIt exporter output and production auth, privacy, security, schema and release checks remain open. Work is synthetic. Next step is JR-078.

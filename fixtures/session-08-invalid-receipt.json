@@ -1,0 +1,21 @@
+{
+  "sourceEngagementId": "42",
+  "counts": {
+    "batchId": "1e866372-aa04-4f5c-8f89-fcdce6671599",
+    "newSourceLogs": 2,
+    "reusedSourceLogs": 0,
+    "unknownOmittedLogs": 2,
+    "repeatedFile": false
+  },
+  "sources": [
+    {
+      "sourceLogId": "53f2d3a5-2a98-45ca-9ce5-8c78b9b21100",
+      "missingAttachmentBytes": true
+    }
+  ],
+  "audit": {
+    "eventId": "1632654b-359f-44cd-b6dd-babc455173ef",
+    "actorId": "31075434-078f-4af7-b17b-a299b4d7c4ad",
+    "attemptedAt": "2026-11-22T06:56:00Z"
+  }
+}
