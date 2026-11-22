@@ -743,3 +743,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `docs/junior-execution/SESSION-08-UPLOAD-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Register, append-only log and handoff updated.
 - Expected and observed: Reviewed the synthetic fixture, guard and parser limits. Compared filename, size, authorization and CSRF controls against OWASP File Upload Cheat Sheet on 2026-11-22. Contract is engineering-only. Owner-approved binding, policies and real producer outputs pending.
 - Reviewer: Builder Lead. Baseline/parent: `e27b24a96eb5466376822c1e9fcad6b66cc523cf`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T06:59:48.531Z | Session 08 | JR-073 | IN REVIEW
+
+- Implemented the unregistered scoped upload adapter
+- Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/web/ImportController.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/service/ImportService.java`. Register, append-only log and handoff updated.
+- Expected and observed: Reviewed tenant checks before body access, source ID binding, bounded read and parser, and immutable source reference projection. BootstrapSecurity and production migrations were untouched. Local diff check passed. Executable verification is pending on phase CI, and rollback removes the unregistered adapter and restores ImportService.
+- Reviewer: Builder Lead. Baseline/parent: `5ea160450514cb1563cd099b77600b2b5e3c3cb9`. Privacy, issuer, real producer and production acceptance remain open.

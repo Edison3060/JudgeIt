@@ -78,7 +78,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-070 | Reject Source identity and import journal hostile or failure flow | 07 | IN REVIEW | hostile PostgreSQL16 JUnit 4/4 pass cross-scope/content/race/mutation, genuine producer proof absent; JR commit 9e24e8096bab; CI 43089617526 SUCCESS (40 JUnit/9 Vitest); owner/real producer gate pending; PR #4 draft | 2026-11-11 |
 | JR-071 | Confirm Safe upload and evidence references prerequisites | 08 | DONE | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-072 | Specify Safe upload and evidence references contract | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
-| JR-073 | Implement Safe upload and evidence references slice | 08 | NOT STARTED | — | — |
+| JR-073 | Implement Safe upload and evidence references slice | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-074 | Demonstrate Safe upload and evidence references valid flow | 08 | NOT STARTED | — | — |
 | JR-075 | Reject Safe upload and evidence references hostile or failure flow | 08 | NOT STARTED | — | — |
 | JR-076 | Confirm Import UI and audit prerequisites | 08 | NOT STARTED | — | — |
