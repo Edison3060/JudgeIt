@@ -799,3 +799,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`, `frontend/src/__tests__/Imports.test.tsx`. Register, append-only log and handoff updated.
 - Expected and observed: Disposable SQL test forces audit failure after the journal adds a new batch and source. It asserts stable failure and exact preservation of prior batch, source, digest, link and event counts. Added trailing JSON and zero-event rejection, and jsdom checks for stale-success clearing, invalid filename and generic errors. Local Python 14+5 passed and diff check passed. Exact-head Java, PostgreSQL and frontend CI pending.
 - Reviewer: Builder Lead. Baseline/parent: `59416bb9530a89d197526d5204a9f25edf1937e0`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:07:37.107Z | Session 08 final validation and readiness
+
+- The ten JR checkpoints passed branch CI. Final executable `6f50d898d35fb5b89312200381d1b121d01a06c9` also passed PR CI. Exact commands, fixtures, per-JR SHAs and observed outcomes are in SESSION-08-VALIDATION.md.
+- PostgreSQL 16.16 ran 45 JUnit tests and jsdom ran 12 Vitest tests. The audit failure rolled back all new journal rows. No authenticated HTTP or real producer acceptance was established.
+- READY WITH PROVISIONAL INTEGRATION for Session 09, JR-081–JR-090, to be stacked on this branch. Phase 04 PR #4 stays draft. Owner policy, real artifacts, compatibility and release gates remain open.

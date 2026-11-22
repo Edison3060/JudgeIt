@@ -160,3 +160,7 @@ Use the existing session mutation gate and tenant guard with an explicitly serve
 ### DEC-2026-16 | PROVISIONAL | JR-077–080 | Atomic import receipt and actor audit
 
 Put successful attempt audit rows in the same disposable PostgreSQL transaction as the import batch and source links. Give replay a distinct event so idempotent evidence and actor attribution remain independent. Defer durable rejected-attempt logging, real identity directory and activity visibility until DEC-2026-04/06. Use an isolated UI with injected submit handler to avoid enabling private HTTP before authorization review. See SESSION-08-AUDIT-CONTRACT.md.
+
+### Session 08 engineering acceptance | 2026-11-22
+
+The provisional upload and atomic audit design passed isolated PostgreSQL and jsdom checks on the final executable commit. Maintain the private HTTP boundary and test-only V4. Owner DEC-2026-04/06 remains open for actor visibility, issuer mapping, auth, privacy and retention. See SESSION-08-VALIDATION.md.
