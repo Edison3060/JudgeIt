@@ -729,3 +729,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - All JR061–070 row/status evidence and JR commits verified and preserved; final executable SHA 9e24e8096bab202399f2b78f25dd2c2e0d08cd2a, CI push 43089617526 SUCCESS (40/40 JUnit, 9/9 Vitest, Vite build and prior Python/bash regressions). Historical failures and repairs recorded in SESSION-07-VALIDATION.md. Per-JR commit references, actual tests, positives/hostile results and owner/producer gaps recorded there, not fabricated.
 - Phase04 draft stacked PR #4 opened against unmerged phase03 PR #3; no merge, main write or production deployment. No authentic PLogIt sample or producer-origin content signature; original UUID and filename-only caveats retained. DEC-2026-04/06 and DEC-2026-13/14 external gates open; INT-001 PROVISIONAL.
 - Verdict READY WITH PROVISIONAL INTEGRATION: independent Session08 JR071–080 may run only after controller safely advances by exactly one. This session stops before JR071. Reviewer Builder Lead.
+
+### 2026-11-22T06:58:46.998Z | Session 08 | JR-071 | DONE
+
+- Inventoried safe upload and evidence reference prerequisites
+- Changed paths: `docs/junior-execution/SESSION-08-INVENTORY.md`. Register, append-only log and handoff updated.
+- Expected and observed: Verified actual phase paths and missing route/storage against the roadmap, specs and existing V1/test V2/V3. Prior phase head push and PR checks succeeded. Local shell regression attempted with workspace TMPDIR, exit 127 because javac is unavailable. Inventory acceptance is source evidence.
+- Reviewer: Builder Lead. Baseline/parent: `dcd5a9f781bf53dc05a3628f6fc9fec00e629ed6`. Privacy, issuer, real producer and production acceptance remain open.
