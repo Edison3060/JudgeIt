@@ -785,3 +785,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/repository/ImportRepository.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/service/ImportService.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/service/ImportAuditService.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/web/ImportController.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`, `backend/src/test/resources/db/migration-session08/V4__ci_import_attempts.sql`, `frontend/src/pages/Imports.tsx`. Register, append-only log and handoff updated.
 - Expected and observed: Added unregistered audit coordinator, scoped batch FK, append-only test V4 and input-validated receipt UI. The actor comes from the authenticated server session, and audit writes use the same transaction as the journal. Workspace diff check passed. Prior scoped upload CI was green; this revision awaits Maven/PG16 and frontend CI. Rollback removes the isolated UI/audit coordinator and uses disposable schema teardown.
 - Reviewer: Builder Lead. Baseline/parent: `8479a032ce4baec147c91f6027eb7ecd6c014e44`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:04:26.516Z | Session 08 | JR-079 | IN REVIEW
+
+- Added positive PostgreSQL and UI receipt tests
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`, `frontend/src/__tests__/Imports.test.tsx`. Register, append-only log and handoff updated.
+- Expected and observed: New JUnit test expects one batch and two source rows with distinct, durable actor/time events for same-file replays. The jsdom test submits a file through an injected handler and verifies exact receipt fields and media caveats using the typed synthetic fixture. No real browser-to-server or producer path exercised. New tests await phase CI.
+- Reviewer: Builder Lead. Baseline/parent: `24abbae565b544c62330290312d176ba1f4cfa9e`. Privacy, issuer, real producer and production acceptance remain open.

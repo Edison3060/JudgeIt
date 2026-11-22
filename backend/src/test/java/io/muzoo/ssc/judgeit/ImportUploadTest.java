@@ -5,6 +5,9 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -30,6 +33,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -38,6 +43,7 @@ class ImportUploadTest {
     private static final UUID FIRST = UUID.fromString("53f2d3a5-2a98-45ca-9ce5-8c78b9b21100");
     private static final UUID SECOND = UUID.fromString("53f2d3a5-2a98-45ca-9ce5-8c78b9b21101");
     private static final String MEDIA_TYPE = "application/octet-stream";
+    private static final Instant NOW = Instant.parse("2026-11-22T06:56:00.123456Z");
     private static final String FILENAME = "sample-evidence.json";
 
     @Autowired DataSource dataSource;
@@ -72,7 +78,7 @@ class ImportUploadTest {
         scope = new TrustedScope(org, client, engagement, "plogit-synthetic");
         target = new ServerTarget(scope, 42L);
         actor = UUID.randomUUID();
-        Clock clock = Clock.systemUTC();
+        Clock clock = Clock.fixed(NOW, ZoneOffset.UTC);
         sessions = new SessionRegistry(clock, Duration.ofMinutes(5));
         gate = new SessionMutationGate(sessions, clock);
         session = sessions.issue(new SessionRegistry.Identity(actor, org)).token();
@@ -100,6 +106,32 @@ class ImportUploadTest {
         assertEquals(List.of(FIRST, SECOND), jdbc.query("SELECT source_log_id FROM "
                 + schema + ".ci_import_batch_sources WHERE batch_id=? ORDER BY source_log_id",
                 (rs, row) -> rs.getObject(1, UUID.class), receipt.counts().batchId()));
+    }
+
+    @Test
+    void repeatedUploadPreservesProvenanceAndRecordsBothAuthenticatedAttempts() throws Exception {
+        byte[] file = ImportJournalPositiveTest.fixture();
+        var first = controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                file.length, new ByteArrayInputStream(file));
+        var repeated = controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                file.length, new ByteArrayInputStream(file));
+        assertEquals(first.counts().batchId(), repeated.counts().batchId());
+        assertEquals(0, repeated.counts().newSourceLogs());
+        assertEquals(2, repeated.counts().reusedSourceLogs());
+        assertEquals(2, repeated.counts().unknownOmittedLogs());
+        assertTrue(repeated.counts().repeatedFile());
+        assertEquals(first.sources(), repeated.sources());
+        assertNotEquals(first.audit().eventId(), repeated.audit().eventId());
+        assertEquals(actor, first.audit().actorId());
+        assertEquals(NOW.toString(), first.audit().attemptedAt());
+        assertEquals(1L, count("ci_import_batches"));
+        assertEquals(2L, count("ci_source_logs"));
+        assertEquals(2L, jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_import_attempts WHERE batch_id=? AND actor_id=? AND attempted_at=?",
+                Long.class, first.counts().batchId(), actor, OffsetDateTime.ofInstant(NOW, ZoneOffset.UTC)));
+        assertEquals(2, jdbc.queryForObject("SELECT reused_count FROM " + schema
+                + ".ci_import_attempts WHERE event_id=? AND repeated_file",
+                Integer.class, repeated.audit().eventId()));
     }
 
     @Test

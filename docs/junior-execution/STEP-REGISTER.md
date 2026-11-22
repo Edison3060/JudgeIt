@@ -84,7 +84,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-076 | Confirm Import UI and audit prerequisites | 08 | DONE | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-077 | Specify Import UI and audit contract | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-078 | Implement Import UI and audit slice | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
-| JR-079 | Demonstrate Import UI and audit valid flow | 08 | NOT STARTED | — | — |
+| JR-079 | Demonstrate Import UI and audit valid flow | 08 | IN REVIEW | Session 08 | [STEP-LOG](STEP-LOG.md) |
 | JR-080 | Reject Import UI and audit hostile or failure flow | 08 | NOT STARTED | — | — |
 | JR-081 | Confirm Read-only source log model prerequisites | 09 | NOT STARTED | — | — |
 | JR-082 | Specify Read-only source log model contract | 09 | NOT STARTED | — | — |
