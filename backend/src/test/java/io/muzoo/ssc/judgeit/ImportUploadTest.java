@@ -18,8 +18,8 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionMutationGate;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
-import io.muzoo.ssc.judgeit.service.ImportService;
-import io.muzoo.ssc.judgeit.service.ImportService.SourceReference;
+import io.muzoo.ssc.judgeit.service.ImportAuditService;
+import io.muzoo.ssc.judgeit.service.ImportAuditService.SourceReference;
 import io.muzoo.ssc.judgeit.web.ImportController;
 import io.muzoo.ssc.judgeit.web.ImportController.ServerTarget;
 import org.flywaydb.core.Flyway;
@@ -61,10 +61,10 @@ class ImportUploadTest {
         assertEquals("jdbc:postgresql://127.0.0.1:5432/judgeit_ci",
                 System.getenv("SPRING_DATASOURCE_URL"));
         schema = "judgeit_ci_" + UUID.randomUUID().toString().replace("-", "");
-        assertEquals(3, Flyway.configure().dataSource(dataSource)
+        assertEquals(4, Flyway.configure().dataSource(dataSource)
                 .schemas(schema).defaultSchema(schema).createSchemas(true)
                 .locations("classpath:db/migration", "classpath:db/migration-provisional",
-                        "classpath:db/migration-session07").load().migrate().migrationsExecuted);
+                        "classpath:db/migration-session07", "classpath:db/migration-session08").load().migrate().migrationsExecuted);
         UUID org = UUID.randomUUID(), client = UUID.randomUUID(), engagement = UUID.randomUUID();
         jdbc.update("INSERT INTO " + schema + ".ci_organizations VALUES (?)", org);
         jdbc.update("INSERT INTO " + schema + ".ci_clients VALUES (?, ?)", org, client);
@@ -79,8 +79,8 @@ class ImportUploadTest {
         csrf = gate.csrfToken(session);
         principal = new Principal(org, Role.AUDITOR, Set.of(client), Set.of(engagement));
         var guard = new TenantGuard(sessions, userId -> actor.equals(userId) ? principal : null);
-        controller = new ImportController(guard, gate, new ImportService(
-                new LegacyPLogItParser(), new ImportRepository(dataSource, schema)));
+        controller = new ImportController(guard, gate, new ImportAuditService(
+                new LegacyPLogItParser(), new ImportRepository(dataSource, schema), clock));
     }
 
     @Test

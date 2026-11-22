@@ -12,8 +12,10 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionMutationGate;
 import io.muzoo.ssc.judgeit.security.SessionMutationGate.Kind;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
-import io.muzoo.ssc.judgeit.service.ImportService;
-import io.muzoo.ssc.judgeit.service.ImportService.UploadReceipt;
+import io.muzoo.ssc.judgeit.service.ImportAuditService;
+import io.muzoo.ssc.judgeit.service.ImportAuditService.UploadReceipt;
+import org.springframework.dao.DataAccessException;
+import org.springframework.transaction.TransactionException;
 
 public final class ImportController {
     private static final Pattern JSON_BASENAME =
@@ -30,9 +32,9 @@ public final class ImportController {
 
     private final TenantGuard tenants;
     private final SessionMutationGate mutations;
-    private final ImportService imports;
+    private final ImportAuditService imports;
 
-    public ImportController(TenantGuard tenants, SessionMutationGate mutations, ImportService imports) {
+    public ImportController(TenantGuard tenants, SessionMutationGate mutations, ImportAuditService imports) {
         this.tenants = Objects.requireNonNull(tenants);
         this.mutations = Objects.requireNonNull(mutations);
         this.imports = Objects.requireNonNull(imports);
@@ -52,7 +54,10 @@ public final class ImportController {
         try {
             var accepted = mutations.validate(sessionToken, csrfToken, "POST", Kind.UPLOAD,
                     contentType, declaredBytes, body);
-            return imports.importUpload(accepted.payload(), scope, target.producerEngagementId());
+            return imports.importUpload(accepted.payload(), scope, target.producerEngagementId(),
+                    accepted.identity().userId());
+        } catch (DataAccessException | TransactionException failure) {
+            throw new IllegalStateException("IMPORT_PERSISTENCE_FAILED");
         } catch (IOException failure) {
             throw new IllegalArgumentException("UPLOAD_READ_FAILED");
         }

@@ -778,3 +778,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `docs/junior-execution/SESSION-08-AUDIT-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `fixtures/session-08-receipt.json`, `fixtures/session-08-invalid-receipt.json`. Register, append-only log and handoff updated.
 - Expected and observed: Validated both JSON fixtures. The two-record receipt reconciled with two selected rows, while the incomplete receipt failed the count invariant as expected. Owner approval of audit visibility and retention is pending.
 - Reviewer: Builder Lead. Baseline/parent: `fdf2d73472db2fef3c0d33f44f5b3aa07a4bf822`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:03:40.131Z | Session 08 | JR-078 | IN REVIEW
+
+- Implemented isolated receipt UI and atomic successful-attempt audit
+- Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/repository/ImportRepository.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/service/ImportService.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/service/ImportAuditService.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/web/ImportController.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`, `backend/src/test/resources/db/migration-session08/V4__ci_import_attempts.sql`, `frontend/src/pages/Imports.tsx`. Register, append-only log and handoff updated.
+- Expected and observed: Added unregistered audit coordinator, scoped batch FK, append-only test V4 and input-validated receipt UI. The actor comes from the authenticated server session, and audit writes use the same transaction as the journal. Workspace diff check passed. Prior scoped upload CI was green; this revision awaits Maven/PG16 and frontend CI. Rollback removes the isolated UI/audit coordinator and uses disposable schema teardown.
+- Reviewer: Builder Lead. Baseline/parent: `8479a032ce4baec147c91f6027eb7ecd6c014e44`. Privacy, issuer, real producer and production acceptance remain open.

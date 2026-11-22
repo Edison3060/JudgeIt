@@ -1,5 +1,6 @@
 package io.muzoo.ssc.judgeit.repository;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -33,6 +34,14 @@ public final class ImportRepository {
     public record ImportReceipt(UUID batchId, int newSourceLogs, int reusedSourceLogs,
                                 int unknownOmittedLogs, boolean repeatedFile) {}
 
+    public record AuditEvent(UUID eventId, UUID actorId, OffsetDateTime attemptedAt) {
+        public AuditEvent {
+            Objects.requireNonNull(eventId);
+            Objects.requireNonNull(actorId);
+            Objects.requireNonNull(attemptedAt);
+        }
+    }
+
     private record BatchRow(UUID batchId, UUID organizationId, UUID clientId, UUID engagementId,
                             String issuer, long sourceEngagementId, int selected, int omitted) {}
 
@@ -60,13 +69,35 @@ public final class ImportRepository {
     }
 
     public ImportReceipt record(TrustedScope scope, StagedImport batch) {
+        return recordTransaction(scope, batch, null);
+    }
+
+    public ImportReceipt recordAudited(TrustedScope scope, StagedImport batch, AuditEvent event) {
+        return recordTransaction(scope, batch, Objects.requireNonNull(event));
+    }
+
+    private ImportReceipt recordTransaction(TrustedScope scope, StagedImport batch, AuditEvent event) {
         Objects.requireNonNull(scope);
         Objects.requireNonNull(batch);
         try {
-            return Objects.requireNonNull(transaction.execute(status -> apply(scope, batch)));
+            return Objects.requireNonNull(transaction.execute(status -> {
+                ImportReceipt receipt = apply(scope, batch);
+                if (event != null) {
+                    appendAudit(receipt, event);
+                }
+                return receipt;
+            }));
         } catch (DataIntegrityViolationException collision) {
             throw new ImportConflict("IMPORT_CONCURRENT_OR_CONSTRAINT_REJECTED");
         }
+    }
+
+    private void appendAudit(ImportReceipt receipt, AuditEvent event) {
+        jdbc.update("INSERT INTO " + prefix + "ci_import_attempts"
+                + " (event_id, batch_id, actor_id, attempted_at, new_count, reused_count, repeated_file)"
+                + " VALUES (?, ?, ?, ?, ?, ?, ?)", event.eventId(), receipt.batchId(),
+                event.actorId(), event.attemptedAt(), receipt.newSourceLogs(),
+                receipt.reusedSourceLogs(), receipt.repeatedFile());
     }
 
     private ImportReceipt apply(TrustedScope scope, StagedImport batch) {
