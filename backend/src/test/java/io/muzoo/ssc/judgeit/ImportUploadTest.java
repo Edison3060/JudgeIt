@@ -30,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -180,13 +181,44 @@ class ImportUploadTest {
                 controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE, -1,
                         new ByteArrayInputStream(new byte[SessionMutationGate.MAX_UPLOAD_BYTES + 1])))
                 .getMessage());
+        byte[] trailing = (new String(file, StandardCharsets.UTF_8) + "{}").getBytes(StandardCharsets.UTF_8);
+        assertEquals("INVALID_JSON", assertThrows(IllegalArgumentException.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                        trailing.length, new ByteArrayInputStream(trailing))).getMessage());
         assertNothingPersisted();
+    }
+
+    @Test
+    void auditConstraintFailureRollsBackNewBatchSourceAndLinks() throws Exception {
+        byte[] file = ImportJournalPositiveTest.fixture();
+        var first = controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                file.length, new ByteArrayInputStream(file));
+        jdbc.execute("ALTER TABLE " + schema
+                + ".ci_import_attempts ADD CONSTRAINT ci_test_reject_one_new CHECK (new_count <> 1)");
+        UUID additional = UUID.randomUUID();
+        byte[] nextFile = new String(file, StandardCharsets.UTF_8)
+                .replace(FIRST.toString(), additional.toString()).getBytes(StandardCharsets.UTF_8);
+        var failure = assertThrows(ImportRepository.ImportConflict.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                        nextFile.length, new ByteArrayInputStream(nextFile)));
+        assertEquals("IMPORT_CONCURRENT_OR_CONSTRAINT_REJECTED", failure.getMessage());
+        assertEquals(1L, count("ci_import_batches"));
+        assertEquals(2L, count("ci_source_logs"));
+        assertEquals(2L, count("ci_import_source_digests"));
+        assertEquals(2L, count("ci_import_batch_sources"));
+        assertEquals(1L, count("ci_import_attempts"));
+        assertEquals(0L, jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_source_logs WHERE source_log_id=?", Long.class, additional));
+        assertThrows(DataAccessException.class, () -> jdbc.update("DELETE FROM " + schema
+                + ".ci_import_attempts WHERE event_id=?", first.audit().eventId()));
+        assertEquals(1L, count("ci_import_attempts"));
     }
 
     private void assertNothingPersisted() {
         assertEquals(0L, count("ci_import_batches"));
         assertEquals(0L, count("ci_source_logs"));
         assertEquals(0L, count("ci_import_batch_sources"));
+        assertEquals(0L, count("ci_import_attempts"));
     }
 
     long count(String table) {

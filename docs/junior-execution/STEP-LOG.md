@@ -792,3 +792,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`, `frontend/src/__tests__/Imports.test.tsx`. Register, append-only log and handoff updated.
 - Expected and observed: New JUnit test expects one batch and two source rows with distinct, durable actor/time events for same-file replays. The jsdom test submits a file through an injected handler and verifies exact receipt fields and media caveats using the typed synthetic fixture. No real browser-to-server or producer path exercised. New tests await phase CI.
 - Reviewer: Builder Lead. Baseline/parent: `24abbae565b544c62330290312d176ba1f4cfa9e`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:05:04.094Z | Session 08 | JR-080 | IN REVIEW
+
+- Added transaction rollback and incomplete-receipt checks
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`, `frontend/src/__tests__/Imports.test.tsx`. Register, append-only log and handoff updated.
+- Expected and observed: Disposable SQL test forces audit failure after the journal adds a new batch and source. It asserts stable failure and exact preservation of prior batch, source, digest, link and event counts. Added trailing JSON and zero-event rejection, and jsdom checks for stale-success clearing, invalid filename and generic errors. Local Python 14+5 passed and diff check passed. Exact-head Java, PostgreSQL and frontend CI pending.
+- Reviewer: Builder Lead. Baseline/parent: `59416bb9530a89d197526d5204a9f25edf1937e0`. Privacy, issuer, real producer and production acceptance remain open.
