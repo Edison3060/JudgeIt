@@ -750,3 +750,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/web/ImportController.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/service/ImportService.java`. Register, append-only log and handoff updated.
 - Expected and observed: Reviewed tenant checks before body access, source ID binding, bounded read and parser, and immutable source reference projection. BootstrapSecurity and production migrations were untouched. Local diff check passed. Executable verification is pending on phase CI, and rollback removes the unregistered adapter and restores ImportService.
 - Reviewer: Builder Lead. Baseline/parent: `5ea160450514cb1563cd099b77600b2b5e3c3cb9`. Privacy, issuer, real producer and production acceptance remain open.
+
+### 2026-11-22T07:00:29.771Z | Session 08 | JR-074 | IN REVIEW
+
+- Added a scoped synthetic upload and persistence test
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportUploadTest.java`. Register, append-only log and handoff updated.
+- Expected and observed: The test expects source engagement 42, two new, zero reused and two omitted with original UUIDs and a filename-only media reference. It asserts the committed batch and source link rows. Local five Python fixture/schema checks passed. The new Java test awaits exact-head PostgreSQL CI. Registered HTTP, producer fixture and owner acceptance remain pending.
+- Reviewer: Builder Lead. Baseline/parent: `53d1c6b993353e0cc4e5790ea305028b37535e98`. Privacy, issuer, real producer and production acceptance remain open.

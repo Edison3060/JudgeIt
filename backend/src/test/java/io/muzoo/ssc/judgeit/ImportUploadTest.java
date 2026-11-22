@@ -1,0 +1,105 @@
+package io.muzoo.ssc.judgeit;
+
+import java.io.ByteArrayInputStream;
+import java.time.Clock;
+import java.time.Duration;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import javax.sql.DataSource;
+
+import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
+import io.muzoo.ssc.judgeit.repository.ImportRepository;
+import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
+import io.muzoo.ssc.judgeit.security.SessionMutationGate;
+import io.muzoo.ssc.judgeit.security.SessionRegistry;
+import io.muzoo.ssc.judgeit.security.TenantGuard;
+import io.muzoo.ssc.judgeit.service.ImportService;
+import io.muzoo.ssc.judgeit.service.ImportService.SourceReference;
+import io.muzoo.ssc.judgeit.web.ImportController;
+import io.muzoo.ssc.judgeit.web.ImportController.ServerTarget;
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
+@SpringBootTest
+class ImportUploadTest {
+    private static final UUID FIRST = UUID.fromString("53f2d3a5-2a98-45ca-9ce5-8c78b9b21100");
+    private static final UUID SECOND = UUID.fromString("53f2d3a5-2a98-45ca-9ce5-8c78b9b21101");
+    private static final String MEDIA_TYPE = "application/octet-stream";
+    private static final String FILENAME = "sample-evidence.json";
+
+    @Autowired DataSource dataSource;
+    @Autowired JdbcTemplate jdbc;
+
+    String schema;
+    TrustedScope scope;
+    ServerTarget target;
+    String session;
+    String csrf;
+    ImportController controller;
+    SessionRegistry sessions;
+    SessionMutationGate gate;
+    Principal principal;
+    UUID actor;
+
+    @BeforeEach
+    void prepareIsolatedUpload() {
+        assumeTrue("true".equals(System.getenv("JUDGEIT_EPHEMERAL_SCHEMA_TESTS")));
+        assertEquals("true", System.getenv("GITHUB_ACTIONS"));
+        assertEquals("jdbc:postgresql://127.0.0.1:5432/judgeit_ci",
+                System.getenv("SPRING_DATASOURCE_URL"));
+        schema = "judgeit_ci_" + UUID.randomUUID().toString().replace("-", "");
+        assertEquals(3, Flyway.configure().dataSource(dataSource)
+                .schemas(schema).defaultSchema(schema).createSchemas(true)
+                .locations("classpath:db/migration", "classpath:db/migration-provisional",
+                        "classpath:db/migration-session07").load().migrate().migrationsExecuted);
+        UUID org = UUID.randomUUID(), client = UUID.randomUUID(), engagement = UUID.randomUUID();
+        jdbc.update("INSERT INTO " + schema + ".ci_organizations VALUES (?)", org);
+        jdbc.update("INSERT INTO " + schema + ".ci_clients VALUES (?, ?)", org, client);
+        jdbc.update("INSERT INTO " + schema + ".ci_engagements VALUES (?, ?, ?)", org, client, engagement);
+        scope = new TrustedScope(org, client, engagement, "plogit-synthetic");
+        target = new ServerTarget(scope, 42L);
+        actor = UUID.randomUUID();
+        Clock clock = Clock.systemUTC();
+        sessions = new SessionRegistry(clock, Duration.ofMinutes(5));
+        gate = new SessionMutationGate(sessions, clock);
+        session = sessions.issue(new SessionRegistry.Identity(actor, org)).token();
+        csrf = gate.csrfToken(session);
+        principal = new Principal(org, Role.AUDITOR, Set.of(client), Set.of(engagement));
+        var guard = new TenantGuard(sessions, userId -> actor.equals(userId) ? principal : null);
+        controller = new ImportController(guard, gate, new ImportService(
+                new LegacyPLogItParser(), new ImportRepository(dataSource, schema)));
+    }
+
+    @Test
+    void scopedAuditorReceivesBatchCountsAndOriginalReadOnlyReferences() throws Exception {
+        byte[] file = ImportJournalPositiveTest.fixture();
+        var receipt = controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                file.length, new ByteArrayInputStream(file));
+
+        assertEquals("42", receipt.sourceEngagementId());
+        assertEquals(2, receipt.counts().newSourceLogs());
+        assertEquals(0, receipt.counts().reusedSourceLogs());
+        assertEquals(2, receipt.counts().unknownOmittedLogs());
+        assertEquals(List.of(new SourceReference(FIRST, true), new SourceReference(SECOND, false)),
+                receipt.sources());
+        assertEquals(1L, count("ci_import_batches"));
+        assertEquals(2L, count("ci_import_batch_sources"));
+        assertEquals(List.of(FIRST, SECOND), jdbc.query("SELECT source_log_id FROM "
+                + schema + ".ci_import_batch_sources WHERE batch_id=? ORDER BY source_log_id",
+                (rs, row) -> rs.getObject(1, UUID.class), receipt.counts().batchId()));
+    }
+
+    long count(String table) {
+        return jdbc.queryForObject("SELECT count(*) FROM " + schema + "." + table, Long.class);
+    }
+}
