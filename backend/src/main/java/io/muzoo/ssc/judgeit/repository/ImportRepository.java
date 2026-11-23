@@ -1,11 +1,15 @@
 package io.muzoo.ssc.judgeit.repository;
 
 import java.time.OffsetDateTime;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import javax.sql.DataSource;
 
+import io.muzoo.ssc.judgeit.domain.SourceEvidence;
+import io.muzoo.ssc.judgeit.domain.SourceEvidence.Provenance;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser.StagedImport;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser.StagedLog;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -66,6 +70,40 @@ public final class ImportRepository {
         this.prefix = disposableSchema + ".";
         this.jdbc = new JdbcTemplate(dataSource);
         this.transaction = new TransactionTemplate(new DataSourceTransactionManager(dataSource));
+    }
+
+    public Optional<SourceEvidence> findSource(TrustedScope scope, UUID sourceLogId) {
+        Objects.requireNonNull(scope);
+        Objects.requireNonNull(sourceLogId);
+        String sql = """
+                SELECT s.raw_log->>'title', s.raw_log->>'target', s.raw_log->>'description',
+                       s.raw_log->>'result', s.raw_log->>'codeBlock', s.raw_log->>'codeLanguage',
+                       s.raw_log->>'createdAt', s.raw_log->>'reviewState',
+                       ARRAY(SELECT jsonb_array_elements_text(
+                           CASE WHEN jsonb_typeof(s.raw_log->'attachmentFilenames') = 'array'
+                                THEN s.raw_log->'attachmentFilenames' ELSE '[]'::jsonb END)),
+                       b.source_engagement_id, b.batch_id, s.file_sha256, d.log_sha256
+                  FROM %sci_source_logs s
+                  JOIN %sci_import_source_digests d
+                    USING (organization_id, client_id, engagement_id, issuer_namespace, source_log_id)
+                  JOIN %sci_import_batches b
+                    USING (organization_id, client_id, engagement_id, issuer_namespace, file_sha256)
+                 WHERE s.organization_id=? AND s.client_id=? AND s.engagement_id=?
+                   AND s.issuer_namespace=? AND s.source_log_id=?
+                """.formatted(prefix, prefix, prefix);
+        return jdbc.query(sql, (rs, row) -> {
+            var filenames = rs.getArray(9);
+            try {
+                return new SourceEvidence(sourceLogId, rs.getString(1), rs.getString(2),
+                        rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6),
+                        rs.getString(7), rs.getString(8), Arrays.asList((String[]) filenames.getArray()),
+                        new Provenance(scope.issuerNamespace(), rs.getString(10),
+                                rs.getObject(11, UUID.class), rs.getString(12), rs.getString(13)));
+            } finally {
+                filenames.free();
+            }
+        }, scope.organizationId(), scope.clientId(), scope.engagementId(), scope.issuerNamespace(),
+                sourceLogId).stream().findFirst();
     }
 
     public ImportReceipt record(TrustedScope scope, StagedImport batch) {

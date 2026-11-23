@@ -2,7 +2,7 @@
 
 ## JR-082 read-only source model
 
-`judgeit.source-evidence.s09.v0` is a JudgeIt-local typed snapshot over the synthetic Phase 04 journal. Use an original source log UUID with a server-resolved organization, client, engagement and issuer namespace. Check READ_SOURCE_EVIDENCE through TenantGuard before querying, then use the entire composite key. An authorized scope miss returns EVIDENCE_NOT_FOUND. The isolated adapter has one read operation without HTTP registration.
+`judgeit.source-evidence.s09.v0` is a JudgeIt-local typed snapshot over the synthetic Phase 04 journal. Use an original source log UUID with a server-resolved organization, client, engagement and issuer namespace. Check READ_SOURCE_EVIDENCE through TenantGuard before querying, then use the entire composite key. An authorized scope miss returns the standard NOT_FOUND error. The isolated adapter has one read operation without HTTP registration.
 
 Return original title, nullable target, description and result Markdown, optional code block and language, original createdAt text and reviewState, and immutable attachment filename metadata. Provenance comes from the first persisted import: issuer namespace, PLogIt engagement number as a decimal string, batch UUID, and local SHA-256 digests of import file and log. JSONB can change envelope formatting. Scalar strings, nulls and array order retain their values. The digests describe import-time representations and do not authenticate PLogIt. No auditor judgment is written to source evidence.
 

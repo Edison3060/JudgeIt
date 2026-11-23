@@ -821,3 +821,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Reviewed fixtures/plogit-multilog.json against V2/V3 and the existing parser. Specified null-preserving typed read, scoped miss and inaccessible foreign scopes. Owner contract and issuer approval remain pending.
 - Changed paths: `docs/junior-execution/SESSION-09-EVIDENCE.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `009cd9bd1fb916be64472ed0f91d5ba4970fd6a4`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:06:39Z | Session 09 | JR-083 | IN REVIEW
+
+- Implement a guarded read over the existing journal
+- Added immutable record, full composite scoped SQL read, first import provenance, and unregistered controller. javac 21 accepted the model. Added a Phase 05 push and PR regression workflow from Phase 04. Full Java/JDBC verification pending CI.
+- Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/domain/SourceEvidence.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/repository/ImportRepository.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/web/EvidenceController.java`, `.github/workflows/phase-05-checks.yml`, `docs/junior-execution/SESSION-09-EVIDENCE.md`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `30b783cd486f697562201247e33b83a47847be51`. Existing producer and owner gates remain open.
