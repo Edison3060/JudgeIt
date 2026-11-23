@@ -1,3 +1,7 @@
 # JudgeIt Session 10 handoff
 
-Session 10 is claimed for JR-091–JR-100 on `work/judgeit-phase-05`. PR #5 is draft and based on phase 04. Current checkpoint JR-091. Next JR-092. Keep DEC-2026-04/06 and DEC-2026-15–18 open. Read the control branch and Phase 05 roadmap before resuming.
+Session 10 covers JR-091–JR-100 on `work/judgeit-phase-05`, stacked in draft PR #5. Start with the live control branch, instructions and Phase 05 roadmap.
+
+Latest checkpoint JR-092. Provisional queue contract is in SESSION-10-REVIEW.md and DEC-2026-19. Next JR-093 implements the disconnected slice.
+
+Open gates include authentic PLogIt exports and re-export reconciliation, DEC-2026-04/06 and DEC-2026-15–18, review/link authorization and retention policy, signed authenticated transport and release scans, and production backup/schema approval. Preserve original source IDs and provenance.

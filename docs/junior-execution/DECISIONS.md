@@ -174,3 +174,7 @@ Reuse the V2/V3 journal and existing TenantGuard for an unregistered scoped read
 ### DEC-2026-18 | PROVISIONAL | JR-087–090 | Inert evidence display
 
 Render evidence with React text nodes. Preserve Markdown syntax and link destinations for audit inspection while keeping navigation and media inactive. A rich renderer would require a maintained sanitizer, a URL policy and explicit display/privacy approval. Keep rendering entirely in the isolated component. See SESSION-09-EVIDENCE.md.
+
+### DEC-2026-19 | PROVISIONAL | JR-091–095 | Separate review decisions
+
+Use exact-scope versioned append records for auditor decisions. This keeps PLogIt source votes independent and prevents competing decisions based on the same revision from silently overwriting each other. LINKED requires a persisted association. The owner still needs to approve review permissions, retention, real transport and issuer scope. See SESSION-10-REVIEW.md.
