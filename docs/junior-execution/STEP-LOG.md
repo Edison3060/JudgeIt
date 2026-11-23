@@ -861,3 +861,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Defined a typed props boundary with stable text sinks, preserved whitespace, visible inert link notation and explicit attachment metadata. Consulted OWASP XSS guidance on 2026-11-23. No new sanitizer dependency or HTML serialization is needed.
 - Changed paths: `docs/junior-execution/SESSION-09-EVIDENCE.md`, `docs/junior-execution/DECISIONS.md`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `068f44acf87dfdf7ef192e2c522d3f5842b7920b`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:09:20Z | Session 09 | JR-088 | IN REVIEW
+
+- Implement the isolated evidence detail component
+- Added typed EvidenceDetail. React renders original text, fenced or standalone code, URLs and filenames without creating active links or images. npm --prefix frontend run build exit 0. The route and private transport remain deferred.
+- Changed paths: `frontend/src/pages/EvidenceDetail.tsx`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `5e3762b5b1ff11fb67e3911b3def16f263e8138b`. Existing producer and owner gates remain open.
