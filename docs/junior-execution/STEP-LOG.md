@@ -853,3 +853,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Inspected App.tsx, Imports.tsx, the legacy parser, test scripts and product spec. Evidence detail route, renderer and media bytes absent. React owns the isolated display. Signed delivery and visibility are pending.
 - Changed paths: `docs/junior-execution/SESSION-09-INVENTORY.md`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `8fc560629ff3d36b971493e010fe15c6b717a61c`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:08:51Z | Session 09 | JR-087 | IN REVIEW
+
+- Specify text-only Markdown and attachment metadata rendering
+- Defined a typed props boundary with stable text sinks, preserved whitespace, visible inert link notation and explicit attachment metadata. Consulted OWASP XSS guidance on 2026-11-23. No new sanitizer dependency or HTML serialization is needed.
+- Changed paths: `docs/junior-execution/SESSION-09-EVIDENCE.md`, `docs/junior-execution/DECISIONS.md`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `068f44acf87dfdf7ef192e2c522d3f5842b7920b`. Existing producer and owner gates remain open.

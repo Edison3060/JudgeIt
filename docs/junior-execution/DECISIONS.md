@@ -169,3 +169,8 @@ The provisional upload and atomic audit design passed isolated PostgreSQL and js
 ### DEC-2026-17 | PROVISIONAL | JR-082–085 | Read-only source snapshot
 
 Reuse the V2/V3 journal and existing TenantGuard for an unregistered scoped read. Return original source values and first import provenance. Keep the raw journal unchanged and defer private transport under DEC-2026-04/06. See SESSION-09-EVIDENCE.md.
+
+
+### DEC-2026-18 | PROVISIONAL | JR-087–090 | Inert evidence display
+
+Render evidence with React text nodes. Preserve Markdown syntax and link destinations for audit inspection while keeping navigation and media inactive. A rich renderer would require a maintained sanitizer, a URL policy and explicit display/privacy approval. Keep rendering entirely in the isolated component. See SESSION-09-EVIDENCE.md.

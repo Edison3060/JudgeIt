@@ -92,7 +92,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-084 | Demonstrate Read-only source log model valid flow | 09 | IN REVIEW | Exercise original values and provenance through the read adapter | 2026-11-23 |
 | JR-085 | Reject Read-only source log model hostile or failure flow | 09 | IN REVIEW | Check read isolation and source immutability after a finding edit | 2026-11-23 |
 | JR-086 | Confirm Evidence sanitation and display prerequisites | 09 | DONE | Inventory evidence presentation and missing media dependencies | 2026-11-23 |
-| JR-087 | Specify Evidence sanitation and display contract | 09 | NOT STARTED | — | — |
+| JR-087 | Specify Evidence sanitation and display contract | 09 | IN REVIEW | Specify text-only Markdown and attachment metadata rendering | 2026-11-23 |
 | JR-088 | Implement Evidence sanitation and display slice | 09 | NOT STARTED | — | — |
 | JR-089 | Demonstrate Evidence sanitation and display valid flow | 09 | NOT STARTED | — | — |
 | JR-090 | Reject Evidence sanitation and display hostile or failure flow | 09 | NOT STARTED | — | — |

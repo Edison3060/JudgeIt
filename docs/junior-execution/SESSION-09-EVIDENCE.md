@@ -9,3 +9,11 @@ Return original title, nullable target, description and result Markdown, optiona
 Synthetic acceptance uses fixtures/plogit-multilog.json. Both IDs and scoped results must match the import fixture, including nulls and attachment names. Wrong issuer and nonexistent UUID should return the same scoped miss. Denied permissions must stop the read. Source update, delete and truncate stay rejected by V2. Scope, privacy, issuer binding and real exports still require owner acceptance under DEC-2026-04/06 and INT-001.
 
 Rollback of the prototype removes the unattached adapter and reader. V2–V4 stay in disposable test schemas only.
+
+## JR-087 inert display
+
+EvidenceDetail accepts the typed, already-authorized snapshot. React renders title, target, source ID, original timestamp and review state as text. Description and result keep their Markdown source and whitespace. Code displays in a code element. Links and HTML embedded in source fields are visible as text. Attachment names appear under “Attachment metadata only” and create neither hyperlinks nor images. The component creates no active URL attributes, HTML interpolation, code execution, requests, or route. No backend transformation of canonical data is needed. Render-only rollback removes the isolated component.
+
+Tests use synthetic text, Markdown link notation, a fenced sample and optional standalone code. A second case supplies HTML-like text, an event attribute and a nonnavigable synthetic JavaScript-scheme marker. Expected DOM has text nodes and static elements only. No evidence is modified. This follows OWASP text-sink guidance, accessed 2026-11-23. See [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
+
+Signed authorization, visibility, retention and genuine authenticated browser acceptance remain open.
