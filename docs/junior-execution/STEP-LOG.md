@@ -869,3 +869,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Added typed EvidenceDetail. React renders original text, fenced or standalone code, URLs and filenames without creating active links or images. npm --prefix frontend run build exit 0. The route and private transport remain deferred.
 - Changed paths: `frontend/src/pages/EvidenceDetail.tsx`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `5e3762b5b1ff11fb67e3911b3def16f263e8138b`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:10:30Z | Session 09 | JR-089 | IN REVIEW
+
+- Verify text and attachment caveats in the React test DOM
+- npm --prefix frontend test passed 14 Vitest tests, including two new positive/absent-content cases. npm --prefix frontend run build passed. Local Chromium 156 headless launch exited 134 because the workspace denied its process socket. Move isolated real-browser validation to Phase 05 GitHub CI. Authenticated transport remains unverified.
+- Changed paths: `frontend/src/__tests__/EvidenceDetail.test.tsx`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `6344fb92418d6d61255a022d22b88c8e0d8c35ca`. Existing producer and owner gates remain open.

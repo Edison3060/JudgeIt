@@ -94,7 +94,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-086 | Confirm Evidence sanitation and display prerequisites | 09 | DONE | Inventory evidence presentation and missing media dependencies | 2026-11-23 |
 | JR-087 | Specify Evidence sanitation and display contract | 09 | IN REVIEW | Specify text-only Markdown and attachment metadata rendering | 2026-11-23 |
 | JR-088 | Implement Evidence sanitation and display slice | 09 | IN REVIEW | Implement the isolated evidence detail component | 2026-11-23 |
-| JR-089 | Demonstrate Evidence sanitation and display valid flow | 09 | NOT STARTED | — | — |
+| JR-089 | Demonstrate Evidence sanitation and display valid flow | 09 | IN REVIEW | Verify text and attachment caveats in the React test DOM | 2026-11-23 |
 | JR-090 | Reject Evidence sanitation and display hostile or failure flow | 09 | NOT STARTED | — | — |
 | JR-091 | Confirm Review queue and disposition prerequisites | 10 | NOT STARTED | — | — |
 | JR-092 | Specify Review queue and disposition contract | 10 | NOT STARTED | — | — |
