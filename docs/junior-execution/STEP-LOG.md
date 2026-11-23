@@ -914,3 +914,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Rollback: drop the disposable schema and revert the slice. Existing import tables stay untouched.
 
 - Checkpoint baseline: `80892093914976068eb57abdef8b8db310f34b6e`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:03:18Z | JR-094 | IN REVIEW
+
+- Entered IN PROGRESS. Added `EvidenceReviewPersistenceTest` and `ReviewQueue.test.tsx`. The SQL acceptance fixture imports two original UUIDs from `fixtures/plogit-multilog.json`, verifies page edges and filtered readback, records an actor/date, reopens at revision 2 and checks the original evidence object. The component test checks the source state, filter, page callback and reopen submission.
+- Expected: one current decision per evidence item, two history rows after reopen, unchanged import snapshot, and actor/time rendered independently of the source state. Phase 05 runs `mvn -B -ntp -f backend/pom.xml verify` and `npm --prefix frontend test`; execution remains pending on this checkpoint. Authenticated HTTP and browser integration remain open.
+
+- Checkpoint baseline: `e0be2263de49745a0647392fb693cfbe695e6996`. Reviewer: Builder Lead. Draft PR #5.
