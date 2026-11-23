@@ -71,6 +71,16 @@ class BootstrapHttpTest {
     }
 
     @Test
+    void sourceEvidenceHttpStaysClosedForReadsAndMutations() throws Exception {
+        String path = "/api/v1/evidence/53f2d3a5-2a98-45ca-9ce5-8c78b9b21100";
+        for (String method : java.util.List.of("GET", "PUT", "PATCH")) {
+            var response = request(method, path);
+            assertEquals(403, response.statusCode(), method);
+            assertFalse(response.body().contains("Sample finding"));
+        }
+    }
+
+    @Test
     void nonSafeMethodsCannotBypassHealthOnlyPolicy() throws Exception {
         HttpResponse<String> response = request("POST", "/api/health");
         assertEquals(403, response.statusCode());

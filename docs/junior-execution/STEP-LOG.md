@@ -837,3 +837,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Added isolated PostgreSQL/JUnit test importing fixtures/plogit-multilog.json and comparing both original UUIDs, exact scalar strings and nulls, attachment arrays, batch and digests via an auditor session. Full test queued in phase CI. Correction to JR-083: local javac was unavailable (exit 127); only the source diff check ran locally.
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportJournalPositiveTest.java`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `09af4de37c56f24081015f018775ebd57bcfc3fd`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:08:02Z | Session 09 | JR-085 | IN REVIEW
+
+- Check read isolation and source immutability after a finding edit
+- Added JUnit cases for tenant denial, issuer/no-row responses, immutable attachment values and unchanged source snapshot after a linked finding update. Added HTTP boot test expecting GET/PUT/PATCH 403 with no evidence content. Full Java/PostgreSQL execution is a CI gate. Authenticated private HTTP remains pending.
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportJournalPositiveTest.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/BootstrapHttpTest.java`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `910afd73aab9b87b9a92084ffe65fa3a2ad29960`. Existing producer and owner gates remain open.

@@ -17,6 +17,8 @@ import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.ImportService;
 import io.muzoo.ssc.judgeit.web.EvidenceController;
+import io.muzoo.ssc.judgeit.web.exception.ApiErrorKind;
+import io.muzoo.ssc.judgeit.web.exception.ApiException;
 import tools.jackson.databind.json.JsonMapper;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,6 +30,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 @SpringBootTest
@@ -107,6 +110,46 @@ class ImportJournalPositiveTest {
             assertEquals(staged.fileSha256(), actual.provenance().fileSha256());
             assertEquals(log.logSha256(), actual.provenance().logSha256());
         }
+    }
+
+    @Test
+    void rejectsForeignReadsAndKeepsEvidenceUnchangedWhenFindingIsEdited() throws Exception {
+        String schema = schema();
+        TrustedScope scope = scope(schema);
+        TrustedScope foreign = scope(schema);
+        var repository = new ImportRepository(dataSource, schema);
+        var stage = new LegacyPLogItParser().stage(fixture());
+        repository.record(scope, stage);
+        UUID sourceId = stage.logs().getFirst().sourceLogId();
+
+        var sessions = new SessionRegistry(Clock.systemUTC(), Duration.ofMinutes(5));
+        String token = sessions.issue(new SessionRegistry.Identity(UUID.randomUUID(),
+                scope.organizationId())).token();
+        var principal = new Principal(scope.organizationId(), Role.AUDITOR,
+                Set.of(scope.clientId()), Set.of(scope.engagementId()));
+        var controller = new EvidenceController(new TenantGuard(sessions, ignored -> principal), repository);
+        var source = controller.detail(scope, token, sourceId);
+
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> controller.detail(foreign, token, sourceId)).getMessage());
+        var otherIssuer = new TrustedScope(scope.organizationId(), scope.clientId(),
+                scope.engagementId(), "other-synthetic");
+        assertEquals(ApiErrorKind.NOT_FOUND, assertThrows(ApiException.class,
+                () -> controller.detail(otherIssuer, token, sourceId)).kind());
+        assertEquals(ApiErrorKind.NOT_FOUND, assertThrows(ApiException.class,
+                () -> controller.detail(scope, token, UUID.randomUUID())).kind());
+        assertThrows(UnsupportedOperationException.class, () -> source.attachmentFilenames().clear());
+
+        UUID findingId = UUID.randomUUID();
+        jdbc.update("INSERT INTO " + schema + ".ci_findings VALUES (?, ?, ?, ?)",
+                scope.organizationId(), scope.clientId(), findingId, "Original judgment");
+        jdbc.update("INSERT INTO " + schema + ".ci_finding_source_links VALUES (?, ?, ?, ?, ?, ?)",
+                scope.organizationId(), scope.clientId(), findingId, scope.engagementId(),
+                scope.issuerNamespace(), sourceId);
+        assertEquals(1, jdbc.update("UPDATE " + schema + ".ci_findings SET title=?"
+                + " WHERE organization_id=? AND client_id=? AND finding_id=?",
+                "Edited judgment", scope.organizationId(), scope.clientId(), findingId));
+        assertEquals(source, controller.detail(scope, token, sourceId));
     }
 
     @Test
