@@ -928,3 +928,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - The test exercises both the permission check and SQL predicates. The composite primary key and conflict clause also protect competing inserts. Exact-head CI is pending. The transport remains disconnected, so real CSRF and tenant binding remain in review.
 
 - Checkpoint baseline: `74b9c26f7adf17fa6ebcd5ee32f861eff3ce3d2f`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:04:10Z | JR-096 | DONE
+
+- Entered IN PROGRESS. Reviewed `FindingIdentity`, `FindingSourceLink`, `SourceLogIdentity`, `ProvisionalDomainPersistenceTest`, `V2__ci_domain_model.sql` and the Phase 05 roadmap. V2 has a many-to-many composite primary key, access path for reverse lookup, and foreign keys to exact source and client-scoped finding. The domain constructor refuses organization/client mismatch. Existing tests write through JDBC directly. A guarded service and association detail projection were absent.
+- Expected and observed: V2 already proves the storage shape exists in the test tree. No new schema is needed for this slice. The owner retains approval for cardinality/product policy, signed scope binding, and live storage. Next specify the association boundary and fixture.
+
+- Checkpoint baseline: `5d613d47e0e34b9d6907bc90113f3074eacf9a46`. Reviewer: Builder Lead. Draft PR #5.
