@@ -44,4 +44,19 @@ describe('read-only evidence detail', () => {
     expect(screen.queryByRole('heading', { name: 'Result' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Source code' })).toBeNull()
   })
+
+  it('uses text nodes for markup-like strings and scheme markers', () => {
+    const marker = '<img onerror="fixture-marker">'
+    const link = '[unsafe marker](javascript:void(0))'
+    const { container } = render(<EvidenceDetail evidence={{
+      ...source, title: marker, target: link, description: marker + link,
+      result: '<script>fixture-marker</script>', codeBlock: marker,
+      attachmentFilenames: [marker, link],
+    }} />)
+
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(marker)
+    expect(container.textContent).toContain(marker + link)
+    expect(container.textContent).toContain('<script>fixture-marker</script>')
+    expect(container.querySelector('img, a, iframe, script, [onerror], [href], [src]')).toBeNull()
+  })
 })

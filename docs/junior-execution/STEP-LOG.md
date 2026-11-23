@@ -877,3 +877,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - npm --prefix frontend test passed 14 Vitest tests, including two new positive/absent-content cases. npm --prefix frontend run build passed. Local Chromium 156 headless launch exited 134 because the workspace denied its process socket. Move isolated real-browser validation to Phase 05 GitHub CI. Authenticated transport remains unverified.
 - Changed paths: `frontend/src/__tests__/EvidenceDetail.test.tsx`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `6344fb92418d6d61255a022d22b88c8e0d8c35ca`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:11:20Z | Session 09 | JR-090 | IN REVIEW
+
+- Verify imported markup and URLs stay inert
+- Vitest XSS regression supplies markup-like event attributes and a synthetic unsafe scheme marker. DOM asserts literal text and zero active tags or attributes. Added a Chrome smoke test to Phase 05 CI. Local frontend tests and build exited 0. CI and signed authenticated browser acceptance remain pending.
+- Changed paths: `frontend/src/__tests__/EvidenceDetail.test.tsx`, `scripts/test-session-09-browser.sh`, `.github/workflows/phase-05-checks.yml`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `4bc1bcfd4b40d097a9da719c25f304d1f782d33a`. Existing producer and owner gates remain open.
