@@ -164,3 +164,8 @@ Put successful attempt audit rows in the same disposable PostgreSQL transaction 
 ### Session 08 engineering acceptance | 2026-11-22
 
 The provisional upload and atomic audit design passed isolated PostgreSQL and jsdom checks on the final executable commit. Maintain the private HTTP boundary and test-only V4. Owner DEC-2026-04/06 remains open for actor visibility, issuer mapping, auth, privacy and retention. See SESSION-08-VALIDATION.md.
+
+
+### DEC-2026-17 | PROVISIONAL | JR-082–085 | Read-only source snapshot
+
+Reuse the V2/V3 journal and existing TenantGuard for an unregistered scoped read. Return original source values and first import provenance. Keep the raw journal unchanged and defer private transport under DEC-2026-04/06. See SESSION-09-EVIDENCE.md.

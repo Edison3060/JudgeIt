@@ -93,3 +93,8 @@ The consumer uses the legacy unversioned PLogIt export and isolated fixtures. A 
 Session 08 receipt and actor audit are JudgeIt-local and do not alter the PLogIt producer schema. Test V4 models successful attempts only and the receipt UI uses an injected submit handler in jsdom. Confirm actor visibility, audit retention and genuine authenticated transport before connecting it to any customer evidence flow.
 
 Producer source follow-up (2026-11-22): [PLogIt main 0fce518](https://github.com/Edison3060/PLogIt/tree/0fce5181a2265af5b37a8621d0156eb2eace21f8) allows periods and leading underscores in exporter names, outside the provisional upload basename. A local safe rename preserves bytes. A real re-export can serialize the same source UUID with a different reviewState after export; the full-record digest may reject it. Keep that conflict behavior until owner-reviewed real exports establish a reconciliation rule. See SESSION-08-VALIDATION.md.
+
+
+### INT-001 | Session 09 source evidence reader
+
+The JudgeIt-local snapshot contract reads preexisting evidence using original IDs and the exact scoped journal. Its original log values and filename data come from the legacy parser and its local digests are import-time only. Disposable PostgreSQL synthetic coverage is planned. Proprietary issuer mapping and authentic PLogIt output, including nulls and re-exports, remain pending DEC-2026-04/06 and JR-221–225. See SESSION-09-EVIDENCE.md.
