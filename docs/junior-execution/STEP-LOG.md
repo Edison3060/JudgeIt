@@ -942,3 +942,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Expected: original UUIDs round-trip for both many-to-many directions, duplicate/missing/foreign writes preserve existing state. Verification follows in JR-099–100. Owner approval for live policy, retention and web transport is still pending.
 
 - Checkpoint baseline: `5b3bc7b3d39fa9a6c33c073d188980a066dff2e7`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:05:19Z | JR-098 | IN REVIEW
+
+- Entered IN PROGRESS. Added `FindingEvidenceRepository` and `FindingEvidenceService`. The repository inserts an association only when both scoped endpoints exist. The scoped service authorizes before touching storage and maps duplicate keys to CONFLICT. Cursor reads return original source UUIDs and typed scope. V2 enforces referential integrity.
+- Expected: multiple associations in either direction, exact-scoped reads, no writes to import rows. Local frontend baseline passed 16 tests and built at the queue checkpoint. Java compilation and the association fixture remain pending in CI.
+- Rollback: revert the disconnected service and repository. No V2 or production migration changes.
+
+- Checkpoint baseline: `182cb7272585d203b329cfdbdcf8fafb32c5c3d2`. Reviewer: Builder Lead. Draft PR #5.
