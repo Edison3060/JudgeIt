@@ -89,13 +89,13 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-081 | Confirm Read-only source log model prerequisites | 09 | DONE | Inventory immutable source and scoped read prerequisites | 2026-11-23 |
 | JR-082 | Specify Read-only source log model contract | 09 | IN REVIEW | Specify original evidence values and scoped provenance | 2026-11-23 |
 | JR-083 | Implement Read-only source log model slice | 09 | IN REVIEW | Implement a guarded read over the existing journal | 2026-11-23 |
-| JR-084 | Demonstrate Read-only source log model valid flow | 09 | IN REVIEW | Exercise original values and provenance through the read adapter | 2026-11-23 |
-| JR-085 | Reject Read-only source log model hostile or failure flow | 09 | IN REVIEW | Check read isolation and source immutability after a finding edit | 2026-11-23 |
+| JR-084 | Demonstrate Read-only source log model valid flow | 09 | IN REVIEW | Original values and provenance verified in isolated PostgreSQL. See SESSION-09-VALIDATION.md | 2026-11-23 |
+| JR-085 | Reject Read-only source log model hostile or failure flow | 09 | IN REVIEW | Isolated denial and immutability checks passed. Authenticated HTTP pending | 2026-11-23 |
 | JR-086 | Confirm Evidence sanitation and display prerequisites | 09 | DONE | Inventory evidence presentation and missing media dependencies | 2026-11-23 |
 | JR-087 | Specify Evidence sanitation and display contract | 09 | IN REVIEW | Specify text-only Markdown and attachment metadata rendering | 2026-11-23 |
 | JR-088 | Implement Evidence sanitation and display slice | 09 | IN REVIEW | Implement the isolated evidence detail component | 2026-11-23 |
-| JR-089 | Demonstrate Evidence sanitation and display valid flow | 09 | IN REVIEW | Verify text and attachment caveats in the React test DOM | 2026-11-23 |
-| JR-090 | Reject Evidence sanitation and display hostile or failure flow | 09 | IN REVIEW | Verify imported markup and URLs stay inert | 2026-11-23 |
+| JR-089 | Demonstrate Evidence sanitation and display valid flow | 09 | IN REVIEW | Synthetic jsdom and Chrome checks passed. Authenticated browser pending | 2026-11-23 |
+| JR-090 | Reject Evidence sanitation and display hostile or failure flow | 09 | IN REVIEW | Synthetic inert markup and URL checks passed in jsdom and Chrome | 2026-11-23 |
 | JR-091 | Confirm Review queue and disposition prerequisites | 10 | NOT STARTED | — | — |
 | JR-092 | Specify Review queue and disposition contract | 10 | NOT STARTED | — | — |
 | JR-093 | Implement Review queue and disposition slice | 10 | NOT STARTED | — | — |

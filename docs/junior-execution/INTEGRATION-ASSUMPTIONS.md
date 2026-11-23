@@ -98,3 +98,8 @@ Producer source follow-up (2026-11-22): [PLogIt main 0fce518](https://github.com
 ### INT-001 | Session 09 source evidence reader
 
 The JudgeIt-local snapshot contract reads preexisting evidence using original IDs and the exact scoped journal. Its original log values and filename data come from the legacy parser and its local digests are import-time only. Disposable PostgreSQL synthetic coverage is planned. Proprietary issuer mapping and authentic PLogIt output, including nulls and re-exports, remain pending DEC-2026-04/06 and JR-221–225. See SESSION-09-EVIDENCE.md.
+
+
+### INT-001 | Session 09 scoped read and display validation
+
+Both Phase 05 CI runs passed on ccddc414ca623807f21911338302388c8ff60340. V2/V3 retain original IDs and import-time digests. EvidenceDetail keeps raw strings inert and presents filename metadata with missing-bytes disclosure. Current sibling serializer source agrees with the assumed fields, while genuine exporter fixtures and signed transport, issuer binding and privacy/retention remain pending. See SESSION-09-VALIDATION.md.
