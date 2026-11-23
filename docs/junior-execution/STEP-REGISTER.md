@@ -105,7 +105,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-097 | Specify Evidence-to-finding association contract | 10 | IN REVIEW | 2026-11-23 | Session 10 Defines reference scopes, multiplicity and stable duplicate/missing/foreign outcomes. Owner approval open. |
 | JR-098 | Implement Evidence-to-finding association slice | 10 | IN REVIEW | 2026-11-23 | Session 10 Scoped service and V2 persistence added. No production migration. Exact-head CI pending. |
 | JR-099 | Demonstrate Evidence-to-finding association valid flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Checks two logs per finding, one log across two findings, cursor and unchanged provenance. |
-| JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | NOT STARTED | — | — |
+| JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Negative PostgreSQL cases added. Exact-head phase regression and external gates pending. |
 | JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | NOT STARTED | — | — |
 | JR-102 | Specify Finding entity and stable IDs contract | 11 | NOT STARTED | — | — |
 | JR-103 | Implement Finding entity and stable IDs slice | 11 | NOT STARTED | — | — |

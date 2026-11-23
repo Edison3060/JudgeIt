@@ -202,4 +202,33 @@ class EvidenceReviewPersistenceTest {
         assertEquals(originalFirst, imports.findSource(scope, first).orElseThrow());
         assertEquals(originalSecond, imports.findSource(scope, second).orElseThrow());
     }
+
+    @Test
+    void refusesForeignAndDuplicateAssociationsWithoutLeavingOrphans() {
+        var original = imports.findSource(scope, first).orElseThrow();
+        var service = associations();
+        UUID finding = addFinding(scope);
+        var foreign = addScope();
+        UUID foreignFinding = addFinding(foreign);
+        var otherIssuer = new TrustedScope(scope.organizationId(), scope.clientId(), scope.engagementId(), "other-issuer");
+
+        service.link(scope, token, finding, first);
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> service.link(foreign, token, foreignFinding, first)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> service.list(foreign, token, finding, null, 10)).getMessage());
+        assertEquals(ApiErrorKind.NOT_FOUND, assertThrows(ApiException.class,
+                () -> service.link(scope, token, foreignFinding, first)).kind());
+        assertEquals(ApiErrorKind.NOT_FOUND, assertThrows(ApiException.class,
+                () -> service.link(scope, token, finding, UUID.randomUUID())).kind());
+        assertEquals(ApiErrorKind.NOT_FOUND, assertThrows(ApiException.class,
+                () -> service.link(otherIssuer, token, finding, first)).kind());
+        assertEquals(ApiErrorKind.CONFLICT, assertThrows(ApiException.class,
+                () -> service.link(scope, token, finding, first)).kind());
+        assertEquals(0, service.list(otherIssuer, token, finding, null, 10).items().size());
+        assertEquals(1, service.list(scope, token, finding, null, 10).items().size());
+        assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_finding_source_links", Long.class));
+        assertEquals(0L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_evidence_dispositions", Long.class));
+        assertEquals(original, imports.findSource(scope, first).orElseThrow());
+    }
 }

@@ -957,3 +957,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Expected: stable original UUID, correct cardinality, provenance and source state unchanged. CI on JR-094 push 45190094043 was successful before these association tests. Association execution and approved finding detail transport are still pending.
 
 - Checkpoint baseline: `dd199bcd1cff2b8e4d44ff800973068aa63e12b1`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:06:19Z | JR-100 | IN REVIEW
+
+- Entered IN PROGRESS. Added tests for denied foreign writes and reads, foreign finding ID, unseen source UUID, mismatched issuer and duplicate link. Expected: ACCESS_DENIED, NOT_FOUND or CONFLICT as specified. Assert one retained link, zero dispositions, no visible wrong-issuer links and intact original source evidence.
+- Current Phase 05 executable suite is subject to exact-head push and PR CI. The owner has not approved authenticated transport, issuer/tenant policy, retention, release scans or the production persistence gate. PR #5 remains draft and unmerged.
+
+- Checkpoint baseline: `619062c64d4b004641fc917f16f68531bf2d7702`. Reviewer: Builder Lead. Draft PR #5.
