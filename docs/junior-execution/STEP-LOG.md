@@ -950,3 +950,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Rollback: revert the disconnected service and repository. No V2 or production migration changes.
 
 - Checkpoint baseline: `182cb7272585d203b329cfdbdcf8fafb32c5c3d2`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:05:54Z | JR-099 | IN REVIEW
+
+- Entered IN PROGRESS. Extended `EvidenceReviewPersistenceTest` using the existing two-log PLogIt synthetic fixture and two fixture findings. The test links two logs to one finding and one log to the other, re-queries the original references including scope, pages the results and reads the import evidence again. It checks that link writes leave the items PENDING and an explicit LINKED disposition succeeds.
+- Expected: stable original UUID, correct cardinality, provenance and source state unchanged. CI on JR-094 push 45190094043 was successful before these association tests. Association execution and approved finding detail transport are still pending.
+
+- Checkpoint baseline: `dd199bcd1cff2b8e4d44ff800973068aa63e12b1`. Reviewer: Builder Lead. Draft PR #5.

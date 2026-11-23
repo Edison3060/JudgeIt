@@ -9,14 +9,17 @@ import java.util.UUID;
 import javax.sql.DataSource;
 
 import io.muzoo.ssc.judgeit.domain.EvidenceDisposition;
+import io.muzoo.ssc.judgeit.domain.FindingSourceLink;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
 import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
 import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
+import io.muzoo.ssc.judgeit.repository.FindingEvidenceRepository;
 import io.muzoo.ssc.judgeit.repository.ImportRepository;
 import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.repository.ReviewQueueRepository;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
+import io.muzoo.ssc.judgeit.service.FindingEvidenceService;
 import io.muzoo.ssc.judgeit.service.ReviewQueueService;
 import io.muzoo.ssc.judgeit.web.exception.ApiErrorKind;
 import io.muzoo.ssc.judgeit.web.exception.ApiException;
@@ -151,5 +154,52 @@ class EvidenceReviewPersistenceTest {
         assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_evidence_dispositions", Long.class));
         assertEquals(first, service.list(scope, token, "NOT_ACTIONABLE", null, 10).items().getFirst().sourceLogId());
         assertEquals(original, imports.findSource(scope, first).orElseThrow());
+    }
+
+    private FindingEvidenceService associations() {
+        return new FindingEvidenceService(guard, new FindingEvidenceRepository(dataSource, schema));
+    }
+
+    private UUID addFinding(TrustedScope owner) {
+        UUID finding = UUID.randomUUID();
+        jdbc.update("INSERT INTO " + schema + ".ci_findings VALUES (?, ?, ?, ?)",
+                owner.organizationId(), owner.clientId(), finding, "Synthetic finding");
+        return finding;
+    }
+
+    @Test
+    void linksImportedIdsInBothDirectionsAndKeepsOriginalProvenance() {
+        var originalFirst = imports.findSource(scope, first).orElseThrow();
+        var originalSecond = imports.findSource(scope, second).orElseThrow();
+        UUID finding = addFinding(scope);
+        UUID otherFinding = addFinding(scope);
+        var service = associations();
+        service.link(scope, token, finding, first);
+        service.link(scope, token, finding, second);
+        service.link(scope, token, otherFinding, first);
+
+        var reloaded = associations();
+        var links = reloaded.list(scope, token, finding, null, 10).items();
+        assertEquals(2, links.size());
+        assertEquals(Set.of(first, second), Set.copyOf(links.stream().map(FindingSourceLink::source)
+                .map(source -> source.sourceLogId()).toList()));
+        for (var link : links) {
+            assertEquals(finding, link.finding().findingId());
+            assertEquals(scope.engagementId(), link.source().engagementId());
+            assertEquals(scope.issuerNamespace(), link.source().issuerNamespace());
+        }
+        assertEquals(first, reloaded.list(scope, token, otherFinding, null, 1).items().getFirst().source().sourceLogId());
+        var page = reloaded.list(scope, token, finding, null, 1);
+        assertEquals(page.items().getFirst().source().sourceLogId(), page.nextAfter());
+        var remainder = reloaded.list(scope, token, finding, page.nextAfter(), 1);
+        assertEquals(links.get(1), remainder.items().getFirst());
+        assertNull(remainder.nextAfter());
+
+        var review = queue(guard);
+        assertEquals(2, review.list(scope, token, "PENDING", null, 10).items().size());
+        review.record(scope, token, first, "LINKED", 0);
+        assertEquals(first, review.list(scope, token, "LINKED", null, 10).items().getFirst().sourceLogId());
+        assertEquals(originalFirst, imports.findSource(scope, first).orElseThrow());
+        assertEquals(originalSecond, imports.findSource(scope, second).orElseThrow());
     }
 }
