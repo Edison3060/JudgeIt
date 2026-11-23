@@ -96,16 +96,16 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-088 | Implement Evidence sanitation and display slice | 09 | IN REVIEW | Implement the isolated evidence detail component | 2026-11-23 |
 | JR-089 | Demonstrate Evidence sanitation and display valid flow | 09 | IN REVIEW | Synthetic jsdom and Chrome checks passed. Authenticated browser pending | 2026-11-23 |
 | JR-090 | Reject Evidence sanitation and display hostile or failure flow | 09 | IN REVIEW | Synthetic inert markup and URL checks passed in jsdom and Chrome | 2026-11-23 |
-| JR-091 | Confirm Review queue and disposition prerequisites | 10 | DONE | 2026-11-23 | Session 10 Queue inventory at phase baseline. No review queue or disposition persistence exists. |
-| JR-092 | Specify Review queue and disposition contract | 10 | IN REVIEW | 2026-11-23 | Session 10 Typed queue contract and fixture expectations. Owner and live auth approval open. |
-| JR-093 | Implement Review queue and disposition slice | 10 | IN REVIEW | 2026-11-23 | Session 10 Scoped queue and revisioned disposition records in disposable V5. CI and live gate follow. |
-| JR-094 | Demonstrate Review queue and disposition valid flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Added PostgreSQL and component tests. Live HTTP/browser pending. |
-| JR-095 | Reject Review queue and disposition hostile or failure flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Rejection checks cover denied roles/scopes, unknown state, missing link, missing source and stale revision. |
-| JR-096 | Confirm Evidence-to-finding association prerequisites | 10 | DONE | 2026-11-23 | Session 10 V2 composite link table and typed source/finding identities exist. Service boundary and live policy were missing. |
-| JR-097 | Specify Evidence-to-finding association contract | 10 | IN REVIEW | 2026-11-23 | Session 10 Defines reference scopes, multiplicity and stable duplicate/missing/foreign outcomes. Owner approval open. |
-| JR-098 | Implement Evidence-to-finding association slice | 10 | IN REVIEW | 2026-11-23 | Session 10 Scoped service and V2 persistence added. No production migration. Exact-head CI pending. |
-| JR-099 | Demonstrate Evidence-to-finding association valid flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Checks two logs per finding, one log across two findings, cursor and unchanged provenance. |
-| JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Negative PostgreSQL cases added. Exact-head phase regression and external gates pending. |
+| JR-091 | Confirm Review queue and disposition prerequisites | 10 | DONE | Verified source, policy and V2–V4 queue prerequisites. dbfbad6 and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-092 | Specify Review queue and disposition contract | 10 | IN REVIEW | Provisional state, permissions and revision contract. Owner approval open. 8089209 and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-093 | Implement Review queue and disposition slice | 10 | IN REVIEW | V5 queue persistence and component build passed. Live transport open. e0be226 and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-094 | Demonstrate Review queue and disposition valid flow | 10 | IN REVIEW | Filtered listing, page cursor, reviewer and reopen passed. Authenticated browser remains open. 74b9c26 and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-095 | Reject Review queue and disposition hostile or failure flow | 10 | IN REVIEW | Denied roles/scopes, unknown state, missing source/link and stale revision passed. 5d613d4 and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-096 | Confirm Evidence-to-finding association prerequisites | 10 | DONE | Verified V2 many-to-many table and typed association prerequisites. 5b3bc7b and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-097 | Specify Evidence-to-finding association contract | 10 | IN REVIEW | Provisional exact-scope association contract. Owner approval open. 182cb72 and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-098 | Implement Evidence-to-finding association slice | 10 | IN REVIEW | Scoped association service compiled and passed PostgreSQL persistence tests. Live authorization open. dd199bc and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-099 | Demonstrate Evidence-to-finding association valid flow | 10 | IN REVIEW | Many-to-many, original UUID, pagination and provenance tests passed. 619062c and SESSION-10-VALIDATION.md. | 2026-11-23 |
+| JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | IN REVIEW | Foreign/duplicate links, missing references and orphan checks passed. 76e47d2 and SESSION-10-VALIDATION.md. | 2026-11-23 |
 | JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | NOT STARTED | — | — |
 | JR-102 | Specify Finding entity and stable IDs contract | 11 | NOT STARTED | — | — |
 | JR-103 | Implement Finding entity and stable IDs slice | 11 | NOT STARTED | — | — |

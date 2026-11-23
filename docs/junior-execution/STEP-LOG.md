@@ -964,3 +964,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Current Phase 05 executable suite is subject to exact-head push and PR CI. The owner has not approved authenticated transport, issuer/tenant policy, retention, release scans or the production persistence gate. PR #5 remains draft and unmerged.
 
 - Checkpoint baseline: `619062c64d4b004641fc917f16f68531bf2d7702`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:08:56Z | Session 10 exact-head validation and readiness
+
+- All ten individual checkpoints are recorded in SESSION-10-VALIDATION.md. Corrected the Session 10 register evidence/date column order. The status for JR-091 and JR-096 is DONE. Remaining eight remain IN REVIEW.
+- Executable `76e47d2eab95ad62f64a29ff10de70c36258ccb5` passed [push 45190623490](https://github.com/Edison3060/JudgeIt/actions/runs/45190623490) and [PR 45190638048](https://github.com/Edison3060/JudgeIt/actions/runs/45190638048). 52 JUnit tests passed on PostgreSQL 16.16 with zero failures, errors or skips. Both runs passed 16 Vitest tests, TypeScript/Vite, a headless Chrome evidence smoke test and earlier regressions.
+- Local verification passed 16 Vitest, the TypeScript/Vite build, 14 offline Python tests and 5 fixture tests. Local JDK policy command lacked javac. Exact-head CI ran it with JDK 21.
+- READY WITH PROVISIONAL INTEGRATION. Keep stacked Phase 05 PR #5 draft. Prepare controller assignment 11 for JR-101–JR-110 on `work/judgeit-phase-06`, stacked on Phase 05. Session 11 is outside this work.

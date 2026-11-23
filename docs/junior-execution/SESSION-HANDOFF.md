@@ -1,7 +1,7 @@
 # JudgeIt Session 10 handoff
 
-Session 10 covers JR-091–JR-100 on `work/judgeit-phase-05`, stacked in draft PR #5. Start with the live control branch, instructions and Phase 05 roadmap.
+Read the live control branch first. JR-091–JR-100 were assessed and individually pushed on `work/judgeit-phase-05`. JR-091 and JR-096 are DONE inventories. The rest are IN REVIEW. See `SESSION-10-VALIDATION.md`, `SESSION-10-REVIEW.md` and the append-only log.
 
-Latest checkpoint JR-100. All ten checkpoint commits were pushed. The phase regression needs exact-head CI reconciliation. After successful required checks, leave PR #5 draft and save the next controller assignment only if safe.
+The scoped review queue uses disposable V5 for independent, revisioned reviewer decisions. The finding association service reuses the V2 many-to-many key. The queue UI is an isolated component. Original source UUID, review state and first import provenance are preserved. Exact executable `76e47d2eab95ad62f64a29ff10de70c36258ccb5` passed [push 45190623490](https://github.com/Edison3060/JudgeIt/actions/runs/45190623490) and [PR 45190638048](https://github.com/Edison3060/JudgeIt/actions/runs/45190638048). 52 JUnit tests passed on PostgreSQL 16.16 with zero failures, errors or skips. Both runs passed 16 Vitest tests, TypeScript/Vite, a headless Chrome evidence smoke test and earlier regressions.
 
-Open gates include authentic PLogIt exports and re-export reconciliation, DEC-2026-04/06 and DEC-2026-15–18, review/link authorization and retention policy, signed authenticated transport and release scans, and production backup/schema approval. Preserve original source IDs and provenance.
+**READY WITH PROVISIONAL INTEGRATION.** Next is Session 11, JR-101–JR-110 on `work/judgeit-phase-06`. Start by verifying the controller and exact Phase 06 roadmap. Stack the new branch/PR from Phase 05 because PR #5 remains draft on Phase 04. There are open authentic PLogIt, issuer/tenant, policy, evidence privacy/retention, authenticated HTTP/browser and production security/schema/backup gates. No Session 11 work in this checkpoint.
