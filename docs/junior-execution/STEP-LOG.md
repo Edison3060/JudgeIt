@@ -935,3 +935,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Expected and observed: V2 already proves the storage shape exists in the test tree. No new schema is needed for this slice. The owner retains approval for cardinality/product policy, signed scope binding, and live storage. Next specify the association boundary and fixture.
 
 - Checkpoint baseline: `5d613d47e0e34b9d6907bc90113f3074eacf9a46`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:04:33Z | JR-097 | IN REVIEW
+
+- Entered IN PROGRESS. Revised `SESSION-10-REVIEW.md`, `DECISIONS.md` and `INTEGRATION-ASSUMPTIONS.md`. The typed V2 relationship serves the fixture. A server-bound source scope plus role/grant check prevents private links from leaking through broad finding reads. Review status and associations are independent writes.
+- Expected: original UUIDs round-trip for both many-to-many directions, duplicate/missing/foreign writes preserve existing state. Verification follows in JR-099–100. Owner approval for live policy, retention and web transport is still pending.
+
+- Checkpoint baseline: `5b3bc7b3d39fa9a6c33c073d188980a066dff2e7`. Reviewer: Builder Lead. Draft PR #5.

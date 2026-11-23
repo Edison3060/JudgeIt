@@ -103,3 +103,7 @@ The JudgeIt-local snapshot contract reads preexisting evidence using original ID
 ### INT-001 | Session 09 scoped read and display validation
 
 Both Phase 05 CI runs passed on ccddc414ca623807f21911338302388c8ff60340. V2/V3 retain original IDs and import-time digests. EvidenceDetail keeps raw strings inert and presents filename metadata with missing-bytes disclosure. Current sibling serializer source agrees with the assumed fields, while genuine exporter fixtures and signed transport, issuer binding and privacy/retention remain pending. See SESSION-09-VALIDATION.md.
+
+### INT-001 | Session 10 review and finding references
+
+Session 10 uses the existing provisional PLogIt fixture parser and original source UUID from `fixtures/plogit-multilog.json`. Review rows and finding associations are JudgeIt-local. Local finding references use the V2 composite client/finding key and exact original evidence key. Producers and downstream schemas are unchanged. Local test evidence is in Phase 05 CI. Real PLogIt output, issuer mapping, re-export handling, privacy and authenticated delivery remain pending. Reconcile against JR-221–225 before any release. PatchIt serialization remains subject to Phase 10.

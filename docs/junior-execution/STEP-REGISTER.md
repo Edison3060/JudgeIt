@@ -102,7 +102,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-094 | Demonstrate Review queue and disposition valid flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Added PostgreSQL and component tests. Live HTTP/browser pending. |
 | JR-095 | Reject Review queue and disposition hostile or failure flow | 10 | IN REVIEW | 2026-11-23 | Session 10 Rejection checks cover denied roles/scopes, unknown state, missing link, missing source and stale revision. |
 | JR-096 | Confirm Evidence-to-finding association prerequisites | 10 | DONE | 2026-11-23 | Session 10 V2 composite link table and typed source/finding identities exist. Service boundary and live policy were missing. |
-| JR-097 | Specify Evidence-to-finding association contract | 10 | NOT STARTED | — | — |
+| JR-097 | Specify Evidence-to-finding association contract | 10 | IN REVIEW | 2026-11-23 | Session 10 Defines reference scopes, multiplicity and stable duplicate/missing/foreign outcomes. Owner approval open. |
 | JR-098 | Implement Evidence-to-finding association slice | 10 | NOT STARTED | — | — |
 | JR-099 | Demonstrate Evidence-to-finding association valid flow | 10 | NOT STARTED | — | — |
 | JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | NOT STARTED | — | — |

@@ -178,3 +178,7 @@ Render evidence with React text nodes. Preserve Markdown syntax and link destina
 ### DEC-2026-19 | PROVISIONAL | JR-091–095 | Separate review decisions
 
 Use exact-scope versioned append records for auditor decisions. This keeps PLogIt source votes independent and prevents competing decisions based on the same revision from silently overwriting each other. LINKED requires a persisted association. The owner still needs to approve review permissions, retention, real transport and issuer scope. See SESSION-10-REVIEW.md.
+
+### DEC-2026-20 | PROVISIONAL | JR-096–100 | Scoped association reads and writes
+
+Keep the V2 composite relationship and the immutable source key. Resolve the scope once before link writes and reads. A read lists only links for the authorized engagement and issuer. Keep link and disposition writes independent. The owner still needs to approve finding cardinality, reviewer policy and final transport. See SESSION-10-REVIEW.md.
