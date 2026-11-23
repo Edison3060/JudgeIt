@@ -19,8 +19,22 @@ public final class TenantGuard {
 
     public AccessPolicy.Principal require(String serverSessionToken, AccessPolicy.Action action,
                                            AccessPolicy.Resource persistedResource) {
-        SessionRegistry.Identity identity = sessions.resolve(serverSessionToken)
-                .orElseThrow(() -> new SecurityException("UNAUTHENTICATED"));
+        return authorize(resolve(serverSessionToken), action, persistedResource);
+    }
+
+    public SessionRegistry.Identity requireIdentity(String serverSessionToken, AccessPolicy.Action action,
+                                                     AccessPolicy.Resource persistedResource) {
+        SessionRegistry.Identity identity = resolve(serverSessionToken);
+        authorize(identity, action, persistedResource);
+        return identity;
+    }
+
+    private SessionRegistry.Identity resolve(String token) {
+        return sessions.resolve(token).orElseThrow(() -> new SecurityException("UNAUTHENTICATED"));
+    }
+
+    private AccessPolicy.Principal authorize(SessionRegistry.Identity identity, AccessPolicy.Action action,
+                                             AccessPolicy.Resource persistedResource) {
         AccessPolicy.Principal membership = memberships.activeByUserId(identity.userId());
         if (membership == null
                 || !identity.organizationId().equals(membership.organizationId())

@@ -906,3 +906,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Reviewed positive and refusal expectations against the original Phase 05 roadmap, Product Spec and existing authorization policy. Executable fixture validation follows in JR-094 and JR-095. No signed owner approval for transport or retention.
 
 - Checkpoint baseline: `dbfbad601f2f0aaad4aade65268fa06317a1fa92`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:02:17Z | JR-093 | IN REVIEW
+
+- Entered IN PROGRESS. Changed `backend/src/main/java/io/muzoo/ssc/judgeit/domain/EvidenceDisposition.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/repository/ReviewQueueRepository.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/security/TenantGuard.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/service/ReviewQueueService.java`, `frontend/src/pages/ReviewQueue.tsx`, `backend/src/test/resources/db/migration-session10/V5__ci_evidence_dispositions.sql`. Readers page by UUID with a bounded filter. Writes append to a separate scoped table, using a server actor and a guarded, single SQL statement. The V2 composite evidence reference prevents orphan state. The view takes explicit data and save/filter callbacks and renders source titles as text.
+- Expected: code builds and V5 only affects disposable schemas. The local shell has Java 21 and Node but no Maven or PostgreSQL. The first script attempt exposed missing /tmp and omitted test paths in the connector snapshot. The Session 04 fixture script passed five cases. Phase CI and positive/negative cases are required to confirm the new slice.
+- Rollback: drop the disposable schema and revert the slice. Existing import tables stay untouched.
+
+- Checkpoint baseline: `80892093914976068eb57abdef8b8db310f34b6e`. Reviewer: Builder Lead. Draft PR #5.
