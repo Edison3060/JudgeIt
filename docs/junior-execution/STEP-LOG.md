@@ -829,3 +829,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Added immutable record, full composite scoped SQL read, first import provenance, and unregistered controller. javac 21 accepted the model. Added a Phase 05 push and PR regression workflow from Phase 04. Full Java/JDBC verification pending CI.
 - Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/domain/SourceEvidence.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/repository/ImportRepository.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/web/EvidenceController.java`, `.github/workflows/phase-05-checks.yml`, `docs/junior-execution/SESSION-09-EVIDENCE.md`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `30b783cd486f697562201247e33b83a47847be51`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:07:30Z | Session 09 | JR-084 | IN REVIEW
+
+- Exercise original values and provenance through the read adapter
+- Added isolated PostgreSQL/JUnit test importing fixtures/plogit-multilog.json and comparing both original UUIDs, exact scalar strings and nulls, attachment arrays, batch and digests via an auditor session. Full test queued in phase CI. Correction to JR-083: local javac was unavailable (exit 127); only the source diff check ran locally.
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportJournalPositiveTest.java`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `09af4de37c56f24081015f018775ebd57bcfc3fd`. Existing producer and owner gates remain open.

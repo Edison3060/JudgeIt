@@ -2,13 +2,22 @@ package io.muzoo.ssc.judgeit;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Duration;
+import java.util.Set;
 import java.util.UUID;
 import javax.sql.DataSource;
 
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
 import io.muzoo.ssc.judgeit.repository.ImportRepository;
 import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
+import io.muzoo.ssc.judgeit.security.SessionRegistry;
+import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.ImportService;
+import io.muzoo.ssc.judgeit.web.EvidenceController;
+import tools.jackson.databind.json.JsonMapper;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -60,6 +69,44 @@ class ImportJournalPositiveTest {
         Path root = Path.of("fixtures", "plogit-multilog.json");
         return Files.readAllBytes(Files.exists(root) ? root
                 : Path.of("..", "fixtures", "plogit-multilog.json"));
+    }
+
+    @Test
+    void readReturnsOriginalFieldsAndFirstImportProvenance() throws Exception {
+        String schema = schema();
+        TrustedScope scope = scope(schema);
+        var parser = new LegacyPLogItParser();
+        var repository = new ImportRepository(dataSource, schema);
+        byte[] original = fixture();
+        var staged = parser.stage(original);
+        var receipt = repository.record(scope, staged);
+
+        var sessions = new SessionRegistry(Clock.systemUTC(), Duration.ofMinutes(5));
+        String token = sessions.issue(new SessionRegistry.Identity(UUID.randomUUID(),
+                scope.organizationId())).token();
+        var principal = new Principal(scope.organizationId(), Role.AUDITOR,
+                Set.of(scope.clientId()), Set.of(scope.engagementId()));
+        var controller = new EvidenceController(new TenantGuard(sessions, ignored -> principal), repository);
+
+        for (var log : staged.logs()) {
+            var expected = JsonMapper.builder().build().readTree(log.rawLogJson());
+            var actual = controller.detail(scope, token, log.sourceLogId());
+            assertEquals(log.sourceLogId(), actual.sourceLogId());
+            assertEquals(expected.path("createdAt").asText(), actual.createdAt());
+            assertEquals(expected.path("title").asText(), actual.title());
+            assertEquals(expected.path("target").asText(null), actual.target());
+            assertEquals(expected.path("description").asText(null), actual.description());
+            assertEquals(expected.path("result").asText(null), actual.result());
+            assertEquals(expected.path("codeBlock").asText(null), actual.codeBlock());
+            assertEquals(expected.path("codeLanguage").asText(null), actual.codeLanguage());
+            assertEquals(log.reviewState(), actual.reviewState());
+            assertEquals(log.attachmentFilenames(), actual.attachmentFilenames());
+            assertEquals(receipt.batchId(), actual.provenance().firstBatchId());
+            assertEquals(scope.issuerNamespace(), actual.provenance().issuerNamespace());
+            assertEquals("42", actual.provenance().sourceEngagementId());
+            assertEquals(staged.fileSha256(), actual.provenance().fileSha256());
+            assertEquals(log.logSha256(), actual.provenance().logSha256());
+        }
     }
 
     @Test
