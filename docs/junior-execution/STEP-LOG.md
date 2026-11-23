@@ -845,3 +845,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Added JUnit cases for tenant denial, issuer/no-row responses, immutable attachment values and unchanged source snapshot after a linked finding update. Added HTTP boot test expecting GET/PUT/PATCH 403 with no evidence content. Full Java/PostgreSQL execution is a CI gate. Authenticated private HTTP remains pending.
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/ImportJournalPositiveTest.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/BootstrapHttpTest.java`. Register, append-only log and handoff also updated.
 - Reviewer: Builder Lead. Parent: `910afd73aab9b87b9a92084ffe65fa3a2ad29960`. Existing producer and owner gates remain open.
+
+
+### 2026-11-23T02:08:30Z | Session 09 | JR-086 | DONE
+
+- Inventory evidence presentation and missing media dependencies
+- Inspected App.tsx, Imports.tsx, the legacy parser, test scripts and product spec. Evidence detail route, renderer and media bytes absent. React owns the isolated display. Signed delivery and visibility are pending.
+- Changed paths: `docs/junior-execution/SESSION-09-INVENTORY.md`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `8fc560629ff3d36b971493e010fe15c6b717a61c`. Existing producer and owner gates remain open.
