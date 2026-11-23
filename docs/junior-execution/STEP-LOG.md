@@ -805,3 +805,11 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - The ten JR checkpoints passed branch CI. Final executable `6f50d898d35fb5b89312200381d1b121d01a06c9` also passed PR CI. Exact commands, fixtures, per-JR SHAs and observed outcomes are in SESSION-08-VALIDATION.md.
 - PostgreSQL 16.16 ran 45 JUnit tests and jsdom ran 12 Vitest tests. The audit failure rolled back all new journal rows. No authenticated HTTP or real producer acceptance was established.
 - READY WITH PROVISIONAL INTEGRATION for Session 09, JR-081–JR-090, to be stacked on this branch. Phase 04 PR #4 stays draft. Owner policy, real artifacts, compatibility and release gates remain open.
+
+
+### 2026-11-23T02:05:16Z | Session 09 | JR-081 | DONE
+
+- Inventory immutable source and scoped read prerequisites
+- Verified V2 full-scope source key and update/delete/truncate triggers, V3 digest and batch tables, ImportRepository write-only path, TenantGuard READ_SOURCE_EVIDENCE and health-only Spring policy. SourceEvidence and EvidenceController absent at the Phase 04 head. Owner DEC-2026-04/06 and INT-001 remain open.
+- Changed paths: `docs/junior-execution/SESSION-09-INVENTORY.md`. Register, append-only log and handoff also updated.
+- Reviewer: Builder Lead. Parent: `70e5873d4a62dddf9cb476b760fbfea650cdfc5f`. Existing producer and owner gates remain open.
