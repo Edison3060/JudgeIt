@@ -921,3 +921,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Expected: one current decision per evidence item, two history rows after reopen, unchanged import snapshot, and actor/time rendered independently of the source state. Phase 05 runs `mvn -B -ntp -f backend/pom.xml verify` and `npm --prefix frontend test`; execution remains pending on this checkpoint. Authenticated HTTP and browser integration remain open.
 
 - Checkpoint baseline: `e0be2263de49745a0647392fb693cfbe695e6996`. Reviewer: Builder Lead. Draft PR #5.
+
+### 2026-11-23T14:03:47Z | JR-095 | IN REVIEW
+
+- Entered IN PROGRESS. Extended `EvidenceReviewPersistenceTest`. Expected: deny client viewer and foreign scope, classify unknown state BAD_REQUEST and missing source/link or stale revision CONFLICT. Verify zero rows before the accepted NOT_ACTIONABLE write, one row after replay and unchanged source/provenance.
+- The test exercises both the permission check and SQL predicates. The composite primary key and conflict clause also protect competing inserts. Exact-head CI is pending. The transport remains disconnected, so real CSRF and tenant binding remain in review.
+
+- Checkpoint baseline: `74b9c26f7adf17fa6ebcd5ee32f861eff3ce3d2f`. Reviewer: Builder Lead. Draft PR #5.

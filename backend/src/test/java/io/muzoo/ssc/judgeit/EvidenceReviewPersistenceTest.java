@@ -18,6 +18,8 @@ import io.muzoo.ssc.judgeit.repository.ReviewQueueRepository;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.ReviewQueueService;
+import io.muzoo.ssc.judgeit.web.exception.ApiErrorKind;
+import io.muzoo.ssc.judgeit.web.exception.ApiException;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,6 +30,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 @SpringBootTest
@@ -123,5 +126,30 @@ class EvidenceReviewPersistenceTest {
         assertEquals(2L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_evidence_dispositions",
                 Long.class));
         assertEquals(evidence, imports.findSource(scope, first).orElseThrow());
+    }
+
+    @Test
+    void rejectsInvalidUnauthorizedAndStaleDecisionsWithoutAppendingRows() {
+        var original = imports.findSource(scope, first).orElseThrow();
+        var service = queue(guard);
+        var viewer = queue(new TenantGuard(sessions, ignored -> principal(Role.CLIENT_VIEWER)));
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> viewer.record(scope, token, first, "REVIEWED", 0)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> service.record(addScope(), token, first, "REVIEWED", 0)).getMessage());
+        assertEquals(ApiErrorKind.BAD_REQUEST, assertThrows(ApiException.class,
+                () -> service.record(scope, token, first, "UNKNOWN", 0)).kind());
+        assertEquals(ApiErrorKind.CONFLICT, assertThrows(ApiException.class,
+                () -> service.record(scope, token, first, "LINKED", 0)).kind());
+        assertEquals(ApiErrorKind.CONFLICT, assertThrows(ApiException.class,
+                () -> service.record(scope, token, UUID.randomUUID(), "REVIEWED", 0)).kind());
+        assertEquals(0L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_evidence_dispositions", Long.class));
+
+        service.record(scope, token, first, "NOT_ACTIONABLE", 0);
+        assertEquals(ApiErrorKind.CONFLICT, assertThrows(ApiException.class,
+                () -> service.record(scope, token, first, "REVIEWED", 0)).kind());
+        assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_evidence_dispositions", Long.class));
+        assertEquals(first, service.list(scope, token, "NOT_ACTIONABLE", null, 10).items().getFirst().sourceLogId());
+        assertEquals(original, imports.findSource(scope, first).orElseThrow());
     }
 }
