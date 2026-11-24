@@ -1031,3 +1031,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. Code review found the first JR-110 fixture expected the public message on the internal ApiException. It now checks the internal safe code and 403/409 mappings directly. Existing exception handling remains responsible for public response text. Prior test checkpoint is retained.
 - Checkpoint parent `913a1f27c2d6f5ddfa2eef1b879e13a59d64fd0a`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:23:17Z | Session 11 reviewed validation
+
+- Executable `87a8515f7f9df25e0521bf006cc1c9ff33fd6600` passed [push CI](https://github.com/Edison3060/JudgeIt/actions/runs/45310181701) and [draft PR CI](https://github.com/Edison3060/JudgeIt/actions/runs/45310188763). The PR merge test commit `0acdabc6ccc20c0474419fe3bff0d47a20831974` used the same tree as the executable push. Both runs passed 56 JUnit tests with zero failures, errors or skips, on isolated PostgreSQL 16.16, plus 16 Vitest tests, TypeScript/Vite, headless Chrome evidence smoke, and earlier policy and JSON fixture checks.
+- Each JR checkpoint, exact test commands and the corrected failing runs are recorded in SESSION-11-VALIDATION.md. JR-101 and JR-106 are DONE. JR-102–JR-105 and JR-107–JR-110 are IN REVIEW pending authentic and owner/transport gates.
+- READY WITH PROVISIONAL INTEGRATION. Draft stacked PR #6 remains unmerged. No private HTTP routes or production schema were activated. Session 12 is the next handoff on the same Phase 06 branch.

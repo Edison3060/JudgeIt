@@ -106,16 +106,16 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-098 | Implement Evidence-to-finding association slice | 10 | IN REVIEW | Scoped association service compiled and passed PostgreSQL persistence tests. Live authorization open. dd199bc and SESSION-10-VALIDATION.md. | 2026-11-23 |
 | JR-099 | Demonstrate Evidence-to-finding association valid flow | 10 | IN REVIEW | Many-to-many, original UUID, pagination and provenance tests passed. 619062c and SESSION-10-VALIDATION.md. | 2026-11-23 |
 | JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | IN REVIEW | Foreign/duplicate links, missing references and orphan checks passed. 76e47d2 and SESSION-10-VALIDATION.md. | 2026-11-23 |
-| JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | DONE | Inventoried V2 finding identity and provenance prerequisites. | 2026-11-24 |
-| JR-102 | Specify Finding entity and stable IDs contract | 11 | IN REVIEW | Specified provisional draft fields, stable ID and replay behavior. | 2026-11-24 |
-| JR-103 | Implement Finding entity and stable IDs slice | 11 | IN REVIEW | Implemented disposable V6 finding storage and atomic source association. | 2026-11-24 |
-| JR-104 | Demonstrate Finding entity and stable IDs valid flow | 11 | IN REVIEW | Added isolated stable-ID and immutable-source regression. | 2026-11-24 |
-| JR-105 | Reject Finding entity and stable IDs hostile or failure flow | 11 | IN REVIEW | Added missing-source and concurrent replay regression. | 2026-11-24 |
-| JR-106 | Confirm Finding create/edit permissions prerequisites | 11 | DONE | Inventoried role, grant and revision prerequisites. | 2026-11-24 |
-| JR-107 | Specify Finding create/edit permissions contract | 11 | IN REVIEW | Specified scoped authoring permissions and optimistic revision rules. | 2026-11-24 |
-| JR-108 | Implement Finding create/edit permissions slice | 11 | IN REVIEW | Corrected the repository edit and paging checkpoint. | 2026-11-24 |
-| JR-109 | Demonstrate Finding create/edit permissions valid flow | 11 | IN REVIEW | Added auditor edit and reviewer read regression. | 2026-11-24 |
-| JR-110 | Reject Finding create/edit permissions hostile or failure flow | 11 | IN REVIEW | Aligned negative assertions with the existing error boundary. | 2026-11-24 |
+| JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | DONE | Verified V2 identity and source provenance prerequisites. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-102 | Specify Finding entity and stable IDs contract | 11 | IN REVIEW | Provisional draft, replay and evidence contract documented. Owner approval open. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-103 | Implement Finding entity and stable IDs slice | 11 | IN REVIEW | Disposable V6 atomic insert and source link passed PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-104 | Demonstrate Finding entity and stable IDs valid flow | 11 | IN REVIEW | Stable server finding UUID and immutable original source round-tripped in PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-105 | Reject Finding entity and stable IDs hostile or failure flow | 11 | IN REVIEW | Concurrent replay left one finding and one original source link in PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-106 | Confirm Finding create/edit permissions prerequisites | 11 | DONE | Verified role, grant, error and HTTP authoring prerequisites. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-107 | Specify Finding create/edit permissions contract | 11 | IN REVIEW | Provisional exact-scope access and compare-and-set contract documented. Owner approval open. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-108 | Implement Finding create/edit permissions slice | 11 | IN REVIEW | Guarded create, read, list and optimistic edit passed PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-109 | Demonstrate Finding create/edit permissions valid flow | 11 | IN REVIEW | Auditor edit, lead read and UUID paging passed with unchanged source. See SESSION-11-VALIDATION.md. | 2026-11-24 |
+| JR-110 | Reject Finding create/edit permissions hostile or failure flow | 11 | IN REVIEW | Forbidden access, wrong scope, duplicate request and stale write rejected in PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
 | JR-111 | Confirm Finding review transition prerequisites | 12 | NOT STARTED | — | — |
 | JR-112 | Specify Finding review transition contract | 12 | NOT STARTED | — | — |
 | JR-113 | Implement Finding review transition slice | 12 | NOT STARTED | — | — |
