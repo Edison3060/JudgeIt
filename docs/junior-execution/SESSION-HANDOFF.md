@@ -1,7 +1,7 @@
-# JudgeIt Session 12 handoff
+# JudgeIt Session 13 handoff
 
-Phase 06 remains stacked on Phase 05 and [draft PR #6](https://github.com/Edison3060/JudgeIt/pull/6) is the review branch. Read the controller and Phase 06 roadmap before resuming.
+Phase 07 is stacked on [draft Phase 06 PR #6](https://github.com/Edison3060/JudgeIt/pull/6) at `e1ba3aeb54ee892daed891fb36b8b2488006c974`. Latest checkpoint JR-121 is DONE. Inventory CVSS validation prerequisites.
 
-**READY WITH PROVISIONAL INTEGRATION.** JR-111 and JR-116 are DONE inventories. JR-112–115 and JR-117–120 are IN REVIEW. See SESSION-12-VALIDATION.md for exact per-JR SHAs and verified commands. Executable `3dabbb463045e7804e6f8a926555613a3e9d1dc6` passed [push CI](https://github.com/Edison3060/JudgeIt/actions/runs/45313999720) and [draft PR CI](https://github.com/Edison3060/JudgeIt/actions/runs/45314006042) with 60 JUnit, 16 Vitest, TypeScript/Vite and Chrome smoke. Session 13 covers JR-121–JR-130. Stack Phase 07 on this unmerged Phase 06 branch after confirming the live controller. No Session 13 work is included here.
+Resume JR-122 under the live Session 13 claim. The ten-step assignment remains in progress.
 
-Maintain disposable migrations, service-only access and provisional INT-001. Owner role, issuer/tenant, lifecycle/grouping, privacy, retention, authentic producer, authenticated HTTP/CSRF and release gates remain open.
+See SESSION-13-CVSS.md, DECISIONS.md and STEP-LOG.md. Keep Phase 06 lifecycle, retention, authentic PLogIt, issuer and tenant, HTTP/CSRF and release gates open. No production schema or release.

@@ -1118,3 +1118,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - JR-119. Two matching observations resolve to the existing finding at revision 2 with two original source UUIDs and unchanged imported snapshots.
 - JR-120. Foreign scope, unrelated weakness or asset, duplicate link, conflicting grouping, missing associations and post-submission writes rejected. The older association path cannot change an authored finding.
 - Per-step SHAs and exact test commands are in SESSION-12-VALIDATION.md. READY WITH PROVISIONAL INTEGRATION. Draft PR #6 remains open and stacked. No production or cross-app acceptance was granted.
+
+### 2026-11-24T14:06:44Z | JR-121 | DONE
+
+- Entered IN PROGRESS against parent `e1ba3aeb54ee892daed891fb36b8b2488006c974`. Inventory CVSS validation prerequisites.
+- Compared the active Phase 06 tree to main and inspected FindingRepository, FindingReviewService, Flyway V6–V8, tests, draft PR #6, baseline CI and the mirrored product spec. Found no existing CVSS implementation. The owner decision remains open. No code changed. Next: specify the versioned vector and score contract.
+- Changed paths: `docs/junior-execution/SESSION-13-CVSS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
