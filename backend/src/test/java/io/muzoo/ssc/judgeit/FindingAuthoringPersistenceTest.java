@@ -4,6 +4,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import javax.sql.DataSource;
 
 import io.muzoo.ssc.judgeit.domain.Finding;
@@ -18,8 +22,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.dao.DuplicateKeyException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -88,6 +95,41 @@ class FindingAuthoringPersistenceTest {
         assertEquals(Finding.Status.DRAFT, reloaded.status());
         assertEquals(1, reloaded.revision());
         assertEquals(List.of(source), reloaded.sourceLogIds());
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+    @Test
+    void rejectsMissingSourceAndConcurrentRequestReplayWithoutOrphans() throws Exception {
+        var original = imports.findSource(scope, source).orElseThrow();
+        UUID request = UUID.randomUUID();
+        assertFalse(findings.insert(scope, UUID.randomUUID(), actor, request, UUID.randomUUID(), DRAFT));
+        var ready = new CountDownLatch(2);
+        var start = new CountDownLatch(1);
+        Callable<String> attempt = () -> {
+            ready.countDown();
+            assertTrue(start.await(5, TimeUnit.SECONDS));
+            try {
+                assertTrue(findings.insert(scope, UUID.randomUUID(), actor, request, source, DRAFT));
+                return "CREATED";
+            } catch (DuplicateKeyException duplicate) {
+                return "DUPLICATE";
+            }
+        };
+        try (var threads = Executors.newFixedThreadPool(2)) {
+            var first = threads.submit(attempt);
+            var second = threads.submit(attempt);
+            boolean bothReady = ready.await(5, TimeUnit.SECONDS);
+            start.countDown();
+            assertTrue(bothReady);
+            assertEquals(List.of("CREATED", "DUPLICATE"),
+                    java.util.stream.Stream.of(first.get(10, TimeUnit.SECONDS),
+                            second.get(10, TimeUnit.SECONDS)).sorted().toList());
+        }
+        assertThrows(DuplicateKeyException.class,
+                () -> findings.insert(scope, UUID.randomUUID(), actor, request, source, DRAFT));
+        assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_findings WHERE create_request_id=?", Long.class, request));
+        assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_finding_source_links", Long.class));
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
     }
 }

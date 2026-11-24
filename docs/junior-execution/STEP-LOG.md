@@ -991,3 +991,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. FindingAuthoringPersistenceTest upgrades an existing V2 fixture row through V6, checks one migration and a no-op rerun, imports plogit-multilog.json, saves and reloads a separate draft UUID and tests exact source fields after the write. Expected one persisted source association, DRAFT revision 1 and unchanged original evidence. Execution follows in Phase 06 CI. Approved HTTP/client and authentic producer evidence remain open.
 - Checkpoint parent `04271aa0e8f506dd0a5471ab8a42b7f1284b99d0`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:05:14Z | JR-105 | IN REVIEW
+
+- Entered IN PROGRESS. The PostgreSQL fixture starts two simultaneous same-actor requests, expects one commit and one duplicate-key rejection, then retries and checks one finding, one source link and unchanged provenance. A failed missing-source attempt creates neither record. The following service uses the existing CONFLICT error contract. Exact-head CI pending.
+- Checkpoint parent `58bf46e4a526aea5dbabf227ed5a62107b40fcbe`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
