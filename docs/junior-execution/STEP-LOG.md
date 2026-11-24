@@ -1148,3 +1148,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS against parent `2a539be5bd913f11c51c7ccbea5adacbcf7f954a`. Verify invalid CVSS vectors and score rejection.
 - JUnit Platform Console 1.14.3 ran five local tests with no failures or skips. Eighteen malformed inputs returned INVALID_CVSS_VECTOR. NaN, both infinities, out-of-range and overprecise scores returned INVALID_CVSS_SCORE, and mismatched Base scores were rejected. No write path is exposed by the parser. Database no-mutation evidence follows under JR-130.
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/scoring/CvssValidationTest.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
+
+### 2026-11-24T14:11:13Z | JR-126 | DONE
+
+- Entered IN PROGRESS against parent `4f5ded6de97ee3568f361296344394907feb8499`. Inventory calculator and finding lifecycle integration.
+- Confirmed the baseline lacks a scoring engine, frontend editor or authorized finding HTTP route. Reviewed the released Java library source and FIRST reference and compared 2,000 seeded valid vectors, with zero different scores. Phase 06 transition and scoped repository are available. The owner still controls legacy policy, privacy, HTTP/CSRF and release acceptance. Next: pin the server adapter and write contract.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
