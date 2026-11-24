@@ -1016,3 +1016,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. The previous JR-108 checkpoint pushed the service but the local repository edit failed to apply because a Python string literal collided with Java text-block quotes. The prior commit is retained. This checkpoint includes the reviewed scoped paging and revision-conditional SQL. CI verifies this corrected tree.
 - Checkpoint parent `78b2a7e386acef223dbeb6cc9c19c4eb80b1831a`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:07:28Z | JR-109 | IN REVIEW
+
+- Entered IN PROGRESS. The synthetic PostgreSQL fixture uses separate authenticated service identities and existing provisional AUDITOR and LEAD_AUDITOR grants. Verifies DRAFT creation, edit to revision 2, equality after lead re-read, cursor paging, and unchanged PLogIt snapshot. CI execution and approved real HTTP/browser acceptance are pending.
+- Checkpoint parent `629360263c0a2337b7dd390c13929f0812e5d1f8`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.

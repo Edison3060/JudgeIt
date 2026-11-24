@@ -2,7 +2,10 @@ package io.muzoo.ssc.judgeit;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Duration;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
@@ -13,9 +16,14 @@ import javax.sql.DataSource;
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
 import io.muzoo.ssc.judgeit.repository.FindingRepository;
 import io.muzoo.ssc.judgeit.repository.ImportRepository;
 import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
+import io.muzoo.ssc.judgeit.security.SessionRegistry;
+import io.muzoo.ssc.judgeit.security.TenantGuard;
+import io.muzoo.ssc.judgeit.service.FindingService;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -35,6 +44,9 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 class FindingAuthoringPersistenceTest {
     private static final DraftText DRAFT = new DraftText("Synthetic finding", "Synthetic description",
             "Synthetic impact", "Synthetic remediation");
+
+    private static final DraftText UPDATED = new DraftText("Updated title", "Updated description",
+            "Updated impact", "Updated remediation");
 
     @Autowired DataSource dataSource;
     @Autowired JdbcTemplate jdbc;
@@ -44,6 +56,7 @@ class FindingAuthoringPersistenceTest {
     private FindingRepository findings;
     private UUID source;
     private UUID actor;
+    private SessionRegistry sessions;
 
     @BeforeEach
     void prepareDisposableDatabase() throws Exception {
@@ -79,6 +92,7 @@ class FindingAuthoringPersistenceTest {
         imports.record(scope, staged);
         source = staged.logs().getFirst().sourceLogId();
         actor = UUID.randomUUID();
+        sessions = new SessionRegistry(Clock.systemUTC(), Duration.ofMinutes(5));
         findings = new FindingRepository(dataSource, schema);
         assertTrue(findings.find(scope, preexisting).isEmpty());
     }
@@ -97,6 +111,7 @@ class FindingAuthoringPersistenceTest {
         assertEquals(List.of(source), reloaded.sourceLogIds());
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
     }
+
     @Test
     void rejectsMissingSourceAndConcurrentRequestReplayWithoutOrphans() throws Exception {
         var original = imports.findSource(scope, source).orElseThrow();
@@ -131,5 +146,40 @@ class FindingAuthoringPersistenceTest {
         assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM " + schema
                 + ".ci_finding_source_links", Long.class));
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    @Test
+    void auditorCreatesAndEditsWhileScopedLeadReadsLatestVersion() {
+        var original = imports.findSource(scope, source).orElseThrow();
+        String auditor = token(actor);
+        String reviewer = token(UUID.randomUUID());
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var lead = service(Role.LEAD_AUDITOR, Set.of(scope.engagementId()));
+        var first = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT);
+        UUID id = first.identity().findingId();
+        var second = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT);
+        assertEquals(first, lead.read(scope, reviewer, id));
+
+        var edited = author.edit(scope, auditor, id, first.revision(), UPDATED);
+        assertEquals(first.identity(), edited.identity());
+        assertEquals(2, edited.revision());
+        assertEquals(UPDATED, edited.text());
+        assertEquals(List.of(source), edited.sourceLogIds());
+        assertEquals(edited, lead.read(scope, reviewer, id));
+        var page = lead.list(scope, reviewer, null, 1);
+        assertEquals(page.items().getFirst().identity().findingId(), page.nextAfter());
+        var remaining = lead.list(scope, reviewer, page.nextAfter(), 1);
+        assertNull(remaining.nextAfter());
+        assertEquals(Set.of(edited, second), Set.of(page.items().getFirst(), remaining.items().getFirst()));
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    private String token(UUID userId) {
+        return sessions.issue(new SessionRegistry.Identity(userId, scope.organizationId())).token();
+    }
+
+    private FindingService service(Role role, Set<UUID> engagementGrants) {
+        var principal = new Principal(scope.organizationId(), role, Set.of(scope.clientId()), engagementGrants);
+        return new FindingService(new TenantGuard(sessions, ignored -> principal), findings);
     }
 }
