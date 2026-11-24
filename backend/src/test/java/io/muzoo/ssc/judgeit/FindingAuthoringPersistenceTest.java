@@ -307,6 +307,62 @@ class FindingAuthoringPersistenceTest {
         assertEquals(second, imports.findSource(scope, secondSource).orElseThrow());
     }
 
+    @Test
+    void rejectsUnrelatedAndCrossScopeObservationsAndRollsBackDuplicateLinks() {
+        migrateGrouping();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var grouped = dedupService();
+        String auditor = token(actor);
+        var draft = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT);
+        var id = draft.identity().findingId();
+        var key = new GroupingKey(UUID.randomUUID(), UUID.randomUUID());
+        var first = observation(scope, source, key);
+        var second = observation(scope, secondSource, key);
+        var otherTenant = new TrustedScope(UUID.randomUUID(), scope.clientId(), scope.engagementId(),
+                scope.issuerNamespace());
+        var otherEngagement = new TrustedScope(scope.organizationId(), scope.clientId(), UUID.randomUUID(),
+                scope.issuerNamespace());
+        var otherIssuer = new TrustedScope(scope.organizationId(), scope.clientId(), scope.engagementId(), "other");
+        var unrelated = new GroupingKey(UUID.randomUUID(), key.assetId());
+        var otherAsset = new GroupingKey(key.vulnerabilityId(), UUID.randomUUID());
+        var original = imports.findSource(scope, source).orElseThrow();
+        var incoming = imports.findSource(scope, secondSource).orElseThrow();
+
+        for (var foreignScope : List.of(otherTenant, otherEngagement, otherIssuer)) {
+            assertError(ApiErrorKind.BAD_REQUEST, () -> grouped.attach(scope, auditor, id, 1, first,
+                    observation(foreignScope, secondSource, key)));
+        }
+        assertError(ApiErrorKind.FORBIDDEN, () -> grouped.attach(otherTenant, auditor, id, 1, first, second));
+        for (var unmatched : List.of(unrelated, otherAsset)) {
+            assertError(ApiErrorKind.BAD_REQUEST, () -> grouped.attach(scope, auditor, id, 1, first,
+                    observation(scope, secondSource, unmatched)));
+        }
+        assertError(ApiErrorKind.CONFLICT, () -> grouped.attach(scope, auditor, id, 1, second, first));
+        assertError(ApiErrorKind.CONFLICT, () -> grouped.attach(scope, auditor, id, 1, first,
+                observation(scope, UUID.randomUUID(), key)));
+        assertEquals(draft, author.read(scope, auditor, id));
+
+        var competingDraft = author.create(scope, auditor, UUID.randomUUID(), source, UPDATED);
+        assertEquals(2, grouped.attach(scope, auditor, id, 1, first, second).revision());
+        var current = author.read(scope, auditor, id);
+        assertError(ApiErrorKind.CONFLICT, () -> grouped.attach(scope, auditor, id, 1, first, second));
+        assertError(ApiErrorKind.CONFLICT, () -> grouped.attach(scope, auditor, id, 2, first, second));
+        assertError(ApiErrorKind.CONFLICT, () -> grouped.attach(scope, auditor, id, 2,
+                observation(scope, source, unrelated), observation(scope, secondSource, unrelated)));
+        assertError(ApiErrorKind.CONFLICT, () -> grouped.attach(scope, auditor,
+                competingDraft.identity().findingId(), 1, first, second));
+        assertEquals(current, author.read(scope, auditor, id));
+        assertEquals(competingDraft, author.read(scope, auditor, competingDraft.identity().findingId()));
+
+        var submitted = reviewService(UUID.randomUUID()).transition(scope, auditor, id, 2, Transition.SUBMIT);
+        assertError(ApiErrorKind.CONFLICT, () -> grouped.attach(scope, auditor, id, 3, first, second));
+        assertEquals(submitted, author.read(scope, auditor, id));
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+        assertEquals(incoming, imports.findSource(scope, secondSource).orElseThrow());
+        assertEquals(3L, jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_finding_source_links", Long.class));
+    }
+
     private Observation observation(TrustedScope scope, UUID sourceId, GroupingKey key) {
         return new Observation(new SourceLogIdentity(scope.organizationId(), scope.clientId(), scope.engagementId(),
                 scope.issuerNamespace(), sourceId), key);

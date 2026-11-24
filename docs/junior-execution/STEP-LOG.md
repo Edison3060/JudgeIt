@@ -1091,3 +1091,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. The PostgreSQL fixture imports two synthetic original source rows, groups their explicitly matched asset and vulnerability pair under one finding UUID, re-reads both source IDs and checks both source snapshots are unchanged. It also verifies V8 applies exactly once. Exact code CI execution follows.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
 - Checkpoint parent `70b3d059461c9d9df1019c5732247329d742f76d`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:38:38Z | JR-120 | IN REVIEW
+
+- Entered IN PROGRESS. Added cases for cross-tenant, engagement and issuer identities, unrelated weakness, different asset, missing original association, missing incoming source, stale revision, repeat link, changed classification, competing draft and writes after submission. The fixture checks stable errors, revisions, link counts and full source snapshots. Phase CI results follow.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
+- Checkpoint parent `27915c78f989209d74a2da502f2319b7815f12fb`; Builder Lead reviewed. Draft PR #6.

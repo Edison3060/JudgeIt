@@ -125,7 +125,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-117 | Specify Deduplication across assets/engagements contract | 12 | IN REVIEW | Session 12 log and PR #6 | Specify explicit finding grouping |
 | JR-118 | Implement Deduplication across assets/engagements slice | 12 | IN REVIEW | Session 12 log and PR #6 | Implement atomic scoped evidence grouping |
 | JR-119 | Demonstrate Deduplication across assets/engagements valid flow | 12 | IN REVIEW | Session 12 log and PR #6 | Exercise related observation grouping |
-| JR-120 | Reject Deduplication across assets/engagements hostile or failure flow | 12 | NOT STARTED | — | — |
+| JR-120 | Reject Deduplication across assets/engagements hostile or failure flow | 12 | IN REVIEW | Session 12 log and PR #6 | Verify grouping rejection fixtures |
 | JR-121 | Confirm CVSS v4.0 schema and validation prerequisites | 13 | NOT STARTED | — | — |
 | JR-122 | Specify CVSS v4.0 schema and validation contract | 13 | NOT STARTED | — | — |
 | JR-123 | Implement CVSS v4.0 schema and validation slice | 13 | NOT STARTED | — | — |
