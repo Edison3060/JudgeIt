@@ -1026,3 +1026,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. The isolated service fixture expects FORBIDDEN for a nonmember, UNAUTHENTICATED for missing session, NOT_FOUND for a wrong issuer or missing source, and CONFLICT for a repeated request or stale revision. Checks safe error messages, final state, source equality and no duplicate. The codes correspond to 403 and 409 in the existing error catalog. Actual HTTP and If-Match remain subject to approved routing, auth and CSRF. CI execution follows.
 - Checkpoint parent `e0949170e4031380650c7feeb5cc5e7cbe7dc123`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:08:25Z | JR-110 | IN REVIEW
+
+- Entered IN PROGRESS. Code review found the first JR-110 fixture expected the public message on the internal ApiException. It now checks the internal safe code and 403/409 mappings directly. Existing exception handling remains responsible for public response text. Prior test checkpoint is retained.
+- Checkpoint parent `913a1f27c2d6f5ddfa2eef1b879e13a59d64fd0a`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.

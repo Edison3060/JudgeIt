@@ -213,7 +213,9 @@ class FindingAuthoringPersistenceTest {
     private static void assertError(ApiErrorKind expected, org.junit.jupiter.api.function.Executable call) {
         var error = assertThrows(ApiException.class, call);
         assertEquals(expected, error.kind());
-        assertEquals(expected.safeMessage(), error.getMessage());
+        assertEquals(expected.name(), error.getMessage());
+        if (expected == ApiErrorKind.FORBIDDEN) assertEquals(403, error.kind().status().value());
+        if (expected == ApiErrorKind.CONFLICT) assertEquals(409, error.kind().status().value());
     }
 
     private String token(UUID userId) {
