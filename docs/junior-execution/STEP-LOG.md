@@ -1136,3 +1136,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS against parent `b3c433a1213cad4585208dbd39204459324f2469`. Implement strict CVSS vector parsing and score types.
 - Java 21.0.13 compiler exited 0 for the two source files. The parser enforces FIRST ordering, case, metric domains and maximum length and preserves the received vector. The score type rejects nonfinite, out-of-range and overprecise results. The initial full Maven compile found this workspace's JRE lacked ct.sym; a complete JDK is being prepared. Next: exercise positive fixtures.
 - Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/domain/CvssAssessment.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/scoring/CvssValidator.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
+
+### 2026-11-24T14:09:58Z | JR-124 | IN REVIEW
+
+- Entered IN PROGRESS against parent `24b2b3eefe7d1664ddda94f69b690379276b11ef`. Verify published vector parsing and severity labels.
+- JUnit Platform Console 1.14.3 ran three local tests against Java 21: all passed. Published 10.0/8.9 fixture parsed with 11 Base metrics, E:A, 5 Environmental entries and CVSS-BTE. Undefined metrics, Supplemental round-trip and FIRST severity boundaries passed. Calculator and persistence verification follow under JR-128 and JR-129.
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/scoring/CvssValidationTest.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
