@@ -116,7 +116,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-108 | Implement Finding create/edit permissions slice | 11 | IN REVIEW | Guarded create, read, list and optimistic edit passed PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
 | JR-109 | Demonstrate Finding create/edit permissions valid flow | 11 | IN REVIEW | Auditor edit, lead read and UUID paging passed with unchanged source. See SESSION-11-VALIDATION.md. | 2026-11-24 |
 | JR-110 | Reject Finding create/edit permissions hostile or failure flow | 11 | IN REVIEW | Forbidden access, wrong scope, duplicate request and stale write rejected in PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
-| JR-111 | Confirm Finding review transition prerequisites | 12 | NOT STARTED | — | — |
+| JR-111 | Confirm Finding review transition prerequisites | 12 | DONE | Session 12 log and PR #6 | Inventory finding lifecycle prerequisites |
 | JR-112 | Specify Finding review transition contract | 12 | NOT STARTED | — | — |
 | JR-113 | Implement Finding review transition slice | 12 | NOT STARTED | — | — |
 | JR-114 | Demonstrate Finding review transition valid flow | 12 | NOT STARTED | — | — |
