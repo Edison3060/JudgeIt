@@ -1055,3 +1055,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. V7 is test-only and keeps legacy rows valid. One mutation updates a matching authored revision and writes the transition audit without touching source records. Approvals use an explicit lead permission. The legacy V2 association writer excludes authored records so it cannot bypass authoring revisions. Revert the service code and recreate only the disposable schema for rollback. Phase CI will run the integration tests.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/main/java/io/muzoo/ssc/judgeit/domain/Finding.java, backend/src/main/java/io/muzoo/ssc/judgeit/policy/AccessPolicy.java, backend/src/main/java/io/muzoo/ssc/judgeit/service/FindingService.java, backend/src/main/java/io/muzoo/ssc/judgeit/service/FindingReviewService.java, backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingRepository.java, backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingEvidenceRepository.java, backend/src/test/resources/db/migration-session12-review/V7__ci_finding_review.sql.
 - Checkpoint parent `e988a99840ffeb1ee3c00ed9e7c1dd0304e38c97`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:35:57Z | JR-114 | IN REVIEW
+
+- Entered IN PROGRESS. The synthetic PostgreSQL fixture expects revisions 2 and 3, stable finding identity and text, original source UUID and record equality, and two ordered audit actor/status pairs. Exact code CI execution follows. Actual HTTP and policy approval remain open.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
+- Checkpoint parent `9fde7e492c9f42d71cffb4bfa93ea9eba91482da`; Builder Lead reviewed. Draft PR #6.

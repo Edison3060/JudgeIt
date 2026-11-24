@@ -24,6 +24,8 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.FindingService;
+import io.muzoo.ssc.judgeit.service.FindingReviewService;
+import io.muzoo.ssc.judgeit.service.FindingReviewService.Transition;
 import io.muzoo.ssc.judgeit.web.exception.ApiErrorKind;
 import io.muzoo.ssc.judgeit.web.exception.ApiException;
 import org.flywaydb.core.Flyway;
@@ -208,6 +210,53 @@ class FindingAuthoringPersistenceTest {
         assertEquals(edited, author.read(scope, auditor, id));
         assertEquals(List.of(edited), author.list(scope, auditor, null, 10).items());
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    @Test
+    void submittedFindingCanBeFinalizedByIndependentScopedLead() {
+        migrateReview();
+        var original = imports.findSource(scope, source).orElseThrow();
+        var leadId = UUID.randomUUID();
+        var review = reviewService(leadId);
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        String auditorToken = token(actor);
+        String leadToken = token(leadId);
+        var draft = author.create(scope, auditorToken, UUID.randomUUID(), source, DRAFT);
+        var id = draft.identity().findingId();
+
+        var submitted = review.transition(scope, auditorToken, id, 1, Transition.SUBMIT);
+        assertEquals(Finding.Status.IN_REVIEW, submitted.status());
+        assertEquals(2, submitted.revision());
+        var finished = review.transition(scope, leadToken, id, 2, Transition.FINALIZE);
+        assertEquals(Finding.Status.FINALIZED, finished.status());
+        assertEquals(3, finished.revision());
+        assertEquals(draft.identity(), finished.identity());
+        assertEquals(DRAFT, finished.text());
+        assertEquals(List.of(source), finished.sourceLogIds());
+        assertEquals(finished, author.read(scope, auditorToken, id));
+        assertEquals(List.of(actor, leadId), jdbc.queryForList("SELECT actor_id FROM " + schema
+                + ".ci_finding_review_audit WHERE finding_id=? ORDER BY revision", UUID.class, id));
+        assertEquals(List.of("DRAFT:IN_REVIEW", "IN_REVIEW:FINALIZED"), jdbc.queryForList(
+                "SELECT prior_status || ':' || result_status FROM " + schema
+                        + ".ci_finding_review_audit WHERE finding_id=? ORDER BY revision", String.class, id));
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    private void migrateReview() {
+        var migration = Flyway.configure().dataSource(dataSource).schemas(schema).defaultSchema(schema)
+                .locations("classpath:db/migration", "classpath:db/migration-provisional",
+                        "classpath:db/migration-session07", "classpath:db/migration-session08",
+                        "classpath:db/migration-session10", "classpath:db/migration-session11",
+                        "classpath:db/migration-session12-review").load();
+        assertEquals(1, migration.migrate().migrationsExecuted);
+        assertEquals(0, migration.migrate().migrationsExecuted);
+    }
+
+    private FindingReviewService reviewService(UUID leadId) {
+        var guard = new TenantGuard(sessions, id -> new Principal(scope.organizationId(),
+                id.equals(leadId) ? Role.LEAD_AUDITOR : Role.AUDITOR,
+                Set.of(scope.clientId()), Set.of(scope.engagementId())));
+        return new FindingReviewService(guard, findings);
     }
 
     private static void assertError(ApiErrorKind expected, org.junit.jupiter.api.function.Executable call) {
