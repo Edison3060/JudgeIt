@@ -1067,3 +1067,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. Added synthetic assertions for skipped review, wrong issuer, self-approval, denied auditor approval, stale revision, writes after review, withdrawal and terminal-state transitions. Assertions also check audit counts, unchanged source snapshot and stable error codes. Phase CI will execute the fixture.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
 - Checkpoint parent `6cc745476170acef155ba41c0e10aaee9a98baa9`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:36:37Z | JR-116 | DONE
+
+- Entered IN PROGRESS. Reviewed V2 association keys, V6 authoring scope, V7 review states, the legacy producer contract and the app product plan. Verified there is no approved canonical asset/weakness catalog or cross-engagement visibility model. Same-scope proof can proceed with explicitly classified synthetic observations. Owner owns grouping, visibility and recurrence policy.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/SESSION-12-FINDINGS.md.
+- Checkpoint parent `cd087f9edd232b588eb6d745c3c555358ccb5e59`; Builder Lead reviewed. Draft PR #6.

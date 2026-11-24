@@ -121,7 +121,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-113 | Implement Finding review transition slice | 12 | IN REVIEW | Session 12 log and PR #6 | Implement scoped review transitions |
 | JR-114 | Demonstrate Finding review transition valid flow | 12 | IN REVIEW | Session 12 log and PR #6 | Exercise submit and independent finalization |
 | JR-115 | Reject Finding review transition hostile or failure flow | 12 | IN REVIEW | Session 12 log and PR #6 | Verify lifecycle rejection fixtures |
-| JR-116 | Confirm Deduplication across assets/engagements prerequisites | 12 | NOT STARTED | — | — |
+| JR-116 | Confirm Deduplication across assets/engagements prerequisites | 12 | DONE | Session 12 log and PR #6 | Inventory finding grouping prerequisites |
 | JR-117 | Specify Deduplication across assets/engagements contract | 12 | NOT STARTED | — | — |
 | JR-118 | Implement Deduplication across assets/engagements slice | 12 | NOT STARTED | — | — |
 | JR-119 | Demonstrate Deduplication across assets/engagements valid flow | 12 | NOT STARTED | — | — |
