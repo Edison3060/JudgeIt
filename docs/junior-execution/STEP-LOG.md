@@ -1097,3 +1097,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. Added cases for cross-tenant, engagement and issuer identities, unrelated weakness, different asset, missing original association, missing incoming source, stale revision, repeat link, changed classification, competing draft and writes after submission. The fixture checks stable errors, revisions, link counts and full source snapshots. Phase CI results follow.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
 - Checkpoint parent `27915c78f989209d74a2da502f2319b7815f12fb`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:39:29Z | JR-120 | IN REVIEW
+
+- Entered IN PROGRESS. Review added assertions that finalized text cannot be changed and that the V2 association writer cannot bypass the V8 revision-checked grouping path. This adds evidence to the two earlier rejection fixtures without changing the executable design. Phase CI will verify the final tree.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
+- Checkpoint parent `2b461fa8139d5c408abdb87ae30a2bb44bcf74cd`; Builder Lead reviewed. Draft PR #6.

@@ -15,10 +15,12 @@ import javax.sql.DataSource;
 
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
+import io.muzoo.ssc.judgeit.domain.FindingSourceLink;
 import io.muzoo.ssc.judgeit.domain.SourceLogIdentity;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
 import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
 import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
+import io.muzoo.ssc.judgeit.repository.FindingEvidenceRepository;
 import io.muzoo.ssc.judgeit.repository.FindingRepository;
 import io.muzoo.ssc.judgeit.repository.ImportRepository;
 import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
@@ -239,6 +241,7 @@ class FindingAuthoringPersistenceTest {
         assertEquals(draft.identity(), finished.identity());
         assertEquals(DRAFT, finished.text());
         assertEquals(List.of(source), finished.sourceLogIds());
+        assertError(ApiErrorKind.CONFLICT, () -> author.edit(scope, auditorToken, id, 3, UPDATED));
         assertEquals(finished, author.read(scope, auditorToken, id));
         assertEquals(List.of(actor, leadId), jdbc.queryForList("SELECT actor_id FROM " + schema
                 + ".ci_finding_review_audit WHERE finding_id=? ORDER BY revision", UUID.class, id));
@@ -327,6 +330,9 @@ class FindingAuthoringPersistenceTest {
         var otherAsset = new GroupingKey(key.vulnerabilityId(), UUID.randomUUID());
         var original = imports.findSource(scope, source).orElseThrow();
         var incoming = imports.findSource(scope, secondSource).orElseThrow();
+        var legacyWriter = new FindingEvidenceRepository(dataSource, schema);
+        var additionalLink = new FindingSourceLink(draft.identity(), second.source());
+        assertFalse(legacyWriter.insert(additionalLink));
 
         for (var foreignScope : List.of(otherTenant, otherEngagement, otherIssuer)) {
             assertError(ApiErrorKind.BAD_REQUEST, () -> grouped.attach(scope, auditor, id, 1, first,
