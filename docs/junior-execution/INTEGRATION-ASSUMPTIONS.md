@@ -111,3 +111,7 @@ Session 10 uses the existing provisional PLogIt fixture parser and original sour
 ### INT-001 | Session 11 authored drafts
 
 Disposable V6 reuses JudgeIt’s V2 evidence references. The fixture is the local legacy unversioned PLogIt sample at fixtures/plogit-multilog.json. An authoring scope binds organization, client, engagement and issuer, and the source UUID is stored unchanged. Stable finding UUID, DRAFT and revision are JudgeIt-local and do not redefine upstream or downstream JSON. Reconcile real producer output, issuer/re-export behavior and visibility under JR-221–225. PatchIt export and privacy/retention approval remain pending. See SESSION-11-FINDINGS.md.
+
+### INT-001 | Session 12 lifecycle and grouping
+
+JudgeIt-owned status, audit and grouping data do not extend legacy PLogIt JSON. `fixtures/plogit-multilog.json` provides same-scope observations, with original UUIDs and scope retained through V2 links. Asset and vulnerability IDs are locally assigned synthetic classification fixtures. Actual PLogIt exports do not establish those keys or approved cross-engagement visibility. Reconcile actual issuer/re-export behavior in JR-221–225, and keep PatchIt schema/visibility acceptance in Phase 10. See SESSION-12-FINDINGS.md.

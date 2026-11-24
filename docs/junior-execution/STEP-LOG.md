@@ -1073,3 +1073,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. Reviewed V2 association keys, V6 authoring scope, V7 review states, the legacy producer contract and the app product plan. Verified there is no approved canonical asset/weakness catalog or cross-engagement visibility model. Same-scope proof can proceed with explicitly classified synthetic observations. Owner owns grouping, visibility and recurrence policy.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/SESSION-12-FINDINGS.md.
 - Checkpoint parent `cd087f9edd232b588eb6d745c3c555358ccb5e59`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:36:56Z | JR-117 | IN REVIEW
+
+- Entered IN PROGRESS. Specified exact-scope classification keys, stable finding and source IDs, conflict behavior, original-link verification and no cross-engagement visibility expansion. Positive and negative fixture plans recorded with DEC-2026-24.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/SESSION-12-FINDINGS.md, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md.
+- Checkpoint parent `9334e231584adddc507c451cc1859bcdc97a41b2`; Builder Lead reviewed. Draft PR #6.

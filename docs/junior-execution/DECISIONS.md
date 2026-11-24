@@ -194,3 +194,7 @@ Reuse TenantGuard’s current REVIEW_FINDING permission and scope SQL to the exa
 ### DEC-2026-23 | PROVISIONAL | JR-112–115 | Finding lifecycle
 
 Use a scoped auditor submission and an independently authenticated scoped lead for finalization. Allow lead withdrawal only from review. Freeze authored content once submitted. Record only minimal transition metadata in the disposable audit. Owner approval remains open for reviewer independence, transition policy, audit visibility and retention, and authenticated transport.
+
+### DEC-2026-24 | PROVISIONAL | JR-117–120 | Explicit finding grouping
+
+Bind a scoped canonical vulnerability/asset pair only when an authorized reviewer explicitly classifies two exact-scope observations and one is already linked to the draft. Persist the pair with the existing UUID. Reject competing claims, changed classification and repeated evidence additions. Defer canonical identity registration, cross-engagement/issuer grouping, recurrence, multi-asset consolidation and audit visibility to owner review.
