@@ -242,6 +242,45 @@ class FindingAuthoringPersistenceTest {
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
     }
 
+    @Test
+    void rejectsSkippedReviewUnauthorizedApprovalAndChangesAfterSubmission() {
+        migrateReview();
+        var original = imports.findSource(scope, source).orElseThrow();
+        var leadId = UUID.randomUUID();
+        var review = reviewService(leadId);
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        String lead = token(leadId);
+        String auditor = token(actor);
+        var draft = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT);
+        var id = draft.identity().findingId();
+
+        assertError(ApiErrorKind.CONFLICT, () -> review.transition(scope, lead, id, 1, Transition.FINALIZE));
+        var otherIssuer = new TrustedScope(scope.organizationId(), scope.clientId(), scope.engagementId(), "other");
+        assertError(ApiErrorKind.NOT_FOUND, () -> review.transition(otherIssuer, lead, id, 1, Transition.SUBMIT));
+        assertEquals(draft, author.read(scope, auditor, id));
+        assertEquals(0L, reviewAuditCount(id));
+        var submitted = review.transition(scope, lead, id, 1, Transition.SUBMIT);
+        assertError(ApiErrorKind.CONFLICT, () -> review.transition(scope, lead, id, 2, Transition.FINALIZE));
+        assertError(ApiErrorKind.FORBIDDEN, () -> review.transition(scope, auditor, id, 2, Transition.FINALIZE));
+        assertError(ApiErrorKind.CONFLICT, () -> review.transition(scope, lead, id, 1, Transition.WITHDRAW));
+        assertError(ApiErrorKind.CONFLICT, () -> author.edit(scope, auditor, id, 2, UPDATED));
+        assertEquals(submitted, author.read(scope, auditor, id));
+        assertEquals(1L, reviewAuditCount(id));
+
+        var withdrawn = review.transition(scope, lead, id, 2, Transition.WITHDRAW);
+        assertEquals(Finding.Status.WITHDRAWN, withdrawn.status());
+        assertError(ApiErrorKind.CONFLICT, () -> review.transition(scope, auditor, id, 3, Transition.SUBMIT));
+        assertError(ApiErrorKind.CONFLICT, () -> author.edit(scope, auditor, id, 3, UPDATED));
+        assertEquals(withdrawn, author.read(scope, auditor, id));
+        assertEquals(2L, reviewAuditCount(id));
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    private long reviewAuditCount(UUID id) {
+        return jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_finding_review_audit WHERE finding_id=?", Long.class, id);
+    }
+
     private void migrateReview() {
         var migration = Flyway.configure().dataSource(dataSource).schemas(schema).defaultSchema(schema)
                 .locations("classpath:db/migration", "classpath:db/migration-provisional",

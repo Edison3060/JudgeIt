@@ -1061,3 +1061,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. The synthetic PostgreSQL fixture expects revisions 2 and 3, stable finding identity and text, original source UUID and record equality, and two ordered audit actor/status pairs. Exact code CI execution follows. Actual HTTP and policy approval remain open.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
 - Checkpoint parent `9fde7e492c9f42d71cffb4bfa93ea9eba91482da`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:36:19Z | JR-115 | IN REVIEW
+
+- Entered IN PROGRESS. Added synthetic assertions for skipped review, wrong issuer, self-approval, denied auditor approval, stale revision, writes after review, withdrawal and terminal-state transitions. Assertions also check audit counts, unchanged source snapshot and stable error codes. Phase CI will execute the fixture.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
+- Checkpoint parent `6cc745476170acef155ba41c0e10aaee9a98baa9`; Builder Lead reviewed. Draft PR #6.
