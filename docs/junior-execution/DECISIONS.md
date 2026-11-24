@@ -182,3 +182,7 @@ Use exact-scope versioned append records for auditor decisions. This keeps PLogI
 ### DEC-2026-20 | PROVISIONAL | JR-096–100 | Scoped association reads and writes
 
 Keep the V2 composite relationship and the immutable source key. Resolve the scope once before link writes and reads. A read lists only links for the authorized engagement and issuer. Keep link and disposition writes independent. The owner still needs to approve finding cardinality, reviewer policy and final transport. See SESSION-10-REVIEW.md.
+
+### DEC-2026-21 | PROVISIONAL | JR-102–105 | Disposable finding authoring
+
+Extend the existing V2 identity in a test-only migration. Reuse the V2 association and source key atomically. Use a unique actor/scope/request constraint to reject retries and leave existing V2 fixtures without inferred scope. Owner approval remains open for promotion scope, draft fields, retention and replay policy. See SESSION-11-FINDINGS.md.
