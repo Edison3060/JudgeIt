@@ -133,7 +133,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-125 | Reject CVSS v4.0 schema and validation hostile or failure flow | 13 | IN REVIEW | Session 13 evidence | Verify invalid CVSS vectors and score rejection. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-126 | Confirm CVSS calculator integration prerequisites | 13 | DONE | Session 13 evidence | Inventory calculator and finding lifecycle integration. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-127 | Specify CVSS calculator integration contract | 13 | IN REVIEW | Session 13 evidence | Specify server-calculated scoring and revision semantics. See STEP-LOG.md and SESSION-13-CVSS.md. |
-| JR-128 | Implement CVSS calculator integration slice | 13 | NOT STARTED | — | — |
+| JR-128 | Implement CVSS calculator integration slice | 13 | IN REVIEW | Session 13 evidence | Implement guarded CVSS calculation and assessment storage. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-129 | Demonstrate CVSS calculator integration valid flow | 13 | NOT STARTED | — | — |
 | JR-130 | Reject CVSS calculator integration hostile or failure flow | 13 | NOT STARTED | — | — |
 | JR-131 | Confirm CVE/CWE/OWASP references prerequisites | 14 | NOT STARTED | — | — |

@@ -2,12 +2,16 @@ package io.muzoo.ssc.judgeit.repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import javax.sql.DataSource;
 
+import io.muzoo.ssc.judgeit.domain.CvssAssessment;
+import io.muzoo.ssc.judgeit.domain.CvssAssessment.Nomenclature;
+import io.muzoo.ssc.judgeit.domain.CvssAssessment.Recorded;
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
 import io.muzoo.ssc.judgeit.domain.FindingIdentity;
@@ -146,6 +150,49 @@ public final class FindingRepository {
         return jdbc.query(sql, (rs, row) -> rs.getLong(1), vulnerability, asset, scope.organizationId(),
                 scope.clientId(), scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision,
                 vulnerability, asset, existingSource, additionalSource, additionalSource).stream().findFirst();
+    }
+
+    public Optional<Recorded> recordCvss(TrustedScope scope, UUID findingId, long expectedRevision,
+                                         UUID actor, CvssAssessment assessment) {
+        String sql = """
+                WITH changed AS (
+                    UPDATE %sci_findings f SET revision=revision+1
+                     WHERE %s AND f.finding_id=? AND f.revision=? AND f.status='DRAFT'
+                    RETURNING organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer, revision
+                )
+                INSERT INTO %sci_finding_cvss
+                    (organization_id, client_id, finding_id, engagement_id, issuer_namespace, finding_revision,
+                     standard_version, vector, nomenclature, base_score, score, engine, scored_by)
+                SELECT organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer, revision,
+                       ?, ?, ?, ?, ?, ?, ? FROM changed
+                RETURNING finding_revision, vector, nomenclature, base_score, score, engine, scored_by, recorded_at
+                """.formatted(prefix, SCOPE, prefix);
+        return jdbc.query(sql, FindingRepository::cvssRow, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision,
+                CvssAssessment.STANDARD_VERSION, assessment.vector(), assessment.nomenclature().name(),
+                assessment.baseScore(), assessment.score(), assessment.engine(), actor).stream().findFirst();
+    }
+
+    public Optional<Recorded> currentCvss(TrustedScope scope, UUID findingId) {
+        String sql = """
+                SELECT a.finding_revision, a.vector, a.nomenclature, a.base_score, a.score,
+                       a.engine, a.scored_by, a.recorded_at
+                  FROM %sci_findings f
+                  JOIN %sci_finding_cvss a ON a.organization_id=f.organization_id AND a.client_id=f.client_id
+                   AND a.finding_id=f.finding_id AND a.engagement_id=f.authoring_engagement_id
+                   AND a.issuer_namespace=f.authoring_issuer
+                 WHERE %s AND f.finding_id=?
+                 ORDER BY a.finding_revision DESC LIMIT 1
+                """.formatted(prefix, prefix, SCOPE);
+        return jdbc.query(sql, FindingRepository::cvssRow, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId).stream().findFirst();
+    }
+
+    private static Recorded cvssRow(ResultSet rs, int index) throws SQLException {
+        var assessment = new CvssAssessment(rs.getString("vector"), Nomenclature.valueOf(rs.getString("nomenclature")),
+                rs.getBigDecimal("base_score"), rs.getBigDecimal("score"), rs.getString("engine"));
+        return new Recorded(assessment, rs.getLong("finding_revision"), rs.getObject("scored_by", UUID.class),
+                rs.getObject("recorded_at", OffsetDateTime.class).toInstant());
     }
 
     private String projection() {

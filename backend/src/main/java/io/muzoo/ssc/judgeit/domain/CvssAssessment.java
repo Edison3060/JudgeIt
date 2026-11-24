@@ -2,7 +2,9 @@ package io.muzoo.ssc.judgeit.domain;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Instant;
 import java.util.Objects;
+import java.util.UUID;
 
 public record CvssAssessment(String vector, Nomenclature nomenclature, BigDecimal baseScore,
                              BigDecimal score, String engine) {
@@ -18,6 +20,8 @@ public record CvssAssessment(String vector, Nomenclature nomenclature, BigDecima
             throw new IllegalArgumentException("INCONSISTENT_CVSS_SCORE");
         }
     }
+
+    public record Recorded(CvssAssessment assessment, long findingRevision, UUID scoredBy, Instant recordedAt) {}
 
     public enum Nomenclature {
         B, BT, BE, BTE;
