@@ -1085,3 +1085,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. V8 uniquely binds a scoped canonical key. The service verifies authorized scope and matching classifications before lookup. The repository requires the original link, a persisted exact-scope new source and the expected DRAFT revision. The single statement updates the grouping key and appends the source link atomically. A duplicate link or group key rolls back the whole statement. The response uses RETURNING for revision, with a separate reload for link checks. PostgreSQL 16 official WITH and transaction isolation documentation consulted 2026-11-24 at https://www.postgresql.org/docs/16/queries-with.html and https://www.postgresql.org/docs/16/transaction-iso.html. Rollback in disposable environments is to revert the slice and recreate the fixture schema.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingRepository.java, backend/src/main/java/io/muzoo/ssc/judgeit/service/FindingDedupService.java, backend/src/test/resources/db/migration-session12-grouping/V8__ci_finding_grouping.sql.
 - Checkpoint parent `05cc8e6e0b66a402b332d3a6bdaa24af453f5b35`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:38:10Z | JR-119 | IN REVIEW
+
+- Entered IN PROGRESS. The PostgreSQL fixture imports two synthetic original source rows, groups their explicitly matched asset and vulnerability pair under one finding UUID, re-reads both source IDs and checks both source snapshots are unchanged. It also verifies V8 applies exactly once. Exact code CI execution follows.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
+- Checkpoint parent `70b3d059461c9d9df1019c5732247329d742f76d`; Builder Lead reviewed. Draft PR #6.

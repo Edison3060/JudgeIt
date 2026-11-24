@@ -2,7 +2,7 @@
 
 Phase 06 remains stacked on Phase 05 and [draft PR #6](https://github.com/Edison3060/JudgeIt/pull/6) is the review branch. Read the controller and Phase 06 roadmap before resuming.
 
-Latest checkpoint JR-118 (IN REVIEW). Implement atomic scoped evidence grouping. See STEP-REGISTER.md, STEP-LOG.md and SESSION-12-FINDINGS.md. Resume with JR-119.
+Latest checkpoint JR-119 (IN REVIEW). Exercise related observation grouping. See STEP-REGISTER.md, STEP-LOG.md and SESSION-12-FINDINGS.md. Resume with JR-120.
 
 
 

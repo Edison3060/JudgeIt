@@ -15,6 +15,7 @@ import javax.sql.DataSource;
 
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
+import io.muzoo.ssc.judgeit.domain.SourceLogIdentity;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
 import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
 import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
@@ -26,6 +27,9 @@ import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.FindingService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService.Transition;
+import io.muzoo.ssc.judgeit.service.FindingDedupService;
+import io.muzoo.ssc.judgeit.service.FindingDedupService.GroupingKey;
+import io.muzoo.ssc.judgeit.service.FindingDedupService.Observation;
 import io.muzoo.ssc.judgeit.web.exception.ApiErrorKind;
 import io.muzoo.ssc.judgeit.web.exception.ApiException;
 import org.flywaydb.core.Flyway;
@@ -59,6 +63,7 @@ class FindingAuthoringPersistenceTest {
     private ImportRepository imports;
     private FindingRepository findings;
     private UUID source;
+    private UUID secondSource;
     private UUID actor;
     private SessionRegistry sessions;
 
@@ -95,6 +100,7 @@ class FindingAuthoringPersistenceTest {
                 Files.readAllBytes(Files.exists(fixture) ? fixture : Path.of("..").resolve(fixture)));
         imports.record(scope, staged);
         source = staged.logs().getFirst().sourceLogId();
+        secondSource = staged.logs().get(1).sourceLogId();
         actor = UUID.randomUUID();
         sessions = new SessionRegistry(Clock.systemUTC(), Duration.ofMinutes(5));
         findings = new FindingRepository(dataSource, schema);
@@ -274,6 +280,53 @@ class FindingAuthoringPersistenceTest {
         assertEquals(withdrawn, author.read(scope, auditor, id));
         assertEquals(2L, reviewAuditCount(id));
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    @Test
+    void groupsMatchingObservationsUnderOriginalFindingAndSourceIds() {
+        migrateGrouping();
+        var original = imports.findSource(scope, source).orElseThrow();
+        var second = imports.findSource(scope, secondSource).orElseThrow();
+        String auditor = token(actor);
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var grouped = dedupService();
+        var draft = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT);
+        var id = draft.identity().findingId();
+        var key = new GroupingKey(UUID.randomUUID(), UUID.randomUUID());
+
+        var receipt = grouped.attach(scope, auditor, id, 1,
+                observation(scope, source, key), observation(scope, secondSource, key));
+        assertEquals(new FindingDedupService.Attachment(id, 2), receipt);
+        var reloaded = author.read(scope, auditor, id);
+        assertEquals(draft.identity(), reloaded.identity());
+        assertEquals(2, reloaded.revision());
+        assertEquals(DRAFT, reloaded.text());
+        assertEquals(Set.of(source, secondSource), Set.copyOf(reloaded.sourceLogIds()));
+        assertEquals(List.of(reloaded), author.list(scope, auditor, null, 10).items());
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+        assertEquals(second, imports.findSource(scope, secondSource).orElseThrow());
+    }
+
+    private Observation observation(TrustedScope scope, UUID sourceId, GroupingKey key) {
+        return new Observation(new SourceLogIdentity(scope.organizationId(), scope.clientId(), scope.engagementId(),
+                scope.issuerNamespace(), sourceId), key);
+    }
+
+    private FindingDedupService dedupService() {
+        var principal = new Principal(scope.organizationId(), Role.AUDITOR,
+                Set.of(scope.clientId()), Set.of(scope.engagementId()));
+        return new FindingDedupService(new TenantGuard(sessions, ignored -> principal), findings);
+    }
+
+    private void migrateGrouping() {
+        migrateReview();
+        var migration = Flyway.configure().dataSource(dataSource).schemas(schema).defaultSchema(schema)
+                .locations("classpath:db/migration", "classpath:db/migration-provisional",
+                        "classpath:db/migration-session07", "classpath:db/migration-session08",
+                        "classpath:db/migration-session10", "classpath:db/migration-session11",
+                        "classpath:db/migration-session12-review", "classpath:db/migration-session12-grouping").load();
+        assertEquals(1, migration.migrate().migrationsExecuted);
+        assertEquals(0, migration.migrate().migrationsExecuted);
     }
 
     private long reviewAuditCount(UUID id) {
