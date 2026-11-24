@@ -198,3 +198,7 @@ Use a scoped auditor submission and an independently authenticated scoped lead f
 ### DEC-2026-24 | PROVISIONAL | JR-117–120 | Explicit finding grouping
 
 Bind a scoped canonical vulnerability/asset pair only when an authorized reviewer explicitly classifies two exact-scope observations and one is already linked to the draft. Persist the pair with the existing UUID. Reject competing claims, changed classification and repeated evidence additions. Defer canonical identity registration, cross-engagement/issuer grouping, recurrence, multi-asset consolidation and audit visibility to owner review.
+
+### DEC-2026-25 | PROVISIONAL | JR-122–125 | CVSS assessment contract
+
+Preserve the exact CVSS v4.0 vector and separate Base and contextual scores. FIRST Table 23 defines accepted metrics and order. Carry engine provenance. Existing findings start unscored. Owner approval remains open for the durable schema, v3.1 intake and assessment visibility/retention. See SESSION-13-CVSS.md.

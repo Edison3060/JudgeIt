@@ -1124,3 +1124,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS against parent `e1ba3aeb54ee892daed891fb36b8b2488006c974`. Inventory CVSS validation prerequisites.
 - Compared the active Phase 06 tree to main and inspected FindingRepository, FindingReviewService, Flyway V6–V8, tests, draft PR #6, baseline CI and the mirrored product spec. Found no existing CVSS implementation. The owner decision remains open. No code changed. Next: specify the versioned vector and score contract.
 - Changed paths: `docs/junior-execution/SESSION-13-CVSS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
+
+### 2026-11-24T14:06:53Z | JR-122 | IN REVIEW
+
+- Entered IN PROGRESS against parent `c2d89891c1fa55af08b4dea58da3a5d1411a5877`. Specify versioned CVSS vector and assessment contract.
+- Reviewed FIRST v4.0 specification Table 23 and published example vectors on 2026-11-24. The contract separates Base and enriched score, records the exact vector and engine provenance, and defines malformed fixtures. Owner approval for persisted fields, lifecycle and legacy v3.1 intake remains open. Next: add the strict validator.
+- Changed paths: `docs/junior-execution/SESSION-13-CVSS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/DECISIONS.md`. Builder Lead reviewed.
