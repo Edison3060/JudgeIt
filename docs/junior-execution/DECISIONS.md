@@ -186,3 +186,7 @@ Keep the V2 composite relationship and the immutable source key. Resolve the sco
 ### DEC-2026-21 | PROVISIONAL | JR-102–105 | Disposable finding authoring
 
 Extend the existing V2 identity in a test-only migration. Reuse the V2 association and source key atomically. Use a unique actor/scope/request constraint to reject retries and leave existing V2 fixtures without inferred scope. Owner approval remains open for promotion scope, draft fields, retention and replay policy. See SESSION-11-FINDINGS.md.
+
+### DEC-2026-22 | PROVISIONAL | JR-107–110 | Guarded authoring service
+
+Reuse TenantGuard’s current REVIEW_FINDING permission and scope SQL to the exact authoring engagement and issuer in disposable V6. Use expected revision compare-and-set for safe updates by multiple authorized auditors. Keep HTTP disabled until actual membership, draft visibility and CSRF are approved. Existing V2 associations remain separate. See SESSION-11-FINDINGS.md.
