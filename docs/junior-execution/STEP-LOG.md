@@ -1006,3 +1006,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. Documented allowed auditor operations, forbidden nonmember access, hidden unrelated IDs, stale compare-and-set behavior, paging and the HTTP boundary in SESSION-11-FINDINGS.md and DEC-2026-22. Approved role/privacy policy and actual If-Match handling remain unresolved.
 - Checkpoint parent `e7cebcf682f735af32645297e5ae5031dd2b3d33`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:06:35Z | JR-108 | IN REVIEW
+
+- Entered IN PROGRESS. FindingService checks existing session and current membership before database lookup. FindingRepository uses composite scope filters and one UPDATE conditioned on revision and DRAFT, and returns the updated row with its original UUID references. Safe error kinds distinguish missing, unauthorized and stale state. Rollback is to revert the disconnected service and repository changes. HTTP remains denied, and PostgreSQL verification follows.
+- Checkpoint parent `7e6fda2c12f6f16e359ea4fe7f5595c05c3b97b3`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
