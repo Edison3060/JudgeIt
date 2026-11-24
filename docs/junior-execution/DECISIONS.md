@@ -190,3 +190,7 @@ Extend the existing V2 identity in a test-only migration. Reuse the V2 associati
 ### DEC-2026-22 | PROVISIONAL | JR-107–110 | Guarded authoring service
 
 Reuse TenantGuard’s current REVIEW_FINDING permission and scope SQL to the exact authoring engagement and issuer in disposable V6. Use expected revision compare-and-set for safe updates by multiple authorized auditors. Keep HTTP disabled until actual membership, draft visibility and CSRF are approved. Existing V2 associations remain separate. See SESSION-11-FINDINGS.md.
+
+### DEC-2026-23 | PROVISIONAL | JR-112–115 | Finding lifecycle
+
+Use a scoped auditor submission and an independently authenticated scoped lead for finalization. Allow lead withdrawal only from review. Freeze authored content once submitted. Record only minimal transition metadata in the disposable audit. Owner approval remains open for reviewer independence, transition policy, audit visibility and retention, and authenticated transport.

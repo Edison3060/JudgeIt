@@ -2,7 +2,7 @@
 
 Phase 06 remains stacked on Phase 05 and [draft PR #6](https://github.com/Edison3060/JudgeIt/pull/6) is the review branch. Read the controller and Phase 06 roadmap before resuming.
 
-Latest checkpoint JR-111 (DONE). Inventory finding lifecycle prerequisites. See STEP-REGISTER.md, STEP-LOG.md and SESSION-12-FINDINGS.md. Resume with JR-112.
+Latest checkpoint JR-112 (IN REVIEW). Specify provisional finding lifecycle. See STEP-REGISTER.md, STEP-LOG.md and SESSION-12-FINDINGS.md. Resume with JR-113.
 
 
 
