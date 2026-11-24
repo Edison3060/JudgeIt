@@ -971,3 +971,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Executable `76e47d2eab95ad62f64a29ff10de70c36258ccb5` passed [push 45190623490](https://github.com/Edison3060/JudgeIt/actions/runs/45190623490) and [PR 45190638048](https://github.com/Edison3060/JudgeIt/actions/runs/45190638048). 52 JUnit tests passed on PostgreSQL 16.16 with zero failures, errors or skips. Both runs passed 16 Vitest tests, TypeScript/Vite, a headless Chrome evidence smoke test and earlier regressions.
 - Local verification passed 16 Vitest, the TypeScript/Vite build, 14 offline Python tests and 5 fixture tests. Local JDK policy command lacked javac. Exact-head CI ran it with JDK 21.
 - READY WITH PROVISIONAL INTEGRATION. Keep stacked Phase 05 PR #5 draft. Prepare controller assignment 11 for JR-101–JR-110 on `work/judgeit-phase-06`, stacked on Phase 05. Session 11 is outside this work.
+
+### 2026-11-24T02:02:44Z | JR-101 | DONE
+
+- Entered IN PROGRESS. Compared Phase 05 head and passing CI on f605e23 with the original roadmap, named JudgeIt product spec, suite handoff and open decisions. FindingIdentity and V2 ci_findings have the composite organization/client/finding key and title. FindingSourceLink and V2 preserve the source scope and UUID. Finding.java, authored fields, a draft policy, replay storage and an approved production migration were absent. The owner holds tenant, retention, cardinality and release decisions. This checkpoint was a source inventory.
+- Checkpoint parent `f605e2316585282a2e5e8e6956f856163633d629`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.

@@ -1,7 +1,5 @@
-# JudgeIt Session 10 handoff
+# JudgeIt Session 11 handoff
 
-Read the live control branch first. JR-091–JR-100 were assessed and individually pushed on `work/judgeit-phase-05`. JR-091 and JR-096 are DONE inventories. The rest are IN REVIEW. See `SESSION-10-VALIDATION.md`, `SESSION-10-REVIEW.md` and the append-only log.
+Read the live controller and Phase 06 roadmap first. Phase 06 is stacked on Phase 05 because draft PR #5 is unmerged. Scope is JR-101–JR-110 only.
 
-The scoped review queue uses disposable V5 for independent, revisioned reviewer decisions. The finding association service reuses the V2 many-to-many key. The queue UI is an isolated component. Original source UUID, review state and first import provenance are preserved. Exact executable `76e47d2eab95ad62f64a29ff10de70c36258ccb5` passed [push 45190623490](https://github.com/Edison3060/JudgeIt/actions/runs/45190623490) and [PR 45190638048](https://github.com/Edison3060/JudgeIt/actions/runs/45190638048). 52 JUnit tests passed on PostgreSQL 16.16 with zero failures, errors or skips. Both runs passed 16 Vitest tests, TypeScript/Vite, a headless Chrome evidence smoke test and earlier regressions.
-
-**READY WITH PROVISIONAL INTEGRATION.** Next is Session 11, JR-101–JR-110 on `work/judgeit-phase-06`. Start by verifying the controller and exact Phase 06 roadmap. Stack the new branch/PR from Phase 05 because PR #5 remains draft on Phase 04. There are open authentic PLogIt, issuer/tenant, policy, evidence privacy/retention, authenticated HTTP/browser and production security/schema/backup gates. No Session 11 work in this checkpoint.
+Latest assessed JR JR-101 is DONE. Inventoried V2 finding identity and provenance prerequisites. See STEP-REGISTER.md and the append-only STEP-LOG.md for individual checkpoints. The authoring slice is provisional and uses a disposable schema with private HTTP disabled. Owner approval for real tenant/issuer membership, draft visibility, replay policy, retention, production persistence and release remains pending. INT-001 is provisional.

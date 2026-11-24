@@ -106,7 +106,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-098 | Implement Evidence-to-finding association slice | 10 | IN REVIEW | Scoped association service compiled and passed PostgreSQL persistence tests. Live authorization open. dd199bc and SESSION-10-VALIDATION.md. | 2026-11-23 |
 | JR-099 | Demonstrate Evidence-to-finding association valid flow | 10 | IN REVIEW | Many-to-many, original UUID, pagination and provenance tests passed. 619062c and SESSION-10-VALIDATION.md. | 2026-11-23 |
 | JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | IN REVIEW | Foreign/duplicate links, missing references and orphan checks passed. 76e47d2 and SESSION-10-VALIDATION.md. | 2026-11-23 |
-| JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | NOT STARTED | — | — |
+| JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | DONE | Inventoried V2 finding identity and provenance prerequisites. | 2026-11-24 |
 | JR-102 | Specify Finding entity and stable IDs contract | 11 | NOT STARTED | — | — |
 | JR-103 | Implement Finding entity and stable IDs slice | 11 | NOT STARTED | — | — |
 | JR-104 | Demonstrate Finding entity and stable IDs valid flow | 11 | NOT STARTED | — | — |
