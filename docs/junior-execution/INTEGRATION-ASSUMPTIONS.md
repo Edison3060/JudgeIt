@@ -107,3 +107,7 @@ Both Phase 05 CI runs passed on ccddc414ca623807f21911338302388c8ff60340. V2/V3 
 ### INT-001 | Session 10 review and finding references
 
 Session 10 uses the existing provisional PLogIt fixture parser and original source UUID from `fixtures/plogit-multilog.json`. Review rows and finding associations are JudgeIt-local. Local finding references use the V2 composite client/finding key and exact original evidence key. Producers and downstream schemas are unchanged. Local test evidence is in Phase 05 CI. Real PLogIt output, issuer mapping, re-export handling, privacy and authenticated delivery remain pending. Reconcile against JR-221–225 before any release. PatchIt serialization remains subject to Phase 10.
+
+### INT-001 | Session 11 authored drafts
+
+Disposable V6 reuses JudgeIt’s V2 evidence references. The fixture is the local legacy unversioned PLogIt sample at fixtures/plogit-multilog.json. An authoring scope binds organization, client, engagement and issuer, and the source UUID is stored unchanged. Stable finding UUID, DRAFT and revision are JudgeIt-local and do not redefine upstream or downstream JSON. Reconcile real producer output, issuer/re-export behavior and visibility under JR-221–225. PatchIt export and privacy/retention approval remain pending. See SESSION-11-FINDINGS.md.

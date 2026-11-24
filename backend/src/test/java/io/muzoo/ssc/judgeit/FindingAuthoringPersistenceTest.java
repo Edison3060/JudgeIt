@@ -24,6 +24,8 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.FindingService;
+import io.muzoo.ssc.judgeit.web.exception.ApiErrorKind;
+import io.muzoo.ssc.judgeit.web.exception.ApiException;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -172,6 +174,46 @@ class FindingAuthoringPersistenceTest {
         assertNull(remaining.nextAfter());
         assertEquals(Set.of(edited, second), Set.of(page.items().getFirst(), remaining.items().getFirst()));
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    @Test
+    void rejectsNonmembersStaleWritesAndOutOfScopeDiscovery() {
+        var original = imports.findSource(scope, source).orElseThrow();
+        String auditor = token(actor);
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        UUID request = UUID.randomUUID();
+        var created = author.create(scope, auditor, request, source, DRAFT);
+        UUID id = created.identity().findingId();
+        var nonmember = service(Role.AUDITOR, Set.of());
+        var viewer = service(Role.CLIENT_VIEWER, Set.of(scope.engagementId()));
+
+        assertError(ApiErrorKind.FORBIDDEN, () -> nonmember.edit(scope, auditor, id, 1, UPDATED));
+        assertError(ApiErrorKind.FORBIDDEN, () -> nonmember.edit(scope, auditor, UUID.randomUUID(), 1, UPDATED));
+        assertError(ApiErrorKind.FORBIDDEN, () -> nonmember.list(scope, auditor, null, 10));
+        assertError(ApiErrorKind.FORBIDDEN, () -> viewer.read(scope, auditor, id));
+        assertError(ApiErrorKind.UNAUTHENTICATED, () -> author.read(scope, "", id));
+        var otherIssuer = new TrustedScope(scope.organizationId(), scope.clientId(), scope.engagementId(), "other");
+        assertError(ApiErrorKind.NOT_FOUND, () -> author.read(otherIssuer, auditor, id));
+        assertError(ApiErrorKind.NOT_FOUND, () -> author.edit(otherIssuer, auditor, id, 1, UPDATED));
+        assertTrue(author.list(otherIssuer, auditor, null, 10).items().isEmpty());
+
+        assertError(ApiErrorKind.NOT_FOUND,
+                () -> author.create(scope, auditor, UUID.randomUUID(), UUID.randomUUID(), DRAFT));
+        assertError(ApiErrorKind.CONFLICT, () -> author.create(scope, auditor, request, source, UPDATED));
+        assertError(ApiErrorKind.BAD_REQUEST, () -> author.edit(scope, auditor, id, 0, UPDATED));
+        assertEquals(created, author.read(scope, auditor, id));
+
+        var edited = author.edit(scope, auditor, id, 1, UPDATED);
+        assertError(ApiErrorKind.CONFLICT, () -> author.edit(scope, auditor, id, 1, DRAFT));
+        assertEquals(edited, author.read(scope, auditor, id));
+        assertEquals(List.of(edited), author.list(scope, auditor, null, 10).items());
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    private static void assertError(ApiErrorKind expected, org.junit.jupiter.api.function.Executable call) {
+        var error = assertThrows(ApiException.class, call);
+        assertEquals(expected, error.kind());
+        assertEquals(expected.safeMessage(), error.getMessage());
     }
 
     private String token(UUID userId) {
