@@ -85,6 +85,36 @@ public final class FindingRepository {
                 scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision).stream().findFirst();
     }
 
+    public Optional<Finding> transition(TrustedScope scope, UUID findingId, long expectedRevision,
+                                        Finding.Status from, Finding.Status to, UUID actor) {
+        String sql = """
+                WITH changed AS (
+                    UPDATE %sci_findings f SET status=?, revision=revision+1
+                     WHERE %s AND f.finding_id=? AND f.revision=? AND f.status=?
+                       AND ((f.status='DRAFT' AND ?='IN_REVIEW')
+                         OR (f.status='IN_REVIEW' AND ?='WITHDRAWN')
+                         OR (f.status='IN_REVIEW' AND ?='FINALIZED' AND EXISTS (
+                            SELECT 1 FROM %sci_finding_review_audit a
+                             WHERE a.organization_id=f.organization_id AND a.client_id=f.client_id
+                               AND a.finding_id=f.finding_id AND a.revision=f.revision
+                               AND a.result_status='IN_REVIEW' AND a.actor_id<>?
+                         )))
+                    RETURNING f.*
+                ), audited AS (
+                    INSERT INTO %sci_finding_review_audit
+                       (organization_id, client_id, finding_id, engagement_id, issuer_namespace,
+                        revision, actor_id, prior_status, result_status)
+                    SELECT organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer,
+                           revision, ?, ?, status FROM changed
+                    RETURNING finding_id
+                )
+                %s FROM changed f JOIN audited a ON a.finding_id=f.finding_id
+                """.formatted(prefix, SCOPE, prefix, prefix, projection());
+        return jdbc.query(sql, FindingRepository::row, to.name(), scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision, from.name(),
+                to.name(), to.name(), to.name(), actor, actor, from.name()).stream().findFirst();
+    }
+
     private String projection() {
         return """
                 SELECT f.organization_id, f.client_id, f.finding_id, f.title, f.description,

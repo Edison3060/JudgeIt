@@ -118,7 +118,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-110 | Reject Finding create/edit permissions hostile or failure flow | 11 | IN REVIEW | Forbidden access, wrong scope, duplicate request and stale write rejected in PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
 | JR-111 | Confirm Finding review transition prerequisites | 12 | DONE | Session 12 log and PR #6 | Inventory finding lifecycle prerequisites |
 | JR-112 | Specify Finding review transition contract | 12 | IN REVIEW | Session 12 log and PR #6 | Specify provisional finding lifecycle |
-| JR-113 | Implement Finding review transition slice | 12 | NOT STARTED | — | — |
+| JR-113 | Implement Finding review transition slice | 12 | IN REVIEW | Session 12 log and PR #6 | Implement scoped review transitions |
 | JR-114 | Demonstrate Finding review transition valid flow | 12 | NOT STARTED | — | — |
 | JR-115 | Reject Finding review transition hostile or failure flow | 12 | NOT STARTED | — | — |
 | JR-116 | Confirm Deduplication across assets/engagements prerequisites | 12 | NOT STARTED | — | — |

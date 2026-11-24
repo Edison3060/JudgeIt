@@ -1049,3 +1049,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. Defined typed actions, exact scope, revision, independent finalization and atomic audit. Positive fixture submits then finalizes; negative fixtures cover direct finalization, wrong scope, role, stale revision and frozen text. Decision DEC-2026-23 awaits the owner.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/SESSION-12-FINDINGS.md, docs/junior-execution/DECISIONS.md.
 - Checkpoint parent `ff4f08d8e2c883aea2d1a41fe06b63a05e46e6bc`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:35:33Z | JR-113 | IN REVIEW
+
+- Entered IN PROGRESS. V7 is test-only and keeps legacy rows valid. One mutation updates a matching authored revision and writes the transition audit without touching source records. Approvals use an explicit lead permission. The legacy V2 association writer excludes authored records so it cannot bypass authoring revisions. Revert the service code and recreate only the disposable schema for rollback. Phase CI will run the integration tests.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/main/java/io/muzoo/ssc/judgeit/domain/Finding.java, backend/src/main/java/io/muzoo/ssc/judgeit/policy/AccessPolicy.java, backend/src/main/java/io/muzoo/ssc/judgeit/service/FindingService.java, backend/src/main/java/io/muzoo/ssc/judgeit/service/FindingReviewService.java, backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingRepository.java, backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingEvidenceRepository.java, backend/src/test/resources/db/migration-session12-review/V7__ci_finding_review.sql.
+- Checkpoint parent `e988a99840ffeb1ee3c00ed9e7c1dd0304e38c97`; Builder Lead reviewed. Draft PR #6.

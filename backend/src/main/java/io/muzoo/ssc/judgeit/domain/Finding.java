@@ -6,7 +6,7 @@ import java.util.UUID;
 
 public record Finding(FindingIdentity identity, DraftText text, Status status, long revision,
                       List<UUID> sourceLogIds) {
-    public enum Status { DRAFT }
+    public enum Status { DRAFT, IN_REVIEW, FINALIZED, WITHDRAWN }
 
     public record DraftText(String title, String description, String impact, String remediation) {
         public DraftText {

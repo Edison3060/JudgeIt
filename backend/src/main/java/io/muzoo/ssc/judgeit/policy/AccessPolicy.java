@@ -13,7 +13,7 @@ public final class AccessPolicy {
     }
 
     public enum Action {
-        IMPORT_EVIDENCE, READ_SOURCE_EVIDENCE, REVIEW_FINDING, SCORE_FINDING,
+        IMPORT_EVIDENCE, READ_SOURCE_EVIDENCE, REVIEW_FINDING, FINALIZE_FINDING, SCORE_FINDING,
         APPROVE_REPORT, READ_FINAL_REPORT, EXPORT_REMEDIATION, MANAGE_MEMBERSHIPS
     }
 
@@ -64,7 +64,7 @@ public final class AccessPolicy {
         return switch (principal.role()) {
             case LEAD_AUDITOR -> EnumSet.of(
                     Action.IMPORT_EVIDENCE, Action.READ_SOURCE_EVIDENCE,
-                    Action.REVIEW_FINDING, Action.SCORE_FINDING, Action.APPROVE_REPORT,
+                    Action.REVIEW_FINDING, Action.FINALIZE_FINDING, Action.SCORE_FINDING, Action.APPROVE_REPORT,
                     Action.READ_FINAL_REPORT, Action.EXPORT_REMEDIATION).contains(action);
             case AUDITOR -> EnumSet.of(
                     Action.IMPORT_EVIDENCE, Action.READ_SOURCE_EVIDENCE,

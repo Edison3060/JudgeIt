@@ -91,12 +91,16 @@ public final class FindingService {
     }
 
     private SessionRegistry.Identity authorize(TrustedScope scope, String token) {
+        return authorize(tenants, scope, token, Action.REVIEW_FINDING);
+    }
+
+    static SessionRegistry.Identity authorize(TenantGuard tenants, TrustedScope scope, String token, Action action) {
         if (scope == null) {
             throw new ApiException(ApiErrorKind.BAD_REQUEST);
         }
         var resource = new Resource(scope.organizationId(), scope.clientId(), scope.engagementId(), false);
         try {
-            return tenants.requireIdentity(token, Action.REVIEW_FINDING, resource);
+            return tenants.requireIdentity(token, action, resource);
         } catch (SecurityException denied) {
             throw new ApiException("UNAUTHENTICATED".equals(denied.getMessage())
                     ? ApiErrorKind.UNAUTHENTICATED : ApiErrorKind.FORBIDDEN);

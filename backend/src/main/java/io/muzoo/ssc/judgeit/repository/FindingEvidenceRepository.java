@@ -32,6 +32,7 @@ public final class FindingEvidenceRepository {
                   JOIN %sci_source_logs s USING (organization_id, client_id)
                  WHERE f.organization_id=? AND f.client_id=? AND f.finding_id=?
                    AND s.engagement_id=? AND s.issuer_namespace=? AND s.source_log_id=?
+                   AND to_jsonb(f)->>'status' IS NULL
                 """.formatted(prefix, prefix, prefix);
         return jdbc.update(sql, source.organizationId(), source.clientId(), link.finding().findingId(),
                 source.engagementId(), source.issuerNamespace(), source.sourceLogId()) == 1;
