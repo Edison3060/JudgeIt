@@ -113,7 +113,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-105 | Reject Finding entity and stable IDs hostile or failure flow | 11 | IN REVIEW | Added missing-source and concurrent replay regression. | 2026-11-24 |
 | JR-106 | Confirm Finding create/edit permissions prerequisites | 11 | DONE | Inventoried role, grant and revision prerequisites. | 2026-11-24 |
 | JR-107 | Specify Finding create/edit permissions contract | 11 | IN REVIEW | Specified scoped authoring permissions and optimistic revision rules. | 2026-11-24 |
-| JR-108 | Implement Finding create/edit permissions slice | 11 | IN REVIEW | Implemented guarded create, read, list and compare-and-set edit. | 2026-11-24 |
+| JR-108 | Implement Finding create/edit permissions slice | 11 | IN REVIEW | Corrected the repository edit and paging checkpoint. | 2026-11-24 |
 | JR-109 | Demonstrate Finding create/edit permissions valid flow | 11 | NOT STARTED | — | — |
 | JR-110 | Reject Finding create/edit permissions hostile or failure flow | 11 | NOT STARTED | — | — |
 | JR-111 | Confirm Finding review transition prerequisites | 12 | NOT STARTED | — | — |

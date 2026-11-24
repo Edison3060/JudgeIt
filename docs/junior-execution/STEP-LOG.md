@@ -1011,3 +1011,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. FindingService checks existing session and current membership before database lookup. FindingRepository uses composite scope filters and one UPDATE conditioned on revision and DRAFT, and returns the updated row with its original UUID references. Safe error kinds distinguish missing, unauthorized and stale state. Rollback is to revert the disconnected service and repository changes. HTTP remains denied, and PostgreSQL verification follows.
 - Checkpoint parent `7e6fda2c12f6f16e359ea4fe7f5595c05c3b97b3`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:06:54Z | JR-108 | IN REVIEW
+
+- Entered IN PROGRESS. The previous JR-108 checkpoint pushed the service but the local repository edit failed to apply because a Python string literal collided with Java text-block quotes. The prior commit is retained. This checkpoint includes the reviewed scoped paging and revision-conditional SQL. CI verifies this corrected tree.
+- Checkpoint parent `78b2a7e386acef223dbeb6cc9c19c4eb80b1831a`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.

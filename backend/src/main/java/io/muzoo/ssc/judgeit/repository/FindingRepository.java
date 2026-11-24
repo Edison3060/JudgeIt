@@ -63,6 +63,28 @@ public final class FindingRepository {
                 scope.engagementId(), scope.issuerNamespace(), findingId).stream().findFirst();
     }
 
+    public List<Finding> list(TrustedScope scope, UUID after, int limit) {
+        String sql = projection() + " FROM " + prefix + "ci_findings f WHERE " + SCOPE
+                + " AND (CAST(? AS uuid) IS NULL OR f.finding_id > ?) ORDER BY f.finding_id LIMIT ?";
+        return jdbc.query(sql, FindingRepository::row, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), after, after, limit);
+    }
+
+    public Optional<Finding> edit(TrustedScope scope, UUID findingId, long expectedRevision, DraftText text) {
+        String sql = """
+                WITH edited AS (
+                    UPDATE %sci_findings f
+                       SET title=?, description=?, impact=?, remediation=?, revision=revision+1
+                     WHERE %s AND f.finding_id=? AND f.revision=? AND f.status='DRAFT'
+                    RETURNING f.*
+                )
+                %s FROM edited f
+                """.formatted(prefix, SCOPE, projection());
+        return jdbc.query(sql, FindingRepository::row, text.title(), text.description(),
+                text.impact(), text.remediation(), scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision).stream().findFirst();
+    }
+
     private String projection() {
         return """
                 SELECT f.organization_id, f.client_id, f.finding_id, f.title, f.description,
