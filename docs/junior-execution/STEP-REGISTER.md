@@ -108,7 +108,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-100 | Reject Evidence-to-finding association hostile or failure flow | 10 | IN REVIEW | Foreign/duplicate links, missing references and orphan checks passed. 76e47d2 and SESSION-10-VALIDATION.md. | 2026-11-23 |
 | JR-101 | Confirm Finding entity and stable IDs prerequisites | 11 | DONE | Inventoried V2 finding identity and provenance prerequisites. | 2026-11-24 |
 | JR-102 | Specify Finding entity and stable IDs contract | 11 | IN REVIEW | Specified provisional draft fields, stable ID and replay behavior. | 2026-11-24 |
-| JR-103 | Implement Finding entity and stable IDs slice | 11 | NOT STARTED | — | — |
+| JR-103 | Implement Finding entity and stable IDs slice | 11 | IN REVIEW | Implemented disposable V6 finding storage and atomic source association. | 2026-11-24 |
 | JR-104 | Demonstrate Finding entity and stable IDs valid flow | 11 | NOT STARTED | — | — |
 | JR-105 | Reject Finding entity and stable IDs hostile or failure flow | 11 | NOT STARTED | — | — |
 | JR-106 | Confirm Finding create/edit permissions prerequisites | 11 | NOT STARTED | — | — |

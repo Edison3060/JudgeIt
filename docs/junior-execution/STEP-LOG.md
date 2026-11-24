@@ -981,3 +981,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. Recorded fixtures and the design in SESSION-11-FINDINGS.md and DEC-2026-21. Phase 06 exact-head CI follows the unchanged Phase 05 Java/isolated PostgreSQL/frontend gate pattern. Signed product and production schema decisions remain open.
 - Checkpoint parent `292adbb5d6f2fc9659d2084303110b6b07646fd0`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:04:02Z | JR-103 | IN REVIEW
+
+- Entered IN PROGRESS. Added Finding, FindingRepository and test-only V6. The single SQL statement creates a finding from a scoped source key and then inserts the link. The migration extends the existing identity and leaves old V2 fixture rows unscoped. Development rollback is to discard the isolated schema and revert this slice. No production migration exists. Expected actual build and SQL behavior will be checked by the Phase 06 workflow.
+- Checkpoint parent `2ecad9a9f36ba69a4b2080c6aeb943d88fabd0d2`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
