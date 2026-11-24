@@ -986,3 +986,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. Added Finding, FindingRepository and test-only V6. The single SQL statement creates a finding from a scoped source key and then inserts the link. The migration extends the existing identity and leaves old V2 fixture rows unscoped. Development rollback is to discard the isolated schema and revert this slice. No production migration exists. Expected actual build and SQL behavior will be checked by the Phase 06 workflow.
 - Checkpoint parent `2ecad9a9f36ba69a4b2080c6aeb943d88fabd0d2`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:04:43Z | JR-104 | IN REVIEW
+
+- Entered IN PROGRESS. FindingAuthoringPersistenceTest upgrades an existing V2 fixture row through V6, checks one migration and a no-op rerun, imports plogit-multilog.json, saves and reloads a separate draft UUID and tests exact source fields after the write. Expected one persisted source association, DRAFT revision 1 and unchanged original evidence. Execution follows in Phase 06 CI. Approved HTTP/client and authentic producer evidence remain open.
+- Checkpoint parent `04271aa0e8f506dd0a5471ab8a42b7f1284b99d0`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
