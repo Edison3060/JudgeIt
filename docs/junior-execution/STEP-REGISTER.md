@@ -130,7 +130,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-122 | Specify CVSS v4.0 schema and validation contract | 13 | IN REVIEW | Session 13 evidence | Specify versioned CVSS vector and assessment contract. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-123 | Implement CVSS v4.0 schema and validation slice | 13 | IN REVIEW | Session 13 evidence | Implement strict CVSS vector parsing and score types. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-124 | Demonstrate CVSS v4.0 schema and validation valid flow | 13 | IN REVIEW | Session 13 evidence | Verify published vector parsing and severity labels. See STEP-LOG.md and SESSION-13-CVSS.md. |
-| JR-125 | Reject CVSS v4.0 schema and validation hostile or failure flow | 13 | NOT STARTED | — | — |
+| JR-125 | Reject CVSS v4.0 schema and validation hostile or failure flow | 13 | IN REVIEW | Session 13 evidence | Verify invalid CVSS vectors and score rejection. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-126 | Confirm CVSS calculator integration prerequisites | 13 | NOT STARTED | — | — |
 | JR-127 | Specify CVSS calculator integration contract | 13 | NOT STARTED | — | — |
 | JR-128 | Implement CVSS calculator integration slice | 13 | NOT STARTED | — | — |

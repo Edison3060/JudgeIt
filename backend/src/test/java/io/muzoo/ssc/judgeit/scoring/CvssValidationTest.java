@@ -3,6 +3,7 @@ package io.muzoo.ssc.judgeit.scoring;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import io.muzoo.ssc.judgeit.domain.CvssAssessment;
 import io.muzoo.ssc.judgeit.domain.CvssAssessment.Nomenclature;
@@ -51,5 +52,27 @@ class CvssValidationTest {
             var score = new BigDecimal(scores.get(i));
             assertEquals(expected.get(i), new CvssAssessment(BASE, Nomenclature.B, score, score, "fixture").severity());
         }
+    }
+
+    @Test
+    void rejectsWrongStandardInvalidValuesAndMalformedVectorsWithStableErrors() {
+        Stream.of(null, "", BASE.replace("4.0", "3.1"), BASE.replace("/AT:N", ""),
+                BASE.replace("AV:N/AC:L", "AC:L/AV:N"), BASE.replace("/AV:N", "/AV:Network"),
+                BASE.replace("/VC:H", "/C:H"), BASE + "/E:A/E:P", BASE + "/CR:H/E:A",
+                BASE + "/MSC:S", BASE + "/U:red", BASE + "/", BASE + "//E:A",
+                BASE + "/E:A:U", BASE + "/E:A\n", BASE + "/ZZ:X", "X".repeat(257)).forEach(input ->
+                assertEquals("INVALID_CVSS_VECTOR",
+                        assertThrows(IllegalArgumentException.class, () -> validator.parse(input)).getMessage()));
+    }
+
+    @Test
+    void rejectsNonfiniteOverpreciseAndOutOfRangeScores() {
+        for (double score : new double[]{Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY,
+                -0.1, 10.1, 5.15}) {
+            assertEquals("INVALID_CVSS_SCORE",
+                    assertThrows(IllegalArgumentException.class, () -> CvssAssessment.checkedScore(score)).getMessage());
+        }
+        assertEquals("INCONSISTENT_CVSS_SCORE", assertThrows(IllegalArgumentException.class, () ->
+                new CvssAssessment(BASE, Nomenclature.B, BigDecimal.ZERO, BigDecimal.ONE, "fixture")).getMessage());
     }
 }

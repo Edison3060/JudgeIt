@@ -1142,3 +1142,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS against parent `24b2b3eefe7d1664ddda94f69b690379276b11ef`. Verify published vector parsing and severity labels.
 - JUnit Platform Console 1.14.3 ran three local tests against Java 21: all passed. Published 10.0/8.9 fixture parsed with 11 Base metrics, E:A, 5 Environmental entries and CVSS-BTE. Undefined metrics, Supplemental round-trip and FIRST severity boundaries passed. Calculator and persistence verification follow under JR-128 and JR-129.
 - Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/scoring/CvssValidationTest.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
+
+### 2026-11-24T14:10:01Z | JR-125 | IN REVIEW
+
+- Entered IN PROGRESS against parent `2a539be5bd913f11c51c7ccbea5adacbcf7f954a`. Verify invalid CVSS vectors and score rejection.
+- JUnit Platform Console 1.14.3 ran five local tests with no failures or skips. Eighteen malformed inputs returned INVALID_CVSS_VECTOR. NaN, both infinities, out-of-range and overprecise scores returned INVALID_CVSS_SCORE, and mismatched Base scores were rejected. No write path is exposed by the parser. Database no-mutation evidence follows under JR-130.
+- Changed paths: `backend/src/test/java/io/muzoo/ssc/judgeit/scoring/CvssValidationTest.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
