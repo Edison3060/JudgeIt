@@ -1130,3 +1130,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS against parent `c2d89891c1fa55af08b4dea58da3a5d1411a5877`. Specify versioned CVSS vector and assessment contract.
 - Reviewed FIRST v4.0 specification Table 23 and published example vectors on 2026-11-24. The contract separates Base and enriched score, records the exact vector and engine provenance, and defines malformed fixtures. Owner approval for persisted fields, lifecycle and legacy v3.1 intake remains open. Next: add the strict validator.
 - Changed paths: `docs/junior-execution/SESSION-13-CVSS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/DECISIONS.md`. Builder Lead reviewed.
+
+### 2026-11-24T14:09:01Z | JR-123 | IN REVIEW
+
+- Entered IN PROGRESS against parent `b3c433a1213cad4585208dbd39204459324f2469`. Implement strict CVSS vector parsing and score types.
+- Java 21.0.13 compiler exited 0 for the two source files. The parser enforces FIRST ordering, case, metric domains and maximum length and preserves the received vector. The score type rejects nonfinite, out-of-range and overprecise results. The initial full Maven compile found this workspace's JRE lacked ct.sym; a complete JDK is being prepared. Next: exercise positive fixtures.
+- Changed paths: `backend/src/main/java/io/muzoo/ssc/judgeit/domain/CvssAssessment.java`, `backend/src/main/java/io/muzoo/ssc/judgeit/scoring/CvssValidator.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.

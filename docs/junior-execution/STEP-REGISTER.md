@@ -128,7 +128,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-120 | Reject Deduplication across assets/engagements hostile or failure flow | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Verify authored records reject legacy association writes |
 | JR-121 | Confirm CVSS v4.0 schema and validation prerequisites | 13 | DONE | Session 13 evidence | Inventory CVSS validation prerequisites. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-122 | Specify CVSS v4.0 schema and validation contract | 13 | IN REVIEW | Session 13 evidence | Specify versioned CVSS vector and assessment contract. See STEP-LOG.md and SESSION-13-CVSS.md. |
-| JR-123 | Implement CVSS v4.0 schema and validation slice | 13 | NOT STARTED | — | — |
+| JR-123 | Implement CVSS v4.0 schema and validation slice | 13 | IN REVIEW | Session 13 evidence | Implement strict CVSS vector parsing and score types. See STEP-LOG.md and SESSION-13-CVSS.md. |
 | JR-124 | Demonstrate CVSS v4.0 schema and validation valid flow | 13 | NOT STARTED | — | — |
 | JR-125 | Reject CVSS v4.0 schema and validation hostile or failure flow | 13 | NOT STARTED | — | — |
 | JR-126 | Confirm CVSS calculator integration prerequisites | 13 | NOT STARTED | — | — |
