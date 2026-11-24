@@ -202,3 +202,7 @@ Bind a scoped canonical vulnerability/asset pair only when an authorized reviewe
 ### DEC-2026-25 | PROVISIONAL | JR-122–125 | CVSS assessment contract
 
 Preserve the exact CVSS v4.0 vector and separate Base and contextual scores. FIRST Table 23 defines accepted metrics and order. Carry engine provenance. Existing findings start unscored. Owner approval remains open for the durable schema, v3.1 intake and assessment visibility/retention. See SESSION-13-CVSS.md.
+
+### DEC-2026-26 | PROVISIONAL | JR-127–130 | Finding scoring adapter
+
+Pin the verified Java calculator behind strict FIRST validation. Use existing Draft revision compare-and-set and an atomic V9 assessment insert. Keep successful past assessments for uncertainty-free readback in the disposable schema only. Owner approval remains open for production activation, history/retention, version support, HTTP/CSRF and assessment visibility. See SESSION-13-CVSS.md.

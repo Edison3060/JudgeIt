@@ -1154,3 +1154,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS against parent `4f5ded6de97ee3568f361296344394907feb8499`. Inventory calculator and finding lifecycle integration.
 - Confirmed the baseline lacks a scoring engine, frontend editor or authorized finding HTTP route. Reviewed the released Java library source and FIRST reference and compared 2,000 seeded valid vectors, with zero different scores. Phase 06 transition and scoped repository are available. The owner still controls legacy policy, privacy, HTTP/CSRF and release acceptance. Next: pin the server adapter and write contract.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Builder Lead reviewed.
+
+### 2026-11-24T14:11:16Z | JR-127 | IN REVIEW
+
+- Entered IN PROGRESS against parent `61bab3c5188147ac96d5920f9eed2d8b2b7b0459`. Specify server-calculated scoring and revision semantics.
+- Recorded a vector-only write interface, pinned calculator provenance, exact scope, append-only assessment history, optimistic revision and terminal-state rules. Existing findings remain unscored until an authorized write. Approval, legacy v3.1 intake and production activation remain open. Next: compile and exercise the disposable implementation.
+- Changed paths: `docs/junior-execution/SESSION-13-CVSS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/DECISIONS.md`. Builder Lead reviewed.
