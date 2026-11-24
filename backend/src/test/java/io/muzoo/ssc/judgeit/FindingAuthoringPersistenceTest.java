@@ -413,6 +413,70 @@ class FindingAuthoringPersistenceTest {
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
     }
 
+    @Test
+    void rejectsInvalidStaleAndFinalizedCvssEditsWithoutChangingAssessment() {
+        migrateCvss();
+        var original = imports.findSource(scope, source).orElseThrow();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var scoring = scoringService();
+        String auditor = token(actor);
+        var id = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT).identity().findingId();
+        var saved = scoring.save(scope, auditor, id, 1, ENRICHED_VECTOR);
+        assertError(ApiErrorKind.CONFLICT, () -> scoring.save(scope, auditor, id, 1, BASE_VECTOR));
+        var foreignIssuer = new TrustedScope(scope.organizationId(), scope.clientId(), scope.engagementId(), "other");
+        assertError(ApiErrorKind.NOT_FOUND, () -> scoring.save(foreignIssuer, auditor, id, 2, BASE_VECTOR));
+        assertError(ApiErrorKind.NOT_FOUND, () -> scoring.current(foreignIssuer, auditor, id));
+        assertError(ApiErrorKind.UNAUTHENTICATED, () -> scoring.current(scope, "untrusted", id));
+
+        UUID lead = UUID.randomUUID();
+        var review = reviewService(lead);
+        review.transition(scope, auditor, id, 2, Transition.SUBMIT);
+        assertError(ApiErrorKind.CONFLICT, () -> scoring.save(scope, auditor, id, 3, BASE_VECTOR));
+        var finalized = review.transition(scope, token(lead), id, 3, Transition.FINALIZE);
+        assertError(ApiErrorKind.BAD_REQUEST, () -> scoring.save(scope, auditor, id, 4, BASE_VECTOR + "/E:invalid"));
+        assertError(ApiErrorKind.CONFLICT, () -> scoring.save(scope, auditor, id, 4, BASE_VECTOR));
+        assertEquals(finalized, author.read(scope, auditor, id));
+        assertEquals(saved, scoring.current(scope, auditor, id).orElseThrow());
+        assertEquals(1L, cvssCount(id));
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    @Test
+    void concurrentCvssEditsAtSameRevisionAppendOnlyOneAssessment() throws Exception {
+        migrateCvss();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var scoring = scoringService();
+        String auditor = token(actor);
+        var id = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT).identity().findingId();
+        var start = new CountDownLatch(1);
+        try (var workers = Executors.newFixedThreadPool(2)) {
+            var first = workers.submit(() -> attemptScore(scoring, auditor, id, start, BASE_VECTOR));
+            var second = workers.submit(() -> attemptScore(scoring, auditor, id, start, ENRICHED_VECTOR));
+            start.countDown();
+            assertEquals(Set.of("SAVED", "CONFLICT"), Set.of(first.get(10, TimeUnit.SECONDS),
+                    second.get(10, TimeUnit.SECONDS)));
+        }
+        assertEquals(1L, cvssCount(id));
+        assertEquals(2, author.read(scope, auditor, id).revision());
+        assertEquals(2, scoring.current(scope, auditor, id).orElseThrow().findingRevision());
+    }
+
+    private String attemptScore(FindingCvssService scoring, String token, UUID id, CountDownLatch start,
+                                String vector) throws InterruptedException {
+        if (!start.await(5, TimeUnit.SECONDS)) throw new IllegalStateException("test start timed out");
+        try {
+            scoring.save(scope, token, id, 1, vector);
+            return "SAVED";
+        } catch (ApiException conflict) {
+            return conflict.kind().name();
+        }
+    }
+
+    private long cvssCount(UUID id) {
+        return jdbc.queryForObject("SELECT count(*) FROM " + schema
+                + ".ci_finding_cvss WHERE finding_id=?", Long.class, id);
+    }
+
     private FindingCvssService scoringService() {
         var principal = new Principal(scope.organizationId(), Role.AUDITOR,
                 Set.of(scope.clientId()), Set.of(scope.engagementId()));
