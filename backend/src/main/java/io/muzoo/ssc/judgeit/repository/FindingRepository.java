@@ -115,6 +115,39 @@ public final class FindingRepository {
                 to.name(), to.name(), to.name(), actor, actor, from.name()).stream().findFirst();
     }
 
+    public Optional<Long> attachObservation(TrustedScope scope, UUID findingId, long expectedRevision,
+                                            UUID vulnerability, UUID asset, UUID existingSource,
+                                            UUID additionalSource) {
+        String sql = """
+                WITH changed AS (
+                    UPDATE %sci_findings f
+                       SET grouping_vulnerability_id=?, grouping_asset_id=?, revision=revision+1
+                     WHERE %s AND f.finding_id=? AND f.revision=? AND f.status='DRAFT'
+                       AND (f.grouping_vulnerability_id IS NULL OR
+                           (f.grouping_vulnerability_id=? AND f.grouping_asset_id=?))
+                       AND EXISTS (SELECT 1 FROM %sci_finding_source_links l
+                           WHERE l.organization_id=f.organization_id AND l.client_id=f.client_id
+                             AND l.finding_id=f.finding_id AND l.engagement_id=f.authoring_engagement_id
+                             AND l.issuer_namespace=f.authoring_issuer AND l.source_log_id=?)
+                       AND EXISTS (SELECT 1 FROM %sci_source_logs s
+                           WHERE s.organization_id=f.organization_id AND s.client_id=f.client_id
+                             AND s.engagement_id=f.authoring_engagement_id AND s.issuer_namespace=f.authoring_issuer
+                             AND s.source_log_id=?)
+                    RETURNING f.*
+                ), attached AS (
+                    INSERT INTO %sci_finding_source_links
+                        (organization_id, client_id, finding_id, engagement_id, issuer_namespace, source_log_id)
+                    SELECT organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer, ?
+                      FROM changed
+                    RETURNING finding_id
+                )
+                SELECT c.revision FROM changed c JOIN attached a ON a.finding_id=c.finding_id
+                """.formatted(prefix, SCOPE, prefix, prefix, prefix);
+        return jdbc.query(sql, (rs, row) -> rs.getLong(1), vulnerability, asset, scope.organizationId(),
+                scope.clientId(), scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision,
+                vulnerability, asset, existingSource, additionalSource, additionalSource).stream().findFirst();
+    }
+
     private String projection() {
         return """
                 SELECT f.organization_id, f.client_id, f.finding_id, f.title, f.description,

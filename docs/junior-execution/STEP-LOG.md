@@ -1079,3 +1079,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. Specified exact-scope classification keys, stable finding and source IDs, conflict behavior, original-link verification and no cross-engagement visibility expansion. Positive and negative fixture plans recorded with DEC-2026-24.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/SESSION-12-FINDINGS.md, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md.
 - Checkpoint parent `9334e231584adddc507c451cc1859bcdc97a41b2`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:37:43Z | JR-118 | IN REVIEW
+
+- Entered IN PROGRESS. V8 uniquely binds a scoped canonical key. The service verifies authorized scope and matching classifications before lookup. The repository requires the original link, a persisted exact-scope new source and the expected DRAFT revision. The single statement updates the grouping key and appends the source link atomically. A duplicate link or group key rolls back the whole statement. The response uses RETURNING for revision, with a separate reload for link checks. PostgreSQL 16 official WITH and transaction isolation documentation consulted 2026-11-24 at https://www.postgresql.org/docs/16/queries-with.html and https://www.postgresql.org/docs/16/transaction-iso.html. Rollback in disposable environments is to revert the slice and recreate the fixture schema.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingRepository.java, backend/src/main/java/io/muzoo/ssc/judgeit/service/FindingDedupService.java, backend/src/test/resources/db/migration-session12-grouping/V8__ci_finding_grouping.sql.
+- Checkpoint parent `05cc8e6e0b66a402b332d3a6bdaa24af453f5b35`; Builder Lead reviewed. Draft PR #6.
