@@ -1103,3 +1103,18 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Entered IN PROGRESS. Review added assertions that finalized text cannot be changed and that the V2 association writer cannot bypass the V8 revision-checked grouping path. This adds evidence to the two earlier rejection fixtures without changing the executable design. Phase CI will verify the final tree.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java.
 - Checkpoint parent `2b461fa8139d5c408abdb87ae30a2bb44bcf74cd`; Builder Lead reviewed. Draft PR #6.
+
+### 2026-11-24T02:42:21Z | Session 12 reviewed validation
+
+- Executable `3dabbb463045e7804e6f8a926555613a3e9d1dc6` passed [push CI](https://github.com/Edison3060/JudgeIt/actions/runs/45313999720) and [draft PR CI](https://github.com/Edison3060/JudgeIt/actions/runs/45314006042) on isolated PostgreSQL 16.16 with 60 JUnit and 16 Vitest, zero JUnit failures, errors or skips, plus frontend build and browser smoke. Draft PR merge-test tree matched the executable push.
+- JR-111. Verified actual V6, draft revision, security and open decision prerequisites against the prior phase SHA and CI.
+- JR-112. Typed transition matrix and positive and rejection fixtures recorded under DEC-2026-23. Owner policy remains open.
+- JR-113. V7 applies once and validates on rerun. Submit/finalize state and audit writes execute against isolated PostgreSQL.
+- JR-114. Independent finalization records the submitter and lead in order, increments the revision from 1 to 3 and preserves text and original source data.
+- JR-115. Skipped review, wrong issuer, stale revisions, self-approval, unauthorized approval, terminal changes and late edits rejected with unchanged source and expected audit counts.
+- JR-116. Verified V2 many-to-many provenance, exact authoring scope and missing approved canonical IDs and cross-engagement grants.
+- JR-117. Typed asset and weakness key and acceptance fixtures documented under DEC-2026-24. Owner identity and visibility policy remains open.
+- JR-118. V8 applies once and validates on rerun. Unique group binding and link insertion roll back together on conflicts.
+- JR-119. Two matching observations resolve to the existing finding at revision 2 with two original source UUIDs and unchanged imported snapshots.
+- JR-120. Foreign scope, unrelated weakness or asset, duplicate link, conflicting grouping, missing associations and post-submission writes rejected. The older association path cannot change an authored finding.
+- Per-step SHAs and exact test commands are in SESSION-12-VALIDATION.md. READY WITH PROVISIONAL INTEGRATION. Draft PR #6 remains open and stacked. No production or cross-app acceptance was granted.

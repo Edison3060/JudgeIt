@@ -116,16 +116,16 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-108 | Implement Finding create/edit permissions slice | 11 | IN REVIEW | Guarded create, read, list and optimistic edit passed PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
 | JR-109 | Demonstrate Finding create/edit permissions valid flow | 11 | IN REVIEW | Auditor edit, lead read and UUID paging passed with unchanged source. See SESSION-11-VALIDATION.md. | 2026-11-24 |
 | JR-110 | Reject Finding create/edit permissions hostile or failure flow | 11 | IN REVIEW | Forbidden access, wrong scope, duplicate request and stale write rejected in PostgreSQL. See SESSION-11-VALIDATION.md. | 2026-11-24 |
-| JR-111 | Confirm Finding review transition prerequisites | 12 | DONE | Session 12 log and PR #6 | Inventory finding lifecycle prerequisites |
-| JR-112 | Specify Finding review transition contract | 12 | IN REVIEW | Session 12 log and PR #6 | Specify provisional finding lifecycle |
-| JR-113 | Implement Finding review transition slice | 12 | IN REVIEW | Session 12 log and PR #6 | Implement scoped review transitions |
-| JR-114 | Demonstrate Finding review transition valid flow | 12 | IN REVIEW | Session 12 log and PR #6 | Exercise submit and independent finalization |
-| JR-115 | Reject Finding review transition hostile or failure flow | 12 | IN REVIEW | Session 12 log and PR #6 | Verify lifecycle rejection fixtures |
-| JR-116 | Confirm Deduplication across assets/engagements prerequisites | 12 | DONE | Session 12 log and PR #6 | Inventory finding grouping prerequisites |
-| JR-117 | Specify Deduplication across assets/engagements contract | 12 | IN REVIEW | Session 12 log and PR #6 | Specify explicit finding grouping |
-| JR-118 | Implement Deduplication across assets/engagements slice | 12 | IN REVIEW | Session 12 log and PR #6 | Implement atomic scoped evidence grouping |
-| JR-119 | Demonstrate Deduplication across assets/engagements valid flow | 12 | IN REVIEW | Session 12 log and PR #6 | Exercise related observation grouping |
-| JR-120 | Reject Deduplication across assets/engagements hostile or failure flow | 12 | IN REVIEW | Session 12 log and PR #6 | Verify authored records reject legacy association writes |
+| JR-111 | Confirm Finding review transition prerequisites | 12 | DONE | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Inventory finding lifecycle prerequisites |
+| JR-112 | Specify Finding review transition contract | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Specify provisional finding lifecycle |
+| JR-113 | Implement Finding review transition slice | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Implement scoped review transitions |
+| JR-114 | Demonstrate Finding review transition valid flow | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Exercise submit and independent finalization |
+| JR-115 | Reject Finding review transition hostile or failure flow | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Verify lifecycle rejection fixtures |
+| JR-116 | Confirm Deduplication across assets/engagements prerequisites | 12 | DONE | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Inventory finding grouping prerequisites |
+| JR-117 | Specify Deduplication across assets/engagements contract | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Specify explicit finding grouping |
+| JR-118 | Implement Deduplication across assets/engagements slice | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Implement atomic scoped evidence grouping |
+| JR-119 | Demonstrate Deduplication across assets/engagements valid flow | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Exercise related observation grouping |
+| JR-120 | Reject Deduplication across assets/engagements hostile or failure flow | 12 | IN REVIEW | [Session 12 validation](SESSION-12-VALIDATION.md) and PR #6 | Verify authored records reject legacy association writes |
 | JR-121 | Confirm CVSS v4.0 schema and validation prerequisites | 13 | NOT STARTED | — | — |
 | JR-122 | Specify CVSS v4.0 schema and validation contract | 13 | NOT STARTED | — | — |
 | JR-123 | Implement CVSS v4.0 schema and validation slice | 13 | NOT STARTED | — | — |
