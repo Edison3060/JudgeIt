@@ -996,3 +996,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Entered IN PROGRESS. The PostgreSQL fixture starts two simultaneous same-actor requests, expects one commit and one duplicate-key rejection, then retries and checks one finding, one source link and unchanged provenance. A failed missing-source attempt creates neither record. The following service uses the existing CONFLICT error contract. Exact-head CI pending.
 - Checkpoint parent `58bf46e4a526aea5dbabf227ed5a62107b40fcbe`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.
+
+### 2026-11-24T02:05:17Z | JR-106 | DONE
+
+- Entered IN PROGRESS. Reviewed AccessPolicy, TenantGuard, BootstrapSecurity, SessionMutationGate, ApiErrorKind, V6 and the repository. Current policy allows AUDITOR and LEAD_AUDITOR to review findings with organization, client and engagement grants. Every private HTTP path remains denied. A scoped service, edit and list queries, If-Match binding, real membership and draft permissions approval were absent. Owner retains policy, privacy and transport decisions. This checkpoint was a source inventory.
+- Checkpoint parent `90cdfcf73b4eb3dc9aa385ed046b3fc639e00bbb`. Reviewer Builder Lead. See the JR-numbered commit on Phase 06.

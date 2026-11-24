@@ -111,7 +111,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-103 | Implement Finding entity and stable IDs slice | 11 | IN REVIEW | Implemented disposable V6 finding storage and atomic source association. | 2026-11-24 |
 | JR-104 | Demonstrate Finding entity and stable IDs valid flow | 11 | IN REVIEW | Added isolated stable-ID and immutable-source regression. | 2026-11-24 |
 | JR-105 | Reject Finding entity and stable IDs hostile or failure flow | 11 | IN REVIEW | Added missing-source and concurrent replay regression. | 2026-11-24 |
-| JR-106 | Confirm Finding create/edit permissions prerequisites | 11 | NOT STARTED | — | — |
+| JR-106 | Confirm Finding create/edit permissions prerequisites | 11 | DONE | Inventoried role, grant and revision prerequisites. | 2026-11-24 |
 | JR-107 | Specify Finding create/edit permissions contract | 11 | NOT STARTED | — | — |
 | JR-108 | Implement Finding create/edit permissions slice | 11 | NOT STARTED | — | — |
 | JR-109 | Demonstrate Finding create/edit permissions valid flow | 11 | NOT STARTED | — | — |
