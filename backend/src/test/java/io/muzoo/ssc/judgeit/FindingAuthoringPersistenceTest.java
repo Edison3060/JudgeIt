@@ -1,5 +1,6 @@
 package io.muzoo.ssc.judgeit;
 
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
@@ -13,6 +14,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import javax.sql.DataSource;
 
+import io.muzoo.ssc.judgeit.domain.CvssAssessment.Severity;
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
 import io.muzoo.ssc.judgeit.domain.FindingSourceLink;
@@ -27,6 +29,7 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.FindingService;
+import io.muzoo.ssc.judgeit.service.FindingCvssService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService.Transition;
 import io.muzoo.ssc.judgeit.service.FindingDedupService;
@@ -47,6 +50,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -57,6 +61,9 @@ class FindingAuthoringPersistenceTest {
 
     private static final DraftText UPDATED = new DraftText("Updated title", "Updated description",
             "Updated impact", "Updated remediation");
+
+    private static final String BASE_VECTOR = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H";
+    private static final String ENRICHED_VECTOR = BASE_VECTOR + "/E:A/CR:H/IR:H/AR:H/MAV:L/MAT:P";
 
     @Autowired DataSource dataSource;
     @Autowired JdbcTemplate jdbc;
@@ -367,6 +374,61 @@ class FindingAuthoringPersistenceTest {
         assertEquals(incoming, imports.findSource(scope, secondSource).orElseThrow());
         assertEquals(3L, jdbc.queryForObject("SELECT count(*) FROM " + schema
                 + ".ci_finding_source_links", Long.class));
+    }
+
+    @Test
+    void storesAndReloadsExactCvssAssessmentWithProvenance() {
+        migrateCvss();
+        var original = imports.findSource(scope, source).orElseThrow();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var scoring = scoringService();
+        String auditor = token(actor);
+        var draft = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT);
+        var id = draft.identity().findingId();
+        assertTrue(scoring.current(scope, auditor, id).isEmpty());
+
+        var saved = scoring.save(scope, auditor, id, 1, ENRICHED_VECTOR);
+        assertEquals(saved, scoringService().current(scope, auditor, id).orElseThrow());
+        assertEquals(2, saved.findingRevision());
+        assertEquals(actor, saved.scoredBy());
+        assertNotNull(saved.recordedAt());
+        assertEquals(ENRICHED_VECTOR, saved.assessment().vector());
+        assertEquals(new BigDecimal("10.0"), saved.assessment().baseScore());
+        assertEquals(new BigDecimal("8.9"), saved.assessment().score());
+        assertEquals("CVSS-BTE", saved.assessment().nomenclature().label());
+        assertEquals(Severity.HIGH, saved.assessment().severity());
+        assertEquals("us.springett:cvss-calculator:1.5.1", saved.assessment().engine());
+        assertEquals("4.0", jdbc.queryForObject("SELECT standard_version FROM " + schema
+                + ".ci_finding_cvss WHERE finding_id=?", String.class, id));
+        var rescored = scoring.save(scope, auditor, id, 2, BASE_VECTOR);
+        assertEquals(rescored, scoringService().current(scope, auditor, id).orElseThrow());
+        assertEquals(3, rescored.findingRevision());
+        assertEquals(List.of(ENRICHED_VECTOR, BASE_VECTOR), jdbc.queryForList("SELECT vector FROM " + schema
+                + ".ci_finding_cvss WHERE finding_id=? ORDER BY finding_revision", String.class, id));
+        var persisted = author.read(scope, auditor, id);
+        assertEquals(3, persisted.revision());
+        assertEquals(draft.text(), persisted.text());
+        assertEquals(draft.sourceLogIds(), persisted.sourceLogIds());
+        assertEquals(draft.status(), persisted.status());
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    private FindingCvssService scoringService() {
+        var principal = new Principal(scope.organizationId(), Role.AUDITOR,
+                Set.of(scope.clientId()), Set.of(scope.engagementId()));
+        return new FindingCvssService(new TenantGuard(sessions, ignored -> principal), findings);
+    }
+
+    private void migrateCvss() {
+        migrateGrouping();
+        var migration = Flyway.configure().dataSource(dataSource).schemas(schema).defaultSchema(schema)
+                .locations("classpath:db/migration", "classpath:db/migration-provisional",
+                        "classpath:db/migration-session07", "classpath:db/migration-session08",
+                        "classpath:db/migration-session10", "classpath:db/migration-session11",
+                        "classpath:db/migration-session12-review", "classpath:db/migration-session12-grouping",
+                        "classpath:db/migration-session13-cvss").load();
+        assertEquals(1, migration.migrate().migrationsExecuted);
+        assertEquals(0, migration.migrate().migrationsExecuted);
     }
 
     private Observation observation(TrustedScope scope, UUID sourceId, GroupingKey key) {
