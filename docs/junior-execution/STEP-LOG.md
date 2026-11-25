@@ -1336,3 +1336,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - On PostgreSQL 16.9, V12 applied once and a second migrate applied zero. Effective instant, timezone, duration, priority and holiday dates round-tripped for versions 1 and 2. Both rows remained intact. A stored-version deadline fixture is included at JR-149. HTTP and client acceptance remain pending.
 - Builder Lead reviewed. Next: Checkpoint safe policy rejection.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyPersistenceTest.java`.
+
+### 2026-11-25T14:10:25.738Z | JR-145 | IN REVIEW
+
+- Entered IN PROGRESS against `7743d9146288fa9f49027e54026379144808a656`. Verify fail-closed SLA policy lookup and writes.
+- PostgreSQL tests matched UNKNOWN_SLA_POLICY_VERSION for missing version and another client, DUPLICATE_SLA_POLICY_VERSION for a conflicting insert, and INVALID_SLA_TIMEZONE for unknown zone and fixed offset strings. Original row and count remained exact. No active assignment path exists.
+- Builder Lead reviewed. Next: Inventory deadline calculation dependencies.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyPersistenceTest.java`.

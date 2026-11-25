@@ -13,6 +13,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class SlaPolicyPersistenceTest {
@@ -65,6 +66,22 @@ class SlaPolicyPersistenceTest {
         assertEquals(2, countPolicies());
     }
 
+    @Test
+    void missingVersionWrongClientAndInvalidZonesLeaveExistingPolicyIntact() {
+        var policy = elapsed(1, "America/New_York");
+        policies.insert(policy);
+        assertRejection("UNKNOWN_SLA_POLICY_VERSION", () -> policies.require(key(2)));
+        UUID otherClient = UUID.randomUUID();
+        jdbc.update("INSERT INTO " + schema + ".ci_clients VALUES (?, ?)", organization, otherClient);
+        assertRejection("UNKNOWN_SLA_POLICY_VERSION",
+                () -> policies.require(new SlaPolicy.Key(organization, otherClient, 1)));
+        assertRejection("DUPLICATE_SLA_POLICY_VERSION", () -> policies.insert(elapsed(1, "Asia/Bangkok")));
+        assertRejection("INVALID_SLA_TIMEZONE", () -> policies.insert(elapsed(2, "Invalid/Timezone")));
+        assertRejection("INVALID_SLA_TIMEZONE", () -> policies.insert(elapsed(2, "+07:00")));
+        assertEquals(policy, policies.require(key(1)));
+        assertEquals(1, countPolicies());
+    }
+
     private SlaPolicy.Key key(int version) {
         return new SlaPolicy.Key(organization, client, version);
     }
@@ -76,5 +93,9 @@ class SlaPolicyPersistenceTest {
 
     private int countPolicies() {
         return jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_sla_policy_versions", Integer.class);
+    }
+
+    private static void assertRejection(String code, Runnable action) {
+        assertEquals(code, assertThrows(IllegalArgumentException.class, action::run).getMessage());
     }
 }
