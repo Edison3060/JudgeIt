@@ -17,3 +17,11 @@ Rollback is disposal of the isolated schema or reversion of the local checkpoint
 ## Priority inventory and open decisions
 
 The Phase 07 baseline had a complete scoped CVSS assessment adapter (V9), a standalone lifecycle and scoped authoring. No priority service, priority audit table, scoring-aware FindingDetail component, or SLA policy implementation existed. AccessPolicy already models exact organization, client and engagement grants. JudgeIt owns its local priority. The owner must approve priority vocabulary, override authority, rationale visibility and retention, and any relationship to downstream SLA. Phase 06 and Phase 07 acceptance remain open.
+
+## Provisional priority contract
+
+V11 records a scoped lead's explicit Draft decision at a matching finding revision. The options are LOW, MEDIUM, HIGH and CRITICAL. The first decision has no previous value. Later decisions must change the value. Every success stores previous and new values, a human rationale, actor, time and revision. CVSS and SLA are independent fields. No priority or SLA is inferred from CVSS, a catalog link or EPSS.
+
+History is newest first and can be paged by an exclusive revision. An unchanged, stale or non-Draft request returns CONFLICT. Missing or unsafe rationale returns BAD_REQUEST. Denied, invalid and conflicting attempts emit stable outcome-only operational events without IDs, tokens or rationale. The database audit is append-only through the service and contains successful decisions. The owner still controls visibility, persistence of rejection audit, retention, approved vocabulary, production migrations and workflow. The test-only V10/V11 rollback is disposal of the isolated schema.
+
+Positive fixture: a scoped lead sets MEDIUM, then HIGH with “Customer-facing service”. Audit history contains both decisions and the CVSS vector, assessment and original source UUID remain identical. Negative fixtures cover an auditor, blank rationale, wrong issuer, same value, stale writer, finalized finding and two concurrent leads with the same expected revision.

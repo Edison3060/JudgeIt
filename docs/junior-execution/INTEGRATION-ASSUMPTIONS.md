@@ -119,3 +119,7 @@ JudgeIt-owned status, audit and grouping data do not extend legacy PLogIt JSON. 
 ### INT-001 | Session 13 CVSS provenance boundary
 
 Scoring is JudgeIt-authored metadata. Disposable V9 stores assessments against the scoped finding UUID and revision. PLogIt synthetic evidence retains its original UUID and immutable snapshot. The calculator verification authorizes no cross-app exchange. Any candidate CVSS version/vector/score/nomenclature mapping to PatchIt remains subject to Phase 10 and genuine consumer validation. Reconcile PLogIt producer and issuer behavior in JR-221–225.
+
+### INT-001 | Session 14 reference and priority boundary
+
+V10 reference provenance and V11 priority history are local JudgeIt records. Synthetic cases retain original source UUIDs from fixtures/plogit-multilog.json. The local reference CVE is a test identifier without a catalog existence assertion. The original PLogIt fixture, import schema and PatchIt contract are unchanged. Phase 10 must reconcile reference, rationale and priority serialization and authorization with the real consumer. JR-221–225 still requires authentic exporter and issuer evidence.

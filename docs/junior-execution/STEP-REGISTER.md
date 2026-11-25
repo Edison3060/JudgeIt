@@ -142,7 +142,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-134 | Demonstrate CVE/CWE/OWASP references valid flow | 14 | IN REVIEW | FindingAuthoringPersistenceTest and Session 14 validation | Builder Lead |
 | JR-135 | Reject CVE/CWE/OWASP references hostile or failure flow | 14 | IN REVIEW | FindingAuthoringPersistenceTest and Session 14 validation | Builder Lead |
 | JR-136 | Confirm Risk priority and override audit prerequisites | 14 | DONE | Source and decision inventory in SESSION-14-SCORING-METADATA.md | Builder Lead |
-| JR-137 | Specify Risk priority and override audit contract | 14 | NOT STARTED | — | — |
+| JR-137 | Specify Risk priority and override audit contract | 14 | IN REVIEW | DEC-2026-28 and priority contract in SESSION-14-SCORING-METADATA.md | Builder Lead |
 | JR-138 | Implement Risk priority and override audit slice | 14 | NOT STARTED | — | — |
 | JR-139 | Demonstrate Risk priority and override audit valid flow | 14 | NOT STARTED | — | — |
 | JR-140 | Reject Risk priority and override audit hostile or failure flow | 14 | NOT STARTED | — | — |

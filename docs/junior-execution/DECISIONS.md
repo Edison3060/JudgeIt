@@ -210,3 +210,7 @@ Pin the verified Java calculator behind strict FIRST validation. Use existing Dr
 ### DEC-2026-27 | PROVISIONAL | JR-132–135 | Finding references
 
 Use exact catalog link forms and typed source metadata. The stated verification date records auditor provenance. Scope and edit checks reuse finding authoring. Catalog and retention policy, authoritative identifier verification and HTTP/CSRF remain with the owner. See SESSION-14-SCORING-METADATA.md.
+
+### DEC-2026-28 | PROVISIONAL | JR-137–140 | Risk priority and override audit
+
+Keep a separate scoped priority history keyed by the same finding revision used by concurrent authoring. Require the lead action and a rationale for every decision. Keep received evidence and CVSS immutable across priority operations. Rejected operations log only stable outcome codes. The owner must approve durable history and rejection audit, rationale access, retention and SLA policy before any live use. See SESSION-14-SCORING-METADATA.md.
