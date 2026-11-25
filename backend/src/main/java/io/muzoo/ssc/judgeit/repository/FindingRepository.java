@@ -2,6 +2,7 @@ package io.muzoo.ssc.judgeit.repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +16,7 @@ import io.muzoo.ssc.judgeit.domain.CvssAssessment.Recorded;
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
 import io.muzoo.ssc.judgeit.domain.FindingIdentity;
+import io.muzoo.ssc.judgeit.domain.FindingReference;
 import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -186,6 +188,51 @@ public final class FindingRepository {
                 """.formatted(prefix, prefix, SCOPE);
         return jdbc.query(sql, FindingRepository::cvssRow, scope.organizationId(), scope.clientId(),
                 scope.engagementId(), scope.issuerNamespace(), findingId).stream().findFirst();
+    }
+
+    public Optional<FindingReference.Recorded> addReference(TrustedScope scope, UUID findingId, long expectedRevision,
+                                                          FindingReference reference, UUID actor) {
+        String sql = """
+                WITH changed AS (
+                    UPDATE %sci_findings f SET revision=revision+1
+                     WHERE %s AND f.finding_id=? AND f.revision=? AND f.status='DRAFT'
+                       AND (SELECT count(*) FROM %sci_finding_references r
+                            WHERE r.organization_id=f.organization_id AND r.client_id=f.client_id
+                              AND r.finding_id=f.finding_id) < 100
+                    RETURNING organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer, revision
+                )
+                INSERT INTO %sci_finding_references
+                    (organization_id, client_id, finding_id, engagement_id, issuer_namespace, finding_revision,
+                     reference_type, identifier, link, verified_on, recorded_by)
+                SELECT organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer, revision,
+                       ?, ?, ?, ?, ? FROM changed
+                RETURNING finding_revision, reference_type, identifier, link, verified_on, recorded_by
+                """.formatted(prefix, SCOPE, prefix, prefix);
+        return jdbc.query(sql, FindingRepository::referenceRow, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision,
+                reference.type().name(), reference.identifier(), reference.link(), reference.verifiedOn(), actor)
+                .stream().findFirst();
+    }
+
+    public List<FindingReference.Recorded> references(TrustedScope scope, UUID findingId) {
+        String sql = """
+                SELECT r.finding_revision, r.reference_type, r.identifier, r.link, r.verified_on, r.recorded_by
+                  FROM %sci_findings f
+                  JOIN %sci_finding_references r ON r.organization_id=f.organization_id AND r.client_id=f.client_id
+                   AND r.finding_id=f.finding_id AND r.engagement_id=f.authoring_engagement_id
+                   AND r.issuer_namespace=f.authoring_issuer
+                 WHERE %s AND f.finding_id=?
+                 ORDER BY r.finding_revision
+                """.formatted(prefix, prefix, SCOPE);
+        return jdbc.query(sql, FindingRepository::referenceRow, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId);
+    }
+
+    private static FindingReference.Recorded referenceRow(ResultSet rs, int index) throws SQLException {
+        var reference = new FindingReference(FindingReference.Type.valueOf(rs.getString("reference_type")),
+                rs.getString("identifier"), rs.getString("link"), rs.getObject("verified_on", LocalDate.class));
+        return new FindingReference.Recorded(reference, rs.getObject("recorded_by", UUID.class),
+                rs.getLong("finding_revision"));
     }
 
     private static Recorded cvssRow(ResultSet rs, int index) throws SQLException {

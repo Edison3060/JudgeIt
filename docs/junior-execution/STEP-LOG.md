@@ -1206,3 +1206,17 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - `docs/junior-execution/STEP-LOG.md`
 - `docs/junior-execution/SESSION-HANDOFF.md`
 - Builder Lead reviewed. Next action is implement disposable V10 and the guarded reference service.
+
+### 2026-11-25T02:12:37Z | JR-133 | IN REVIEW
+
+- Entered IN PROGRESS against parent `b3bda2988fadf9bf0a370034e6052dc822e9deea`. Implement scoped finding reference persistence.
+- Added typed canonical catalog references, scope-checked service and V10 disposable persistence. An atomic Draft revision update and insert preserve original evidence. V10 is test-only, with no production migration or HTTP binding. Focused database coverage is attached in the next two checkpoints.
+- Changed paths
+- `backend/src/main/java/io/muzoo/ssc/judgeit/domain/FindingReference.java`
+- `backend/src/main/java/io/muzoo/ssc/judgeit/service/FindingReferenceService.java`
+- `backend/src/test/resources/db/migration-session14-references/V10__ci_finding_references.sql`
+- `backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingRepository.java`
+- `docs/junior-execution/STEP-REGISTER.md`
+- `docs/junior-execution/STEP-LOG.md`
+- `docs/junior-execution/SESSION-HANDOFF.md`
+- Builder Lead reviewed. Next action is run valid reference fixtures.
