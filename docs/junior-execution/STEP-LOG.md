@@ -1371,3 +1371,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Fixed clocks returned 2026-03-09T13:00:00Z from New York Friday 2026-03-06T14:00:00Z, 2026-11-02T13:00:00Z after 48 elapsed hours over the autumn change, and 2026-11-24T02:00:00Z after the Bangkok weekend and explicit Monday holiday. A PostgreSQL readback of version 1 after inserting version 2 preserved the exact key, start instant and timezone in the result. All expected and actual values matched.
 - Builder Lead reviewed. Next: Checkpoint deadline rejection tests.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaDeadlineTest.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyPersistenceTest.java`.
+
+### 2026-11-25T14:17:31.590Z | JR-150 | IN REVIEW
+
+- Entered IN PROGRESS against `416980b3f3ab2a944e9020331e869f3686e7967d`. Verify deadline rejection and regression behavior.
+- Backdated and future events, mismatched priority, negative or positive pause, missing pause, and Instant.MAX overflow returned their expected stable codes. A valid repeat produced the same due timestamp. Maven verify passed 83 JUnit cases including all 8 new SLA tests on PostgreSQL 16.9; zero failures, errors, or skips.
+- Builder Lead reviewed. Next: Verify the pushed branch, draft review and CI gating before controller handoff.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/SESSION-15-SLA.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaDeadlineTest.java`.

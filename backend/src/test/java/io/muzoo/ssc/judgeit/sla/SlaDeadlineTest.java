@@ -11,6 +11,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SlaDeadlineTest {
     private static final Instant EFFECTIVE = Instant.parse("2026-01-01T00:00:00Z");
@@ -43,6 +44,34 @@ class SlaDeadlineTest {
         assertEquals(Instant.parse("2026-11-24T02:00:00Z"), result.dueAt());
     }
 
+    @Test
+    void futureOrBackdatedEventsAndUnmappedPriorityFailWithoutChangingCalculation() {
+        var policy = policy(SlaPolicy.TimeBasis.ELAPSED, "Asia/Bangkok", 2, Set.of());
+        var valid = event("2026-11-20T02:00:00Z");
+        assertRejection("INVALID_SLA_START_EVENT", () -> service.calculate(policy,
+                event("2025-12-31T23:59:59Z"), Level.HIGH, Duration.ZERO));
+        assertRejection("INVALID_SLA_START_EVENT", () -> service.calculate(policy,
+                event("2026-12-01T00:00:01Z"), Level.HIGH, Duration.ZERO));
+        assertRejection("SLA_PRIORITY_NOT_MAPPED", () -> service.calculate(policy, valid, Level.LOW, Duration.ZERO));
+        assertEquals(Instant.parse("2026-11-22T02:00:00Z"),
+                service.calculate(policy, valid, Level.HIGH, Duration.ZERO).dueAt());
+    }
+
+    @Test
+    void pausesAndOverflowFailPredictably() {
+        var policy = policy(SlaPolicy.TimeBasis.ELAPSED, "Asia/Bangkok", 2, Set.of());
+        var start = event("2026-11-20T02:00:00Z");
+        assertRejection("INVALID_SLA_PAUSE", () -> service.calculate(policy, start, Level.HIGH, Duration.ofSeconds(-1)));
+        assertRejection("INVALID_SLA_PAUSE", () -> service.calculate(policy, start, Level.HIGH, Duration.ofSeconds(1)));
+        assertRejection("INVALID_SLA_PAUSE", () -> service.calculate(policy, start, Level.HIGH, null));
+        var upperLimit = new SlaService(Clock.fixed(Instant.MAX, ZoneOffset.UTC));
+        assertRejection("SLA_DEADLINE_OUT_OF_RANGE", () -> upperLimit.calculate(policy,
+                new SlaService.StartEvent(FINDING, SlaPolicy.EventKind.FINALIZED, Instant.MAX.minusSeconds(60)),
+                Level.HIGH, Duration.ZERO));
+        assertEquals(Instant.parse("2026-11-22T02:00:00Z"),
+                service.calculate(policy, start, Level.HIGH, Duration.ZERO).dueAt());
+    }
+
     private static SlaPolicy policy(SlaPolicy.TimeBasis basis, String zone, int days, Set<LocalDate> holidays) {
         return new SlaPolicy(KEY, EFFECTIVE, SlaPolicy.EventKind.FINALIZED, Level.HIGH, basis,
                 SlaPolicy.parseZone(zone), days, holidays);
@@ -50,5 +79,9 @@ class SlaDeadlineTest {
 
     private static SlaService.StartEvent event(String at) {
         return new SlaService.StartEvent(FINDING, SlaPolicy.EventKind.FINALIZED, Instant.parse(at));
+    }
+
+    private static void assertRejection(String code, Runnable action) {
+        assertEquals(code, assertThrows(IllegalArgumentException.class, action::run).getMessage());
     }
 }
