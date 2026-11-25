@@ -5,6 +5,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -18,6 +21,7 @@ import io.muzoo.ssc.judgeit.domain.CvssAssessment.Severity;
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
 import io.muzoo.ssc.judgeit.domain.FindingSourceLink;
+import io.muzoo.ssc.judgeit.domain.FindingReference.Type;
 import io.muzoo.ssc.judgeit.domain.SourceLogIdentity;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
 import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
@@ -30,6 +34,7 @@ import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.FindingService;
 import io.muzoo.ssc.judgeit.service.FindingCvssService;
+import io.muzoo.ssc.judgeit.service.FindingReferenceService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService.Transition;
 import io.muzoo.ssc.judgeit.service.FindingDedupService;
@@ -64,6 +69,13 @@ class FindingAuthoringPersistenceTest {
 
     private static final String BASE_VECTOR = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H";
     private static final String ENRICHED_VECTOR = BASE_VECTOR + "/E:A/CR:H/IR:H/AR:H/MAV:L/MAT:P";
+
+    private static final LocalDate VERIFIED_DATE = LocalDate.of(2026, 11, 25);
+    private static final Clock FIXTURE_CLOCK = Clock.fixed(Instant.parse("2026-11-25T00:00:00Z"), ZoneOffset.UTC);
+    private static final String CVE = "CVE-2026-123456";
+    private static final String CVE_URL = "https://www.cve.org/CVERecord?id=" + CVE;
+    private static final String CWE_URL = "https://cwe.mitre.org/data/definitions/79.html";
+    private static final String OWASP_URL = "https://owasp.org/Top10/2025/";
 
     @Autowired DataSource dataSource;
     @Autowired JdbcTemplate jdbc;
@@ -459,6 +471,60 @@ class FindingAuthoringPersistenceTest {
         assertEquals(1L, cvssCount(id));
         assertEquals(2, author.read(scope, auditor, id).revision());
         assertEquals(2, scoring.current(scope, auditor, id).orElseThrow().findingRevision());
+    }
+
+    @Test
+    void persistsCveCweAndOwaspReferencesWithProvenance() {
+        migrateReferences();
+        var original = imports.findSource(scope, source).orElseThrow();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var references = referenceService();
+        String auditor = token(actor);
+        var draft = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT);
+        var id = draft.identity().findingId();
+        assertTrue(references.list(scope, auditor, id).isEmpty());
+
+        var cve = references.add(scope, auditor, id, 1, Type.CVE, CVE, CVE_URL, VERIFIED_DATE);
+        var cwe = references.add(scope, auditor, id, 2, Type.CWE, "CWE-79", CWE_URL, VERIFIED_DATE);
+        var owasp = references.add(scope, auditor, id, 3, Type.OWASP, "A01:2025", OWASP_URL, VERIFIED_DATE);
+        assertEquals(List.of(cve, cwe, owasp), referenceService().list(scope, auditor, id));
+        assertEquals(List.of(CVE_URL, CWE_URL, OWASP_URL),
+                List.of(cve.reference().link(), cwe.reference().link(), owasp.reference().link()));
+        assertEquals(List.of("CVE Program", "MITRE CWE", "OWASP Top 10"), jdbc.queryForList("SELECT source FROM "
+                + schema + ".ci_finding_references WHERE finding_id=? ORDER BY finding_revision", String.class, id));
+        assertEquals(VERIFIED_DATE, owasp.reference().verifiedOn());
+        assertEquals(actor, owasp.recordedBy());
+        assertEquals(4, owasp.findingRevision());
+        assertEquals(List.of(source), author.read(scope, auditor, id).sourceLogIds());
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    private TenantGuard metadataGuard(UUID leadId) {
+        return new TenantGuard(sessions, id -> new Principal(scope.organizationId(),
+                id.equals(leadId) ? Role.LEAD_AUDITOR : Role.AUDITOR,
+                Set.of(scope.clientId()), Set.of(scope.engagementId())));
+    }
+
+    private FindingReferenceService referenceService() {
+        return new FindingReferenceService(metadataGuard(null), new FindingRepository(dataSource, schema), FIXTURE_CLOCK);
+    }
+
+    private void migrateReferences() {
+        migrateCvss();
+        migrateScoringMetadata("classpath:db/migration-session14-references", 1);
+    }
+
+    private void migrateScoringMetadata(String lastLocation, int expected) {
+        List<String> locations = new java.util.ArrayList<>(List.of("classpath:db/migration",
+                "classpath:db/migration-provisional", "classpath:db/migration-session07",
+                "classpath:db/migration-session08", "classpath:db/migration-session10",
+                "classpath:db/migration-session11", "classpath:db/migration-session12-review",
+                "classpath:db/migration-session12-grouping", "classpath:db/migration-session13-cvss"));
+        locations.add(lastLocation);
+        var migration = Flyway.configure().dataSource(dataSource).schemas(schema).defaultSchema(schema)
+                .locations(locations.toArray(String[]::new)).load();
+        assertEquals(expected, migration.migrate().migrationsExecuted);
+        assertEquals(0, migration.migrate().migrationsExecuted);
     }
 
     private String attemptScore(FindingCvssService scoring, String token, UUID id, CountDownLatch start,

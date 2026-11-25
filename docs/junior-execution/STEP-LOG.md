@@ -1220,3 +1220,14 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - `docs/junior-execution/STEP-LOG.md`
 - `docs/junior-execution/SESSION-HANDOFF.md`
 - Builder Lead reviewed. Next action is run valid reference fixtures.
+
+### 2026-11-25T02:12:42Z | JR-134 | IN REVIEW
+
+- Entered IN PROGRESS against parent `4c75cf6f94d5d91f4e781aedc3f32cdc55dd1dc5`. Exercise reference provenance round trip.
+- Added PostgreSQL round-trip fixture covering three catalogs, source, link, actor, verified date, ordering and original source UUID. The service projection is in scope for local proof. Client display requires an approved finding endpoint.
+- Changed paths
+- `backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java`
+- `docs/junior-execution/STEP-REGISTER.md`
+- `docs/junior-execution/STEP-LOG.md`
+- `docs/junior-execution/SESSION-HANDOFF.md`
+- Builder Lead reviewed. Next action is exercise reference rejection and isolation.
