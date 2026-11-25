@@ -47,8 +47,11 @@ import io.muzoo.ssc.judgeit.web.exception.ApiException;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.dao.DuplicateKeyException;
 
@@ -62,6 +65,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 @SpringBootTest
+@ExtendWith(OutputCaptureExtension.class)
 class FindingAuthoringPersistenceTest {
     private static final DraftText DRAFT = new DraftText("Synthetic finding", "Synthetic description",
             "Synthetic impact", "Synthetic remediation");
@@ -559,6 +563,79 @@ class FindingAuthoringPersistenceTest {
         assertEquals(score, scoringService().current(scope, auditor, id).orElseThrow());
         assertEquals(1L, cvssCount(id));
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    @Test
+    void rejectsAndAuditsForbiddenAndUnexplainedPriorityChanges(CapturedOutput output) {
+        migratePriority();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        String auditor = token(actor);
+        var id = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT).identity().findingId();
+        var score = scoringService().save(scope, auditor, id, 1, ENRICHED_VECTOR);
+        UUID leadId = UUID.randomUUID();
+        String lead = token(leadId);
+        var priority = priorityService(leadId);
+        var initial = priority.set(scope, lead, id, 2, Level.LOW, "Synthetic business context");
+
+        assertError(ApiErrorKind.FORBIDDEN,
+                () -> priority.set(scope, auditor, id, 3, Level.HIGH, "private test rationale"));
+        assertError(ApiErrorKind.BAD_REQUEST, () -> priority.set(scope, lead, id, 3, Level.HIGH, "  "));
+        assertError(ApiErrorKind.CONFLICT, () -> priority.set(scope, lead, id, 3, Level.LOW, "No change"));
+        assertError(ApiErrorKind.CONFLICT, () -> priority.set(scope, lead, id, 2, Level.HIGH, "Stale change"));
+        var foreignIssuer = new TrustedScope(scope.organizationId(), scope.clientId(), scope.engagementId(), "other");
+        assertError(ApiErrorKind.NOT_FOUND,
+                () -> priority.set(foreignIssuer, lead, id, 3, Level.HIGH, "Wrong scope"));
+        assertTrue(output.getAll().contains("finding_priority_change_rejected outcome=FORBIDDEN"));
+        assertTrue(output.getAll().contains("finding_priority_change_rejected outcome=BAD_REQUEST"));
+        assertFalse(output.getAll().contains("private test rationale"));
+        assertFalse(output.getAll().contains(id.toString()));
+        assertEquals(List.of(initial), priority.history(scope, lead, id, null, 10));
+        assertEquals(3, author.read(scope, auditor, id).revision());
+        assertEquals(score, scoringService().current(scope, auditor, id).orElseThrow());
+
+        var review = reviewService(leadId);
+        review.transition(scope, auditor, id, 3, Transition.SUBMIT);
+        var finalized = review.transition(scope, lead, id, 4, Transition.FINALIZE);
+        assertError(ApiErrorKind.CONFLICT,
+                () -> priority.set(scope, lead, id, 5, Level.HIGH, "Finalized finding"));
+        assertEquals(finalized, author.read(scope, auditor, id));
+        assertEquals(List.of(initial), priority.history(scope, lead, id, null, 10));
+        assertEquals(score, scoringService().current(scope, auditor, id).orElseThrow());
+    }
+
+    @Test
+    void concurrentPriorityChangesProduceOneDecisionAtTheSameRevision() throws Exception {
+        migratePriority();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var id = author.create(scope, token(actor), UUID.randomUUID(), source, DRAFT).identity().findingId();
+        UUID leadId = UUID.randomUUID();
+        String lead = token(leadId);
+        var priority = priorityService(leadId);
+        var initial = priority.set(scope, lead, id, 1, Level.LOW, "Initial decision");
+        var start = new CountDownLatch(1);
+        try (var workers = Executors.newFixedThreadPool(2)) {
+            var first = workers.submit(() -> attemptPriority(priority, lead, id, start, Level.MEDIUM));
+            var second = workers.submit(() -> attemptPriority(priority, lead, id, start, Level.HIGH));
+            start.countDown();
+            assertEquals(Set.of("SAVED", "CONFLICT"), Set.of(first.get(10, TimeUnit.SECONDS),
+                    second.get(10, TimeUnit.SECONDS)));
+        }
+        var history = priority.history(scope, lead, id, null, 10);
+        assertEquals(2, history.size());
+        assertEquals(3, history.getFirst().findingRevision());
+        assertEquals(Level.LOW, history.getFirst().previousPriority());
+        assertEquals(initial, history.getLast());
+    }
+
+    private String attemptPriority(PriorityService priority, String token, UUID id, CountDownLatch start,
+                                   Level level) throws InterruptedException {
+        assertTrue(start.await(5, TimeUnit.SECONDS));
+        try {
+            priority.set(scope, token, id, 2, level, "Concurrent decision");
+            return "SAVED";
+        } catch (ApiException rejected) {
+            return rejected.kind().name();
+        }
     }
 
     private PriorityService priorityService(UUID leadId) {

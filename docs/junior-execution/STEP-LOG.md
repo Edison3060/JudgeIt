@@ -1292,3 +1292,14 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - `docs/junior-execution/STEP-LOG.md`
 - `docs/junior-execution/SESSION-HANDOFF.md`
 - Builder Lead reviewed. Next action is exercise priority rejection and concurrent writers.
+
+### 2026-11-25T02:19:53Z | JR-140 | IN REVIEW
+
+- Entered IN PROGRESS against parent `a16f15f559dfa5764903080b8346fd8fa567e502`. Exercise priority rejection and concurrency.
+- Added tests for role enforcement, absent rationale, same value, stale revision, issuer separation, immutable finalized finding, and two concurrent writes. Assertions cover stable rejection events without sensitive data, preserved state and exactly one winning update. Phase acceptance remains pending.
+- Changed paths
+- `backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java`
+- `docs/junior-execution/STEP-REGISTER.md`
+- `docs/junior-execution/STEP-LOG.md`
+- `docs/junior-execution/SESSION-HANDOFF.md`
+- Builder Lead reviewed. Next action is verify push and draft PR CI before assessing readiness.
