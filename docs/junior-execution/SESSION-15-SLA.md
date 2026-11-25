@@ -15,3 +15,7 @@ A disposable policy belongs to an organization, client and positive integer vers
 Positive case: version 1 for HIGH, FINALIZED, elapsed two days and America/New_York, effective 2026-01-01T00:00:00Z. Store and read back every field. A version 2 write must preserve version 1. Unknown version, wrong scope, duplicate version and invalid timezone must fail with stable codes and preserve the row count. No implicit priority comes from severity or a score.
 
 Provisional migration V12 is confined to Flyway test resources and explicit isolated schemas. Dropping the disposable schema removes the experiment. Production policy and persistence remain blocked until the owner approves the event, rules, scope, timezone and exception semantics.
+
+## JR-146 deadline service inventory
+
+The Phase 07 production `SlaService.java` lookup returned 404. `FindingReviewService.transition` uses explicit status transitions and authorization. `FindingRepository` owns finding revisions and the scoped write. `PriorityService` stores a separate explained priority. Existing fixed-clock tests exercise finding and session behavior, and no clock attaches an SLA to the finding. The product owner owns the authoritative start event, calendar behavior and pause rules. Access, retention and report/export visibility remain under the unresolved security/privacy and product decisions.

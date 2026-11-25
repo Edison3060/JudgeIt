@@ -1343,3 +1343,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - PostgreSQL tests matched UNKNOWN_SLA_POLICY_VERSION for missing version and another client, DUPLICATE_SLA_POLICY_VERSION for a conflicting insert, and INVALID_SLA_TIMEZONE for unknown zone and fixed offset strings. Original row and count remained exact. No active assignment path exists.
 - Builder Lead reviewed. Next: Inventory deadline calculation dependencies.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyPersistenceTest.java`.
+
+### 2026-11-25T14:10:28.337Z | JR-146 | DONE
+
+- Entered IN PROGRESS against `0f07e7ed32cce924d570fb2ede354c5c4e21e51e`. Inventory deadline calculation dependencies.
+- The proposed SlaService path returned 404 at the Phase 07 baseline. FindingReviewService authorizes and executes finalization, but has no deadline call. PriorityService is separate and its existing audit does not start a clock. Phase 07, event selection, business-calendar and pause decisions remain open.
+- Builder Lead reviewed. Next: Specify fixed-clock semantics in isolation.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/SESSION-15-SLA.md`.
