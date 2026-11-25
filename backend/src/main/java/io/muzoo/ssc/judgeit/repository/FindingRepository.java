@@ -17,6 +17,8 @@ import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
 import io.muzoo.ssc.judgeit.domain.FindingIdentity;
 import io.muzoo.ssc.judgeit.domain.FindingReference;
+import io.muzoo.ssc.judgeit.domain.FindingPriority;
+import io.muzoo.ssc.judgeit.domain.FindingPriority.Level;
 import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -233,6 +235,55 @@ public final class FindingRepository {
                 rs.getString("identifier"), rs.getString("link"), rs.getObject("verified_on", LocalDate.class));
         return new FindingReference.Recorded(reference, rs.getObject("recorded_by", UUID.class),
                 rs.getLong("finding_revision"));
+    }
+
+    public Optional<FindingPriority> recordPriority(TrustedScope scope, UUID findingId, long expectedRevision,
+                                                    Level priority, String rationale, UUID actor) {
+        String sql = """
+                WITH previous AS (
+                    SELECT a.priority FROM %sci_finding_priority_audit a
+                     WHERE a.organization_id=? AND a.client_id=? AND a.engagement_id=?
+                       AND a.issuer_namespace=? AND a.finding_id=?
+                     ORDER BY a.finding_revision DESC LIMIT 1
+                ), changed AS (
+                    UPDATE %sci_findings f SET revision=revision+1
+                     WHERE %s AND f.finding_id=? AND f.revision=? AND f.status='DRAFT'
+                       AND (SELECT priority FROM previous) IS DISTINCT FROM ?
+                    RETURNING organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer, revision
+                )
+                INSERT INTO %sci_finding_priority_audit
+                    (organization_id, client_id, finding_id, engagement_id, issuer_namespace, finding_revision,
+                     prior_priority, priority, rationale, recorded_by)
+                SELECT organization_id, client_id, finding_id, authoring_engagement_id, authoring_issuer, revision,
+                       (SELECT priority FROM previous), ?, ?, ? FROM changed
+                RETURNING finding_revision, prior_priority, priority, rationale, recorded_by, recorded_at
+                """.formatted(prefix, prefix, SCOPE, prefix);
+        return jdbc.query(sql, FindingRepository::priorityRow, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId, expectedRevision, priority.name(),
+                priority.name(), rationale, actor).stream().findFirst();
+    }
+
+    public List<FindingPriority> priorityHistory(TrustedScope scope, UUID findingId, Long before, int limit) {
+        String sql = """
+                SELECT a.finding_revision, a.prior_priority, a.priority, a.rationale, a.recorded_by, a.recorded_at
+                  FROM %sci_findings f
+                  JOIN %sci_finding_priority_audit a ON a.organization_id=f.organization_id
+                   AND a.client_id=f.client_id AND a.finding_id=f.finding_id
+                   AND a.engagement_id=f.authoring_engagement_id AND a.issuer_namespace=f.authoring_issuer
+                 WHERE %s AND f.finding_id=? AND (CAST(? AS bigint) IS NULL OR a.finding_revision < ?)
+                 ORDER BY a.finding_revision DESC LIMIT ?
+                """.formatted(prefix, prefix, SCOPE);
+        return jdbc.query(sql, FindingRepository::priorityRow, scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), findingId, before, before, limit);
+    }
+
+    private static FindingPriority priorityRow(ResultSet rs, int index) throws SQLException {
+        String priorPriority = rs.getString("prior_priority");
+        return new FindingPriority(priorPriority == null ? null : Level.valueOf(priorPriority),
+                Level.valueOf(rs.getString("priority")), rs.getString("rationale"),
+                rs.getObject("recorded_by", UUID.class), rs.getLong("finding_revision"),
+                rs.getObject("recorded_at", OffsetDateTime.class).toInstant());
     }
 
     private static Recorded cvssRow(ResultSet rs, int index) throws SQLException {

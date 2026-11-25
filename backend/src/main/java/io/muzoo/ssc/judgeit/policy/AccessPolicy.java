@@ -14,7 +14,7 @@ public final class AccessPolicy {
 
     public enum Action {
         IMPORT_EVIDENCE, READ_SOURCE_EVIDENCE, REVIEW_FINDING, FINALIZE_FINDING, SCORE_FINDING,
-        APPROVE_REPORT, READ_FINAL_REPORT, EXPORT_REMEDIATION, MANAGE_MEMBERSHIPS
+        APPROVE_REPORT, READ_FINAL_REPORT, EXPORT_REMEDIATION, MANAGE_MEMBERSHIPS, OVERRIDE_FINDING_PRIORITY
     }
 
     public record Principal(UUID organizationId, Role role, Set<UUID> clientGrants, Set<UUID> engagementGrants) {
@@ -65,7 +65,7 @@ public final class AccessPolicy {
             case LEAD_AUDITOR -> EnumSet.of(
                     Action.IMPORT_EVIDENCE, Action.READ_SOURCE_EVIDENCE,
                     Action.REVIEW_FINDING, Action.FINALIZE_FINDING, Action.SCORE_FINDING, Action.APPROVE_REPORT,
-                    Action.READ_FINAL_REPORT, Action.EXPORT_REMEDIATION).contains(action);
+                    Action.READ_FINAL_REPORT, Action.EXPORT_REMEDIATION, Action.OVERRIDE_FINDING_PRIORITY).contains(action);
             case AUDITOR -> EnumSet.of(
                     Action.IMPORT_EVIDENCE, Action.READ_SOURCE_EVIDENCE,
                     Action.REVIEW_FINDING, Action.SCORE_FINDING, Action.READ_FINAL_REPORT).contains(action);

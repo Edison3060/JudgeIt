@@ -1266,3 +1266,18 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - `docs/junior-execution/STEP-LOG.md`
 - `docs/junior-execution/SESSION-HANDOFF.md`
 - Builder Lead reviewed. Next action is implement the guarded V11 priority audit.
+
+### 2026-11-25T02:19:44Z | JR-138 | IN REVIEW
+
+- Entered IN PROGRESS against parent `1fef6ed3fe5c84cd5ef2172b94aa85a2745eca87`. Implement scoped finding priority and audit.
+- Implemented atomic separate priority and accepted audit through PostgreSQL V11, scoped lead authorization, rationale validation and outcome-only rejection events. SQL does not write score or evidence. HTTP, browser and production migration remain approval-gated.
+- Changed paths
+- `backend/src/main/java/io/muzoo/ssc/judgeit/domain/FindingPriority.java`
+- `backend/src/main/java/io/muzoo/ssc/judgeit/policy/AccessPolicy.java`
+- `backend/src/main/java/io/muzoo/ssc/judgeit/repository/FindingRepository.java`
+- `backend/src/main/java/io/muzoo/ssc/judgeit/service/PriorityService.java`
+- `backend/src/test/resources/db/migration-session14-priority/V11__ci_finding_priority_audit.sql`
+- `docs/junior-execution/STEP-REGISTER.md`
+- `docs/junior-execution/STEP-LOG.md`
+- `docs/junior-execution/SESSION-HANDOFF.md`
+- Builder Lead reviewed. Next action is exercise priority changes and compare CVSS readback.
