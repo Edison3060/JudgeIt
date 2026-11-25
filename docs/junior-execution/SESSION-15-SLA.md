@@ -36,3 +36,22 @@ No HTTP route, client override, transition hook, deadline database table or cros
 - Verified with `mvn -B -ntp -f judgeit/backend/pom.xml verify` plus the scratch Maven proxy/cache, Java temp directory and Mockito Java agent. The test harness used the CI disposable-schema flag and local PostgreSQL 16.9 with loopback-only connection. Java 21.0.5, Maven 3.9.12. Build exit 0, 83 tests run, 0 failed, 0 errors and 0 skipped. V12 applied exactly once and reran as a no-op for each of three policy cases.
 - `sh scripts/test-session-01.sh` passed 53 policy/offline assertions. `sh scripts/test-session-02.sh` passed 14 Python tests and schema validations. `python3 scripts/test-session-04-fixtures.py` passed 5 tests. `npm --prefix frontend test` passed 16 and `npm --prefix frontend run build` passed TypeScript and Vite.
 - Setup notes: the PostgreSQL Unix socket was unavailable in the sandbox. A loopback-only fixture server worked. Initial Maven DNS and stale proxy failures were resolved by creating proxy settings in the same executor invocation. The local Chromium launcher initially had no installed binary.
+
+## Reviewed GitHub evidence and gate
+
+| JR | Status | Pushed checkpoint |
+|---|---|---|
+| JR-141 | DONE | [`117c20da`](https://github.com/Edison3060/JudgeIt/commit/117c20da0894d1fe9a32cbac9c233253d38d030a) |
+| JR-142 | IN REVIEW | [`b703cddd`](https://github.com/Edison3060/JudgeIt/commit/b703cdddd7c831338ab4095526a4596fa36d4521) |
+| JR-143 | IN REVIEW | [`2a0bc6f2`](https://github.com/Edison3060/JudgeIt/commit/2a0bc6f2848b46aeecba9b0590566b9b9c2385ec) |
+| JR-144 | IN REVIEW | [`7743d914`](https://github.com/Edison3060/JudgeIt/commit/7743d9146288fa9f49027e54026379144808a656) |
+| JR-145 | IN REVIEW | [`0f07e7ed`](https://github.com/Edison3060/JudgeIt/commit/0f07e7ed32cce924d570fb2ede354c5c4e21e51e) |
+| JR-146 | DONE | [`7dae9028`](https://github.com/Edison3060/JudgeIt/commit/7dae90288902e08576bc794cd80bc8b4dc22773e) |
+| JR-147 | IN REVIEW | [`3af1cf39`](https://github.com/Edison3060/JudgeIt/commit/3af1cf390a366106264266bd887852d691bf7f93) |
+| JR-148 | IN REVIEW | [`d3ae3933`](https://github.com/Edison3060/JudgeIt/commit/d3ae393348f61e54ec9f673af105b67578c12feb) |
+| JR-149 | IN REVIEW | [`416980b3`](https://github.com/Edison3060/JudgeIt/commit/416980b3f3ab2a944e9020331e869f3686e7967d) |
+| JR-150 | IN REVIEW | [`6e33297c`](https://github.com/Edison3060/JudgeIt/commit/6e33297cb27e605a86fe5970d324b4457d122350) |
+
+Exact tested blobs match executable branch commit `c97bf0d68f5e23a238305a5b8cb09f9a8fa8e106`. Draft [PR #8](https://github.com/Edison3060/JudgeIt/pull/8) stacks on draft PR #7. The [PR regression](https://github.com/Edison3060/JudgeIt/actions/runs/45632538297) passed on a merge-test commit with an identical tree. The existing regression workflow was extended to run on Phase 08 pushes and Phase 07 PR targets. It ran prior policy and fixture checks, PostgreSQL 16 Maven verification, frontend tests, build and headless Chrome. Local headless evidence smoke also passed with Google Chrome for Testing 158.0.8127.88.
+
+**READY WITH PROVISIONAL INTEGRATION.** The next increment can use this test-only baseline. Phase 07 sign-off, owner-approved SLA start event, mapping, timezone/calendar and exceptions, durable schema and visibility/retention, authenticated HTTP/CSRF, authentic producer and consumer evidence, and release/security approvals remain open. Draft PR #8 remains unmerged.
