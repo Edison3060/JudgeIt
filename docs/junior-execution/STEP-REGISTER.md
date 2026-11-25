@@ -147,7 +147,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-139 | Demonstrate Risk priority and override audit valid flow | 14 | IN REVIEW | FindingAuthoringPersistenceTest priority round trip ([validation](SESSION-14-VALIDATION.md)) | Builder Lead |
 | JR-140 | Reject Risk priority and override audit hostile or failure flow | 14 | IN REVIEW | FindingAuthoringPersistenceTest stable errors audit and concurrency ([validation](SESSION-14-VALIDATION.md)) | Builder Lead |
 | JR-141 | Confirm SLA policy version model prerequisites | 15 | DONE | Inventory the SLA policy version model ([evidence](SESSION-15-SLA.md)) | Builder Lead |
-| JR-142 | Specify SLA policy version model contract | 15 | NOT STARTED | — | — |
+| JR-142 | Specify SLA policy version model contract | 15 | IN REVIEW | Specify the disposable SLA policy contract ([evidence](SESSION-15-SLA.md)) | Builder Lead |
 | JR-143 | Implement SLA policy version model slice | 15 | NOT STARTED | — | — |
 | JR-144 | Demonstrate SLA policy version model valid flow | 15 | NOT STARTED | — | — |
 | JR-145 | Reject SLA policy version model hostile or failure flow | 15 | NOT STARTED | — | — |

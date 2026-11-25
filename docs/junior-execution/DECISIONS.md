@@ -214,3 +214,7 @@ Use exact catalog link forms and typed source metadata. The stated verification 
 ### DEC-2026-28 | PROVISIONAL | JR-137–140 | Risk priority and override audit
 
 Keep a separate scoped priority history keyed by the same finding revision used by concurrent authoring. Require the lead action and a rationale for every decision. Keep received evidence and CVSS immutable across priority operations. Rejected operations log only stable outcome codes. The owner must approve durable history and rejection audit, rationale access, retention and SLA policy before any live use. See SESSION-14-SCORING-METADATA.md.
+
+### DEC-2026-29 | PROVISIONAL | JR-142–145 | SLA policy version
+
+Test policy versions in disposable PostgreSQL. Retain exact versions and bind them to organization and client. Prefer explicit risk priority and explicit calendar basis. The product owner must approve event, priority mapping, tenant policy authority, timezone, holidays and exception rules before live activation. See SESSION-15-SLA.md.
