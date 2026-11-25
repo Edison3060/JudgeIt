@@ -1322,3 +1322,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Recorded DEC-2026-29 and typed positive/negative cases. Live schema and tenancy remain blocked pending product and privacy approval. The proposed numeric examples are fixture values.
 - Builder Lead reviewed. Next: Implement test-only versioned policy storage.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/SESSION-15-SLA.md`, `docs/junior-execution/DECISIONS.md`.
+
+### 2026-11-25T14:10:19.154Z | JR-143 | IN REVIEW
+
+- Entered IN PROGRESS against `b703cdddd7c831338ab4095526a4596fa36d4521`. Implement the test-only SLA policy model and V12.
+- Added typed policy validation and scoped append-only JDBC writes for disposable V12. The exact model, store and migration compiled and passed the persistence checks on PostgreSQL 16.9. Drop the disposable schema for rollback. The production decision gate remains open.
+- Builder Lead reviewed. Next: Checkpoint the version round-trip test.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicy.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyStore.java`, `backend/src/test/resources/db/migration-session15-sla/V12__ci_sla_policy_versions.sql`.
