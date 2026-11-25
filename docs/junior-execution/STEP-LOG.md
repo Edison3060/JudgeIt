@@ -1329,3 +1329,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Added typed policy validation and scoped append-only JDBC writes for disposable V12. The exact model, store and migration compiled and passed the persistence checks on PostgreSQL 16.9. Drop the disposable schema for rollback. The production decision gate remains open.
 - Builder Lead reviewed. Next: Checkpoint the version round-trip test.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicy.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyStore.java`, `backend/src/test/resources/db/migration-session15-sla/V12__ci_sla_policy_versions.sql`.
+
+### 2026-11-25T14:10:22.275Z | JR-144 | IN REVIEW
+
+- Entered IN PROGRESS against `2a0bc6f2848b46aeecba9b0590566b9b9c2385ec`. Verify exact SLA policy version round trips.
+- On PostgreSQL 16.9, V12 applied once and a second migrate applied zero. Effective instant, timezone, duration, priority and holiday dates round-tripped for versions 1 and 2. Both rows remained intact. A stored-version deadline fixture is included at JR-149. HTTP and client acceptance remain pending.
+- Builder Lead reviewed. Next: Checkpoint safe policy rejection.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyPersistenceTest.java`.
