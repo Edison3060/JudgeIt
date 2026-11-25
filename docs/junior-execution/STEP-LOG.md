@@ -1357,3 +1357,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Recorded DEC-2026-30 and synthetic event, calendar, timezone and output semantics. Verified Java SE 21 documented gap and overlap behavior on 2026-11-25. The clock is injectable. Start event, tenancy, mappings and exception authority still require owner approval.
 - Builder Lead reviewed. Next: Checkpoint the isolated calculator.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/SESSION-15-SLA.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+
+### 2026-11-25T14:10:34.809Z | JR-148 | IN REVIEW
+
+- Entered IN PROGRESS against `3af1cf390a366106264266bd887852d691bf7f93`. Implement the isolated fixed-clock deadline calculator.
+- Added the pure SlaService under test sources. Guards require a valid start instant, matching business priority and zero pause. Due calculations return provenance without finding mutations. Five deterministic cases and a stored-policy integration case ran on Java 21. Remove the test fixture package to roll back this prototype.
+- Builder Lead reviewed. Next: Checkpoint the positive calendar and version tests.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaService.java`.

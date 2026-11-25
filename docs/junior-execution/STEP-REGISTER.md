@@ -153,7 +153,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-145 | Reject SLA policy version model hostile or failure flow | 15 | IN REVIEW | Verify fail-closed SLA policy lookup and writes ([evidence](SESSION-15-SLA.md)) | Builder Lead |
 | JR-146 | Confirm Deadline calculation service prerequisites | 15 | DONE | Inventory deadline calculation dependencies ([evidence](SESSION-15-SLA.md)) | Builder Lead |
 | JR-147 | Specify Deadline calculation service contract | 15 | IN REVIEW | Specify deterministic deadline arithmetic ([evidence](SESSION-15-SLA.md)) | Builder Lead |
-| JR-148 | Implement Deadline calculation service slice | 15 | NOT STARTED | — | — |
+| JR-148 | Implement Deadline calculation service slice | 15 | IN REVIEW | Implement the isolated fixed-clock deadline calculator ([evidence](SESSION-15-SLA.md)) | Builder Lead |
 | JR-149 | Demonstrate Deadline calculation service valid flow | 15 | NOT STARTED | — | — |
 | JR-150 | Reject Deadline calculation service hostile or failure flow | 15 | NOT STARTED | — | — |
 | JR-151 | Confirm Manual exceptions and change audit prerequisites | 16 | NOT STARTED | — | — |
