@@ -218,3 +218,7 @@ Keep a separate scoped priority history keyed by the same finding revision used 
 ### DEC-2026-29 | PROVISIONAL | JR-142–145 | SLA policy version
 
 Test policy versions in disposable PostgreSQL. Retain exact versions and bind them to organization and client. Prefer explicit risk priority and explicit calendar basis. The product owner must approve event, priority mapping, tenant policy authority, timezone, holidays and exception rules before live activation. See SESSION-15-SLA.md.
+
+### DEC-2026-30 | PROVISIONAL | JR-147–150 | Deadline arithmetic
+
+Keep the arithmetic in test sources until the authorized event, priority rules, deadline persistence and visibility are approved. Exercise fixed clocks and exact policy keys. Separate elapsed UTC durations from policy-local business dates. Reject unsupported pauses, impossible timestamps and overflow. Owner approval of the actual event source, calendar, timezone semantics and exception authority remains open. See SESSION-15-SLA.md.

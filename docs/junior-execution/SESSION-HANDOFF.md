@@ -7,6 +7,7 @@ Session 15 covers JR-141–JR-150 on `work/judgeit-phase-08`, stacked on Phase 0
 - JR-143 IN REVIEW at `2a0bc6f2848b46aeecba9b0590566b9b9c2385ec`.
 - JR-144 IN REVIEW at `7743d9146288fa9f49027e54026379144808a656`.
 - JR-145 IN REVIEW at `0f07e7ed32cce924d570fb2ede354c5c4e21e51e`.
-- JR-146 DONE in this checkpoint.
+- JR-146 DONE at `7dae90288902e08576bc794cd80bc8b4dc22773e`.
+- JR-147 IN REVIEW in this checkpoint.
 
-Specify fixed-clock semantics in isolation. See SESSION-15-SLA.md, STEP-REGISTER.md and STEP-LOG.md. SLA policy approval, Phase 07 sign-off, privacy, authentic exchange, and release acceptance remain open.
+Checkpoint the isolated calculator. See SESSION-15-SLA.md, STEP-REGISTER.md and STEP-LOG.md. SLA policy approval, Phase 07 sign-off, privacy, authentic exchange, and release acceptance remain open.

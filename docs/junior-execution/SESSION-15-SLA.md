@@ -19,3 +19,11 @@ Provisional migration V12 is confined to Flyway test resources and explicit isol
 ## JR-146 deadline service inventory
 
 The Phase 07 production `SlaService.java` lookup returned 404. `FindingReviewService.transition` uses explicit status transitions and authorization. `FindingRepository` owns finding revisions and the scoped write. `PriorityService` stores a separate explained priority. Existing fixed-clock tests exercise finding and session behavior, and no clock attaches an SLA to the finding. The product owner owns the authoritative start event, calendar behavior and pause rules. Access, retention and report/export visibility remain under the unresolved security/privacy and product decisions.
+
+## JR-147 proposed deadline contract
+
+The pure calculator takes a resolved policy, a synthetic finalization event with finding UUID and instant, explicit priority, zero pause and an injected clock. The event lies between policy effectiveness and current time, inclusive. It returns the finding UUID, exact policy key, time basis, zone ID, start instant and due instant. Finding evidence and lifecycle are independent.
+
+Elapsed days are 24 hours each. Business days count weekdays after the event date, excluding the configured holiday dates, and retain its local wall time. The Java SE 21 [LocalDateTime.atZone contract](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDateTime.html#atZone(java.time.ZoneId)) was checked on 2026-11-25. It resolves overlaps to the earlier offset and moves gaps forward by the gap length. The prototype rejects a weekday if this conversion moves its wall time to another date. Two elapsed days is a fixture duration. The product owner still needs to approve working-day schedules, zone/calendar versioning, DST decisions, timestamp provenance and exception authority.
+
+No HTTP route, client override, transition hook, deadline database table or cross-app serialization is wired in this slice. Zero pause is the only valid prototype input. Missing or unapproved events never imply an automatic clock.

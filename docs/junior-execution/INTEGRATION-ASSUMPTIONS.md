@@ -123,3 +123,7 @@ Scoring is JudgeIt-authored metadata. Disposable V9 stores assessments against t
 ### INT-001 | Session 14 reference and priority boundary
 
 V10 reference provenance and V11 priority history are local JudgeIt records. Synthetic cases retain original source UUIDs from fixtures/plogit-multilog.json. The local reference CVE is a test identifier without a catalog existence assertion. The original PLogIt fixture, import schema and PatchIt contract are unchanged. Phase 10 must reconcile reference, rationale and priority serialization and authorization with the real consumer. JR-221–225 still requires authentic exporter and issuer evidence.
+
+### INT-001 | Session 15 SLA metadata
+
+Test policy V12 and deadline records represent JudgeIt-owned metadata calculated from synthetic finding events. Legacy PLogIt evidence and source UUID interpretation stay under JR-221–225. Phase 10 must reconcile whether and how the actual PatchIt consumer reads policy version, timezone, event time, due instant and future exception history. These fixtures establish local behavior only and add no JSON fields.

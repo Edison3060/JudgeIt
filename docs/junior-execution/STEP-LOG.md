@@ -1350,3 +1350,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - The proposed SlaService path returned 404 at the Phase 07 baseline. FindingReviewService authorizes and executes finalization, but has no deadline call. PriorityService is separate and its existing audit does not start a clock. Phase 07, event selection, business-calendar and pause decisions remain open.
 - Builder Lead reviewed. Next: Specify fixed-clock semantics in isolation.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/SESSION-15-SLA.md`.
+
+### 2026-11-25T14:10:31.227Z | JR-147 | IN REVIEW
+
+- Entered IN PROGRESS against `7dae90288902e08576bc794cd80bc8b4dc22773e`. Specify deterministic deadline arithmetic.
+- Recorded DEC-2026-30 and synthetic event, calendar, timezone and output semantics. Verified Java SE 21 documented gap and overlap behavior on 2026-11-25. The clock is injectable. Start event, tenancy, mappings and exception authority still require owner approval.
+- Builder Lead reviewed. Next: Checkpoint the isolated calculator.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/SESSION-15-SLA.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
