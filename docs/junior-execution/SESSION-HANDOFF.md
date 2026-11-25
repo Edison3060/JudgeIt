@@ -1,16 +1,9 @@
 # JudgeIt Session 14 handoff
 
-Session 14 covers JR-131–JR-140 on `work/judgeit-phase-07`. Draft PR #7 stacks on Phase 06. Consult the authoritative control branch for the live claim and assignment.
+**READY WITH PROVISIONAL INTEGRATION.** JR-131 and JR-136 are DONE inventories. JR-132–135 and JR-137–140 are IN REVIEW. All ten JR checkpoints are recorded in STEP-REGISTER.md, STEP-LOG.md and SESSION-14-VALIDATION.md.
 
-- JR-131 DONE at `10ee33cfc8debbd5fc6e744f949ea5331f01b148`.
-- JR-132 IN REVIEW at `b3bda2988fadf9bf0a370034e6052dc822e9deea`.
-- JR-133 IN REVIEW at `4c75cf6f94d5d91f4e781aedc3f32cdc55dd1dc5`.
-- JR-134 IN REVIEW at `0a4d0dfc9caf9177413ee85b9c0ba594e7dffa71`.
-- JR-135 IN REVIEW at `b83fe10083e97feeb0b99c8255739f892cc9cc58`.
-- JR-136 DONE at `dc7ff2ac168513710a607d008c735e4d336cf524`.
-- JR-137 IN REVIEW at `1fef6ed3fe5c84cd5ef2172b94aa85a2745eca87`.
-- JR-138 IN REVIEW at `cf5400c549bddcc805ad011533424bca04ff834e`.
-- JR-139 IN REVIEW at `a16f15f559dfa5764903080b8346fd8fa567e502`.
-- JR-140 IN REVIEW in this checkpoint.
+Finding references now preserve typed catalog, identifier, link, actor and date. Scoped leads can record explained Draft priority decisions with independent history. Original PLogIt source IDs and scoring assessments survive both operations. Both feature migrations are isolated. Catalog, priority, authorization, retention, genuine PLogIt and PatchIt, and production release gates are pending. Draft PR #7 remains unmerged, stacked on #6.
 
-Next action is verify push and draft PR CI before assessing readiness. Review the Phase 07 roadmap, SESSION-14-SCORING-METADATA.md, STEP-REGISTER.md, and STEP-LOG.md. Production activation, authenticated HTTP/CSRF, visibility and retention, authentic PLogIt and PatchIt contracts, and Phase 07 acceptance remain open.
+Executable `4b0a61055268e3957d390f2e4110221a0dc8c8d9` passed push 45532173136 and tree-identical draft PR 45532177569. Local PostgreSQL tests passed 75 JUnit, with prior policy checks, 16 Vitest tests and a TypeScript/Vite build. Both CI runs passed headless Chrome.
+
+Session 15 is JR-141–JR-150. Consult the live controller, then stack Phase 08 on this branch's reviewed head if Phase 07 remains unmerged. Read the original Phase 08 and reopen the unresolved SLA and scope decisions. Session 15 has no checkpoint in this session.
