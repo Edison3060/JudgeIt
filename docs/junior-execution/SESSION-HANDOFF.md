@@ -9,6 +9,7 @@ Session 14 covers JR-131–JR-140 on `work/judgeit-phase-07`. Draft PR #7 stacks
 - JR-135 IN REVIEW at `b83fe10083e97feeb0b99c8255739f892cc9cc58`.
 - JR-136 DONE at `dc7ff2ac168513710a607d008c735e4d336cf524`.
 - JR-137 IN REVIEW at `1fef6ed3fe5c84cd5ef2172b94aa85a2745eca87`.
-- JR-138 IN REVIEW in this checkpoint.
+- JR-138 IN REVIEW at `cf5400c549bddcc805ad011533424bca04ff834e`.
+- JR-139 IN REVIEW in this checkpoint.
 
-Next action is exercise priority changes and compare CVSS readback. Review the Phase 07 roadmap, SESSION-14-SCORING-METADATA.md, STEP-REGISTER.md, and STEP-LOG.md. Production activation, authenticated HTTP/CSRF, visibility and retention, authentic PLogIt and PatchIt contracts, and Phase 07 acceptance remain open.
+Next action is exercise priority rejection and concurrent writers. Review the Phase 07 roadmap, SESSION-14-SCORING-METADATA.md, STEP-REGISTER.md, and STEP-LOG.md. Production activation, authenticated HTTP/CSRF, visibility and retention, authentic PLogIt and PatchIt contracts, and Phase 07 acceptance remain open.

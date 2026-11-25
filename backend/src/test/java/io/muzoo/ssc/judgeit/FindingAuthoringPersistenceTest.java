@@ -21,6 +21,7 @@ import io.muzoo.ssc.judgeit.domain.CvssAssessment.Severity;
 import io.muzoo.ssc.judgeit.domain.Finding;
 import io.muzoo.ssc.judgeit.domain.Finding.DraftText;
 import io.muzoo.ssc.judgeit.domain.FindingSourceLink;
+import io.muzoo.ssc.judgeit.domain.FindingPriority.Level;
 import io.muzoo.ssc.judgeit.domain.FindingReference.Type;
 import io.muzoo.ssc.judgeit.domain.SourceLogIdentity;
 import io.muzoo.ssc.judgeit.ingest.LegacyPLogItParser;
@@ -35,6 +36,7 @@ import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.FindingService;
 import io.muzoo.ssc.judgeit.service.FindingCvssService;
 import io.muzoo.ssc.judgeit.service.FindingReferenceService;
+import io.muzoo.ssc.judgeit.service.PriorityService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService;
 import io.muzoo.ssc.judgeit.service.FindingReviewService.Transition;
 import io.muzoo.ssc.judgeit.service.FindingDedupService;
@@ -530,6 +532,44 @@ class FindingAuthoringPersistenceTest {
         assertEquals(List.of(saved), references.list(scope, auditor, id));
     }
 
+    @Test
+    void leadOverridesPriorityWithAuditAndUnchangedCvss() {
+        migratePriority();
+        var original = imports.findSource(scope, source).orElseThrow();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        String auditor = token(actor);
+        var id = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT).identity().findingId();
+        var score = scoringService().save(scope, auditor, id, 1, ENRICHED_VECTOR);
+        UUID leadId = UUID.randomUUID();
+        String lead = token(leadId);
+        var priority = priorityService(leadId);
+        assertTrue(priority.history(scope, lead, id, null, 10).isEmpty());
+
+        var initial = priority.set(scope, lead, id, 2, Level.MEDIUM, "Synthetic business context");
+        var override = priority.set(scope, lead, id, 3, Level.HIGH, "Customer-facing service");
+        assertNull(initial.previousPriority());
+        assertEquals(Level.MEDIUM, override.previousPriority());
+        assertEquals(Level.HIGH, override.priority());
+        assertEquals("Customer-facing service", override.rationale());
+        assertEquals(leadId, override.recordedBy());
+        assertNotNull(override.recordedAt());
+        assertEquals(4, override.findingRevision());
+        assertEquals(List.of(override, initial), priorityService(leadId).history(scope, lead, id, null, 10));
+        assertEquals(List.of(initial), priority.history(scope, lead, id, 4L, 1));
+        assertEquals(score, scoringService().current(scope, auditor, id).orElseThrow());
+        assertEquals(1L, cvssCount(id));
+        assertEquals(original, imports.findSource(scope, source).orElseThrow());
+    }
+
+    private PriorityService priorityService(UUID leadId) {
+        return new PriorityService(metadataGuard(leadId), new FindingRepository(dataSource, schema));
+    }
+
+    private void migratePriority() {
+        migrateReferences();
+        migrateScoringMetadata("classpath:db/migration-session14-references", "classpath:db/migration-session14-priority");
+    }
+
     private TenantGuard metadataGuard(UUID leadId) {
         return new TenantGuard(sessions, id -> new Principal(scope.organizationId(),
                 id.equals(leadId) ? Role.LEAD_AUDITOR : Role.AUDITOR,
@@ -542,19 +582,19 @@ class FindingAuthoringPersistenceTest {
 
     private void migrateReferences() {
         migrateCvss();
-        migrateScoringMetadata("classpath:db/migration-session14-references", 1);
+        migrateScoringMetadata("classpath:db/migration-session14-references");
     }
 
-    private void migrateScoringMetadata(String lastLocation, int expected) {
+    private void migrateScoringMetadata(String... additionalLocations) {
         List<String> locations = new java.util.ArrayList<>(List.of("classpath:db/migration",
                 "classpath:db/migration-provisional", "classpath:db/migration-session07",
                 "classpath:db/migration-session08", "classpath:db/migration-session10",
                 "classpath:db/migration-session11", "classpath:db/migration-session12-review",
                 "classpath:db/migration-session12-grouping", "classpath:db/migration-session13-cvss"));
-        locations.add(lastLocation);
+        locations.addAll(List.of(additionalLocations));
         var migration = Flyway.configure().dataSource(dataSource).schemas(schema).defaultSchema(schema)
                 .locations(locations.toArray(String[]::new)).load();
-        assertEquals(expected, migration.migrate().migrationsExecuted);
+        assertEquals(1, migration.migrate().migrationsExecuted);
         assertEquals(0, migration.migrate().migrationsExecuted);
     }
 

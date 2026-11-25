@@ -1281,3 +1281,14 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - `docs/junior-execution/STEP-LOG.md`
 - `docs/junior-execution/SESSION-HANDOFF.md`
 - Builder Lead reviewed. Next action is exercise priority changes and compare CVSS readback.
+
+### 2026-11-25T02:19:49Z | JR-139 | IN REVIEW
+
+- Entered IN PROGRESS against parent `cf5400c549bddcc805ad011533424bca04ff834e`. Exercise priority override and CVSS preservation.
+- Added a PostgreSQL round-trip fixture requiring two lead decisions, previous value, trimmed rationale, actor, time, revision, ordered readback and unchanged source and assessment. Exact test results are consolidated in Session 14 validation.
+- Changed paths
+- `backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java`
+- `docs/junior-execution/STEP-REGISTER.md`
+- `docs/junior-execution/STEP-LOG.md`
+- `docs/junior-execution/SESSION-HANDOFF.md`
+- Builder Lead reviewed. Next action is exercise priority rejection and concurrent writers.

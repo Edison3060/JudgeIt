@@ -144,7 +144,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-136 | Confirm Risk priority and override audit prerequisites | 14 | DONE | Source and decision inventory in SESSION-14-SCORING-METADATA.md | Builder Lead |
 | JR-137 | Specify Risk priority and override audit contract | 14 | IN REVIEW | DEC-2026-28 and priority contract in SESSION-14-SCORING-METADATA.md | Builder Lead |
 | JR-138 | Implement Risk priority and override audit slice | 14 | IN REVIEW | V11 and scoped priority service, executable validation consolidated in Session 14 | Builder Lead |
-| JR-139 | Demonstrate Risk priority and override audit valid flow | 14 | NOT STARTED | — | — |
+| JR-139 | Demonstrate Risk priority and override audit valid flow | 14 | IN REVIEW | FindingAuthoringPersistenceTest priority round trip | Builder Lead |
 | JR-140 | Reject Risk priority and override audit hostile or failure flow | 14 | NOT STARTED | — | — |
 | JR-141 | Confirm SLA policy version model prerequisites | 15 | NOT STARTED | — | — |
 | JR-142 | Specify SLA policy version model contract | 15 | NOT STARTED | — | — |
