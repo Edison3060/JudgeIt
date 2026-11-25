@@ -499,6 +499,37 @@ class FindingAuthoringPersistenceTest {
         assertEquals(original, imports.findSource(scope, source).orElseThrow());
     }
 
+    @Test
+    void rejectsInvalidAndOutOfScopeReferencesWithoutMutatingTheFinding() {
+        migrateReferences();
+        var author = service(Role.AUDITOR, Set.of(scope.engagementId()));
+        var references = referenceService();
+        String auditor = token(actor);
+        var id = author.create(scope, auditor, UUID.randomUUID(), source, DRAFT).identity().findingId();
+        var saved = references.add(scope, auditor, id, 1, Type.CVE, CVE, CVE_URL, VERIFIED_DATE);
+        assertError(ApiErrorKind.BAD_REQUEST, () -> references.add(scope, auditor, id, 2, Type.CVE,
+                "CVE-2026-12", CVE_URL, VERIFIED_DATE));
+        assertError(ApiErrorKind.BAD_REQUEST, () -> references.add(scope, auditor, id, 2, Type.CWE,
+                "CWE-79", "javascript:", VERIFIED_DATE));
+        assertError(ApiErrorKind.BAD_REQUEST, () -> references.add(scope, auditor, id, 2, Type.CWE,
+                "CWE-79", "https://example.invalid/", VERIFIED_DATE));
+        assertError(ApiErrorKind.BAD_REQUEST, () -> references.add(scope, auditor, id, 2, Type.CVE,
+                CVE, CVE_URL, VERIFIED_DATE.plusDays(1)));
+        assertError(ApiErrorKind.CONFLICT, () -> references.add(scope, auditor, id, 2, Type.CVE,
+                CVE, CVE_URL, VERIFIED_DATE));
+        var otherIssuer = new TrustedScope(scope.organizationId(), scope.clientId(), scope.engagementId(), "other");
+        assertError(ApiErrorKind.NOT_FOUND, () -> references.list(otherIssuer, auditor, id));
+        assertError(ApiErrorKind.NOT_FOUND, () -> references.add(otherIssuer, auditor, id, 2, Type.CWE,
+                "CWE-79", CWE_URL, VERIFIED_DATE));
+        assertError(ApiErrorKind.CONFLICT, () -> references.add(scope, auditor, id, 1, Type.CWE,
+                "CWE-79", CWE_URL, VERIFIED_DATE));
+        var submitted = reviewService(UUID.randomUUID()).transition(scope, auditor, id, 2, Transition.SUBMIT);
+        assertError(ApiErrorKind.CONFLICT, () -> references.add(scope, auditor, id, 3, Type.CWE,
+                "CWE-79", CWE_URL, VERIFIED_DATE));
+        assertEquals(submitted, author.read(scope, auditor, id));
+        assertEquals(List.of(saved), references.list(scope, auditor, id));
+    }
+
     private TenantGuard metadataGuard(UUID leadId) {
         return new TenantGuard(sessions, id -> new Principal(scope.organizationId(),
                 id.equals(leadId) ? Role.LEAD_AUDITOR : Role.AUDITOR,

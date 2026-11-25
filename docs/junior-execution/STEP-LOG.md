@@ -1231,3 +1231,14 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - `docs/junior-execution/STEP-LOG.md`
 - `docs/junior-execution/SESSION-HANDOFF.md`
 - Builder Lead reviewed. Next action is exercise reference rejection and isolation.
+
+### 2026-11-25T02:12:45Z | JR-135 | IN REVIEW
+
+- Entered IN PROGRESS against parent `0a4d0dfc9caf9177413ee85b9c0ba594e7dffa71`. Exercise invalid and out-of-scope references.
+- Added stable error and unchanged-state assertions for malformed identifiers, unsafe scheme, unknown host, future date, duplicate, different issuer, stale revision and submitted finding. Exact test outcomes are captured in the Session 14 validation checkpoint.
+- Changed paths
+- `backend/src/test/java/io/muzoo/ssc/judgeit/FindingAuthoringPersistenceTest.java`
+- `docs/junior-execution/STEP-REGISTER.md`
+- `docs/junior-execution/STEP-LOG.md`
+- `docs/junior-execution/SESSION-HANDOFF.md`
+- Builder Lead reviewed. Next action is inventory risk priority prerequisites.
