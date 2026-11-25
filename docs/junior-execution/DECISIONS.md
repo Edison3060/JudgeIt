@@ -206,3 +206,7 @@ Preserve the exact CVSS v4.0 vector and separate Base and contextual scores. FIR
 ### DEC-2026-26 | PROVISIONAL | JR-127–130 | Finding scoring adapter
 
 Pin the verified Java calculator behind strict FIRST validation. Use existing Draft revision compare-and-set and an atomic V9 assessment insert. Keep successful past assessments for uncertainty-free readback in the disposable schema only. Owner approval remains open for production activation, history/retention, version support, HTTP/CSRF and assessment visibility. See SESSION-13-CVSS.md.
+
+### DEC-2026-27 | PROVISIONAL | JR-132–135 | Finding references
+
+Use exact catalog link forms and typed source metadata. The stated verification date records auditor provenance. Scope and edit checks reuse finding authoring. Catalog and retention policy, authoritative identifier verification and HTTP/CSRF remain with the owner. See SESSION-14-SCORING-METADATA.md.
