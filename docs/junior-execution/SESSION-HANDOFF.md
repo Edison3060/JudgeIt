@@ -6,6 +6,7 @@ Session 14 covers JR-131–JR-140 on `work/judgeit-phase-07`. Draft PR #7 stacks
 - JR-132 IN REVIEW at `b3bda2988fadf9bf0a370034e6052dc822e9deea`.
 - JR-133 IN REVIEW at `4c75cf6f94d5d91f4e781aedc3f32cdc55dd1dc5`.
 - JR-134 IN REVIEW at `0a4d0dfc9caf9177413ee85b9c0ba594e7dffa71`.
-- JR-135 IN REVIEW in this checkpoint.
+- JR-135 IN REVIEW at `b83fe10083e97feeb0b99c8255739f892cc9cc58`.
+- JR-136 DONE in this checkpoint.
 
-Next action is inventory risk priority prerequisites. Review the Phase 07 roadmap, SESSION-14-SCORING-METADATA.md, STEP-REGISTER.md, and STEP-LOG.md. Production activation, authenticated HTTP/CSRF, visibility and retention, authentic PLogIt and PatchIt contracts, and Phase 07 acceptance remain open.
+Next action is define the provisional priority and audit contract. Review the Phase 07 roadmap, SESSION-14-SCORING-METADATA.md, STEP-REGISTER.md, and STEP-LOG.md. Production activation, authenticated HTTP/CSRF, visibility and retention, authentic PLogIt and PatchIt contracts, and Phase 07 acceptance remain open.

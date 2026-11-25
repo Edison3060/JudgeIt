@@ -13,3 +13,7 @@ Positive fixtures use CVE-2026-123456, CWE-79 and A01:2025. The CVE is synthetic
 - https://top10.owasp.org/2025/0x00_2025-Introduction/
 
 Rollback is disposal of the isolated schema or reversion of the local checkpoint. A production migration, HTTP route, client rendering and PatchIt serialization require their own approvals and verification.
+
+## Priority inventory and open decisions
+
+The Phase 07 baseline had a complete scoped CVSS assessment adapter (V9), a standalone lifecycle and scoped authoring. No priority service, priority audit table, scoring-aware FindingDetail component, or SLA policy implementation existed. AccessPolicy already models exact organization, client and engagement grants. JudgeIt owns its local priority. The owner must approve priority vocabulary, override authority, rationale visibility and retention, and any relationship to downstream SLA. Phase 06 and Phase 07 acceptance remain open.
