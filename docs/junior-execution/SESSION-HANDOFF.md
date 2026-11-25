@@ -9,6 +9,7 @@ Session 15 covers JR-141–JR-150 on `work/judgeit-phase-08`, stacked on Phase 0
 - JR-145 IN REVIEW at `0f07e7ed32cce924d570fb2ede354c5c4e21e51e`.
 - JR-146 DONE at `7dae90288902e08576bc794cd80bc8b4dc22773e`.
 - JR-147 IN REVIEW at `3af1cf390a366106264266bd887852d691bf7f93`.
-- JR-148 IN REVIEW in this checkpoint.
+- JR-148 IN REVIEW at `d3ae393348f61e54ec9f673af105b67578c12feb`.
+- JR-149 IN REVIEW in this checkpoint.
 
-Checkpoint the positive calendar and version tests. See SESSION-15-SLA.md, STEP-REGISTER.md and STEP-LOG.md. SLA policy approval, Phase 07 sign-off, privacy, authentic exchange, and release acceptance remain open.
+Checkpoint deadline rejection tests. See SESSION-15-SLA.md, STEP-REGISTER.md and STEP-LOG.md. SLA policy approval, Phase 07 sign-off, privacy, authentic exchange, and release acceptance remain open.

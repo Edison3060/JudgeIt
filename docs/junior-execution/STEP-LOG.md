@@ -1364,3 +1364,10 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 - Added the pure SlaService under test sources. Guards require a valid start instant, matching business priority and zero pause. Due calculations return provenance without finding mutations. Five deterministic cases and a stored-policy integration case ran on Java 21. Remove the test fixture package to roll back this prototype.
 - Builder Lead reviewed. Next: Checkpoint the positive calendar and version tests.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaService.java`.
+
+### 2026-11-25T14:17:28.200Z | JR-149 | IN REVIEW
+
+- Entered IN PROGRESS against `d3ae393348f61e54ec9f673af105b67578c12feb`. Verify SLA deadlines across weekends holidays and DST.
+- Fixed clocks returned 2026-03-09T13:00:00Z from New York Friday 2026-03-06T14:00:00Z, 2026-11-02T13:00:00Z after 48 elapsed hours over the autumn change, and 2026-11-24T02:00:00Z after the Bangkok weekend and explicit Monday holiday. A PostgreSQL readback of version 1 after inserting version 2 preserved the exact key, start instant and timezone in the result. All expected and actual values matched.
+- Builder Lead reviewed. Next: Checkpoint deadline rejection tests.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaDeadlineTest.java`, `backend/src/test/java/io/muzoo/ssc/judgeit/sla/SlaPolicyPersistenceTest.java`.

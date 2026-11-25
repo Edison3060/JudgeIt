@@ -1,8 +1,11 @@
 package io.muzoo.ssc.judgeit.sla;
 
 import io.muzoo.ssc.judgeit.domain.FindingPriority.Level;
+import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.Set;
 import java.util.UUID;
 import org.flywaydb.core.Flyway;
@@ -80,6 +83,21 @@ class SlaPolicyPersistenceTest {
         assertRejection("INVALID_SLA_TIMEZONE", () -> policies.insert(elapsed(2, "+07:00")));
         assertEquals(policy, policies.require(key(1)));
         assertEquals(1, countPolicies());
+    }
+
+    @Test
+    void deadlineUsesTheRequestedPersistedPolicyAndKeepsItsProvenance() {
+        var older = elapsed(1, "America/New_York");
+        var newer = elapsed(2, "Asia/Bangkok");
+        policies.insert(older);
+        policies.insert(newer);
+        var service = new SlaService(Clock.fixed(Instant.parse("2026-11-01T00:00:00Z"), ZoneOffset.UTC));
+        var start = new SlaService.StartEvent(UUID.randomUUID(), SlaPolicy.EventKind.FINALIZED,
+                Instant.parse("2026-10-31T13:00:00Z"));
+        var deadline = service.calculate(policies.require(older.key()), start, Level.HIGH, Duration.ZERO);
+        assertEquals(new SlaService.Deadline(start.findingId(), older.key(), SlaPolicy.TimeBasis.ELAPSED,
+                "America/New_York", start.at(), Instant.parse("2026-11-02T13:00:00Z")), deadline);
+        assertEquals(2, countPolicies());
     }
 
     private SlaPolicy.Key key(int version) {
