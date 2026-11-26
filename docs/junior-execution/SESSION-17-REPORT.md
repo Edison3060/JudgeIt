@@ -37,3 +37,7 @@ Implemented `ReportRenderService.java` with fixed HTML, text escaping, identifie
 ## JR-169
 
 Verified rendering of a synthetic finalized finding. `mvn -Dtest=ReportPreviewTest test` passed 5 tests with no failures or skips. Parsed the generated HTML and checked the JudgeIt heading, five report sections, selected finding title, HIGH severity and CWE-79. The output omitted the source note, original source UUID and external URL. The tested client format is an HTML preview. PDF, report persistence and HTTP download await the approval and export work.
+
+## JR-170
+
+Verified bounded, inert rendering with missing attachments. `mvn -Dtest=ReportPreviewTest test` passed 7 tests with no failures or skips. HTML and Markdown-like fixture strings remained literal text. Parsed output contained only the intended table, with no image, link or added markup nodes. Excess rows and references, oversized content, unsupported controls and unpaired Unicode surrogates returned `INVALID_REPORT_SNAPSHOT`. A subsequent valid preview still passed. Browser and release delivery policy remain open.

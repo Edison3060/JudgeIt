@@ -175,7 +175,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-167 | Specify Safe rendered finding content contract | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-167) | Builder Lead |
 | JR-168 | Implement Safe rendered finding content slice | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-168) | Builder Lead |
 | JR-169 | Demonstrate Safe rendered finding content valid flow | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-169) | Builder Lead |
-| JR-170 | Reject Safe rendered finding content hostile or failure flow | 17 | NOT STARTED | — | — |
+| JR-170 | Reject Safe rendered finding content hostile or failure flow | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-170) | Builder Lead |
 | JR-171 | Confirm Report reviewer approval prerequisites | 18 | NOT STARTED | — | — |
 | JR-172 | Specify Report reviewer approval contract | 18 | NOT STARTED | — | — |
 | JR-173 | Implement Report reviewer approval slice | 18 | NOT STARTED | — | — |

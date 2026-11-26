@@ -1492,3 +1492,9 @@ Implemented `ReportRenderService.java` with fixed HTML, text escaping, identifie
 Verified rendering of a synthetic finalized finding. `mvn -Dtest=ReportPreviewTest test` passed 5 tests with no failures or skips. Parsed the generated HTML and checked the JudgeIt heading, five report sections, selected finding title, HIGH severity and CWE-79. The output omitted the source note, original source UUID and external URL. The tested client format is an HTML preview. PDF, report persistence and HTTP download await the approval and export work.
 
 - Checkpoint parent `cf1d6b94f6ea7e3ffba93f992327410ed2ae0ff9`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:10:05.018Z | Session 17 | JR-170 | IN REVIEW
+
+Verified bounded, inert rendering with missing attachments. `mvn -Dtest=ReportPreviewTest test` passed 7 tests with no failures or skips. HTML and Markdown-like fixture strings remained literal text. Parsed output contained only the intended table, with no image, link or added markup nodes. Excess rows and references, oversized content, unsupported controls and unpaired Unicode surrogates returned `INVALID_REPORT_SNAPSHOT`. A subsequent valid preview still passed. Browser and release delivery policy remain open.
+
+- Checkpoint parent `288eb673ac1bfffe3b36d62ef394252a4f2eb05d`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.

@@ -14,6 +14,7 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
@@ -25,6 +26,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -123,6 +125,47 @@ class ReportPreviewTest {
         assertFalse(html.contains("Private source detail"));
         assertFalse(html.contains(id(99).toString()));
         assertFalse(html.contains(REFERENCE.link()));
+    }
+
+    @Test
+    void displaysMarkupAsLiteralTextAndOmitsMissingAttachments() throws Exception {
+        var renderer = new ReportRenderService(template(AccessPolicy.Role.LEAD_AUDITOR));
+        var caption = "<strong>Example & 'quote'</strong>";
+        var summary = "![attachment](https://example.invalid/photo.png) <img src='missing.png'>";
+        var copy = new PublicationCopy(4, caption, summary);
+        var outline = new Outline("<table>Methodology marker</table>", "Summary", "Scope", "Limitations");
+        var html = renderer.renderPreview(SCOPE, token, outline,
+                List.of(candidate(SCOPE, 12, Finding.Status.FINALIZED, copy)));
+        var doc = document(html);
+
+        assertEquals(caption, doc.getElementsByTagName("th").item(4).getTextContent());
+        assertEquals(summary, doc.getElementsByTagName("td").item(1).getTextContent());
+        assertEquals(1, doc.getElementsByTagName("table").getLength());
+        assertEquals(0, doc.getElementsByTagName("strong").getLength());
+        assertEquals(0, doc.getElementsByTagName("img").getLength());
+        assertEquals(0, doc.getElementsByTagName("a").getLength());
+    }
+
+    @Test
+    void rejectsOversizedAndInvalidTextBeforeRendering() {
+        var renderer = new ReportRenderService(template(AccessPolicy.Role.LEAD_AUDITOR));
+        var valid = candidate(SCOPE, 12, Finding.Status.FINALIZED, COPY);
+
+        assertInvalidText(() -> new PublicationCopy(4, "a".repeat(257), "Copy"));
+        assertInvalidText(() -> new PublicationCopy(4, "Title", "a".repeat(2001)));
+        assertInvalidText(() -> new Outline("Methodology", "a".repeat(2001), "Scope", "Limits"));
+        assertInvalidText(() -> new PublicationCopy(4, "Control" + (char) 0, "Copy"));
+        assertInvalidText(() -> new PublicationCopy(4, "Surrogate" + (char) 0xD800, "Copy"));
+        assertInvalidText(() -> new Candidate(SCOPE, valid.finding(), COPY, ASSESSMENT,
+                Collections.nCopies(11, REFERENCE), valid.sourceLinks()));
+        assertInvalidText(() -> renderer.renderPreview(SCOPE, token, OUTLINE,
+                Collections.nCopies(51, valid)));
+
+        assertTrue(renderer.renderPreview(SCOPE, token, OUTLINE, List.of(valid)).contains(COPY.title()));
+    }
+
+    private static void assertInvalidText(Executable attempt) {
+        assertEquals("INVALID_REPORT_SNAPSHOT", assertThrows(IllegalArgumentException.class, attempt).getMessage());
     }
 
     private static Document document(String html) throws Exception {
