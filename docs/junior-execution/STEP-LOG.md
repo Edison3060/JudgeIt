@@ -1462,3 +1462,9 @@ Implemented the scoped report template and extended the existing regression work
 Verified the synthetic Lead Auditor preview assembly. `mvn -Dtest=ReportPreviewTest test` passed 1 test with no failures or skips on JDK 21.0.9 and Maven 3.9.11 after regenerating the runtime proxy settings. The assembled outline matched the fixture, the one finalized row included the explicit publication copy and HIGH severity, and its immutable internal provenance retained the exact source key. The source content and source identity were unchanged. The fixture exercises an in-memory projection; authenticated persistence and client delivery remain pending.
 
 - Checkpoint parent `95c0000ea459934c7826c74a804350b4934870d2`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:08:12.310Z | Session 17 | JR-165 | IN REVIEW
+
+Verified report eligibility and isolation. `mvn -Dtest=ReportPreviewTest test` passed 4 tests with no failures or skips. Draft, in-review, withdrawn, and unselected finalized rows were omitted. Wrong tenant scopes, client-viewer membership and absent sessions were denied before processing rows. Foreign engagement candidates, stale copy and missing or mismatched source keys were rejected with `INVALID_REPORT_SNAPSHOT`. The existing source UUID was unchanged. Approval and HTTP cases remain pending.
+
+- Checkpoint parent `62483b065d308193a87c378725f99edade686896`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.

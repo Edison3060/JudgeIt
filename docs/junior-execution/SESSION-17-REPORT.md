@@ -17,3 +17,7 @@ Implemented the scoped report template and extended the existing regression work
 ## JR-164
 
 Verified the synthetic Lead Auditor preview assembly. `mvn -Dtest=ReportPreviewTest test` passed 1 test with no failures or skips on JDK 21.0.9 and Maven 3.9.11 after regenerating the runtime proxy settings. The assembled outline matched the fixture, the one finalized row included the explicit publication copy and HIGH severity, and its immutable internal provenance retained the exact source key. The source content and source identity were unchanged. The fixture exercises an in-memory projection; authenticated persistence and client delivery remain pending.
+
+## JR-165
+
+Verified report eligibility and isolation. `mvn -Dtest=ReportPreviewTest test` passed 4 tests with no failures or skips. Draft, in-review, withdrawn, and unselected finalized rows were omitted. Wrong tenant scopes, client-viewer membership and absent sessions were denied before processing rows. Foreign engagement candidates, stale copy and missing or mismatched source keys were rejected with `INVALID_REPORT_SNAPSHOT`. The existing source UUID was unchanged. Approval and HTTP cases remain pending.

@@ -55,6 +55,50 @@ class ReportPreviewTest {
         assertEquals("Private source detail", candidate.finding().text().description());
     }
 
+    @Test
+    void omitsDraftReviewWithdrawnAndUnselectedFindings() {
+        var result = template(AccessPolicy.Role.LEAD_AUDITOR).assemble(SCOPE, token, OUTLINE, List.of(
+                candidate(SCOPE, 12, Finding.Status.DRAFT, COPY),
+                candidate(SCOPE, 13, Finding.Status.IN_REVIEW, COPY),
+                candidate(SCOPE, 14, Finding.Status.WITHDRAWN, COPY),
+                candidate(SCOPE, 15, Finding.Status.FINALIZED, null)));
+
+        assertTrue(result.rows().isEmpty());
+    }
+
+    @Test
+    void deniesForeignScopesAndMembershipBeforeProcessingRows() {
+        var lead = template(AccessPolicy.Role.LEAD_AUDITOR);
+        var foreign = new TrustedScope(id(1), id(4), id(5), "synthetic");
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> lead.assemble(foreign, token, OUTLINE, null)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> template(AccessPolicy.Role.CLIENT_VIEWER).assemble(SCOPE, token, OUTLINE, null)).getMessage());
+        assertEquals("UNAUTHENTICATED", assertThrows(SecurityException.class,
+                () -> lead.assemble(SCOPE, null, OUTLINE, null)).getMessage());
+        assertInvalid(lead, candidate(foreign, 12, Finding.Status.FINALIZED, COPY));
+        assertInvalid(lead, candidate(new TrustedScope(id(1), id(2), id(7), "synthetic"),
+                12, Finding.Status.FINALIZED, COPY));
+    }
+
+    @Test
+    void rejectsStaleSelectionAndMismatchedProvenance() {
+        var lead = template(AccessPolicy.Role.LEAD_AUDITOR);
+        assertInvalid(lead, candidate(SCOPE, 12, Finding.Status.FINALIZED,
+                new PublicationCopy(3, "Stale title", "Stale copy")));
+        var valid = candidate(SCOPE, 12, Finding.Status.FINALIZED, COPY);
+        var foreignSource = new SourceLogIdentity(id(1), id(2), id(7), "synthetic", id(99));
+        assertInvalid(lead, new Candidate(SCOPE, valid.finding(), COPY, ASSESSMENT, List.of(REFERENCE),
+                List.of(new FindingSourceLink(valid.finding().identity(), foreignSource))));
+        assertInvalid(lead, new Candidate(SCOPE, valid.finding(), COPY, ASSESSMENT, List.of(REFERENCE), List.of()));
+        assertEquals(List.of(id(99)), valid.finding().sourceLogIds());
+    }
+
+    private void assertInvalid(ReportTemplate template, Candidate candidate) {
+        assertEquals("INVALID_REPORT_SNAPSHOT", assertThrows(IllegalArgumentException.class,
+                () -> template.assemble(SCOPE, token, OUTLINE, List.of(candidate))).getMessage());
+    }
+
     private ReportTemplate template(AccessPolicy.Role role) {
         var membership = new AccessPolicy.Principal(id(1), role, Set.of(id(2)), Set.of(id(3)));
         return new ReportTemplate(new TenantGuard(sessions, user -> membership));

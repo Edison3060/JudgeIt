@@ -170,7 +170,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-162 | Specify Report scope and structure contract | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-162) | Builder Lead |
 | JR-163 | Implement Report scope and structure slice | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-163) | Builder Lead |
 | JR-164 | Demonstrate Report scope and structure valid flow | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-164) | Builder Lead |
-| JR-165 | Reject Report scope and structure hostile or failure flow | 17 | NOT STARTED | — | — |
+| JR-165 | Reject Report scope and structure hostile or failure flow | 17 | IN REVIEW | [Session 17 evidence](SESSION-17-REPORT.md#jr-165) | Builder Lead |
 | JR-166 | Confirm Safe rendered finding content prerequisites | 17 | NOT STARTED | — | — |
 | JR-167 | Specify Safe rendered finding content contract | 17 | NOT STARTED | — | — |
 | JR-168 | Implement Safe rendered finding content slice | 17 | NOT STARTED | — | — |
