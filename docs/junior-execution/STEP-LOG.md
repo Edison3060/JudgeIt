@@ -1408,3 +1408,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Added scoped authorization, stable validation, optimistic concurrency and immutable audit rejection cases to SlaExceptionPersistenceTest. The JDBC and policy regression is pending. No production transport is enabled.
 - Parent: `bd3eae2527e64b629d8861bae9a9a172e3e37653`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-156.
+
+### 2026-11-26T02:10:57Z | Session 16 | JR-156 | DONE
+
+- Reviewed App.tsx, EvidenceDetail, bootstrap policy, OfflineAppHandoff and live sibling branch source/schema using read-only GitHub calls. Confirmed missing component and production typed exporter. Verified interfaces remain provisional. No executable change.
+- Parent: `b13320147ba65490b0e66bffbb0ec5516449aa44`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-157.
