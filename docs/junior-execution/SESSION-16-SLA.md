@@ -41,3 +41,7 @@ The unregistered SlaPresentation adapter reads through the lead and export guard
 ## JR-159
 
 The Java disposable-schema test compares serialized detail and projection against the same fixture consumed by the frontend and real-browser smoke. The expected current deadline is 2026-11-04T13:00:00Z, original 2026-11-02T13:00:00Z, zone America/New_York and version 1. Exact JSON comparison also protects the allowlisted field set. The browser script asserts the UTC datetime attribute and visible zone alongside the previous inert-evidence regression. Verification outcome is reconciled in this session's regression.
+
+## JR-160
+
+With a fake local clock set to 2000 and a fresh overdue response, the panel continued to show Overdue after same-revision older and lower-revision later responses. Missing, malformed revision and wrong-finding data produced a safe unavailable view. Rationale remained inert text. The full Vitest suite passed 19 tests including three for this panel. TypeScript/Vite production build passed. Local JSON Schema validation accepted the target fixture and rejected extra rationale, non-Z time, fractional time and policy version zero. JDBC test cases assert inclusive overdue on the trusted server clock, export authorization, current-snapshot agreement, omission of private fields, and rejection of unsupported precision without mutating history. The full backend/browser evidence is reconciled below.

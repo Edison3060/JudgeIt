@@ -1428,3 +1428,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Added the shared fixture, JDBC serialization assertions, Vitest view case and headless browser deadline assertions. First Chromium wrapper lacked a local binary, so a headless browser fallback and the unchanged GitHub CI job were used for follow-up. Prior regression still checks immutable evidence display.
 - Parent: `0132c3db119d6dea3c75b6adeee3e8bb0f99ea7b`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-160.
+
+### 2026-11-26T02:15:08Z | Session 16 | JR-160 | IN REVIEW
+
+- Added server-clock, revision ordering, unauthorized export, privacy and precision assertions. npm frontend test and build passed (19 tests). JSON Schema accepted one valid and rejected four invalid cases. Final local PostgreSQL and PR regression are being reconciled.
+- Parent: `fdf40e0cbff860d6e26a28fc582aef20bc464114`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Reconcile the phase regression and controller.

@@ -28,6 +28,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import tools.jackson.databind.json.JsonMapper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -181,6 +182,34 @@ class SlaExceptionPersistenceTest {
         var projection = presentation.projectForOfflineExport(scope, leadToken, finding);
         assertEquals(fixture.get("detail"), json.valueToTree(detail));
         assertEquals(fixture.get("projection"), json.readTree(projection));
+    }
+
+    @Test
+    void serverClockMarksDueAsOverdueAndExportAlwaysReadsTheLatestAuthorizedDeadline() {
+        var initial = new SlaPresentation(exceptions, Clock.fixed(NOW, ZoneOffset.UTC));
+        assertEquals(SlaPresentation.ClockStatus.ON_TRACK, initial.detail(scope, leadToken, finding).clockStatus());
+        exceptions.extend(scope, leadToken, finding, 0, EXTENDED_DUE, "Internal rationale");
+        var atDeadline = new SlaPresentation(exceptions, Clock.fixed(EXTENDED_DUE, ZoneOffset.UTC));
+        var fresh = atDeadline.detail(scope, leadToken, finding);
+        assertEquals(SlaPresentation.ClockStatus.OVERDUE, fresh.clockStatus());
+        assertEquals("1", fresh.revision());
+        assertEquals(EXTENDED_DUE.toString(), fresh.dueAt());
+
+        var json = JsonMapper.builder().build();
+        var projection = json.readTree(atDeadline.projectForOfflineExport(scope, leadToken, finding));
+        assertEquals(EXTENDED_DUE.toString(), projection.get("dueAt").asString());
+        assertFalse(projection.has("overrideRationale"));
+        assertFalse(projection.has("actorId"));
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> atDeadline.projectForOfflineExport(scope, auditorToken, finding)).getMessage());
+        assertEquals(1, extensionCount());
+
+        var fractionalDue = EXTENDED_DUE.plusSeconds(1).plusNanos(1000);
+        exceptions.extend(scope, leadToken, finding, 1, fractionalDue, "Subsecond fixture");
+        assertRejection("SLA_EXPORT_UNSUPPORTED_TIMESTAMP",
+                () -> atDeadline.projectForOfflineExport(scope, leadToken, finding));
+        assertEquals(fractionalDue, exceptions.read(scope, leadToken, finding).dueAt());
+        assertEquals(2, extensionCount());
     }
 
     private String attemptExtension(CountDownLatch start, Instant dueAt) throws InterruptedException {

@@ -24,7 +24,10 @@ function isNewer(incoming: SlaSnapshot, latest: SlaSnapshot): boolean {
 }
 
 export function SlaPanel({ findingId, snapshot }: SlaPanelProps) {
-  const matched = snapshot?.findingId === findingId ? snapshot : null
+  const matched = snapshot?.findingId === findingId
+    && /^(0|[1-9][0-9]{0,18})$/.test(snapshot.revision)
+    && (snapshot.clockStatus === 'ON_TRACK' || snapshot.clockStatus === 'OVERDUE')
+    ? snapshot : null
   return <SlaPanelContent key={findingId} snapshot={matched} />
 }
 
