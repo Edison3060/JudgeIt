@@ -1468,3 +1468,9 @@ Verified the synthetic Lead Auditor preview assembly. `mvn -Dtest=ReportPreviewT
 Verified report eligibility and isolation. `mvn -Dtest=ReportPreviewTest test` passed 4 tests with no failures or skips. Draft, in-review, withdrawn, and unselected finalized rows were omitted. Wrong tenant scopes, client-viewer membership and absent sessions were denied before processing rows. Foreign engagement candidates, stale copy and missing or mismatched source keys were rejected with `INVALID_REPORT_SNAPSHOT`. The existing source UUID was unchanged. Approval and HTTP cases remain pending.
 
 - Checkpoint parent `62483b065d308193a87c378725f99edade686896`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:08:16.052Z | Session 17 | JR-166 | DONE
+
+Inventoried safe rendering prerequisites. Phase 08 has inert evidence display in `frontend/src/pages/EvidenceDetail.tsx`, a Chrome regression for text, attachments and the SLA panel, typed canonical finding references, and a prefix-scoped source repository. No report renderer or producer-provided attachment bytes are available in the baseline. Product and privacy owners govern disclosure and redaction, and security owns renderer and delivery review. Local Chrome 149, running `sh scripts/test-session-09-browser.sh`, passed prior evidence and SLA fixtures. There is no report migration to inventory.
+
+- Checkpoint parent `05176e727452f278ba04b05b24b8b6cab6e01a79`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
