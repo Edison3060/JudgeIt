@@ -156,7 +156,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-148 | Implement Deadline calculation service slice | 15 | IN REVIEW | Implement the isolated fixed-clock deadline calculator ([evidence](SESSION-15-SLA.md)) | Builder Lead |
 | JR-149 | Demonstrate Deadline calculation service valid flow | 15 | IN REVIEW | Verify SLA deadlines across weekends holidays and DST ([evidence](SESSION-15-SLA.md)) | Builder Lead |
 | JR-150 | Reject Deadline calculation service hostile or failure flow | 15 | IN REVIEW | Verify deadline rejection and regression behavior ([evidence](SESSION-15-SLA.md)) | Builder Lead |
-| JR-151 | Confirm Manual exceptions and change audit prerequisites | 16 | NOT STARTED | — | — |
+| JR-151 | Confirm Manual exceptions and change audit prerequisites | 16 | DONE | Scoped prerequisite inventory ([evidence](SESSION-16-SLA.md#jr-151-prerequisites)) | Builder Lead |
 | JR-152 | Specify Manual exceptions and change audit contract | 16 | NOT STARTED | — | — |
 | JR-153 | Implement Manual exceptions and change audit slice | 16 | NOT STARTED | — | — |
 | JR-154 | Demonstrate Manual exceptions and change audit valid flow | 16 | NOT STARTED | — | — |
