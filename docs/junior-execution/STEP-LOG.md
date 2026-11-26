@@ -1456,3 +1456,9 @@ Specified the provisional report outline and typed snapshot boundary. Use JudgeI
 Implemented the scoped report template and extended the existing regression workflow to Phase 09. `ReportTemplate.java` owns outline validation, finalized finding selection, linkage checks and internal provenance. It makes no writes and introduces no migration. Maven on JDK 21.0.9 compiled the main and test sources successfully. The first focused test run then failed while resolving Surefire artifacts. The component is unregistered and can be dropped without data rollback. Report policy and trusted snapshot wiring remain pending.
 
 - Checkpoint parent `3de27863bfbdc739985a78c98944e1c7dae27f88`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:07:35.296Z | Session 17 | JR-164 | IN REVIEW
+
+Verified the synthetic Lead Auditor preview assembly. `mvn -Dtest=ReportPreviewTest test` passed 1 test with no failures or skips on JDK 21.0.9 and Maven 3.9.11 after regenerating the runtime proxy settings. The assembled outline matched the fixture, the one finalized row included the explicit publication copy and HIGH severity, and its immutable internal provenance retained the exact source key. The source content and source identity were unchanged. The fixture exercises an in-memory projection; authenticated persistence and client delivery remain pending.
+
+- Checkpoint parent `95c0000ea459934c7826c74a804350b4934870d2`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.

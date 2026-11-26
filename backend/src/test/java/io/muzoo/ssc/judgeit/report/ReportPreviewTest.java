@@ -1,0 +1,76 @@
+package io.muzoo.ssc.judgeit.report;
+
+import io.muzoo.ssc.judgeit.domain.CvssAssessment;
+import io.muzoo.ssc.judgeit.domain.Finding;
+import io.muzoo.ssc.judgeit.domain.FindingIdentity;
+import io.muzoo.ssc.judgeit.domain.FindingReference;
+import io.muzoo.ssc.judgeit.domain.FindingSourceLink;
+import io.muzoo.ssc.judgeit.domain.SourceLogIdentity;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy;
+import io.muzoo.ssc.judgeit.report.ReportTemplate.Candidate;
+import io.muzoo.ssc.judgeit.report.ReportTemplate.Outline;
+import io.muzoo.ssc.judgeit.report.ReportTemplate.PublicationCopy;
+import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
+import io.muzoo.ssc.judgeit.security.SessionRegistry;
+import io.muzoo.ssc.judgeit.security.TenantGuard;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ReportPreviewTest {
+    private static final TrustedScope SCOPE = new TrustedScope(id(1), id(2), id(3), "synthetic");
+    private static final Outline OUTLINE = new Outline("Reviewed controls", "One finding",
+            "Synthetic engagement", "No attachments supplied");
+    private static final PublicationCopy COPY = new PublicationCopy(4, "Approved finding", "Client-safe copy");
+    private static final CvssAssessment ASSESSMENT = new CvssAssessment(
+            "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+            CvssAssessment.Nomenclature.B, new BigDecimal("7.5"), new BigDecimal("7.5"), "fixture");
+    private static final FindingReference REFERENCE = new FindingReference(FindingReference.Type.CWE,
+            "CWE-79", "https://cwe.mitre.org/data/definitions/79.html", LocalDate.of(2026, 11, 26));
+
+    private final SessionRegistry sessions = new SessionRegistry(Clock.systemUTC(), Duration.ofMinutes(5));
+    private final String token = sessions.issue(new SessionRegistry.Identity(id(10), id(1))).token();
+
+    @Test
+    void assemblesExplicitCopyAndPreservesOriginalSourceKeyInternally() {
+        Candidate candidate = candidate(SCOPE, 12, Finding.Status.FINALIZED, COPY);
+        var preview = template(AccessPolicy.Role.LEAD_AUDITOR).assemble(SCOPE, token, OUTLINE, List.of(candidate));
+        var row = preview.rows().getFirst();
+
+        assertEquals(OUTLINE, preview.outline());
+        assertEquals(candidate.finding().identity(), row.identity());
+        assertEquals(COPY, row.copy());
+        assertEquals(CvssAssessment.Severity.HIGH, row.severity());
+        assertEquals(List.of(REFERENCE), row.references());
+        assertEquals(List.of(candidate.sourceLinks().getFirst().source()), row.provenance());
+        assertThrows(UnsupportedOperationException.class, () -> preview.rows().clear());
+        assertEquals("Private source detail", candidate.finding().text().description());
+    }
+
+    private ReportTemplate template(AccessPolicy.Role role) {
+        var membership = new AccessPolicy.Principal(id(1), role, Set.of(id(2)), Set.of(id(3)));
+        return new ReportTemplate(new TenantGuard(sessions, user -> membership));
+    }
+
+    private static Candidate candidate(TrustedScope scope, int number, Finding.Status status, PublicationCopy copy) {
+        var identity = new FindingIdentity(scope.organizationId(), scope.clientId(), id(number));
+        var text = new Finding.DraftText("Internal title", "Private source detail", "Private impact", "Private notes");
+        var finding = new Finding(identity, text, status, 4, List.of(id(99)));
+        var source = new SourceLogIdentity(scope.organizationId(), scope.clientId(),
+                scope.engagementId(), scope.issuerNamespace(), id(99));
+        return new Candidate(scope, finding, copy, ASSESSMENT, List.of(REFERENCE),
+                List.of(new FindingSourceLink(identity, source)));
+    }
+
+    private static UUID id(int number) {
+        return new UUID(0, number);
+    }
+}

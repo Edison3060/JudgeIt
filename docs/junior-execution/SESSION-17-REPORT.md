@@ -13,3 +13,7 @@ Specified the provisional report outline and typed snapshot boundary. Use JudgeI
 ## JR-163
 
 Implemented the scoped report template and extended the existing regression workflow to Phase 09. `ReportTemplate.java` owns outline validation, finalized finding selection, linkage checks and internal provenance. It makes no writes and introduces no migration. Maven on JDK 21.0.9 compiled the main and test sources successfully. The first focused test run then failed while resolving Surefire artifacts. The component is unregistered and can be dropped without data rollback. Report policy and trusted snapshot wiring remain pending.
+
+## JR-164
+
+Verified the synthetic Lead Auditor preview assembly. `mvn -Dtest=ReportPreviewTest test` passed 1 test with no failures or skips on JDK 21.0.9 and Maven 3.9.11 after regenerating the runtime proxy settings. The assembled outline matched the fixture, the one finalized row included the explicit publication copy and HIGH severity, and its immutable internal provenance retained the exact source key. The source content and source identity were unchanged. The fixture exercises an in-memory projection; authenticated persistence and client delivery remain pending.
