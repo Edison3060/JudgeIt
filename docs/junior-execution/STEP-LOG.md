@@ -1403,3 +1403,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Added SlaExceptionPersistenceTest with V1/V2/V6/V7/V12/V13 fixture locations and exact expected extension evidence. The first local Maven attempt reached compile and failed because the base JDK supplied a runtime without its Java 21 compiler. No pass claimed at this checkpoint.
 - Parent: `ad19fa953b78c29a3e22f7aa3cb72c7935a11850`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-155.
+
+### 2026-11-26T02:09:56Z | Session 16 | JR-155 | IN REVIEW
+
+- Added scoped authorization, stable validation, optimistic concurrency and immutable audit rejection cases to SlaExceptionPersistenceTest. The JDBC and policy regression is pending. No production transport is enabled.
+- Parent: `bd3eae2527e64b629d8861bae9a9a172e3e37653`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-156.

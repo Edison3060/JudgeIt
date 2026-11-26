@@ -19,3 +19,7 @@ V13 adds test-only `ci_sla_assignments` and `ci_sla_extensions`. The scoped repo
 ## JR-154
 
 The disposable PostgreSQL case `leadExtensionPreservesPolicyAndOriginalDeadlineAndRecordsAnAuditEvent` uses an exact policy version and a computed November 2 deadline. Its assertions cover actor, trimmed rationale, before/after, recorded instant and new lookup. Verification is pending at this checkpoint after the base executor Java had no matching compiler. See the session regression for the executed result. No HTTP route applies to the isolated slice.
+
+## JR-155
+
+The negative fixture asserts ACCESS_DENIED for ordinary auditors and another engagement, SLA_ASSIGNMENT_NOT_FOUND for another issuer, INVALID_SLA_EXTENSION for blank reason and a reduced due instant, and SLA_REVISION_CONFLICT for replay. Two same-revision extension requests must leave exactly one record. An actual database update, delete and truncate must fail and leave the row and immutable original intact. Local execution will be reconciled with the regression.

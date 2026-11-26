@@ -14,14 +14,19 @@ import java.time.ZoneOffset;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -113,5 +118,74 @@ class SlaExceptionPersistenceTest {
         assertEquals(ORIGINAL_DUE, persisted.originalDueAt());
         assertEquals(EXTENDED_DUE, persisted.dueAt());
         assertEquals(change, persisted.latest());
+    }
+
+    @Test
+    void deniedAndInvalidExtensionsCannotChangeTheAssignmentOrEraseHistory() {
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> exceptions.extend(scope, auditorToken, finding, 0, EXTENDED_DUE, "Reason")).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> exceptions.read(scope, auditorToken, finding)).getMessage());
+        var wrongIssuer = new TrustedScope(organization, client, engagement, "another-issuer");
+        assertRejection("SLA_ASSIGNMENT_NOT_FOUND",
+                () -> exceptions.extend(wrongIssuer, leadToken, finding, 0, EXTENDED_DUE, "Reason"));
+        var otherEngagement = new TrustedScope(organization, client, UUID.randomUUID(), scope.issuerNamespace());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> exceptions.read(otherEngagement, leadToken, finding)).getMessage());
+        assertRejection("INVALID_SLA_EXTENSION",
+                () -> exceptions.extend(scope, leadToken, finding, 0, EXTENDED_DUE, " "));
+        assertRejection("INVALID_SLA_EXTENSION",
+                () -> exceptions.extend(scope, leadToken, finding, 0, ORIGINAL_DUE.minusSeconds(1), "Reason"));
+        assertEquals(0, extensionCount());
+        var committed = exceptions.extend(scope, leadToken, finding, 0, EXTENDED_DUE, "Reviewed");
+        assertRejection("SLA_REVISION_CONFLICT",
+                () -> exceptions.extend(scope, leadToken, finding, 0, EXTENDED_DUE.plusSeconds(1), "Replay"));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("UPDATE " + schema + ".ci_sla_assignments SET original_due_at=original_due_at"));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("DELETE FROM " + schema + ".ci_sla_extensions"));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.execute("TRUNCATE " + schema + ".ci_sla_extensions"));
+        var persisted = exceptions.read(scope, leadToken, finding);
+        assertEquals(ORIGINAL_DUE, persisted.originalDueAt());
+        assertEquals(committed, persisted.latest());
+        assertEquals(1, extensionCount());
+    }
+
+    @Test
+    void concurrentExtensionsAtTheSameRevisionAcceptExactlyOneAuditRecord() throws Exception {
+        var start = new CountDownLatch(1);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var first = executor.submit(() -> attemptExtension(start, EXTENDED_DUE));
+            var second = executor.submit(() -> attemptExtension(start, EXTENDED_DUE.plusSeconds(60)));
+            start.countDown();
+            assertEquals(Set.of("ACCEPTED", "SLA_REVISION_CONFLICT"),
+                    Set.of(first.get(10, TimeUnit.SECONDS), second.get(10, TimeUnit.SECONDS)));
+        }
+        var latest = exceptions.read(scope, leadToken, finding);
+        assertEquals(1, latest.revision());
+        assertEquals(ORIGINAL_DUE, latest.latest().priorDueAt());
+        assertTrue(Set.of(EXTENDED_DUE, EXTENDED_DUE.plusSeconds(60)).contains(latest.dueAt()));
+        assertEquals(1, extensionCount());
+    }
+
+    private String attemptExtension(CountDownLatch start, Instant dueAt) throws InterruptedException {
+        if (!start.await(5, TimeUnit.SECONDS)) {
+            throw new IllegalStateException("Test start was not released");
+        }
+        try {
+            exceptions.extend(scope, leadToken, finding, 0, dueAt, "Reviewed");
+            return "ACCEPTED";
+        } catch (IllegalArgumentException rejected) {
+            return rejected.getMessage();
+        }
+    }
+
+    private int extensionCount() {
+        return jdbc.queryForObject("SELECT count(*) FROM " + schema + ".ci_sla_extensions", Integer.class);
+    }
+
+    private static void assertRejection(String code, Runnable action) {
+        assertEquals(code, assertThrows(IllegalArgumentException.class, action::run).getMessage());
     }
 }
