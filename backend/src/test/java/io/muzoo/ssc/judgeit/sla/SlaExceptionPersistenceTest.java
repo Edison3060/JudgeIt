@@ -1,0 +1,117 @@
+package io.muzoo.ssc.judgeit.sla;
+
+import io.muzoo.ssc.judgeit.domain.FindingPriority.Level;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
+import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
+import io.muzoo.ssc.judgeit.security.SessionRegistry;
+import io.muzoo.ssc.judgeit.security.TenantGuard;
+import io.muzoo.ssc.judgeit.sla.SlaExceptionStore.Change;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
+class SlaExceptionPersistenceTest {
+    private static final Instant START = Instant.parse("2026-10-31T13:00:00Z");
+    private static final Instant ORIGINAL_DUE = Instant.parse("2026-11-02T13:00:00Z");
+    private static final Instant EXTENDED_DUE = Instant.parse("2026-11-04T13:00:00Z");
+    private static final Instant NOW = Instant.parse("2026-11-01T10:00:00Z");
+    private final UUID organization = UUID.randomUUID();
+    private final UUID client = UUID.randomUUID();
+    private final UUID engagement = UUID.randomUUID();
+    private final UUID finding = UUID.randomUUID();
+    private final UUID lead = UUID.randomUUID();
+    private final UUID auditor = UUID.randomUUID();
+    private final TrustedScope scope = new TrustedScope(organization, client, engagement, "fixture");
+
+    private JdbcTemplate jdbc;
+    private String schema;
+    private String leadToken;
+    private String auditorToken;
+    private TenantGuard guard;
+    private SlaExceptionStore store;
+    private SlaExceptionService exceptions;
+
+    @BeforeEach
+    void prepareDisposableSchema() {
+        assumeTrue("true".equals(System.getenv("JUDGEIT_EPHEMERAL_SCHEMA_TESTS")));
+        assertEquals("true", System.getenv("GITHUB_ACTIONS"));
+        assertEquals("jdbc:postgresql://127.0.0.1:5432/judgeit_ci", System.getenv("SPRING_DATASOURCE_URL"));
+        var dataSource = new DriverManagerDataSource(System.getenv("SPRING_DATASOURCE_URL"),
+                System.getenv("SPRING_DATASOURCE_USERNAME"), System.getenv("SPRING_DATASOURCE_PASSWORD"));
+        jdbc = new JdbcTemplate(dataSource);
+        schema = "judgeit_ci_" + UUID.randomUUID().toString().replace("-", "");
+        var migrations = Flyway.configure().dataSource(dataSource).schemas(schema).defaultSchema(schema)
+                .locations("classpath:db/migration", "classpath:db/migration-provisional",
+                        "classpath:db/migration-session11", "classpath:db/migration-session12-review",
+                        "classpath:db/migration-session15-sla", "classpath:db/migration-session16-sla").load();
+        assertEquals(6, migrations.migrate().migrationsExecuted);
+        assertEquals(0, migrations.migrate().migrationsExecuted);
+        jdbc.update("INSERT INTO " + schema + ".ci_organizations VALUES (?)", organization);
+        jdbc.update("INSERT INTO " + schema + ".ci_clients VALUES (?, ?)", organization, client);
+        jdbc.update("INSERT INTO " + schema + ".ci_engagements VALUES (?, ?, ?)", organization, client, engagement);
+        jdbc.update("""
+                INSERT INTO %s.ci_findings
+                    (organization_id, client_id, finding_id, title, authoring_engagement_id, authoring_issuer,
+                     created_by, create_request_id, description, impact, remediation, status, revision)
+                VALUES (?, ?, ?, 'Synthetic finding', ?, ?, ?, ?, 'Description', 'Impact', 'Remediation', 'FINALIZED', 3)
+                """.formatted(schema), organization, client, finding, engagement, scope.issuerNamespace(),
+                auditor, UUID.randomUUID());
+        var policy = new SlaPolicy(new SlaPolicy.Key(organization, client, 1),
+                Instant.parse("2026-01-01T00:00:00Z"), SlaPolicy.EventKind.FINALIZED, Level.HIGH,
+                SlaPolicy.TimeBasis.ELAPSED, SlaPolicy.parseZone("America/New_York"), 2, Set.of());
+        var policies = new SlaPolicyStore(jdbc, schema);
+        policies.insert(policy);
+        var clock = Clock.fixed(NOW, ZoneOffset.UTC);
+        var sessions = new SessionRegistry(clock, Duration.ofHours(1));
+        var memberships = Map.of(
+                lead, new Principal(organization, Role.LEAD_AUDITOR, Set.of(client), Set.of(engagement)),
+                auditor, new Principal(organization, Role.AUDITOR, Set.of(client), Set.of(engagement)));
+        guard = new TenantGuard(sessions, memberships::get);
+        leadToken = sessions.issue(new SessionRegistry.Identity(lead, organization)).token();
+        auditorToken = sessions.issue(new SessionRegistry.Identity(auditor, organization)).token();
+        store = new SlaExceptionStore(jdbc, schema);
+        var deadline = new SlaService(clock).calculate(policies.require(policy.key()),
+                new SlaService.StartEvent(finding, SlaPolicy.EventKind.FINALIZED, START), Level.HIGH, Duration.ZERO);
+        assertTrue(store.assign(scope, deadline));
+        exceptions = new SlaExceptionService(guard, store, clock);
+    }
+
+    @AfterEach
+    void dropDisposableSchema() {
+        if (schema != null) {
+            jdbc.execute("DROP SCHEMA " + schema + " CASCADE");
+        }
+    }
+
+    @Test
+    void leadExtensionPreservesPolicyAndOriginalDeadlineAndRecordsAnAuditEvent() {
+        var initial = exceptions.read(scope, leadToken, finding);
+        assertEquals(0, initial.revision());
+        assertEquals(ORIGINAL_DUE, initial.dueAt());
+
+        var change = exceptions.extend(scope, leadToken, finding, 0, EXTENDED_DUE, " Owner review ");
+        assertEquals(new Change(1, ORIGINAL_DUE, EXTENDED_DUE, lead, "Owner review", NOW), change);
+        var persisted = new SlaExceptionStore(jdbc, schema).find(scope, finding).orElseThrow();
+        assertEquals(1, persisted.policyVersion());
+        assertEquals("America/New_York", persisted.timezone());
+        assertEquals(START, persisted.startedAt());
+        assertEquals(ORIGINAL_DUE, persisted.originalDueAt());
+        assertEquals(EXTENDED_DUE, persisted.dueAt());
+        assertEquals(change, persisted.latest());
+    }
+}

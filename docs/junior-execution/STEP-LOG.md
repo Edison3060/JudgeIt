@@ -1398,3 +1398,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Reviewed V13 and SlaExceptionStore/Service. The test-only code uses the existing scoped lead authorization and stable errors. Local compiler verification is in progress. No runtime activation or reclassification.
 - Parent: `c1e4a8b40a2268b40b6cb44f72fe13702c073725`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-154.
+
+### 2026-11-26T02:09:53Z | Session 16 | JR-154 | IN REVIEW
+
+- Added SlaExceptionPersistenceTest with V1/V2/V6/V7/V12/V13 fixture locations and exact expected extension evidence. The first local Maven attempt reached compile and failed because the base JDK supplied a runtime without its Java 21 compiler. No pass claimed at this checkpoint.
+- Parent: `ad19fa953b78c29a3e22f7aa3cb72c7935a11850`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-155.

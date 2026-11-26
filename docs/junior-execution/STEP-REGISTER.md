@@ -159,7 +159,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-151 | Confirm Manual exceptions and change audit prerequisites | 16 | DONE | Scoped prerequisite inventory ([evidence](SESSION-16-SLA.md#jr-151-prerequisites)) | Builder Lead |
 | JR-152 | Specify Manual exceptions and change audit contract | 16 | IN REVIEW | Specify a provisional scoped SLA extension ([evidence](SESSION-16-SLA.md#jr-152)) | Builder Lead |
 | JR-153 | Implement Manual exceptions and change audit slice | 16 | IN REVIEW | Implement disposable SLA exception ledger ([evidence](SESSION-16-SLA.md#jr-153)) | Builder Lead |
-| JR-154 | Demonstrate Manual exceptions and change audit valid flow | 16 | NOT STARTED | — | — |
+| JR-154 | Demonstrate Manual exceptions and change audit valid flow | 16 | IN REVIEW | Verify lead extensions preserve original deadline ([evidence](SESSION-16-SLA.md#jr-154)) | Builder Lead |
 | JR-155 | Reject Manual exceptions and change audit hostile or failure flow | 16 | NOT STARTED | — | — |
 | JR-156 | Confirm SLA UI and export fields prerequisites | 16 | NOT STARTED | — | — |
 | JR-157 | Specify SLA UI and export fields contract | 16 | NOT STARTED | — | — |

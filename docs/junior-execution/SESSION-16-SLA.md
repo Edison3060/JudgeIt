@@ -15,3 +15,7 @@ Acceptance fixture: a November 2 13:00 UTC original deadline at revision 0 exten
 ## JR-153
 
 V13 adds test-only `ci_sla_assignments` and `ci_sla_extensions`. The scoped repository pins the policy/zone and finds the latest audited extension in the same read. The primary key rejects simultaneous writes for one revision. Update, delete and truncate triggers preserve assignment and extensions. Only the authorized service constructs accepted audit events. Rollback is dropping the disposable schema. No runtime controller or migration wiring was added. Build and live disposable-schema evidence are tracked with JR-154/155.
+
+## JR-154
+
+The disposable PostgreSQL case `leadExtensionPreservesPolicyAndOriginalDeadlineAndRecordsAnAuditEvent` uses an exact policy version and a computed November 2 deadline. Its assertions cover actor, trimmed rationale, before/after, recorded instant and new lookup. Verification is pending at this checkpoint after the base executor Java had no matching compiler. See the session regression for the executed result. No HTTP route applies to the isolated slice.
