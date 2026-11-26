@@ -222,3 +222,7 @@ Test policy versions in disposable PostgreSQL. Retain exact versions and bind th
 ### DEC-2026-30 | PROVISIONAL | JR-147–150 | Deadline arithmetic
 
 Keep the arithmetic in test sources until the authorized event, priority rules, deadline persistence and visibility are approved. Exercise fixed clocks and exact policy keys. Separate elapsed UTC durations from policy-local business dates. Reject unsupported pauses, impossible timestamps and overflow. Owner approval of the actual event source, calendar, timezone semantics and exception authority remains open. See SESSION-15-SLA.md.
+
+### DEC-2026-31 | PROVISIONAL | JR-152–155 | Scoped extension ledger
+
+Keep a disposable immutable assignment and append-only revisioned extensions. The existing scoped finalization permission is the closest prototype guard for a designated lead. A dedicated authority, rationale visibility, reassignment, reclassification, permissible extension bounds and retention require owner review. The experiment has no HTTP routing or production migration. See SESSION-16-SLA.md.
