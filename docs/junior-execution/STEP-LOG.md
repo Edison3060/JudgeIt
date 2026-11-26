@@ -1438,3 +1438,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - All ten JR checkpoints were pushed and their statuses reviewed. JR-151 and JR-156 are DONE source inventories. JR-152–155 and JR-157–160 are IN REVIEW for owner, production and integration evidence. Executable `d45657b936f5b818d4d05d41865b2edf045dde44` passed [Pull request CI 45741171966](https://github.com/Edison3060/JudgeIt/actions/runs/45741171966) and [Push CI 45741163886](https://github.com/Edison3060/JudgeIt/actions/runs/45741163886). Local regression passed 88 JUnit on PostgreSQL 16.9, 19 Vitest, TypeScript/Vite, prior regressions and headless Chrome. The shared synthetic projection passed schema verification.
 - Draft PR #8 remains stacked on Phase 07. No release is approved. READY WITH PROVISIONAL INTEGRATION for independent report assembly. The live controller alone selects the next session.
+
+### 2026-11-26T14:02:53.781Z | Session 17 | JR-161 | DONE
+
+Inventoried report ownership and open requirements. Product Spec §4.4 leaves branded format and sections open. At Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`, the implementation inventory contains a scoped finding repository and lifecycle, CVSS assessment, references, and immutable source links. No report package, route, approval record or client export exists. Compared the Phase 08 head to main and confirmed draft PR #8 and its preceding successful PR regression 45741171966. The product owner owns scope/branding and section approval. The privacy and security owners own disclosure, entitlement and release requirements. Phase 08 sign-off is pending. This inventory required no migration or API call.
+
+- Checkpoint parent `bb18b27792024c3c344b7539fe60e21eec1acf93`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
