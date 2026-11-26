@@ -1486,3 +1486,9 @@ Specified a bounded UTF-8 HTML preview as the provisional renderer. Treat author
 Implemented `ReportRenderService.java` with fixed HTML, text escaping, identifier-only references and a restrictive document policy. The renderer accepts only a snapshot assembled under the existing scoped Lead Auditor permission. Source keys remain internal and the renderer has no attachment, file or network access. Strengthened source-key equality so duplicate or over-limit source lists are rejected before copying. Maven compiled both classes and the 4 assembly tests passed. There is no route, persistent artifact, schema migration or rollback operation.
 
 - Checkpoint parent `1dad7fa5e32b6ae1c722831762ccd0e6306885aa`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:09:27.892Z | Session 17 | JR-169 | IN REVIEW
+
+Verified rendering of a synthetic finalized finding. `mvn -Dtest=ReportPreviewTest test` passed 5 tests with no failures or skips. Parsed the generated HTML and checked the JudgeIt heading, five report sections, selected finding title, HIGH severity and CWE-79. The output omitted the source note, original source UUID and external URL. The tested client format is an HTML preview. PDF, report persistence and HTTP download await the approval and export work.
+
+- Checkpoint parent `cf1d6b94f6ea7e3ffba93f992327410ed2ae0ff9`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.

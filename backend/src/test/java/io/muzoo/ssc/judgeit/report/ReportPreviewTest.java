@@ -14,6 +14,12 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import org.junit.jupiter.api.Test;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
+
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.StringReader;
 
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -92,6 +98,38 @@ class ReportPreviewTest {
                 List.of(new FindingSourceLink(valid.finding().identity(), foreignSource))));
         assertInvalid(lead, new Candidate(SCOPE, valid.finding(), COPY, ASSESSMENT, List.of(REFERENCE), List.of()));
         assertEquals(List.of(id(99)), valid.finding().sourceLogIds());
+    }
+
+    @Test
+    void rendersBrandedOutlineAndAllowlistedFindingFields() throws Exception {
+        var renderer = new ReportRenderService(template(AccessPolicy.Role.LEAD_AUDITOR));
+        var html = renderer.renderPreview(SCOPE, token, OUTLINE,
+                List.of(candidate(SCOPE, 12, Finding.Status.FINALIZED, COPY)));
+        var doc = document(html);
+
+        assertEquals("JudgeIt audit report", doc.getElementsByTagName("h1").item(0).getTextContent());
+        var headings = doc.getElementsByTagName("h2");
+        assertEquals(5, headings.getLength());
+        assertEquals("Executive summary", headings.item(0).getTextContent());
+        assertEquals("Scope", headings.item(1).getTextContent());
+        assertEquals("Methodology", headings.item(2).getTextContent());
+        assertEquals("Limitations", headings.item(3).getTextContent());
+        assertEquals("Findings", headings.item(4).getTextContent());
+        assertEquals("Approved finding", doc.getElementsByTagName("th").item(4).getTextContent());
+        var cells = doc.getElementsByTagName("td");
+        assertEquals("HIGH", cells.item(0).getTextContent());
+        assertEquals("Client-safe copy", cells.item(1).getTextContent());
+        assertEquals("CWE-79", cells.item(2).getTextContent());
+        assertFalse(html.contains("Private source detail"));
+        assertFalse(html.contains(id(99).toString()));
+        assertFalse(html.contains(REFERENCE.link()));
+    }
+
+    private static Document document(String html) throws Exception {
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+        return factory.newDocumentBuilder().parse(new InputSource(new StringReader(html)));
     }
 
     private void assertInvalid(ReportTemplate template, Candidate candidate) {

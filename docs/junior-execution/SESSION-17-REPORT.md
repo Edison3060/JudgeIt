@@ -33,3 +33,7 @@ Specified a bounded UTF-8 HTML preview as the provisional renderer. Treat author
 ## JR-168
 
 Implemented `ReportRenderService.java` with fixed HTML, text escaping, identifier-only references and a restrictive document policy. The renderer accepts only a snapshot assembled under the existing scoped Lead Auditor permission. Source keys remain internal and the renderer has no attachment, file or network access. Strengthened source-key equality so duplicate or over-limit source lists are rejected before copying. Maven compiled both classes and the 4 assembly tests passed. There is no route, persistent artifact, schema migration or rollback operation.
+
+## JR-169
+
+Verified rendering of a synthetic finalized finding. `mvn -Dtest=ReportPreviewTest test` passed 5 tests with no failures or skips. Parsed the generated HTML and checked the JudgeIt heading, five report sections, selected finding title, HIGH severity and CWE-79. The output omitted the source note, original source UUID and external URL. The tested client format is an HTML preview. PDF, report persistence and HTTP download await the approval and export work.
