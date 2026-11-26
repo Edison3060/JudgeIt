@@ -1450,3 +1450,9 @@ Inventoried report ownership and open requirements. Product Spec §4.4 leaves br
 Specified the provisional report outline and typed snapshot boundary. Use JudgeIt branding and fixed sections for methodology, executive summary, scope, limitations and findings. A JudgeIt report author supplies bounded section copy and explicit redacted finding copy. The snapshot adapter supplies finalized, scoped findings, CVSS severity, structured reference IDs and immutable internal source keys from one consistent revision. Require the existing scoped lead permission, reject mixed scope and stale approved copy, and omit ineligible findings. The acceptance fixtures exercise a finalized finding plus draft, withdrawn, foreign-scope and stale cases. The owner still needs to approve branding, sections, allowed disclosure and external access.
 
 - Checkpoint parent `1c99d3ea3803482c046b7f6ba0fecb7f26999def`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:06:15.032Z | Session 17 | JR-163 | IN REVIEW
+
+Implemented the scoped report template and extended the existing regression workflow to Phase 09. `ReportTemplate.java` owns outline validation, finalized finding selection, linkage checks and internal provenance. It makes no writes and introduces no migration. Maven on JDK 21.0.9 compiled the main and test sources successfully. The first focused test run then failed while resolving Surefire artifacts. The component is unregistered and can be dropped without data rollback. Report policy and trusted snapshot wiring remain pending.
+
+- Checkpoint parent `3de27863bfbdc739985a78c98944e1c7dae27f88`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.

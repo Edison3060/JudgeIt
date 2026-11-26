@@ -1,9 +1,9 @@
 name: Phase 06 finding authoring checks
 on:
   push:
-    branches: [work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08]
+    branches: [work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09]
   pull_request:
-    branches: [work/judgeit-phase-05, work/judgeit-phase-06, work/judgeit-phase-07]
+    branches: [work/judgeit-phase-05, work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08]
 permissions:
   contents: read
 jobs:
