@@ -1444,3 +1444,9 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 Inventoried report ownership and open requirements. Product Spec §4.4 leaves branded format and sections open. At Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`, the implementation inventory contains a scoped finding repository and lifecycle, CVSS assessment, references, and immutable source links. No report package, route, approval record or client export exists. Compared the Phase 08 head to main and confirmed draft PR #8 and its preceding successful PR regression 45741171966. The product owner owns scope/branding and section approval. The privacy and security owners own disclosure, entitlement and release requirements. Phase 08 sign-off is pending. This inventory required no migration or API call.
 
 - Checkpoint parent `bb18b27792024c3c344b7539fe60e21eec1acf93`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:03:12.200Z | Session 17 | JR-162 | IN REVIEW
+
+Specified the provisional report outline and typed snapshot boundary. Use JudgeIt branding and fixed sections for methodology, executive summary, scope, limitations and findings. A JudgeIt report author supplies bounded section copy and explicit redacted finding copy. The snapshot adapter supplies finalized, scoped findings, CVSS severity, structured reference IDs and immutable internal source keys from one consistent revision. Require the existing scoped lead permission, reject mixed scope and stale approved copy, and omit ineligible findings. The acceptance fixtures exercise a finalized finding plus draft, withdrawn, foreign-scope and stale cases. The owner still needs to approve branding, sections, allowed disclosure and external access.
+
+- Checkpoint parent `1c99d3ea3803482c046b7f6ba0fecb7f26999def`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.

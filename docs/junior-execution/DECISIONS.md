@@ -230,3 +230,7 @@ Keep a disposable immutable assignment and append-only revisioned extensions. Th
 ### DEC-2026-32 | PROVISIONAL | JR-157–160 | SLA display and offline projection
 
 Derive both views from a scoped authoritative SLA assignment. Only the lead view includes rationale. Keep explicit UTC instants, the policy IANA zone and the server observation time. Use a strict local offline projection and defer the full PatchIt envelope to Phase 10. Product and privacy owners must approve the display and handoff.
+
+### DEC-2026-33 | PROVISIONAL | JR-161–JR-165 | Report preview scope
+
+Specified the provisional report outline and typed snapshot boundary. Use JudgeIt branding and fixed sections for methodology, executive summary, scope, limitations and findings. A JudgeIt report author supplies bounded section copy and explicit redacted finding copy. The snapshot adapter supplies finalized, scoped findings, CVSS severity, structured reference IDs and immutable internal source keys from one consistent revision. Require the existing scoped lead permission, reject mixed scope and stale approved copy, and omit ineligible findings. The acceptance fixtures exercise a finalized finding plus draft, withdrawn, foreign-scope and stale cases. The owner still needs to approve branding, sections, allowed disclosure and external access.
