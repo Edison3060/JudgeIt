@@ -1393,3 +1393,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Reviewed typed assignment/change inputs, V7 scope and V12 policy dependencies. Positive and rejection fixtures specified in SESSION-16-SLA.md. Owner approval for mandate, reclassification and retention is pending. No executable change.
 - Parent: `9564894f98a50b18f5efc16f000deafdaf093006`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-153.
+
+### 2026-11-26T02:07:48Z | Session 16 | JR-153 | IN REVIEW
+
+- Reviewed V13 and SlaExceptionStore/Service. The test-only code uses the existing scoped lead authorization and stable errors. Local compiler verification is in progress. No runtime activation or reclassification.
+- Parent: `c1e4a8b40a2268b40b6cb44f72fe13702c073725`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-154.
