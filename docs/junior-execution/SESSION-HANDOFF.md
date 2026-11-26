@@ -1,3 +1,7 @@
 # JudgeIt Session 16 handoff
 
-Session 16 is active on work/judgeit-phase-08. Claim `Codex-S16-2026-11-26T02:04:00Z-xph9118`. JR-151 through JR-160 are assessed. Next reconcile regression evidence and readiness. See SESSION-16-SLA.md and draft PR #8. Phase 07 sign-off and owner SLA, auth, visibility, privacy and release gates remain open.
+**READY WITH PROVISIONAL INTEGRATION.** JR-151 and JR-156 are DONE inventories. JR-152–155 and JR-157–160 are IN REVIEW. All ten individual checkpoints are on `work/judgeit-phase-08` and linked in [SESSION-16-SLA.md](SESSION-16-SLA.md).
+
+Executable `d45657b936f5b818d4d05d41865b2edf045dde44` passed local 88 JUnit on disposable PostgreSQL 16.9, 19 Vitest, TypeScript/Vite, earlier policy and fixture checks, schema checks and headless Chrome. [Pull request CI 45741171966](https://github.com/Edison3060/JudgeIt/actions/runs/45741171966) and [Push CI 45741163886](https://github.com/Edison3060/JudgeIt/actions/runs/45741163886) passed. V13 and the adapter are test-only. The isolated panel presents a server-checked clock and shares the deadline and timezone with the synthetic offline projection. No live SLA policy, reclassification or rationale-disclosure approval exists. PatchIt's provisional input excludes timezone and assumes CVSS 3.1. INT-001 is still provisional.
+
+PR #8 remains a draft stacked on Phase 07. Phase 07 sign-off, approved live roles/HTTP/CSRF, privacy, retention, authentic PLogIt and PatchIt fixtures, durable migrations and release/security gates are pending. Session 17, JR-161–JR-170, should start only after checking the live controller. Create or resume Phase 09 on this unmerged Phase 08 ancestry if the controller selects it. This increment ends at JR-160.
