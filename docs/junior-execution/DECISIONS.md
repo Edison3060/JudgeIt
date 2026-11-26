@@ -226,3 +226,7 @@ Keep the arithmetic in test sources until the authorized event, priority rules, 
 ### DEC-2026-31 | PROVISIONAL | JR-152–155 | Scoped extension ledger
 
 Keep a disposable immutable assignment and append-only revisioned extensions. The existing scoped finalization permission is the closest prototype guard for a designated lead. A dedicated authority, rationale visibility, reassignment, reclassification, permissible extension bounds and retention require owner review. The experiment has no HTTP routing or production migration. See SESSION-16-SLA.md.
+
+### DEC-2026-32 | PROVISIONAL | JR-157–160 | SLA display and offline projection
+
+Derive both views from a scoped authoritative SLA assignment. Only the lead view includes rationale. Keep explicit UTC instants, the policy IANA zone and the server observation time. Use a strict local offline projection and defer the full PatchIt envelope to Phase 10. Product and privacy owners must approve the display and handoff.

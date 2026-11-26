@@ -1413,3 +1413,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Reviewed App.tsx, EvidenceDetail, bootstrap policy, OfflineAppHandoff and live sibling branch source/schema using read-only GitHub calls. Confirmed missing component and production typed exporter. Verified interfaces remain provisional. No executable change.
 - Parent: `b13320147ba65490b0e66bffbb0ec5516449aa44`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-157.
+
+### 2026-11-26T02:11:02Z | Session 16 | JR-157 | IN REVIEW
+
+- Specified server-clock display, stale response ordering and limited versioned offline fields. Documented PatchIt schema differences and owner-reserved visibility. No runtime wiring or executed tests at the contract checkpoint.
+- Parent: `b79497b0fd74f5e134517b159c9c819e142b8c60`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-158.

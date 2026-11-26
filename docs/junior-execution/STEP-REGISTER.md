@@ -162,7 +162,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-154 | Demonstrate Manual exceptions and change audit valid flow | 16 | IN REVIEW | Verify lead extensions preserve original deadline ([evidence](SESSION-16-SLA.md#jr-154)) | Builder Lead |
 | JR-155 | Reject Manual exceptions and change audit hostile or failure flow | 16 | IN REVIEW | Verify exception denial and concurrent revision handling ([evidence](SESSION-16-SLA.md#jr-155)) | Builder Lead |
 | JR-156 | Confirm SLA UI and export fields prerequisites | 16 | DONE | Inventory SLA presentation and PatchIt intake boundaries ([evidence](SESSION-16-SLA.md#jr-156)) | Builder Lead |
-| JR-157 | Specify SLA UI and export fields contract | 16 | NOT STARTED | — | — |
+| JR-157 | Specify SLA UI and export fields contract | 16 | IN REVIEW | Specify authoritative SLA display and offline projection ([evidence](SESSION-16-SLA.md#jr-157)) | Builder Lead |
 | JR-158 | Implement SLA UI and export fields slice | 16 | NOT STARTED | — | — |
 | JR-159 | Demonstrate SLA UI and export fields valid flow | 16 | NOT STARTED | — | — |
 | JR-160 | Reject SLA UI and export fields hostile or failure flow | 16 | NOT STARTED | — | — |
