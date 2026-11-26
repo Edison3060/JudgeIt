@@ -29,3 +29,7 @@ Inventoried safe rendering prerequisites. Phase 08 has inert evidence display in
 ## JR-167
 
 Specified a bounded UTF-8 HTML preview as the provisional renderer. Treat author copy as plain text, render a fixed table with up to 50 rows and 10 reference identifiers per row, and keep images and attachment bytes outside the preview. Use only explicit redacted copy selected for the precise finding revision. Preserve the exact source keys in the internal model and omit them from HTML alongside URLs, raw evidence and private notes. The positive fixture checks the expected title, severity and references. Negative fixtures cover markup-like and oversized text, unsupported characters, excess rows, and absent attachment bytes. Branding/disclosure approval and PDF delivery remain separate gates.
+
+## JR-168
+
+Implemented `ReportRenderService.java` with fixed HTML, text escaping, identifier-only references and a restrictive document policy. The renderer accepts only a snapshot assembled under the existing scoped Lead Auditor permission. Source keys remain internal and the renderer has no attachment, file or network access. Strengthened source-key equality so duplicate or over-limit source lists are rejected before copying. Maven compiled both classes and the 4 assembly tests passed. There is no route, persistent artifact, schema migration or rollback operation.

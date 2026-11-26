@@ -98,7 +98,10 @@ public final class ReportTemplate {
             }
             sources.add(source);
         }
-        if (ids.isEmpty() || !ids.equals(new HashSet<>(finding.sourceLogIds()))) throw invalidSnapshot();
+        if (ids.isEmpty() || ids.size() != finding.sourceLogIds().size()
+                || !ids.equals(new HashSet<>(finding.sourceLogIds()))) {
+            throw invalidSnapshot();
+        }
         return List.copyOf(sources);
     }
 
