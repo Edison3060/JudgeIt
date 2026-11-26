@@ -7,6 +7,7 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.sla.SlaExceptionStore.Change;
+import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -24,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import tools.jackson.databind.json.JsonMapper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -38,7 +40,7 @@ class SlaExceptionPersistenceTest {
     private final UUID organization = UUID.randomUUID();
     private final UUID client = UUID.randomUUID();
     private final UUID engagement = UUID.randomUUID();
-    private final UUID finding = UUID.randomUUID();
+    private final UUID finding = UUID.fromString("f3ac3abe-28cb-46a3-b25e-47cebb403a2a");
     private final UUID lead = UUID.randomUUID();
     private final UUID auditor = UUID.randomUUID();
     private final TrustedScope scope = new TrustedScope(organization, client, engagement, "fixture");
@@ -167,6 +169,18 @@ class SlaExceptionPersistenceTest {
         assertEquals(ORIGINAL_DUE, latest.latest().priorDueAt());
         assertTrue(Set.of(EXTENDED_DUE, EXTENDED_DUE.plusSeconds(60)).contains(latest.dueAt()));
         assertEquals(1, extensionCount());
+    }
+
+    @Test
+    void detailAndOfflineProjectionAgreeWithTheSharedClientFixture() {
+        var presentation = new SlaPresentation(exceptions, Clock.fixed(NOW, ZoneOffset.UTC));
+        exceptions.extend(scope, leadToken, finding, 0, EXTENDED_DUE, "Owner review");
+        var json = JsonMapper.builder().build();
+        var fixture = json.readTree(Path.of("..", "fixtures", "session-16-sla.json").toFile());
+        var detail = presentation.detail(scope, leadToken, finding);
+        var projection = presentation.projectForOfflineExport(scope, leadToken, finding);
+        assertEquals(fixture.get("detail"), json.valueToTree(detail));
+        assertEquals(fixture.get("projection"), json.readTree(projection));
     }
 
     private String attemptExtension(CountDownLatch start, Instant dueAt) throws InterruptedException {

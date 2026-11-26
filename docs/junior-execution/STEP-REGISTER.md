@@ -164,7 +164,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-156 | Confirm SLA UI and export fields prerequisites | 16 | DONE | Inventory SLA presentation and PatchIt intake boundaries ([evidence](SESSION-16-SLA.md#jr-156)) | Builder Lead |
 | JR-157 | Specify SLA UI and export fields contract | 16 | IN REVIEW | Specify authoritative SLA display and offline projection ([evidence](SESSION-16-SLA.md#jr-157)) | Builder Lead |
 | JR-158 | Implement SLA UI and export fields slice | 16 | IN REVIEW | Implement isolated SLA panel and offline deadline projection ([evidence](SESSION-16-SLA.md#jr-158)) | Builder Lead |
-| JR-159 | Demonstrate SLA UI and export fields valid flow | 16 | NOT STARTED | — | — |
+| JR-159 | Demonstrate SLA UI and export fields valid flow | 16 | IN REVIEW | Verify SLA display and export share exact deadline and zone ([evidence](SESSION-16-SLA.md#jr-159)) | Builder Lead |
 | JR-160 | Reject SLA UI and export fields hostile or failure flow | 16 | NOT STARTED | — | — |
 | JR-161 | Confirm Report scope and structure prerequisites | 17 | NOT STARTED | — | — |
 | JR-162 | Specify Report scope and structure contract | 17 | NOT STARTED | — | — |

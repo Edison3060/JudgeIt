@@ -26,17 +26,19 @@ HTML
 cat > "$work/fixture.tsx" <<'TSX'
 import { createRoot } from 'react-dom/client'
 import { EvidenceDetail } from '../src/pages/EvidenceDetail'
+import { SlaPanel } from '../src/components/SlaPanel'
+import sla from '../../fixtures/session-16-sla.json'
 import '../src/styles.css'
 
 const marker = '<img onerror="fixture-marker">'
 createRoot(document.getElementById('root')!).render(
-  <EvidenceDetail evidence={{
+  <><EvidenceDetail evidence={{
     sourceLogId: '53f2d3a5-2a98-45ca-9ce5-8c78b9b21100', title: 'Browser synthetic evidence',
     target: '[unsafe marker](javascript:void(0))', createdAt: '2026-11-06T09:00:00+00:00',
     reviewState: 'APPROVED', description: 'First line\n\n[reference](https://example.test/report)',
     result: marker, codeBlock: 'line one\n  line two',
     codeLanguage: 'text', attachmentFilenames: ['screenshot.png', marker],
-  }} />
+  }} /><SlaPanel findingId={sla.detail.findingId} snapshot={{ ...sla.detail, clockStatus: 'ON_TRACK' }} /></>
 )
 TSX
 
@@ -53,6 +55,7 @@ fi
 
 python3 - "$work/result.html" <<'PY'
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -71,4 +74,10 @@ assert "[unsafe marker](javascript:void(0))" in text
 assert not re.search(r"<(?:a|img|iframe|script)\b", article, re.I)
 assert not re.search(r"<[^>]+\s(?:on\w+|href|src)\s*=", article, re.I)
 print("Browser checks passed: original text and code preserved, no active links, media or event attributes")
+projection = json.loads(Path("fixtures/session-16-sla.json").read_text())["projection"]
+sla = re.search(r'<section\b[^>]*aria-label="Remediation deadline"[^>]*>(.*?)</section>', document, re.S)
+assert sla is not None, "SLA panel did not render"
+assert f'<time datetime="{projection["dueAt"]}">{projection["dueAt"]}</time>' in sla[1]
+assert projection["timezone"] in sla[1] and "On track" in sla[1]
+print("Browser SLA deadline and timezone match the offline projection fixture")
 PY

@@ -37,3 +37,7 @@ The synthetic offline projection is `judgeit-sla-projection/0` with sourceFindin
 ## JR-158
 
 The unregistered SlaPresentation adapter reads through the lead and export guards and serializes only the versioned target fields. The local JSON Schema declares required fields and whole-second UTC encoding. SlaPanel renders scoped status, current/original values, IANA zone, and inert rationale. A lower revision or older same-revision observation preserves the latest accepted state. The component is isolated from app routes. Rollback removes the test adapter and unused panel without schema changes. Executed checks are reconciled below.
+
+## JR-159
+
+The Java disposable-schema test compares serialized detail and projection against the same fixture consumed by the frontend and real-browser smoke. The expected current deadline is 2026-11-04T13:00:00Z, original 2026-11-02T13:00:00Z, zone America/New_York and version 1. Exact JSON comparison also protects the allowlisted field set. The browser script asserts the UTC datetime attribute and visible zone alongside the previous inert-evidence regression. Verification outcome is reconciled in this session's regression.
