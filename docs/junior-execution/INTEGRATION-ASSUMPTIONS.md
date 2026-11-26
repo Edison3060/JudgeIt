@@ -131,3 +131,7 @@ Test policy V12 and deadline records represent JudgeIt-owned metadata calculated
 ### INT-001 | Session 16 SLA exception and target deadline
 
 PLogIt evidence bytes and identifiers remain under the existing unversioned import. The JudgeIt-local `judgeit-sla-projection/0` stages sourceFindingId, policyVersion, sourceEventAt, dueAt and timezone with synthetic values. PatchIt's [Phase 08 intake candidate](https://github.com/Edison3060/PatchIt/blob/work/patchit-phase-08/contracts/patchit-judgeit-sla-v1.schema.json) expects whole-second UTC times and opaque policy version, disallows timezone and constrains full tasks to CVSS 3.1. Do not send this projection to that intake. Reconcile timezone/precision and CVSS with PatchIt in JR-181–200 and JR-226–230, and authenticate real PLogIt provenance in JR-221–225. No shared database or live delivery. Local persistence, projection and display tests will be recorded in SESSION-16-SLA.md. INT-001 remains PROVISIONAL.
+
+### Session 17 report preview | INT-001 remains PROVISIONAL
+
+The synthetic report fixture uses existing JudgeIt finding and source identity types. The internal provenance remains keyed by organization, client, engagement, issuer and source log UUID. The client-format preview uses only explicit publication copy and canonical reference identifiers. No attachment bytes are assumed from current PLogIt JSON. Authentic PLogIt samples and an approved disclosure policy remain required. The preview adds no PatchIt JSON field or producer behavior. See SESSION-17-REPORT.md and DEC-2026-33/34.

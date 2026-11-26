@@ -1474,3 +1474,9 @@ Verified report eligibility and isolation. `mvn -Dtest=ReportPreviewTest test` p
 Inventoried safe rendering prerequisites. Phase 08 has inert evidence display in `frontend/src/pages/EvidenceDetail.tsx`, a Chrome regression for text, attachments and the SLA panel, typed canonical finding references, and a prefix-scoped source repository. No report renderer or producer-provided attachment bytes are available in the baseline. Product and privacy owners govern disclosure and redaction, and security owns renderer and delivery review. Local Chrome 149, running `sh scripts/test-session-09-browser.sh`, passed prior evidence and SLA fixtures. There is no report migration to inventory.
 
 - Checkpoint parent `05176e727452f278ba04b05b24b8b6cab6e01a79`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
+
+### 2026-11-26T14:08:34.482Z | Session 17 | JR-167 | IN REVIEW
+
+Specified a bounded UTF-8 HTML preview as the provisional renderer. Treat author copy as plain text, render a fixed table with up to 50 rows and 10 reference identifiers per row, and keep images and attachment bytes outside the preview. Use only explicit redacted copy selected for the precise finding revision. Preserve the exact source keys in the internal model and omit them from HTML alongside URLs, raw evidence and private notes. The positive fixture checks the expected title, severity and references. Negative fixtures cover markup-like and oversized text, unsupported characters, excess rows, and absent attachment bytes. Branding/disclosure approval and PDF delivery remain separate gates.
+
+- Checkpoint parent `43bdb43a84dcec95e9d9f606550b78884ebfb560`. Reviewed by Builder Lead. Stacked on Phase 08 `bb18b27792024c3c344b7539fe60e21eec1acf93`.
