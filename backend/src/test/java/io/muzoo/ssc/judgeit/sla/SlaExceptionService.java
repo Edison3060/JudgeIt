@@ -30,6 +30,11 @@ final class SlaExceptionService {
         return current(scope, findingId);
     }
 
+    Assignment readForExport(TrustedScope scope, String token, UUID findingId) {
+        authorize(scope, token, Action.EXPORT_REMEDIATION);
+        return current(scope, findingId);
+    }
+
     Change extend(TrustedScope scope, String token, UUID findingId, long expectedRevision,
                   Instant dueAt, String rationale) {
         var actor = authorize(scope, token, Action.FINALIZE_FINDING);

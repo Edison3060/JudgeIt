@@ -1418,3 +1418,8 @@ All ten original JR051–060 have JR-numbered pushed commits, updated statuses (
 
 - Specified server-clock display, stale response ordering and limited versioned offline fields. Documented PatchIt schema differences and owner-reserved visibility. No runtime wiring or executed tests at the contract checkpoint.
 - Parent: `b79497b0fd74f5e134517b159c9c819e142b8c60`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-158.
+
+### 2026-11-26T02:12:14Z | Session 16 | JR-158 | IN REVIEW
+
+- Reviewed SlaPresentation, export guard, JSON Schema and SlaPanel. The panel receives fixed-format server observations. Offline serialization reads from storage and excludes rationale and actor metadata. Verification follows in JR-159/160.
+- Parent: `e64cf69784fa6af6de585247b230cb59a279da39`. Draft PR #8. Reviewer: Builder Lead. Updated register, log, evidence, and handoff. Next JR-159.
