@@ -242,3 +242,7 @@ Specified a bounded UTF-8 HTML preview as the provisional renderer. Treat author
 ### DEC-2026-35 | PROVISIONAL | JR-171–JR-175 | Reviewer and exact report revision
 
 Use the existing scoped Lead Auditor approval permission for the internal prototype. Bind immutable approval to one saved snapshot and one report revision with the authenticated reviewer and application UTC clock. Keep the prototype out of HTTP and persistent storage pending trusted snapshot, CSRF, disclosure, retention and role policy approval.
+
+### DEC-2026-36 | PROVISIONAL | JR-176–JR-180 | Bounded PDF delivery
+
+Use PDFBox 3.0.8 with built-in Courier, bounded lines/pages/bytes and fixed metadata. Generate and commit one byte artifact with the exact approved revision, checksum and timestamp. The isolated download adapter emits attachment headers and accepts scoped leads only. Review production role/transport policy, an embedded Unicode font and accessible layout before public delivery.

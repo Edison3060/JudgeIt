@@ -135,3 +135,7 @@ PLogIt evidence bytes and identifiers remain under the existing unversioned impo
 ### Session 17 report preview | INT-001 remains PROVISIONAL
 
 The synthetic report fixture uses existing JudgeIt finding and source identity types. The internal provenance remains keyed by organization, client, engagement, issuer and source log UUID. The client-format preview uses only explicit publication copy and canonical reference identifiers. No attachment bytes are assumed from current PLogIt JSON. Authentic PLogIt samples and an approved disclosure policy remain required. The preview adds no PatchIt JSON field or producer behavior. See SESSION-17-REPORT.md and DEC-2026-33/34.
+
+### Session 18 report approval and PDF | INT-001 remains PROVISIONAL
+
+The synthetic report uses the existing scoped source UUIDs and records reviewer/revision/time on JudgeIt's side. The report renderer receives no attachment bytes and publishes no source UUID, raw log, PatchIt fields or links. Durable snapshot wiring, genuine PLogIt provenance and downstream PatchIt contract acceptance are unverified. The PDF is a JudgeIt client-report candidate independent of the offline JSON handoffs.
