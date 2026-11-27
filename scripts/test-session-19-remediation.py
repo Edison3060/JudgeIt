@@ -41,6 +41,12 @@ class RemediationContractTest(unittest.TestCase):
         self.assertEqual(first["sourceFindingId"], second["sourceFindingId"])
         self.assertEqual(first["sourceLogIds"], second["sourceLogIds"])
 
+    def test_duplicate_finding_asset_pair_is_rejected_even_if_other_fields_differ(self):
+        batch = json.loads(self.raw)
+        batch["tasks"].append({**batch["tasks"][0], "dueAt": "2026-12-01T00:00:00Z"})
+        with self.assertRaisesRegex(ContractError, "^DUPLICATE_FINDING_ASSET$"):
+            to_patchit_preview(json.dumps(batch).encode("utf-8"))
+
     def test_rejects_invalid_contract_fields(self):
         cases = {
             "malformed UUID": (b"33333333-3333-4333-8333-333333333333", b"3-3-3-3-3", "INVALID_CONTRACT"),

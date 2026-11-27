@@ -1654,3 +1654,11 @@ Verify one finding across two assets
 Local JUnit console 1.13.4 ran `RemediationExportServiceTest`, 1/1 passed. `python3 scripts/test-session-19-remediation.py` passed 5/5. The synthetic two-asset file projects into two rows retaining the same finding and original log UUID. Compiled pinned PatchIt TaskParser, ImportedFinding, AssetMatchService and ImportPreviewService with Java 21.0.13.1 and ran `java -ea -cp harness/classes PatchItPreviewSmoke harness/preview.json phase/contracts/fixtures/session-19/two-assets.json`. Observed two PatchIt preview candidates for two distinct PatchIt UUIDs, preserved provenance, one deferred ambiguity with no asset resolution, and rejection of unprojected JudgeIt format and foreign tenant. This used real consumer source with synthetic inputs, no persistence, signed issuer or authentic finalized evidence.
 
 Parent `1a73d165d16be92657f52bd402bdac8ec182b5d6`. Reviewer: Builder Lead self-review. See [Session 19 evidence](SESSION-19-REMEDIATION.md#jr-189).
+
+### 2026-11-27T14:11:37Z | JR-190 | IN REVIEW
+
+Reject ambiguous assets and duplicate provenance keys
+
+Isolated `RemediationExportServiceTest` passed 4/4 on JDK 21.0.13.1. Verified bidirectional ambiguity, duplicate asset bindings, repeated findings, duplicate pairs and log UUIDs, foreign scope, mismatched source links, and missing authorized bindings. Errors expose only stable categories; valid immutable results agree before and after failures. Python 3.12 `python3 scripts/test-session-19-remediation.py` passed 6/6 including duplicate finding/asset with changed dueAt. The pinned PatchIt preview smoke reran successfully and deferred ambiguity without selecting an asset. This candidate still needs signed mapping and schema, trusted finalized input, approved scoring and live acceptance. No database or ticket state was touched.
+
+Parent `4fb55192eeb88a137fabc4b9e679ea0ae73e8b76`. Reviewer: Builder Lead self-review. See [Session 19 evidence](SESSION-19-REMEDIATION.md#jr-190).

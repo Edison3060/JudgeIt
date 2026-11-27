@@ -11,7 +11,8 @@ Phase 10 stacks on unmerged [Phase 09 PR #9](https://github.com/Edison3060/Judge
 - JR-187 IN REVIEW. Specify scoped finding and asset cardinality
 - JR-188 IN REVIEW. Project scoped finding and asset identities
 - JR-189 IN REVIEW. Verify one finding across two assets
+- JR-190 IN REVIEW. Reject ambiguous assets and duplicate provenance keys
 
 [Session 19 verification](SESSION-19-REMEDIATION.md) records evidence and limitations. Phase 09 sign-off, wire contract approval, trusted tenant and asset binding, actual release approval and prior INT-001 remain open.
 
-Resume at JR-190 after checking branch head and claim.
+Reconcile local and GitHub checks and save the controller before starting any later session.

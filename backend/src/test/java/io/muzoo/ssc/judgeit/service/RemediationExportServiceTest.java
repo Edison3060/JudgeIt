@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class RemediationExportServiceTest {
     private static final UUID ORGANIZATION = UUID.fromString("11111111-1111-4111-8111-111111111111");
@@ -37,5 +38,51 @@ class RemediationExportServiceTest {
                 new TaskIdentity(FINDING, List.of(LOG), "synthetic:server-a"),
                 new TaskIdentity(FINDING, List.of(LOG), "synthetic:server-b")),
                 service.projectIdentities(SCOPE, List.of(SELECTION), List.of(BINDING_B, BINDING_A)));
+    }
+
+    @Test
+    void rejectsAmbiguousMappingsInEitherDirectionWithoutChangingSubsequentResults() {
+        var expected = service.projectIdentities(SCOPE, List.of(SELECTION), List.of(BINDING_A, BINDING_B));
+        assertRejected("AMBIGUOUS_ASSET_BINDING", List.of(SELECTION), List.of(
+                BINDING_A, new AssetBinding(SCOPE, ASSET_A, "synthetic:alternate")));
+        assertRejected("AMBIGUOUS_ASSET_BINDING", List.of(SELECTION), List.of(
+                BINDING_A, new AssetBinding(SCOPE, ASSET_B, BINDING_A.assetRef())));
+        assertEquals(expected, service.projectIdentities(SCOPE, List.of(SELECTION), List.of(BINDING_A, BINDING_B)));
+        assertThrows(UnsupportedOperationException.class, () -> expected.getFirst().sourceLogIds().clear());
+        assertThrows(UnsupportedOperationException.class, expected::clear);
+    }
+
+    @Test
+    void rejectsRepeatedFindingAssetsBindingsAndSourceIds() {
+        var bindings = List.of(BINDING_A, BINDING_B);
+        assertRejected("DUPLICATE_ASSET_BINDING", List.of(SELECTION), List.of(BINDING_A, BINDING_A));
+        assertRejected("DUPLICATE_FINDING_ID", List.of(SELECTION, SELECTION), bindings);
+        var repeatedAsset = new FindingSelection(IDENTITY, List.of(LINK), List.of(ASSET_A, ASSET_A));
+        assertRejected("DUPLICATE_FINDING_ASSET", List.of(repeatedAsset), bindings);
+        var otherSource = new SourceLogIdentity(ORGANIZATION, CLIENT, ENGAGEMENT, "other-plogit", LOG);
+        var repeatedLog = new FindingSelection(IDENTITY,
+                List.of(LINK, new FindingSourceLink(IDENTITY, otherSource)), List.of(ASSET_A));
+        assertRejected("DUPLICATE_SOURCE_LOG_ID", List.of(repeatedLog), bindings);
+    }
+
+    @Test
+    void rejectsForeignFindingsAndWrongProvenanceWithoutUsingForeignBindings() {
+        var otherClient = new UUID(0, 5);
+        var otherScope = new Scope(ORGANIZATION, otherClient);
+        var otherIdentity = new FindingIdentity(ORGANIZATION, otherClient, FINDING);
+        var otherLink = new FindingSourceLink(otherIdentity,
+                new SourceLogIdentity(ORGANIZATION, otherClient, ENGAGEMENT, "plogit-synthetic", LOG));
+        assertRejected("INVALID_FINDING_SCOPE",
+                List.of(new FindingSelection(otherIdentity, List.of(otherLink), List.of(ASSET_A))), List.of(BINDING_A));
+        assertRejected("INVALID_FINDING_SOURCE_LINK",
+                List.of(new FindingSelection(IDENTITY, List.of(otherLink), List.of(ASSET_A))), List.of(BINDING_A));
+        assertRejected("UNRESOLVED_ASSET_BINDING", List.of(SELECTION), List.of(
+                BINDING_A, new AssetBinding(otherScope, ASSET_B, "synthetic:foreign")));
+    }
+
+    private void assertRejected(String reason, List<FindingSelection> selections, List<AssetBinding> bindings) {
+        var error = assertThrows(IllegalArgumentException.class,
+                () -> service.projectIdentities(SCOPE, selections, bindings));
+        assertEquals(reason, error.getMessage());
     }
 }
