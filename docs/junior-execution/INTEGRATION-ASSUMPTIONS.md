@@ -139,3 +139,9 @@ The synthetic report fixture uses existing JudgeIt finding and source identity t
 ### Session 18 report approval and PDF | INT-001 remains PROVISIONAL
 
 The synthetic report uses the existing scoped source UUIDs and records reviewer/revision/time on JudgeIt's side. The report renderer receives no attachment bytes and publishes no source UUID, raw log, PatchIt fields or links. Durable snapshot wiring, genuine PLogIt provenance and downstream PatchIt contract acceptance are unverified. The PDF is a JudgeIt client-report candidate independent of the offline JSON handoffs.
+
+### INT-002 | PROVISIONAL | JR-181–JR-190 | JudgeIt → PatchIt remediation tasks
+
+JudgeIt owns `judgeit-remediation/0`, the provisional offline schema and synthetic fixtures. It preserves native finding UUIDs and original source-log UUIDs, requires a UTC generation time, and emits only scoped opaque asset references and bounded scoring fields. PatchIt’s `TaskParser.java` at `1365a942174fb221b769eac1f4b9b83f881b7153` strictly accepts its own `patchit-judgeit/0` or `/1`, with exact root fields that exclude `generatedAt`. A separate synthetic /0 projection is a compatibility candidate. It omits the envelope timestamp and does not use /1 SLA authority fields. The JudgeIt file needs no shared database or network call.
+
+JudgeIt and PatchIt need to reconcile the signed field and issuer/tenant bindings, trusted mapping authority, explicit evidence disclosure, finalized input selection, approved score/SLA and authenticated audit/export paths. Verify the exact approved version on both sides with authentic approved output and tenant-scoped staged import before release. INT-001 remains open independently.

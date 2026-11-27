@@ -3,7 +3,8 @@
 Phase 10 stacks on unmerged [Phase 09 PR #9](https://github.com/Edison3060/JudgeIt/pull/9). Session 19 is limited to JR-181–JR-190. The controller is authoritative.
 
 - JR-181 DONE. Inventory producer schema prerequisites
+- JR-182 IN REVIEW. Specify provisional producer envelope and examples
 
 [Session 19 verification](SESSION-19-REMEDIATION.md) records evidence and limitations. Phase 09 sign-off, wire contract approval, trusted tenant and asset binding, actual release approval and prior INT-001 remain open.
 
-Resume at JR-182 after checking branch head and claim.
+Resume at JR-183 after checking branch head and claim.

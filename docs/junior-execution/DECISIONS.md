@@ -246,3 +246,7 @@ Use the existing scoped Lead Auditor approval permission for the internal protot
 ### DEC-2026-36 | PROVISIONAL | JR-176–JR-180 | Bounded PDF delivery
 
 Use PDFBox 3.0.8 with built-in Courier, bounded lines/pages/bytes and fixed metadata. Generate and commit one byte artifact with the exact approved revision, checksum and timestamp. The isolated download adapter emits attachment headers and accepts scoped leads only. Review production role/transport policy, an embedded Unicode font and accessible layout before public delivery.
+
+### 2026-11-27 | Session 19 provisional producer contract
+
+Keep JudgeIt’s UTC generation timestamp in its own bounded, versioned envelope. Use an explicit replaceable projection for the existing strict PatchIt /0 prototype instead of relaxing its parser or representing a synthetic success as approval. Open schema, issuer binding, disclosure, scoring, authorization and retention decisions remain with both application owners.
