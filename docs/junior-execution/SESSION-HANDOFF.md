@@ -15,4 +15,6 @@ Phase 10 stacks on unmerged [Phase 09 PR #9](https://github.com/Edison3060/Judge
 
 [Session 19 verification](SESSION-19-REMEDIATION.md) records evidence and limitations. Phase 09 sign-off, wire contract approval, trusted tenant and asset binding, actual release approval and prior INT-001 remain open.
 
-Reconcile local and GitHub checks and save the controller before starting any later session.
+**READY WITH PROVISIONAL INTEGRATION.** All ten checkpoints are pushed. [Session 19 verification](SESSION-19-REMEDIATION.md#verified-session-checkpoint) records immutable commit references, CI, fixture results and limitations. [PR #10](https://github.com/Edison3060/JudgeIt/pull/10) remains draft.
+
+Session 20 starts at JR-191 on the same branch. Reconcile JudgeIt’s CVSS 4.0 and owned SLA/priority fields with PatchIt’s strict 3.1 prototype before accepting real data. Use this isolated candidate for continued synthetic work and preserve Phase 09 release review, INT-001 and INT-002. No Session 20 implementation was started. Check the live controller before any work.

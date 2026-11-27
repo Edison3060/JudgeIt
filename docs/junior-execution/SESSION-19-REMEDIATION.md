@@ -71,3 +71,26 @@ Local JUnit console 1.13.4 ran `RemediationExportServiceTest`, 1/1 passed. `pyth
 IN REVIEW. Reject ambiguous assets and duplicate provenance keys
 
 Isolated `RemediationExportServiceTest` passed 4/4 on JDK 21.0.13.1. Verified bidirectional ambiguity, duplicate asset bindings, repeated findings, duplicate pairs and log UUIDs, foreign scope, mismatched source links, and missing authorized bindings. Errors expose only stable categories; valid immutable results agree before and after failures. Python 3.12 `python3 scripts/test-session-19-remediation.py` passed 6/6 including duplicate finding/asset with changed dueAt. The pinned PatchIt preview smoke reran successfully and deferred ambiguity without selecting an asset. This candidate still needs signed mapping and schema, trusted finalized input, approved scoring and live acceptance. No database or ticket state was touched.
+
+## Verified session checkpoint
+
+| JR | Status | Pushed commit |
+|---|---|---|
+| JR-181 | DONE | [`26342c3ca9d4`](https://github.com/Edison3060/JudgeIt/commit/26342c3ca9d4215367fd2cda93f8da8ef4972edd) |
+| JR-182 | IN REVIEW | [`ef0cceddf1fa`](https://github.com/Edison3060/JudgeIt/commit/ef0cceddf1fa1a2c4df3195ab5ec26f1fbd1117d) |
+| JR-183 | IN REVIEW | [`6825cf00ba7f`](https://github.com/Edison3060/JudgeIt/commit/6825cf00ba7fa49c66fcdac62dbeed85c3b00b09) |
+| JR-184 | IN REVIEW | [`ec7d26beed72`](https://github.com/Edison3060/JudgeIt/commit/ec7d26beed7273ab34173918af90e7db86dd8560) |
+| JR-185 | IN REVIEW | [`8aca831a5370`](https://github.com/Edison3060/JudgeIt/commit/8aca831a5370fb60b4409c56104a3377e418d189) |
+| JR-186 | DONE | [`da46816f4079`](https://github.com/Edison3060/JudgeIt/commit/da46816f4079c6aad2ab347561a01231bcce0419) |
+| JR-187 | IN REVIEW | [`a1f35de6b570`](https://github.com/Edison3060/JudgeIt/commit/a1f35de6b5703fafa909fab887acc30f93eb847d) |
+| JR-188 | IN REVIEW | [`1a73d165d16b`](https://github.com/Edison3060/JudgeIt/commit/1a73d165d16be92657f52bd402bdac8ec182b5d6) |
+| JR-189 | IN REVIEW | [`4fb55192eeb8`](https://github.com/Edison3060/JudgeIt/commit/4fb55192eeb88a137fabc4b9e679ea0ae73e8b76) |
+| JR-190 | IN REVIEW | [`ebbb536a711a`](https://github.com/Edison3060/JudgeIt/commit/ebbb536a711a735b813e8d3f94bf60d0137fc8c9) |
+
+[Push CI](https://github.com/Edison3060/JudgeIt/actions/runs/46013696945) and [draft PR CI](https://github.com/Edison3060/JudgeIt/actions/runs/46013734612) passed on executable commit `ebbb536a711a735b813e8d3f94bf60d0137fc8c9`. The PR candidate `9c1d823661c089b0a4d9331c0c857537adcf68e4` has the same tree `35598235cb65f0f4e49f2a4fab6004d43e16b731` and the Phase 09 parent `3968996e35be919245768e96e94fe696aa80e77f`. Maven verify passed 106 JUnit tests with zero failures, errors or skips on isolated PostgreSQL 16.16. CI also passed six remediation Python tests, the prior policy/fixture checks, 19 Vitest tests, TypeScript/Vite and the headless Chrome evidence/SLA smoke.
+
+Local OpenJDK 21.0.13.1 and JUnit Console 1.13.4 passed four scoped mapper tests. Python 3.12.14 with jsonschema 4.26.0 passed six remediation tests, 14 prior offline/policy tests and five Session 04 fixtures. The existing JDK policy script passed 37 access and 16 offline-adapter assertions. Initial extraction-based javac lacked ct.sym for the release flag. Retrying with the matching OpenJDK distribution’s ct.sym and reconstructed module path passed.
+
+The pinned PatchIt preview smoke returned two scoped candidates with the same original finding and log UUIDs. A duplicate binding yielded one deferred ambiguity with no resolved asset. The native JudgeIt file and foreign tenant were rejected. The cross-app run used unmodified consumer source and synthetic input, with no database writes.
+
+READY WITH PROVISIONAL INTEGRATION. Phase 10 [PR #10](https://github.com/Edison3060/JudgeIt/pull/10) remains draft and stacked on unmerged Phase 09. Prior gates plus trusted asset and issuer bindings, approved wire contract, authorized finalized-only export with audit, actual source and consumer verification and CVSS/SLA reconciliation remain open. The next eligible assignment is Session 20, JR-191–JR-200 on the same branch.
