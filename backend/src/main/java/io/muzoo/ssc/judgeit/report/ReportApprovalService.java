@@ -8,8 +8,13 @@ import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry.Identity;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 
+import java.io.IOException;
+import java.io.OutputStream;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,9 +28,42 @@ public final class ReportApprovalService {
 
     public record ApprovalReceipt(UUID reportId, long revision, UUID reviewerId, Instant generatedAt) {}
 
+    public static final class ApprovedPdf {
+        private final ApprovalReceipt receipt;
+        private final byte[] bytes;
+        private final String contentDigest;
+
+        private ApprovedPdf(ApprovalReceipt receipt, byte[] bytes) {
+            this.receipt = receipt;
+            this.bytes = bytes;
+            try {
+                byte[] hash = MessageDigest.getInstance("SHA-256").digest(bytes);
+                contentDigest = "sha-256=:" + Base64.getEncoder().encodeToString(hash) + ":";
+            } catch (NoSuchAlgorithmException impossible) {
+                throw new IllegalStateException("REPORT_DIGEST_UNAVAILABLE", impossible);
+            }
+        }
+
+        public ApprovalReceipt receipt() {
+            return receipt;
+        }
+
+        public int contentLength() {
+            return bytes.length;
+        }
+
+        public String contentDigest() {
+            return contentDigest;
+        }
+
+        public void writeTo(OutputStream output) throws IOException {
+            output.write(bytes.clone());
+        }
+    }
+
     private record ReportKey(TrustedScope scope, UUID reportId) {}
 
-    private record ReportRevision(long revision, ReportTemplate.Preview snapshot, ApprovalReceipt approval) {}
+    private record ReportRevision(long revision, ReportTemplate.Preview snapshot, ApprovedPdf approval) {}
 
     private final TenantGuard tenants;
     private final ReportTemplate template;
@@ -66,10 +104,18 @@ public final class ReportApprovalService {
         var reviewer = requireReviewer(scope, sessionToken);
         var key = new ReportKey(scope, reportId);
         var state = requireReport(key, revision);
-        if (state.approval() != null) return state.approval();
-        var approval = new ApprovalReceipt(reportId, revision, reviewer.userId(), clock.instant());
-        reports.put(key, new ReportRevision(revision, state.snapshot(), approval));
-        return approval;
+        if (state.approval() != null) return state.approval().receipt();
+        var receipt = new ApprovalReceipt(reportId, revision, reviewer.userId(), clock.instant());
+        var pdf = new ApprovedPdf(receipt, ReportPdfRenderer.render(state.snapshot(), receipt.generatedAt()));
+        reports.put(key, new ReportRevision(revision, state.snapshot(), pdf));
+        return receipt;
+    }
+
+    public synchronized ApprovedPdf download(TrustedScope scope, String sessionToken, UUID reportId, long revision) {
+        requireReviewer(scope, sessionToken);
+        var state = requireReport(new ReportKey(scope, reportId), revision);
+        if (state.approval() == null) throw new IllegalStateException("REPORT_NOT_APPROVED");
+        return state.approval();
     }
 
     private Identity requireReviewer(TrustedScope scope, String sessionToken) {
