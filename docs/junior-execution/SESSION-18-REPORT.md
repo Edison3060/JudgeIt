@@ -21,3 +21,7 @@ On the Maven-compiled classes (Temurin 21.0.9), `java -jar tooling/junit-console
 ## JR-175
 
 Maven test-compile and JUnit Platform Console on Temurin 21.0.9 passed 10 report tests with no failures or skips. The synthetic tests observed STALE_REPORT_REVISION on a replaced revision, ACCESS_DENIED for another organization and a downgraded Auditor role, REPORT_NOT_FOUND under a different issuer, and UNAUTHENTICATED without a session. Concurrent draft edit and approval allowed one transition and rejected the loser; replay preserved the existing approval. Unapproved and non-lead PDF retrieval are exercised in JR-180. No HTTP or production retention evidence.
+
+## JR-176
+
+Verified the Phase 09 backend report package and test inventory, bootstrap health-only routing, existing EvidenceController adapter pattern, Product Spec §4.4 and official Phase 09 exit criteria. Existing code supplies scoped preview and immutable in-process approval but had no PDF renderer, dependency, download adapter, approval-backed delivery or retention layer. The project owner owns presentation and report disposition, the privacy owner owns external disclosure/retention, and security owns authorization, storage and delivery. Before product delivery, require a trusted scoped snapshot, approved content and role policy, durable generation audit, authenticated routes with CSRF on mutations, accessibility and actual publish/release evidence.
