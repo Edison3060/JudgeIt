@@ -17,3 +17,7 @@ Implemented the in-memory exact-revision service and refactored the existing HTM
 ## JR-174
 
 On the Maven-compiled classes (Temurin 21.0.9), `java -jar tooling/junit-console.jar execute --class-path backend/target/classes:backend/target/test-classes --select-class io.muzoo.ssc.judgeit.report.ReportPreviewTest --select-class io.muzoo.ssc.judgeit.report.ReportApprovalTest` ran eight tests, all passed and none skipped. The fixed-clock fixture confirmed saved and reopened HTML were identical, reviewer UUID and timestamp came from server authorities, a retry returned the same receipt, and the preview displayed approved copy while omitting private notes and the source UUID. The source fixture kept its exact UUID. Same-revision PDF retrieval follows in JR-178/179. Local Maven Surefire remained blocked by artifact resolution at this checkpoint.
+
+## JR-175
+
+Maven test-compile and JUnit Platform Console on Temurin 21.0.9 passed 10 report tests with no failures or skips. The synthetic tests observed STALE_REPORT_REVISION on a replaced revision, ACCESS_DENIED for another organization and a downgraded Auditor role, REPORT_NOT_FOUND under a different issuer, and UNAUTHENTICATED without a session. Concurrent draft edit and approval allowed one transition and rejected the loser; replay preserved the existing approval. Unapproved and non-lead PDF retrieval are exercised in JR-180. No HTTP or production retention evidence.

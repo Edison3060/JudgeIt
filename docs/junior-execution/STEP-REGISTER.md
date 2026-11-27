@@ -180,7 +180,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-172 | Specify Report reviewer approval contract | 18 | IN REVIEW | [Session 18 evidence](SESSION-18-REPORT.md#jr-172) | Builder Lead |
 | JR-173 | Implement Report reviewer approval slice | 18 | IN REVIEW | [Session 18 evidence](SESSION-18-REPORT.md#jr-173) | Builder Lead |
 | JR-174 | Demonstrate Report reviewer approval valid flow | 18 | IN REVIEW | [Session 18 evidence](SESSION-18-REPORT.md#jr-174) | Builder Lead |
-| JR-175 | Reject Report reviewer approval hostile or failure flow | 18 | NOT STARTED | — | — |
+| JR-175 | Reject Report reviewer approval hostile or failure flow | 18 | IN REVIEW | [Session 18 evidence](SESSION-18-REPORT.md#jr-175) | Builder Lead |
 | JR-176 | Confirm Report export integrity prerequisites | 18 | NOT STARTED | — | — |
 | JR-177 | Specify Report export integrity contract | 18 | NOT STARTED | — | — |
 | JR-178 | Implement Report export integrity slice | 18 | NOT STARTED | — | — |

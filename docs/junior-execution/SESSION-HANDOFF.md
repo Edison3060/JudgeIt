@@ -6,5 +6,6 @@ Phase 09, Session 18 on `work/judgeit-phase-09`. See [Session 18 evidence](SESSI
 - JR-172 IN REVIEW
 - JR-173 IN REVIEW
 - JR-174 IN REVIEW
+- JR-175 IN REVIEW
 
-Latest recorded checkpoint is JR-174. Phase 08 sign-off, trusted snapshot wiring, durable report storage and retention, authenticated HTTP/CSRF and disclosure policy remain pending. Draft PR #9 remains stacked on unmerged Phase 08. INT-001 stays PROVISIONAL.
+Latest recorded checkpoint is JR-175. Phase 08 sign-off, trusted snapshot wiring, durable report storage and retention, authenticated HTTP/CSRF and disclosure policy remain pending. Draft PR #9 remains stacked on unmerged Phase 08. INT-001 stays PROVISIONAL.

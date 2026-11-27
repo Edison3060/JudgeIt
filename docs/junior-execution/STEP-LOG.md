@@ -1532,3 +1532,9 @@ Changed app paths: `backend/src/main/java/io/muzoo/ssc/judgeit/report/ReportAppr
 On the Maven-compiled classes (Temurin 21.0.9), `java -jar tooling/junit-console.jar execute --class-path backend/target/classes:backend/target/test-classes --select-class io.muzoo.ssc.judgeit.report.ReportPreviewTest --select-class io.muzoo.ssc.judgeit.report.ReportApprovalTest` ran eight tests, all passed and none skipped. The fixed-clock fixture confirmed saved and reopened HTML were identical, reviewer UUID and timestamp came from server authorities, a retry returned the same receipt, and the preview displayed approved copy while omitting private notes and the source UUID. The source fixture kept its exact UUID. Same-revision PDF retrieval follows in JR-178/179. Local Maven Surefire remained blocked by artifact resolution at this checkpoint.
 
 Changed app paths: `backend/src/test/java/io/muzoo/ssc/judgeit/report/ReportApprovalTest.java`. No report migration. Checkpoint parent `f9a84473031a6c87897b97a77037db0549e0485c`. Reviewed by Builder Lead.
+
+### 2026-11-27T02:09:53Z | Session 18 | JR-175 | IN REVIEW
+
+Maven test-compile and JUnit Platform Console on Temurin 21.0.9 passed 10 report tests with no failures or skips. The synthetic tests observed STALE_REPORT_REVISION on a replaced revision, ACCESS_DENIED for another organization and a downgraded Auditor role, REPORT_NOT_FOUND under a different issuer, and UNAUTHENTICATED without a session. Concurrent draft edit and approval allowed one transition and rejected the loser; replay preserved the existing approval. Unapproved and non-lead PDF retrieval are exercised in JR-180. No HTTP or production retention evidence.
+
+Changed app paths: `backend/src/test/java/io/muzoo/ssc/judgeit/report/ReportApprovalTest.java`. No report migration. Checkpoint parent `78882ca85b92fdca89d98878e0f3c79677926067`. Reviewed by Builder Lead.

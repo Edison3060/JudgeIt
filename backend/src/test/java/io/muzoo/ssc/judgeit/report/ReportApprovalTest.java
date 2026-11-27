@@ -25,6 +25,9 @@ import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -61,6 +64,76 @@ class ReportApprovalTest {
         assertEquals(approval, service.approve(SCOPE, token, REPORT_ID, 1));
         assertEquals(preview, service.preview(SCOPE, token, REPORT_ID, 1));
         assertEquals(List.of(SOURCE_LOG_ID), finding.finding().sourceLogIds());
+    }
+
+    @Test
+    void rejectsStaleRevisionsAndChecksCurrentMembershipBeforeLookup() {
+        var selected = List.of(candidate(7, "Approved title", "Client-safe detail"));
+        service.saveDraft(SCOPE, token, REPORT_ID, 0, OUTLINE, selected);
+        var latest = service.saveDraft(SCOPE, token, REPORT_ID, 1, OUTLINE, selected);
+        var foreign = new TrustedScope(id(42), SCOPE.clientId(), SCOPE.engagementId(), SCOPE.issuerNamespace());
+        var otherIssuer = new TrustedScope(SCOPE.organizationId(), SCOPE.clientId(), SCOPE.engagementId(), "other");
+
+        assertEquals("STALE_REPORT_REVISION", assertThrows(IllegalStateException.class,
+                () -> service.approve(SCOPE, token, REPORT_ID, 1)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> service.approve(foreign, token, REPORT_ID, 2)).getMessage());
+        assertEquals("REPORT_NOT_FOUND", assertThrows(IllegalStateException.class,
+                () -> service.approve(otherIssuer, token, REPORT_ID, 2)).getMessage());
+        assertEquals("UNAUTHENTICATED", assertThrows(SecurityException.class,
+                () -> service.approve(SCOPE, null, REPORT_ID, 2)).getMessage());
+
+        membership.set(member(Role.AUDITOR));
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> service.approve(SCOPE, token, REPORT_ID, 2)).getMessage());
+        membership.set(member(Role.LEAD_AUDITOR));
+        assertEquals(latest, service.preview(SCOPE, token, REPORT_ID, 2));
+
+        var approval = service.approve(SCOPE, token, REPORT_ID, 2);
+        assertEquals("REPORT_ALREADY_APPROVED", assertThrows(IllegalStateException.class,
+                () -> service.saveDraft(SCOPE, token, REPORT_ID, 2, OUTLINE, selected)).getMessage());
+        assertEquals(approval, service.approve(SCOPE, token, REPORT_ID, 2));
+    }
+
+    @Test
+    void concurrentDraftEditAndApprovalCanOnlyCommitOneTransition() throws Exception {
+        var selected = List.of(candidate(7, "Approved title", "Client-safe detail"));
+        service.saveDraft(SCOPE, token, REPORT_ID, 0, OUTLINE, selected);
+        var ready = new CountDownLatch(2);
+        var start = new CountDownLatch(1);
+        try (var workers = Executors.newFixedThreadPool(2)) {
+            var edit = workers.submit(() -> {
+                ready.countDown();
+                assertTrue(start.await(5, TimeUnit.SECONDS));
+                try {
+                    return service.saveDraft(SCOPE, token, REPORT_ID, 1, OUTLINE, selected);
+                } catch (IllegalStateException rejected) {
+                    return rejected.getMessage();
+                }
+            });
+            var approve = workers.submit(() -> {
+                ready.countDown();
+                assertTrue(start.await(5, TimeUnit.SECONDS));
+                try {
+                    return service.approve(SCOPE, token, REPORT_ID, 1);
+                } catch (IllegalStateException rejected) {
+                    return rejected.getMessage();
+                }
+            });
+            assertTrue(ready.await(5, TimeUnit.SECONDS));
+            start.countDown();
+            var editResult = edit.get(5, TimeUnit.SECONDS);
+            var approvalResult = approve.get(5, TimeUnit.SECONDS);
+            if (editResult instanceof ReportApprovalService.PreviewReceipt updated) {
+                assertEquals(2, updated.revision());
+                assertEquals("STALE_REPORT_REVISION", approvalResult);
+                assertEquals(updated, service.preview(SCOPE, token, REPORT_ID, 2));
+            } else {
+                assertEquals("REPORT_ALREADY_APPROVED", editResult);
+                assertInstanceOf(ReportApprovalService.ApprovalReceipt.class, approvalResult);
+                assertEquals(approvalResult, service.approve(SCOPE, token, REPORT_ID, 1));
+            }
+        }
     }
 
     private static Principal member(Role role) {
