@@ -15,7 +15,10 @@ public final class ReportRenderService {
     }
 
     public String renderPreview(TrustedScope scope, String sessionToken, Outline outline, List<Candidate> candidates) {
-        var snapshot = template.assemble(scope, sessionToken, outline, candidates);
+        return renderPreview(template.assemble(scope, sessionToken, outline, candidates));
+    }
+
+    static String renderPreview(ReportTemplate.Preview snapshot) {
         var html = new StringBuilder("""
                 <!DOCTYPE html>
                 <html lang="en">
