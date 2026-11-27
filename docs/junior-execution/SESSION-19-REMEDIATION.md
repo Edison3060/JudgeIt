@@ -15,3 +15,10 @@ Verified absence of JudgeIt’s producer schema and exporter at the Phase 09 hea
 IN REVIEW. Specify provisional producer envelope and examples
 
 Draft 2020-12 schema and positive/negative synthetic fixtures added under `contracts/`. The envelope carries schemaVersion, sourceApp, producerNamespace, tenantId, exportId, generatedAt and task rows. Require canonical lowercase UUID strings and at least one original source-log UUID. The synthetic CVSS v3.1 fields follow the existing PatchIt parser. The approved producer schema, tenant binding and release decisions remain open. Validation is recorded by JR-183–185. INT-002 records version reconciliation.
+
+
+## JR-183
+
+IN REVIEW. Validate bounded producer files and project PatchIt preview
+
+Added the offline `tools/remediation_contract.py` validator and explicit /0 preview projection. It rejects duplicate JSON keys and nonfinite numbers, enforces canonical wire values and one-decimal score precision, and checks finding/asset keys. The output keeps provenance and scoring and omits only the producer-only generation timestamp while selecting PatchIt’s preview version. Local Python 3.12 and jsonschema 4.26.0 smoke validated the example score 9.8 and produced `patchit-judgeit/0`, exit 0. Remove the offline tool and contract to roll back; no endpoint, database or deployed transfer is involved. Owner-approved schema and tenant/issuer binding remain open.

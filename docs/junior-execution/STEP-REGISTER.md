@@ -188,7 +188,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-180 | Reject Report export integrity hostile or failure flow | 18 | IN REVIEW | [Session 18 evidence](SESSION-18-REPORT.md#jr-180) | Builder Lead |
 | JR-181 | Confirm Producer JSON schema prerequisites | 19 | DONE | [Evidence](SESSION-19-REMEDIATION.md#jr-181) | JR-181 checkpoint |
 | JR-182 | Specify Producer JSON schema contract | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-182) | JR-182 checkpoint |
-| JR-183 | Implement Producer JSON schema slice | 19 | NOT STARTED | — | — |
+| JR-183 | Implement Producer JSON schema slice | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-183) | JR-183 checkpoint |
 | JR-184 | Demonstrate Producer JSON schema valid flow | 19 | NOT STARTED | — | — |
 | JR-185 | Reject Producer JSON schema hostile or failure flow | 19 | NOT STARTED | — | — |
 | JR-186 | Confirm Asset/finding cardinality prerequisites | 19 | NOT STARTED | — | — |

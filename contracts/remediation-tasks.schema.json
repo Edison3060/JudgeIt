@@ -22,7 +22,7 @@
     },
     "producerNamespace": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9._-]{1,120}$"
+      "pattern": "^[A-Za-z0-9._-]{1,120}(?![\\s\\S])"
     },
     "tenantId": {
       "$ref": "#/$defs/uuid"
@@ -41,13 +41,13 @@
     "generatedAt": {
       "type": "string",
       "format": "date-time",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
     }
   },
   "$defs": {
     "uuid": {
       "type": "string",
-      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])"
     },
     "task": {
       "type": "object",
@@ -76,11 +76,11 @@
         },
         "assetRef": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9._:-]{1,120}$"
+          "pattern": "^[A-Za-z0-9._:-]{1,120}(?![\\s\\S])"
         },
         "cvssVector": {
           "type": "string",
-          "pattern": "^CVSS:3\\.1/AV:(N|A|L|P)/AC:(L|H)/PR:(N|L|H)/UI:(N|R)/S:(U|C)/C:(N|L|H)/I:(N|L|H)/A:(N|L|H)$"
+          "pattern": "^CVSS:3\\.1/AV:(N|A|L|P)/AC:(L|H)/PR:(N|L|H)/UI:(N|R)/S:(U|C)/C:(N|L|H)/I:(N|L|H)/A:(N|L|H)(?![\\s\\S])"
         },
         "cvssScore": {
           "type": "number",
@@ -104,7 +104,7 @@
             {
               "type": "string",
               "format": "date-time",
-              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z(?![\\s\\S])"
             }
           ]
         }
