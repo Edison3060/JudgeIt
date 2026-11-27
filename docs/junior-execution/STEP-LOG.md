@@ -1630,3 +1630,11 @@ Inventory finding and asset identity prerequisites
 Reviewed `FindingIdentity`, `FindingSourceLink`, `SourceLogIdentity`, `FindingDedupService`, `OfflineAppHandoff`, CVSS/SLA and report approval source at the Phase 09 head. JudgeIt stores scoped finding/provenance links and has provisional finding grouping, but no authoritative outbound asset mapping or remediation exporter. PatchIt’s actual `TaskParser`, `AssetMatchService` and `ImportPreviewService` distinguish matched, unmatched and ambiguous scoped bindings. Its DEC-2026-11-06-02 approved the finding × durable tenant asset identity direction. Import roles, live mapping ownership and field-level approval remain open. Inventory verified against both pinned commit trees, including the V1 production and V2–V13 test-only migrations. No database change or executable claim.
 
 Parent `8aca831a5370fb60b4409c56104a3377e418d189`. Reviewer: Builder Lead self-review. See [Session 19 evidence](SESSION-19-REMEDIATION.md#jr-186).
+
+### 2026-11-27T14:08:50Z | JR-187 | IN REVIEW
+
+Specify scoped finding and asset cardinality
+
+Defined one row per finding UUID and exact opaque asset reference, using explicit organization/client-scoped bindings. Captured duplicate, ambiguous, missing and foreign cases and separated source meaning from PatchIt-owned asset/ticket UUIDs. PatchIt’s core finding × asset identity direction was approved. Wire fields and live binding/issuer/disclosure authority remain open. INT-002 now records the pinned parser and JudgeIt’s current CVSS 4.0 versus preview-only CVSS 3.1.
+
+Parent `da46816f4079c6aad2ab347561a01231bcce0419`. Reviewer: Builder Lead self-review. See [Session 19 evidence](SESSION-19-REMEDIATION.md#jr-187).
