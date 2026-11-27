@@ -1,9 +1,9 @@
 name: Phase 06 finding authoring checks
 on:
   push:
-    branches: [work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09]
+    branches: [work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09, work/judgeit-phase-10]
   pull_request:
-    branches: [work/judgeit-phase-05, work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08]
+    branches: [work/judgeit-phase-05, work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09]
 permissions:
   contents: read
 jobs:
@@ -53,6 +53,9 @@ jobs:
         run: sh scripts/test-session-02.sh
       - name: Session 04 fixture and OpenAPI checks
         run: python3 scripts/test-session-04-fixtures.py
+      - name: Session 19 remediation handoff checks
+        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10'
+        run: python3 scripts/test-session-19-remediation.py
       - name: Show Java and Maven versions
         run: java -version && mvn -version
       - name: Maven verify against isolated PostgreSQL16

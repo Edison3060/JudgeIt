@@ -22,3 +22,10 @@ Draft 2020-12 schema and positive/negative synthetic fixtures added under `contr
 IN REVIEW. Validate bounded producer files and project PatchIt preview
 
 Added the offline `tools/remediation_contract.py` validator and explicit /0 preview projection. It rejects duplicate JSON keys and nonfinite numbers, enforces canonical wire values and one-decimal score precision, and checks finding/asset keys. The output keeps provenance and scoring and omits only the producer-only generation timestamp while selecting PatchIt’s preview version. Local Python 3.12 and jsonschema 4.26.0 smoke validated the example score 9.8 and produced `patchit-judgeit/0`, exit 0. Remove the offline tool and contract to roll back; no endpoint, database or deployed transfer is involved. Owner-approved schema and tenant/issuer binding remain open.
+
+
+## JR-184
+
+IN REVIEW. Verify producer fixture and preview parity
+
+Ran `python3 scripts/test-session-19-remediation.py` with Python 3.12 and jsonschema 4.26.0, 2/2 passed. The producer schema accepted the positive fixture and retained exact finding UUID, original log UUID, export UUID, UTC generation timestamp and decimal score. A repeated /0 projection yielded identical bytes and only the projected version and timestamp removal differed. Added this test to the existing isolated CI workflow for Phase 10 push and stacked PR. Consumer interoperability and governance require later acceptance.

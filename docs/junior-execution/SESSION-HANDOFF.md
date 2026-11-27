@@ -5,7 +5,8 @@ Phase 10 stacks on unmerged [Phase 09 PR #9](https://github.com/Edison3060/Judge
 - JR-181 DONE. Inventory producer schema prerequisites
 - JR-182 IN REVIEW. Specify provisional producer envelope and examples
 - JR-183 IN REVIEW. Validate bounded producer files and project PatchIt preview
+- JR-184 IN REVIEW. Verify producer fixture and preview parity
 
 [Session 19 verification](SESSION-19-REMEDIATION.md) records evidence and limitations. Phase 09 sign-off, wire contract approval, trusted tenant and asset binding, actual release approval and prior INT-001 remain open.
 
-Resume at JR-184 after checking branch head and claim.
+Resume at JR-185 after checking branch head and claim.
