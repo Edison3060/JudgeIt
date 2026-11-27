@@ -238,3 +238,7 @@ Specified the provisional report outline and typed snapshot boundary. Use JudgeI
 ### DEC-2026-34 | PROVISIONAL | JR-166–JR-170 | Text-only HTML preview
 
 Specified a bounded UTF-8 HTML preview as the provisional renderer. Treat author copy as plain text, render a fixed table with up to 50 rows and 10 reference identifiers per row, and keep images and attachment bytes outside the preview. Use only explicit redacted copy selected for the precise finding revision. Preserve the exact source keys in the internal model and omit them from HTML alongside URLs, raw evidence and private notes. The positive fixture checks the expected title, severity and references. Negative fixtures cover markup-like and oversized text, unsupported characters, excess rows, and absent attachment bytes. Branding/disclosure approval and PDF delivery remain separate gates.
+
+### DEC-2026-35 | PROVISIONAL | JR-171–JR-175 | Reviewer and exact report revision
+
+Use the existing scoped Lead Auditor approval permission for the internal prototype. Bind immutable approval to one saved snapshot and one report revision with the authenticated reviewer and application UTC clock. Keep the prototype out of HTTP and persistent storage pending trusted snapshot, CSRF, disclosure, retention and role policy approval.

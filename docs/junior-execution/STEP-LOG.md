@@ -1514,3 +1514,9 @@ At the live controller's next claim, Session 18 continues JR-171–JR-180 on thi
 Reviewed the Product Spec §4.4, Session 17 preview classes and tests, existing TenantGuard and AccessPolicy, frontend route inventory, and draft PR #9 against its Phase 08 base. Found a scoped HTML preview and existing API-deny-by-default baseline, with no Reports page, approval record, trusted snapshot loader, approval route or report persistence. The project owner owns reviewer entitlement and report content, the privacy owner owns disclosure and retention, and security owns scoped authentication and CSRF. Phase 08 sign-off remains open. GitHub confirmed prior executable push 45836272199 and draft PR regression 45836287735 both succeeded. This inventory exercises no new API or migration.
 
 No report migration. Checkpoint parent `5f44aa751596af504f2bb69855a3fdfe6d33454c`. Reviewed by Builder Lead.
+
+### 2026-11-27T02:04:56Z | Session 18 | JR-172 | IN REVIEW
+
+Provisional typed contract: a trusted server supplies an exact scoped report UUID, expected current revision and authoritative report candidates. A scoped Lead Auditor saves and previews a validated snapshot, then approves the exact pending revision. Approval captures the authenticated reviewer UUID, server UTC time and the immutable snapshot. A duplicate approval returns the original receipt; a concurrent draft edit or approval with a stale revision fails. An approved report cannot be replaced under the same ID. The acceptance fixtures will cover an exact successful revision, stale draft, cross-scope, non-lead, missing session and concurrent actions. Keep records in bounded isolated memory until the owner approves production persistence, disclosure, retention and report entitlements.
+
+No report migration. Checkpoint parent `ab60bbe343ba67999b9278fd579971da4670b50d`. Reviewed by Builder Lead.
