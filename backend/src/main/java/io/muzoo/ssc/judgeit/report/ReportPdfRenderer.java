@@ -99,15 +99,16 @@ final class ReportPdfRenderer {
             stream.setFont(font, FONT_SIZE);
             stream.setLeading(13f);
             stream.newLineAtOffset(54f, 738f);
-            for (String line : lines) {
-                try {
+            try {
+                for (String line : lines) {
                     stream.showText(line);
-                } catch (IllegalArgumentException unsupported) {
-                    throw new IllegalStateException("REPORT_PDF_UNSUPPORTED_TEXT");
+                    stream.newLine();
                 }
-                stream.newLine();
+            } catch (IllegalArgumentException unsupported) {
+                throw new IllegalStateException("REPORT_PDF_UNSUPPORTED_TEXT");
+            } finally {
+                stream.endText();
             }
-            stream.endText();
             stream.beginText();
             stream.setFont(font, FONT_SIZE);
             stream.newLineAtOffset(54f, 38f);

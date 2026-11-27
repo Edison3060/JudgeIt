@@ -20,6 +20,8 @@ import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.security.MessageDigest;
 import java.time.Clock;
@@ -28,6 +30,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
 import java.util.Set;
@@ -191,7 +194,90 @@ class ReportApprovalTest {
         }
     }
 
-    private static byte[] bytes(ReportController.Download download) throws java.io.IOException {
+    @Test
+    void refusesToDownloadDraftStaleForeignAndNonLeadReports() throws Exception {
+        var selected = List.of(candidate(7, "Approved title", "Client-safe detail"));
+        var controller = new ReportController(service);
+        service.saveDraft(SCOPE, token, REPORT_ID, 0, OUTLINE, selected);
+
+        assertEquals("REPORT_NOT_APPROVED", assertThrows(IllegalStateException.class,
+                () -> controller.download(SCOPE, token, REPORT_ID, 1)).getMessage());
+        service.saveDraft(SCOPE, token, REPORT_ID, 1, OUTLINE, selected);
+        service.approve(SCOPE, token, REPORT_ID, 2);
+        assertEquals("STALE_REPORT_REVISION", assertThrows(IllegalStateException.class,
+                () -> controller.download(SCOPE, token, REPORT_ID, 1)).getMessage());
+
+        var foreignOrganization = new TrustedScope(id(20), SCOPE.clientId(), SCOPE.engagementId(), SCOPE.issuerNamespace());
+        var foreignEngagement = new TrustedScope(SCOPE.organizationId(), SCOPE.clientId(), id(21), SCOPE.issuerNamespace());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> controller.download(foreignOrganization, token, REPORT_ID, 2)).getMessage());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                () -> controller.download(foreignEngagement, token, REPORT_ID, 2)).getMessage());
+
+        for (Role role : List.of(Role.AUDITOR, Role.CLIENT_VIEWER)) {
+            membership.set(member(role));
+            assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                    () -> controller.download(SCOPE, token, REPORT_ID, 2)).getMessage());
+        }
+        assertEquals("UNAUTHENTICATED", assertThrows(SecurityException.class,
+                () -> controller.download(SCOPE, null, REPORT_ID, 2)).getMessage());
+        membership.set(member(Role.LEAD_AUDITOR));
+        assertTrue(bytes(controller.download(SCOPE, token, REPORT_ID, 2)).length > 0);
+    }
+
+    @Test
+    void refusesOversizedAndUnsupportedCopiesWithoutApprovingOrExposingBytes() throws Exception {
+        var findings = new ArrayList<Candidate>();
+        for (int index = 0; index < 50; index++) {
+            findings.add(candidate(100 + index, "Synthetic finding " + index, "x".repeat(2_000)));
+        }
+        var controller = new ReportController(service);
+        var oversized = service.saveDraft(SCOPE, token, REPORT_ID, 0, OUTLINE, findings);
+
+        assertEquals("REPORT_PDF_TOO_LARGE", assertThrows(IllegalStateException.class,
+                () -> service.approve(SCOPE, token, REPORT_ID, 1)).getMessage());
+        assertEquals("REPORT_NOT_APPROVED", assertThrows(IllegalStateException.class,
+                () -> controller.download(SCOPE, token, REPORT_ID, 1)).getMessage());
+        assertEquals(oversized, service.preview(SCOPE, token, REPORT_ID, 1));
+
+        var unsupported = List.of(candidate(7, "Unmappable text", "Thai text: รายงาน"));
+        service.saveDraft(SCOPE, token, REPORT_ID, 1, OUTLINE, unsupported);
+        assertEquals("REPORT_PDF_UNSUPPORTED_TEXT", assertThrows(IllegalStateException.class,
+                () -> service.approve(SCOPE, token, REPORT_ID, 2)).getMessage());
+        assertEquals("REPORT_NOT_APPROVED", assertThrows(IllegalStateException.class,
+                () -> controller.download(SCOPE, token, REPORT_ID, 2)).getMessage());
+
+        service.saveDraft(SCOPE, token, REPORT_ID, 2, OUTLINE,
+                List.of(candidate(7, "Approved title", "Client-safe detail")));
+        var approval = service.approve(SCOPE, token, REPORT_ID, 3);
+        assertEquals(3, approval.revision());
+        assertTrue(bytes(controller.download(SCOPE, token, REPORT_ID, 3)).length > 0);
+    }
+
+    @Test
+    void preventsOutputStreamMutationOfTheApprovedArtifact() throws Exception {
+        service.saveDraft(SCOPE, token, REPORT_ID, 0, OUTLINE,
+                List.of(candidate(7, "Approved title", "Client-safe detail")));
+        service.approve(SCOPE, token, REPORT_ID, 1);
+        var download = new ReportController(service).download(SCOPE, token, REPORT_ID, 1);
+        var expected = bytes(download);
+
+        download.writeTo(new OutputStream() {
+            @Override
+            public void write(int value) {
+                fail("Expected a bounded byte buffer");
+            }
+
+            @Override
+            public void write(byte[] buffer, int offset, int length) {
+                Arrays.fill(buffer, offset, offset + length, (byte) 0);
+            }
+        });
+
+        assertArrayEquals(expected, bytes(download));
+    }
+
+    private static byte[] bytes(ReportController.Download download) throws IOException {
         var output = new ByteArrayOutputStream();
         download.writeTo(output);
         return output.toByteArray();
