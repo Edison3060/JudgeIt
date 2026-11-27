@@ -194,7 +194,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-186 | Confirm Asset/finding cardinality prerequisites | 19 | DONE | [Evidence](SESSION-19-REMEDIATION.md#jr-186) | JR-186 checkpoint |
 | JR-187 | Specify Asset/finding cardinality contract | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-187) | JR-187 checkpoint |
 | JR-188 | Implement Asset/finding cardinality slice | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-188) | JR-188 checkpoint |
-| JR-189 | Demonstrate Asset/finding cardinality valid flow | 19 | NOT STARTED | — | — |
+| JR-189 | Demonstrate Asset/finding cardinality valid flow | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-189) | JR-189 checkpoint |
 | JR-190 | Reject Asset/finding cardinality hostile or failure flow | 19 | NOT STARTED | — | — |
 | JR-191 | Confirm Score, priority and SLA serialization prerequisites | 20 | NOT STARTED | — | — |
 | JR-192 | Specify Score, priority and SLA serialization contract | 20 | NOT STARTED | — | — |

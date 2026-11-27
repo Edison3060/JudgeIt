@@ -1646,3 +1646,11 @@ Project scoped finding and asset identities
 Added unregistered `RemediationExportService` using the existing FindingIdentity and FindingSourceLink records. The service returns immutable identity rows, retains exact original IDs and references, ignores foreign bindings, and rejects ambiguous or duplicate mappings, mismatched provenance and over-limit batches. Isolated `javac` 21.0.13.1 compiled the new service and three existing domain source files, exit 0. No source persistence, API, scoring conversion or transfer wiring. Roll back by reverting the isolated service and tests. Trusted input and final acceptance remain open.
 
 Parent `a1f35de6b5703fafa909fab887acc30f93eb847d`. Reviewer: Builder Lead self-review. See [Session 19 evidence](SESSION-19-REMEDIATION.md#jr-188).
+
+### 2026-11-27T14:10:55Z | JR-189 | IN REVIEW
+
+Verify one finding across two assets
+
+Local JUnit console 1.13.4 ran `RemediationExportServiceTest`, 1/1 passed. `python3 scripts/test-session-19-remediation.py` passed 5/5. The synthetic two-asset file projects into two rows retaining the same finding and original log UUID. Compiled pinned PatchIt TaskParser, ImportedFinding, AssetMatchService and ImportPreviewService with Java 21.0.13.1 and ran `java -ea -cp harness/classes PatchItPreviewSmoke harness/preview.json phase/contracts/fixtures/session-19/two-assets.json`. Observed two PatchIt preview candidates for two distinct PatchIt UUIDs, preserved provenance, one deferred ambiguity with no asset resolution, and rejection of unprojected JudgeIt format and foreign tenant. This used real consumer source with synthetic inputs, no persistence, signed issuer or authentic finalized evidence.
+
+Parent `1a73d165d16be92657f52bd402bdac8ec182b5d6`. Reviewer: Builder Lead self-review. See [Session 19 evidence](SESSION-19-REMEDIATION.md#jr-189).

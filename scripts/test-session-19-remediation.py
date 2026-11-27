@@ -33,6 +33,14 @@ class RemediationContractTest(unittest.TestCase):
         self.assertEqual(preview, producer)
         self.assertEqual(to_patchit_preview(self.raw), projected)
 
+    def test_two_assets_retain_shared_finding_and_provenance(self):
+        batch = json.loads(to_patchit_preview((FIXTURES / "two-assets.json").read_bytes()))
+        first, second = batch["tasks"]
+        self.assertEqual(first["assetRef"], "synthetic:server-a")
+        self.assertEqual(second["assetRef"], "synthetic:server-b")
+        self.assertEqual(first["sourceFindingId"], second["sourceFindingId"])
+        self.assertEqual(first["sourceLogIds"], second["sourceLogIds"])
+
     def test_rejects_invalid_contract_fields(self):
         cases = {
             "malformed UUID": (b"33333333-3333-4333-8333-333333333333", b"3-3-3-3-3", "INVALID_CONTRACT"),
