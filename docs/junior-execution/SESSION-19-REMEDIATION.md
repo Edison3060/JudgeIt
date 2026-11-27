@@ -50,3 +50,10 @@ Reviewed `FindingIdentity`, `FindingSourceLink`, `SourceLogIdentity`, `FindingDe
 IN REVIEW. Specify scoped finding and asset cardinality
 
 Defined one row per finding UUID and exact opaque asset reference, using explicit organization/client-scoped bindings. Captured duplicate, ambiguous, missing and foreign cases and separated source meaning from PatchIt-owned asset/ticket UUIDs. PatchIt’s core finding × asset identity direction was approved. Wire fields and live binding/issuer/disclosure authority remain open. INT-002 now records the pinned parser and JudgeIt’s current CVSS 4.0 versus preview-only CVSS 3.1.
+
+
+## JR-188
+
+IN REVIEW. Project scoped finding and asset identities
+
+Added unregistered `RemediationExportService` using the existing FindingIdentity and FindingSourceLink records. The service returns immutable identity rows, retains exact original IDs and references, ignores foreign bindings, and rejects ambiguous or duplicate mappings, mismatched provenance and over-limit batches. Isolated `javac` 21.0.13.1 compiled the new service and three existing domain source files, exit 0. No source persistence, API, scoring conversion or transfer wiring. Roll back by reverting the isolated service and tests. Trusted input and final acceptance remain open.
