@@ -63,10 +63,10 @@ def validate(raw):
             parse_float=_decode_number, parse_int=_decode_number,
             parse_constant=_reject_constant,
         )
-    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as error:
-        raise ContractError("INVALID_JSON") from error
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):
+        raise ContractError("INVALID_JSON") from None
 
-    if VALIDATOR.is_type(batch, "object") and batch.get("schemaVersion") != SCHEMA["properties"]["schemaVersion"]["const"]:
+    if isinstance(batch, dict) and batch.get("schemaVersion") != SCHEMA["properties"]["schemaVersion"]["const"]:
         raise ContractError("UNSUPPORTED_SCHEMA_VERSION")
     if not VALIDATOR.is_valid(batch):
         raise ContractError("INVALID_CONTRACT")

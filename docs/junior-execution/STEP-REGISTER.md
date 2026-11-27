@@ -190,7 +190,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-182 | Specify Producer JSON schema contract | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-182) | JR-182 checkpoint |
 | JR-183 | Implement Producer JSON schema slice | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-183) | JR-183 checkpoint |
 | JR-184 | Demonstrate Producer JSON schema valid flow | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-184) | JR-184 checkpoint |
-| JR-185 | Reject Producer JSON schema hostile or failure flow | 19 | NOT STARTED | — | — |
+| JR-185 | Reject Producer JSON schema hostile or failure flow | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-185) | JR-185 checkpoint |
 | JR-186 | Confirm Asset/finding cardinality prerequisites | 19 | NOT STARTED | — | — |
 | JR-187 | Specify Asset/finding cardinality contract | 19 | NOT STARTED | — | — |
 | JR-188 | Implement Asset/finding cardinality slice | 19 | NOT STARTED | — | — |

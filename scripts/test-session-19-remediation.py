@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.remediation_contract import to_patchit_preview, validate
+from tools.remediation_contract import ContractError, MAX_BYTES, to_patchit_preview, validate
 
 FIXTURES = ROOT / "contracts" / "fixtures" / "session-19"
 
@@ -32,6 +32,37 @@ class RemediationContractTest(unittest.TestCase):
         producer["schemaVersion"] = "patchit-judgeit/0"
         self.assertEqual(preview, producer)
         self.assertEqual(to_patchit_preview(self.raw), projected)
+
+    def test_rejects_invalid_contract_fields(self):
+        cases = {
+            "malformed UUID": (b"33333333-3333-4333-8333-333333333333", b"3-3-3-3-3", "INVALID_CONTRACT"),
+            "timestamp": (b"2026-11-27", b"2026-02-30", "INVALID_CONTRACT"),
+            "nonfinite": (b"9.8", b"NaN", "NONFINITE_NUMBER"),
+            "infinity": (b"9.8", b"Infinity", "NONFINITE_NUMBER"),
+            "number exponent": (b"9.8", b"1e99999999999999999999999999999", "INVALID_NUMBER"),
+            "score precision": (b"9.8", b"9.800000000000000000000000000001", "INVALID_SCORE_PRECISION"),
+            "extra raw evidence": (b'"dueAt":', b'"rawLog":"private","dueAt":', "INVALID_CONTRACT"),
+            "duplicate field": (b'"dueAt":', b'"dueAt":null,"dueAt":', "DUPLICATE_JSON_KEY"),
+        }
+        for name, (before, after, error) in cases.items():
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ContractError, f"^{error}$"):
+                    to_patchit_preview(self.raw.replace(before, after))
+
+    def test_rejects_unknown_version_oversize_and_invalid_utf8(self):
+        batch = json.loads(self.raw)
+        batch["tasks"] *= 1001
+        cases = (
+            ((FIXTURES / "invalid-version.json").read_bytes(), "UNSUPPORTED_SCHEMA_VERSION"),
+            (json.dumps(batch).encode("utf-8"), "INVALID_CONTRACT"),
+            (b" " * (MAX_BYTES + 1), "INVALID_PAYLOAD_SIZE"),
+            (b"\xff", "INVALID_JSON"),
+        )
+        baseline = to_patchit_preview(self.raw)
+        for raw, error in cases:
+            with self.assertRaisesRegex(ContractError, f"^{error}$"):
+                to_patchit_preview(raw)
+            self.assertEqual(to_patchit_preview(self.raw), baseline)
 
 
 if __name__ == "__main__":

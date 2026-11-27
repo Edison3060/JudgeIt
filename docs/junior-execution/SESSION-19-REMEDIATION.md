@@ -29,3 +29,10 @@ Added the offline `tools/remediation_contract.py` validator and explicit /0 prev
 IN REVIEW. Verify producer fixture and preview parity
 
 Ran `python3 scripts/test-session-19-remediation.py` with Python 3.12 and jsonschema 4.26.0, 2/2 passed. The producer schema accepted the positive fixture and retained exact finding UUID, original log UUID, export UUID, UTC generation timestamp and decimal score. A repeated /0 projection yielded identical bytes and only the projected version and timestamp removal differed. Added this test to the existing isolated CI workflow for Phase 10 push and stacked PR. Consumer interoperability and governance require later acceptance.
+
+
+## JR-185
+
+IN REVIEW. Reject invalid producer files without producing output
+
+`python3 scripts/test-session-19-remediation.py` passed 4/4 methods including unknown version, malformed shortened UUID, impossible timestamp, 1,001 rows, >1 MB, invalid UTF-8, NaN, Infinity, extreme exponent, extra evidence, duplicate key and overprecise score cases. All return stable categories. The unchanged valid projection before and after invalid cases verifies that this stateless tool publishes no partial result. No filesystem write or live error surface exists in the provisional module. Cross-app and release gates remain open.
