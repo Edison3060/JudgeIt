@@ -33,3 +33,7 @@ Contract for the isolated export: generate an inert text PDF from the exact appr
 ## JR-178
 
 Implemented a bounded PDFBox 3.0.8 renderer and unregistered download controller. Approval commits one byte artifact, reviewer/revision/UTC time and checksum only after generation succeeds; retries reuse the same artifact. The renderer uses fixed text drawing and numbered pages, and the controller emits application/pdf, attachment filename, byte length, SHA-256 Content-Digest, generated time and no-store/nosniff. Maven `-Dtest=ReportPreviewTest,ReportApprovalTest test` passed all 10 existing and approval tests after loading the workspace runtime's trusted CA and fresh proxy settings. No production route, font policy, durable storage or browser report page. Remove the isolated renderer/controller and PDFBox dependency to roll back without data changes.
+
+## JR-179
+
+Maven `-Dtest=ReportPreviewTest,ReportApprovalTest test` passed 11 tests with no failures or skips using Temurin 21.0.9 and Maven 3.9.11. The scoped lead fixture previewed and approved the saved revision, then downloaded its PDF twice. The byte arrays matched and the independently computed SHA-256 and byte length matched the response metadata. PDFBox parsed multiple numbered pages, the UTC creation time, intended French accent, severity and reference identifier. No private note, original source UUID, source URL, annotation, embedded content or document open action was present. The controller is unregistered and no HTTP endpoint was exercised.

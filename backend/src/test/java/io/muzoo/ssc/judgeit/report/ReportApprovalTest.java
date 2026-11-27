@@ -14,14 +14,21 @@ import io.muzoo.ssc.judgeit.report.ReportTemplate.PublicationCopy;
 import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
 import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
+import io.muzoo.ssc.judgeit.web.ReportController;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
+import java.security.MessageDigest;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -134,6 +141,60 @@ class ReportApprovalTest {
                 assertEquals(approvalResult, service.approve(SCOPE, token, REPORT_ID, 1));
             }
         }
+    }
+
+    @Test
+    void streamsTheSameApprovedPdfWithDigestTimeAndPageNumbers() throws Exception {
+        var findings = new ArrayList<Candidate>();
+        for (int index = 0; index < 5; index++) {
+            findings.add(candidate(10 + index, "Café observation " + index,
+                    "This is reviewed public detail. ".repeat(50) + "Final marker " + index + "."));
+        }
+        var preview = service.saveDraft(SCOPE, token, REPORT_ID, 0, OUTLINE, findings);
+        var approval = service.approve(SCOPE, token, REPORT_ID, preview.revision());
+        var controller = new ReportController(service);
+        var download = controller.download(SCOPE, token, REPORT_ID, approval.revision());
+        var headers = download.headers();
+        byte[] pdfBytes = bytes(download);
+        var digest = Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-256").digest(pdfBytes));
+
+        assertTrue(preview.html().contains("Café observation 0"));
+        assertEquals("sha-256=:" + digest + ":", headers.get("Content-Digest"));
+        assertEquals("application/pdf", headers.get("Content-Type"));
+        assertEquals("attachment; filename=\"judgeit-report-r1.pdf\"", headers.get("Content-Disposition"));
+        assertEquals("private, no-store", headers.get("Cache-Control"));
+        assertEquals("nosniff", headers.get("X-Content-Type-Options"));
+        assertEquals(GENERATED_AT.toString(), headers.get("X-Report-Generated-At"));
+        assertEquals(Integer.toString(pdfBytes.length), headers.get("Content-Length"));
+        assertTrue(pdfBytes.length <= ReportPdfRenderer.MAX_BYTES);
+        assertArrayEquals(pdfBytes, bytes(controller.download(SCOPE, token, REPORT_ID, approval.revision())));
+
+        try (var pdf = Loader.loadPDF(pdfBytes)) {
+            int pages = pdf.getNumberOfPages();
+            String content = new PDFTextStripper().getText(pdf);
+            assertTrue(pages > 1 && pages <= ReportPdfRenderer.MAX_PAGES);
+            assertEquals(GENERATED_AT, pdf.getDocumentInformation().getCreationDate().toInstant());
+            assertEquals("JudgeIt audit report", pdf.getDocumentInformation().getTitle());
+            assertTrue(content.contains("HIGH | Café observation 0"));
+            assertTrue(content.contains("Final marker 4."));
+            assertTrue(content.contains("CWE-79"));
+            assertTrue(content.contains("Page 1 of " + pages));
+            assertTrue(content.contains("Page " + pages + " of " + pages));
+            assertFalse(content.contains("Raw private detail"));
+            assertFalse(content.contains(SOURCE_LOG_ID.toString()));
+            assertFalse(content.contains("https://"));
+            assertNull(pdf.getDocumentCatalog().getOpenAction());
+            assertNull(pdf.getDocumentCatalog().getNames());
+            for (var page : pdf.getPages()) {
+                assertTrue(page.getAnnotations().isEmpty());
+            }
+        }
+    }
+
+    private static byte[] bytes(ReportController.Download download) throws java.io.IOException {
+        var output = new ByteArrayOutputStream();
+        download.writeTo(output);
+        return output.toByteArray();
     }
 
     private static Principal member(Role role) {
