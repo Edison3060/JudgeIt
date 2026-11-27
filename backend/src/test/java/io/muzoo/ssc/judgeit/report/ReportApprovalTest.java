@@ -1,0 +1,89 @@
+package io.muzoo.ssc.judgeit.report;
+
+import io.muzoo.ssc.judgeit.domain.CvssAssessment;
+import io.muzoo.ssc.judgeit.domain.Finding;
+import io.muzoo.ssc.judgeit.domain.FindingIdentity;
+import io.muzoo.ssc.judgeit.domain.FindingReference;
+import io.muzoo.ssc.judgeit.domain.FindingSourceLink;
+import io.muzoo.ssc.judgeit.domain.SourceLogIdentity;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Principal;
+import io.muzoo.ssc.judgeit.policy.AccessPolicy.Role;
+import io.muzoo.ssc.judgeit.report.ReportTemplate.Candidate;
+import io.muzoo.ssc.judgeit.report.ReportTemplate.Outline;
+import io.muzoo.ssc.judgeit.report.ReportTemplate.PublicationCopy;
+import io.muzoo.ssc.judgeit.repository.ImportRepository.TrustedScope;
+import io.muzoo.ssc.judgeit.security.SessionRegistry;
+import io.muzoo.ssc.judgeit.security.TenantGuard;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ReportApprovalTest {
+    private static final UUID REPORT_ID = id(4);
+    private static final UUID REVIEWER = id(5);
+    private static final UUID SOURCE_LOG_ID = id(6);
+    private static final TrustedScope SCOPE = new TrustedScope(id(1), id(2), id(3), "synthetic");
+    private static final Instant GENERATED_AT = Instant.parse("2026-11-27T02:00:00Z");
+    private static final Outline OUTLINE = new Outline("Reviewed controls", "One finding",
+            "Synthetic engagement", "No attachments");
+    private static final Clock CLOCK = Clock.fixed(GENERATED_AT, ZoneOffset.UTC);
+
+    private final SessionRegistry sessions = new SessionRegistry(CLOCK, Duration.ofMinutes(10));
+    private final AtomicReference<Principal> membership = new AtomicReference<>(member(Role.LEAD_AUDITOR));
+    private final String token = sessions.issue(new SessionRegistry.Identity(REVIEWER, SCOPE.organizationId())).token();
+    private final ReportApprovalService service = new ReportApprovalService(
+            new TenantGuard(sessions, actor -> REVIEWER.equals(actor) ? membership.get() : null), CLOCK);
+
+    @Test
+    void previewsAndApprovesTheExactSavedRevision() {
+        var finding = candidate(7, "Approved title", "Client-safe detail");
+        var preview = service.saveDraft(SCOPE, token, REPORT_ID, 0, OUTLINE, List.of(finding));
+        var reopened = service.preview(SCOPE, token, REPORT_ID, preview.revision());
+        var approval = service.approve(SCOPE, token, REPORT_ID, preview.revision());
+
+        assertEquals(1, preview.revision());
+        assertEquals(preview, reopened);
+        assertTrue(preview.html().contains("Approved title"));
+        assertFalse(preview.html().contains("Raw private detail"));
+        assertFalse(preview.html().contains(SOURCE_LOG_ID.toString()));
+        assertEquals(new ReportApprovalService.ApprovalReceipt(REPORT_ID, 1, REVIEWER, GENERATED_AT), approval);
+        assertEquals(approval, service.approve(SCOPE, token, REPORT_ID, 1));
+        assertEquals(preview, service.preview(SCOPE, token, REPORT_ID, 1));
+        assertEquals(List.of(SOURCE_LOG_ID), finding.finding().sourceLogIds());
+    }
+
+    private static Principal member(Role role) {
+        return new Principal(SCOPE.organizationId(), role, Set.of(SCOPE.clientId()), Set.of(SCOPE.engagementId()));
+    }
+
+    private static Candidate candidate(int number, String title, String summary) {
+        var findingId = new FindingIdentity(SCOPE.organizationId(), SCOPE.clientId(), id(number));
+        var finding = new Finding(findingId, new Finding.DraftText(
+                "Internal title", "Raw private detail", "Private impact", "Private notes"),
+                Finding.Status.FINALIZED, 4, List.of(SOURCE_LOG_ID));
+        var source = new SourceLogIdentity(SCOPE.organizationId(), SCOPE.clientId(),
+                SCOPE.engagementId(), SCOPE.issuerNamespace(), SOURCE_LOG_ID);
+        var assessment = new CvssAssessment(
+                "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+                CvssAssessment.Nomenclature.B, new BigDecimal("7.5"), new BigDecimal("7.5"), "fixture");
+        var reference = new FindingReference(FindingReference.Type.CWE, "CWE-79",
+                "https://cwe.mitre.org/data/definitions/79.html", LocalDate.of(2026, 11, 26));
+        return new Candidate(SCOPE, finding, new PublicationCopy(4, title, summary), assessment,
+                List.of(reference), List.of(new FindingSourceLink(findingId, source)));
+    }
+
+    private static UUID id(int number) {
+        return new UUID(0, number);
+    }
+}
