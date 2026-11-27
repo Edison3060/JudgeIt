@@ -1508,3 +1508,9 @@ Local `mvn verify` passed 95 JUnit tests (7 report tests), zero failures/errors/
 Phase 08 sign-off and approval of report branding, content/disclosure, retention and trusted snapshot wiring remain open. Reviewer approval, PDF integrity and download belong to Session 18. Authenticated HTTP/CSRF, authentic PLogIt/PatchIt evidence and release/security gates remain pending. INT-001 stays PROVISIONAL. Draft PR #9 stacks on unmerged Phase 08 PR #8 and remains unmerged.
 
 At the live controller's next claim, Session 18 continues JR-171–JR-180 on this Phase 09 branch. Session 17 ends at JR-170.
+
+### 2026-11-27T02:04:45Z | Session 18 | JR-171 | DONE
+
+Reviewed the Product Spec §4.4, Session 17 preview classes and tests, existing TenantGuard and AccessPolicy, frontend route inventory, and draft PR #9 against its Phase 08 base. Found a scoped HTML preview and existing API-deny-by-default baseline, with no Reports page, approval record, trusted snapshot loader, approval route or report persistence. The project owner owns reviewer entitlement and report content, the privacy owner owns disclosure and retention, and security owns scoped authentication and CSRF. Phase 08 sign-off remains open. GitHub confirmed prior executable push 45836272199 and draft PR regression 45836287735 both succeeded. This inventory exercises no new API or migration.
+
+No report migration. Checkpoint parent `5f44aa751596af504f2bb69855a3fdfe6d33454c`. Reviewed by Builder Lead.
