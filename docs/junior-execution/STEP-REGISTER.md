@@ -214,7 +214,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-206 | Confirm Authorization and CSRF matrix prerequisites | 21 | DONE | [Evidence](SESSION-21-SECURITY.md#jr-206) | 2026-11-28T14:07:05Z |
 | JR-207 | Specify Authorization and CSRF matrix contract | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-207) | 2026-11-28T14:07:41Z |
 | JR-208 | Implement Authorization and CSRF matrix slice | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-208) | 2026-11-28T14:07:44Z |
-| JR-209 | Demonstrate Authorization and CSRF matrix valid flow | 21 | NOT STARTED | — | — |
+| JR-209 | Demonstrate Authorization and CSRF matrix valid flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-209) | 2026-11-28T14:08:18Z |
 | JR-210 | Reject Authorization and CSRF matrix hostile or failure flow | 21 | NOT STARTED | — | — |
 | JR-211 | Confirm Backup, rollback and audit retention prerequisites | 22 | NOT STARTED | — | — |
 | JR-212 | Specify Backup, rollback and audit retention contract | 22 | NOT STARTED | — | — |

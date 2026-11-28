@@ -1822,3 +1822,12 @@ Add the persisted-scope role and action matrix
 TenantGuardTest independently enumerates all five roles and all current AccessPolicy actions. Asserts allowed and denied scoped actions, cross-organization denial even with matching grant IDs, client and engagement boundaries, and draft report denial. Organization-level membership administration remains a distinct permission. Test-only change; roll back by reverting the new test method. GitHub CI will compile and execute the exact matrix.
 
 Parent `c7c3a7684dee7521d51f59ecc275a38ee85309ca`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-208).
+
+
+### 2026-11-28T14:08:18Z | JR-209 | IN REVIEW
+
+Exercise every supported mutation verb over loopback HTTP
+
+The existing loopback server sends authenticated, CSRF-bound POST, PUT, PATCH and DELETE, expecting HTTP 204 for each and four handler calls. TenantGuardTest covers each role and the import tests exercise service receipts and persisted IDs. Production still exposes only health and has no scoped 200/201 application response to validate. Existing Spring bootstrap test checks actual health 200 and private 403. Final CI and actual deployment route checks are separate gates.
+
+Parent `ab1ac7a5761e643c86c19f5a898eeb1617863667`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-209).

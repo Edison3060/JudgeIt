@@ -105,17 +105,17 @@ class SessionMutationGateHttpTest {
     }
 
     @Test
-    void syntheticHttpPostAndPutWithBoundSessionCsrfReachTestHandler() throws Exception {
+    void allSupportedHttpMutationsWithBoundSessionCsrfReachTestHandler() throws Exception {
         SessionRegistry sessions = sessions();
         SessionMutationGate gate = new SessionMutationGate(sessions, CLOCK);
         String token = sessions.issue(actor()).token();
         String csrf = gate.csrfToken(token);
         try (Harness harness = new Harness(gate)) {
-            assertEquals(204, harness.send("POST", token, csrf, "application/json",
-                    "{}".getBytes(StandardCharsets.UTF_8)).statusCode());
-            assertEquals(204, harness.send("PUT", token, csrf, "application/json",
-                    "{\"a\":1}".getBytes(StandardCharsets.UTF_8)).statusCode());
-            assertEquals(2, harness.accepted.get());
+            for (String method : java.util.List.of("POST", "PUT", "PATCH", "DELETE")) {
+                assertEquals(204, harness.send(method, token, csrf, "application/json",
+                        "{}".getBytes(StandardCharsets.UTF_8)).statusCode(), method);
+            }
+            assertEquals(4, harness.accepted.get());
         }
     }
 
