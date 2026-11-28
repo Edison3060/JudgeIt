@@ -240,6 +240,18 @@ class ImportUploadTest {
         assertEquals(3L, count("ci_import_attempts"));
     }
 
+    @Test
+    void lengthlessUploadStopsAtOneByteOverImportCapBeforePersistence() {
+        int cap = LegacyPLogItParser.MAX_BYTES;
+        var input = new ByteArrayInputStream(new byte[cap + 32]);
+
+        assertEquals("PAYLOAD_TOO_LARGE", assertThrows(IllegalArgumentException.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE, -1, input))
+                .getMessage());
+        assertEquals(31, input.available());
+        assertNothingPersisted();
+    }
+
     private void assertNothingPersisted() {
         assertEquals(0L, count("ci_import_batches"));
         assertEquals(0L, count("ci_source_logs"));

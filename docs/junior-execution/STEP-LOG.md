@@ -1786,3 +1786,12 @@ Verify exact-cap ingestion and replay provenance
 The exact-cap synthetic case pads the existing fixture to 2,000,000 bytes with inert JSON whitespace and submits without a declared length. Asserts one batch, the two original source UUIDs, independent SHA-256 of all uploaded bytes, and three authorized audit receipts across one initial ingestion and two replays (target ImportUploadTest, PostgreSQL disposable V1–V4). Local Java 21.0.13.1 compiled the real SessionMutationGate and SessionRegistry via `java com.sun.tools.javac.Main -source 21 -target 21 -d s21-smoke/classes s21-smoke/*.java`; the four-assertion smoke passed exact-cap acceptance, generic cap compatibility, read bounds and CSRF. Initial `--release 21` attempt exited 2 because the workspace runtime lacks release signatures. Database assertions are pending GitHub CI. Timing under deployment ingress and customer data is unverified.
 
 Parent `e76304e98788b26452df49211e1d7a2e218156ac`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-204).
+
+
+### 2026-11-28T14:07:01Z | JR-205 | IN REVIEW
+
+Verify a rejected upload stops reading before journal writes
+
+Local Java gate smoke passed on inert over-limit bytes, with exactly 2,000,001 bytes consumed, PAYLOAD_TOO_LARGE returned and 31 bytes left unread. The PostgreSQL integration test adds the no-journal assertion against the actual adapter. Existing tests remain responsible for malformed/nested JSON, invalid names, inconsistent lengths and transactional rollback. No malicious artifacts or public endpoint used. Awaiting GitHub regression and deployment acceptance.
+
+Parent `c51393e3f04ae01b79c2cf2569340fe9f18545e9`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-205).
