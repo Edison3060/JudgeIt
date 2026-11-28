@@ -157,3 +157,7 @@ JudgeIt’s provisional /1 uses native CVSS 4.0 and exact SLA fields, policy zon
 ### INT-002 | Session 20 sibling parser verification
 
 The current PatchIt Phase 10 parser at `1dc6a22057365ba0ac2345f1dd88e9ee8b643356` is identical to the previously reviewed parser. The isolated source smoke accepted one legacy synthetic row and preserved both UUIDs. The same parser refused the native /1 sample. Preserve the single trusted engagement and issuer of the prototype until owners approve any cross-engagement disclosure and verify the durable producer and consumer adapters.
+
+### Session 21 import and authorization regression
+
+INT-001 and INT-002 remain PROVISIONAL. JudgeIt applies its existing legacy JSON intake cap to lengthless requests. The exact-cap sample is the existing synthetic PLogIt fixture with inert whitespace padding. Its file hash and both original log UUIDs were checked in the isolated journal. No new producer field, version, dataset or live binding was introduced. The receiver, trusted issuer/tenant scope and native PatchIt acceptance still need genuine cross-app evidence. See SESSION-21-SECURITY.md.

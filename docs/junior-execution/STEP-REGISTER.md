@@ -206,16 +206,16 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-198 | Implement Finalized-only export and audit slice | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-198) | [db0380b567](https://github.com/Edison3060/JudgeIt/commit/db0380b56758ae9f5f4ae82ae715b475476f1803), draft PR #10. |
 | JR-199 | Demonstrate Finalized-only export and audit valid flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-199) | [b48a51ddeb](https://github.com/Edison3060/JudgeIt/commit/b48a51ddebee1f4713c78269cf6145e9ec6c69a9), draft PR #10. |
 | JR-200 | Reject Finalized-only export and audit hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-200) | [ae12d0438e](https://github.com/Edison3060/JudgeIt/commit/ae12d0438e09a88578b47ea1c91cae0e1ebaecd8), draft PR #10. |
-| JR-201 | Confirm Import attack surface prerequisites | 21 | DONE | [Evidence](SESSION-21-SECURITY.md#jr-201) | 2026-11-28T14:05:27Z |
-| JR-202 | Specify Import attack surface contract | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-202) | 2026-11-28T14:05:57Z |
-| JR-203 | Implement Import attack surface slice | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-203) | 2026-11-28T14:06:00Z |
-| JR-204 | Demonstrate Import attack surface valid flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-204) | 2026-11-28T14:06:59Z |
-| JR-205 | Reject Import attack surface hostile or failure flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-205) | 2026-11-28T14:07:01Z |
-| JR-206 | Confirm Authorization and CSRF matrix prerequisites | 21 | DONE | [Evidence](SESSION-21-SECURITY.md#jr-206) | 2026-11-28T14:07:05Z |
-| JR-207 | Specify Authorization and CSRF matrix contract | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-207) | 2026-11-28T14:07:41Z |
-| JR-208 | Implement Authorization and CSRF matrix slice | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-208) | 2026-11-28T14:07:44Z |
-| JR-209 | Demonstrate Authorization and CSRF matrix valid flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-209) | 2026-11-28T14:08:18Z |
-| JR-210 | Reject Authorization and CSRF matrix hostile or failure flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-210) | 2026-11-28T14:08:21Z |
+| JR-201 | Confirm Import attack surface prerequisites | 21 | DONE | [Evidence](SESSION-21-SECURITY.md#jr-201), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/774bc10eef3048cbd404975dbd5482b943107ad0) | 2026-11-28T14:05:27Z |
+| JR-202 | Specify Import attack surface contract | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-202), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/0db7a029f3d09ce8e934ebff9b99b9e70be86671) | 2026-11-28T14:05:57Z |
+| JR-203 | Implement Import attack surface slice | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-203), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/e76304e98788b26452df49211e1d7a2e218156ac) | 2026-11-28T14:06:00Z |
+| JR-204 | Demonstrate Import attack surface valid flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-204), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/c51393e3f04ae01b79c2cf2569340fe9f18545e9) | 2026-11-28T14:06:59Z |
+| JR-205 | Reject Import attack surface hostile or failure flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-205), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/f5712b5b7f42f45c5ffec7296aa40d9692640959) | 2026-11-28T14:07:01Z |
+| JR-206 | Confirm Authorization and CSRF matrix prerequisites | 21 | DONE | [Evidence](SESSION-21-SECURITY.md#jr-206), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/88e3bfa35d57e288887208ef8fb24c19277f8946) | 2026-11-28T14:07:05Z |
+| JR-207 | Specify Authorization and CSRF matrix contract | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-207), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/c7c3a7684dee7521d51f59ecc275a38ee85309ca) | 2026-11-28T14:07:41Z |
+| JR-208 | Implement Authorization and CSRF matrix slice | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-208), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/ab1ac7a5761e643c86c19f5a898eeb1617863667) | 2026-11-28T14:07:44Z |
+| JR-209 | Demonstrate Authorization and CSRF matrix valid flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-209), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/db49881e369b939c5b05c3b3ea3b57fb7a37dfc4) | 2026-11-28T14:08:18Z |
+| JR-210 | Reject Authorization and CSRF matrix hostile or failure flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-210), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/7f1abdab3ae8239dea43f2500758ff0dce3b724d) | 2026-11-28T14:08:21Z |
 | JR-211 | Confirm Backup, rollback and audit retention prerequisites | 22 | NOT STARTED | — | — |
 | JR-212 | Specify Backup, rollback and audit retention contract | 22 | NOT STARTED | — | — |
 | JR-213 | Implement Backup, rollback and audit retention slice | 22 | NOT STARTED | — | — |

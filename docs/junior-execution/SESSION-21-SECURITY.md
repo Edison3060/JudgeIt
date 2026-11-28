@@ -61,3 +61,22 @@ The existing loopback server sends authenticated, CSRF-bound POST, PUT, PATCH an
 **IN REVIEW. Verify cross-scope and rejected mutation outcomes.**
 
 Extended the actual Spring bootstrap evidence-path denial to GET, POST, PUT, PATCH and DELETE. The loopback test asserts each mutation receives 403/CSRF_INVALID without a handler call. The PostgreSQL test seeds an authorized import, checks the original UUID is readable within scope, denies a foreign-organization read, then checks missing token and the ninth attempt leave request bytes unread and expected journal row counts intact. Existing loopback rate test independently exercises 429. Live protected-route and deployment acceptance remain deferred; final CI pending.
+
+## Verified session checkpoint
+
+[Draft PR regression](https://github.com/Edison3060/JudgeIt/actions/runs/46153114033) passed on merge test ref `cfa656560dbc7ac36b718c60b50899157ff19f4b`. GitHub compare showed zero file differences from executable `7f1abdab3ae8239dea43f2500758ff0dce3b724d` and Phase 10 base `763125d27cb3b6f17f2bede8ae5ae258dfa27727` was the merge parent. JDK 21.0.13.1 and Maven 3.10.2 ran `mvn -B -ntp -f backend/pom.xml verify`. PostgreSQL 16.16 ran the disposable fixture schemas. All 118 JUnit tests passed with zero failures, errors or skips. ImportUploadTest passed 8, TenantGuardTest 4, SessionMutationGateHttpTest 3, and BootstrapHttpTest 6. `npm --prefix frontend test` passed 19 Vitest tests. The TypeScript/Vite build, headless Chrome evidence smoke, both remediation fixture suites (6 legacy and 3 native), prior JDK and Python policy, OpenAPI and fixture checks passed. The local dependency-free gate smoke passed four assertions after dropping the unavailable Java release signatures. Full Maven verification ran in GitHub Actions because local Maven and PostgreSQL were unavailable.
+
+Scope guard and CSRF outcomes were exercised in the isolated adapters and test harness. Protected HTTP routes, approved session and tenant/issuer binding, ingestion deadlines and distributed throttling, independent security/privacy sign-off and authentic PLogIt/PatchIt verification remain open. No new schema or migration.
+
+[Draft Phase 11 PR](https://github.com/Edison3060/JudgeIt/pull/11) stacks on unmerged Phase 10. READY WITH PROVISIONAL INTEGRATION supports the next bounded session.
+
+- [JR-201](https://github.com/Edison3060/JudgeIt/commit/774bc10eef3048cbd404975dbd5482b943107ad0)
+- [JR-202](https://github.com/Edison3060/JudgeIt/commit/0db7a029f3d09ce8e934ebff9b99b9e70be86671)
+- [JR-203](https://github.com/Edison3060/JudgeIt/commit/e76304e98788b26452df49211e1d7a2e218156ac)
+- [JR-204](https://github.com/Edison3060/JudgeIt/commit/c51393e3f04ae01b79c2cf2569340fe9f18545e9)
+- [JR-205](https://github.com/Edison3060/JudgeIt/commit/f5712b5b7f42f45c5ffec7296aa40d9692640959)
+- [JR-206](https://github.com/Edison3060/JudgeIt/commit/88e3bfa35d57e288887208ef8fb24c19277f8946)
+- [JR-207](https://github.com/Edison3060/JudgeIt/commit/c7c3a7684dee7521d51f59ecc275a38ee85309ca)
+- [JR-208](https://github.com/Edison3060/JudgeIt/commit/ab1ac7a5761e643c86c19f5a898eeb1617863667)
+- [JR-209](https://github.com/Edison3060/JudgeIt/commit/db49881e369b939c5b05c3b3ea3b57fb7a37dfc4)
+- [JR-210](https://github.com/Edison3060/JudgeIt/commit/7f1abdab3ae8239dea43f2500758ff0dce3b724d)
