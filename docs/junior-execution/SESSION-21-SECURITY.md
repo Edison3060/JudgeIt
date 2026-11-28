@@ -19,3 +19,9 @@ Use LegacyPLogItParser.MAX_BYTES (2,000,000 bytes) for both declared and streami
 **IN REVIEW. Enforce the parser cap while reading uploads.**
 
 ImportController now supplies the existing parser cap to SessionMutationGate's bounded read. The original gate entry point retains its JSON and upload ceilings. The overload clamps the caller-specified server limit to the generic ceiling. Declared oversize still rejects before reads, and lengthless uploads now stop after the parser cap plus one byte. The parser, immutable journal and frontend are unchanged by this slice. Roll back both Java edits together. The existing checks workflow now includes stacked Phase 11 and retains both remediation contract suites. CI compilation and runtime evidence follow in the validation checkpoints.
+
+## JR-204
+
+**IN REVIEW. Verify exact-cap ingestion and replay provenance.**
+
+The exact-cap synthetic case pads the existing fixture to 2,000,000 bytes with inert JSON whitespace and submits without a declared length. Asserts one batch, the two original source UUIDs, independent SHA-256 of all uploaded bytes, and three authorized audit receipts across one initial ingestion and two replays (target ImportUploadTest, PostgreSQL disposable V1–V4). Local Java 21.0.13.1 compiled the real SessionMutationGate and SessionRegistry via `java com.sun.tools.javac.Main -source 21 -target 21 -d s21-smoke/classes s21-smoke/*.java`; the four-assertion smoke passed exact-cap acceptance, generic cap compatibility, read bounds and CSRF. Initial `--release 21` attempt exited 2 because the workspace runtime lacks release signatures. Database assertions are pending GitHub CI. Timing under deployment ingress and customer data is unverified.

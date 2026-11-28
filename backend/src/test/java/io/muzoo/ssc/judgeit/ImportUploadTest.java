@@ -214,6 +214,32 @@ class ImportUploadTest {
         assertEquals(1L, count("ci_import_attempts"));
     }
 
+    @Test
+    void lengthlessUploadAtCapPreservesTheExactFileDigestAndSourceIds() throws Exception {
+        byte[] fixture = ImportJournalPositiveTest.fixture();
+        byte[] file = java.util.Arrays.copyOf(fixture, LegacyPLogItParser.MAX_BYTES);
+        java.util.Arrays.fill(file, fixture.length, file.length, (byte) ' ');
+        String digest = java.util.HexFormat.of().formatHex(
+                java.security.MessageDigest.getInstance("SHA-256").digest(file));
+
+        var first = controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                -1, new ByteArrayInputStream(file));
+        for (int i = 0; i < 2; i++) {
+            var replay = controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                    -1, new ByteArrayInputStream(file));
+            assertEquals(first.counts().batchId(), replay.counts().batchId());
+            assertTrue(replay.counts().repeatedFile());
+            assertEquals(first.sources(), replay.sources());
+        }
+        assertEquals(List.of(FIRST, SECOND),
+                first.sources().stream().map(SourceReference::sourceLogId).toList());
+        assertEquals(digest, jdbc.queryForObject("SELECT file_sha256 FROM " + schema
+                + ".ci_import_batches WHERE batch_id=?", String.class, first.counts().batchId()));
+        assertEquals(1L, count("ci_import_batches"));
+        assertEquals(2L, count("ci_source_logs"));
+        assertEquals(3L, count("ci_import_attempts"));
+    }
+
     private void assertNothingPersisted() {
         assertEquals(0L, count("ci_import_batches"));
         assertEquals(0L, count("ci_source_logs"));
