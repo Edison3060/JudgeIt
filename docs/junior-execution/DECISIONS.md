@@ -258,3 +258,7 @@ Use a separate JudgeIt-owned /1 format to preserve the original 4.0 assessment, 
 ### DEC-2026-38 | PROVISIONAL | JR-197–JR-200 | Scoped finalized export audit
 
 Use the existing scoped lead authority and a trusted revisioned snapshot port. Release only after every selected finding has passed scope, revision, state, provenance and metadata checks. A process-local bounded artifact and audit record commit together. Repeated downloads return the same receipt and bytes. Production requires an owner-approved durable adapter, authoritative identity and release checks.
+
+### Session 21 import boundary
+
+Reuse the existing 2,000,000-byte parser limit at the import intake. Keep the generic mutation limit for its existing clients. Keep the route unregistered until trusted target resolution, ingress read deadlines and deployment budgets receive security review. Legacy scope and provenance stay unchanged.
