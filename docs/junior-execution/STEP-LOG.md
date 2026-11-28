@@ -1678,3 +1678,11 @@ Specify native CVSS and SLA export contract
 Added the provisional judgeit-remediation/1 schema and synthetic valid/missing-score JSON fixtures. Draft 2020-12 validation with Python jsonschema 4.26.0 accepted the valid file and rejected the missing base score. The native boundary preserves CVSS 4.0 version, validated vector, nomenclature, both scores, derived severity and independent priority; carries explicitly prepared disclosure copy and exact UTC deadline and source-event instants, policy version and named zone. The synthetic /0 adapter remains separate. Owner approval of the version, disclosure, authority bindings and PatchIt native compatibility remains open.
 
 Parent `f035bd5e2670fd10880c02754fbe0d6c475f28e4`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-192).
+
+### 2026-11-28T02:05:33Z | JR-193 | IN REVIEW
+
+Project typed CVSS priority and deadline metadata
+
+Added RemediationTaskExport and typed inputs. Projection uses the existing CVSS validator and severity derivation, retains fixed decimal scale and exact timing, validates a named policy zone, and requires bounded explicitly curated text. JDK runtime 21.0.13.1 with ECJ 3.42.0 (`java -jar ecj.jar -21 -proc:none`) compiled the DTO and its owning dependencies, exit 0. Previous Session 19 Python suite passed 6/6. Local Maven test compilation failed resolving the Spring Boot 4.1.2 parent due to restricted DNS. Rolling back the isolated change requires reverting the DTO; no database or HTTP changes. Trusted upstream records and signed compatibility remain open.
+
+Parent `b9228a625fb9c3fd9fe1cdd0856c328d0156116e`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-193).
