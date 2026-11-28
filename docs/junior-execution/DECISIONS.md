@@ -262,3 +262,7 @@ Use the existing scoped lead authority and a trusted revisioned snapshot port. R
 ### Session 21 import boundary
 
 Reuse the existing 2,000,000-byte parser limit at the import intake. Keep the generic mutation limit for its existing clients. Keep the route unregistered until trusted target resolution, ingress read deadlines and deployment budgets receive security review. Legacy scope and provenance stay unchanged.
+
+### Session 21 authorization coverage
+
+Exercise existing server policy, the isolated HTTP mutation harness and an isolated persistence adapter. Keep bootstrap routes closed while product/security approval of actual session and membership authority is pending. The in-process limit protects a single gate instance. A production limit must have an approved scope and backend.

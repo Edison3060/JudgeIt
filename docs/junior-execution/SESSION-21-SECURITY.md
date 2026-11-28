@@ -37,3 +37,9 @@ Local Java gate smoke passed on inert over-limit bytes, with exactly 2,000,001 b
 **DONE. Inventory current authorization and HTTP ownership.**
 
 Verified on the active phase branch that BootstrapSecurity registers a health-only filter chain and HealthController is the only registered business HTTP surface found across the PR source inventory. ImportController, EvidenceController, ReportController and FinalizedRemediationExport are separately callable Java adapters/services. AccessPolicy and TenantGuard load active membership and scoped grants. SessionMutationGate handles CSRF and local quotas. Existing BootstrapHttpTest runs actual Spring HTTP and SessionMutationGateHttpTest runs a synthetic loopback harness. Production route bindings, ownership resolution, secure cookie lifecycle and shared limits require owner/security and infrastructure approval. Source inventory checked directly, no production route acceptance implied.
+
+## JR-207
+
+**IN REVIEW. Specify the scoped authorization and CSRF regression matrix.**
+
+Test every current AccessPolicy action for auditor, lead auditor, viewer, client viewer and administrator against a saved membership. Resource checks include organization, client, engagement and final report state, with organization-only administration. The prototype HTTP mutation harness requires session-bound CSRF for POST, PUT, PATCH and DELETE and leaves the mutation counter untouched on denial. The isolated persistence case requires scoped upload and evidence read, denies cross-organization access and verifies row counts after missing CSRF and the ninth authenticated attempt. Spring's actual bootstrap remains health-only. Protected HTTP success statuses, production route enumeration, approved auth wiring, transport cookies and distributed rate limits remain review gates. Reviewed Spring Security CSRF guidance on 2026-11-28 at https://docs.spring.io/spring-security/reference/features/exploits/csrf.html.
