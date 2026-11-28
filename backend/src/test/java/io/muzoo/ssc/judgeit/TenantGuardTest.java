@@ -85,4 +85,51 @@ class TenantGuardTest {
                 () -> mismatched.require(token, AccessPolicy.Action.READ_SOURCE_EVIDENCE, a)).getMessage());
         assertEquals(1, sessions.activeCount());
     }
+    @Test
+    void allRolesMatchCurrentActionMatrixForScopedAndForeignResources() {
+        var expected = java.util.Map.of(
+                AccessPolicy.Role.AUDITOR, Set.of(AccessPolicy.Action.IMPORT_EVIDENCE,
+                        AccessPolicy.Action.READ_SOURCE_EVIDENCE, AccessPolicy.Action.REVIEW_FINDING,
+                        AccessPolicy.Action.SCORE_FINDING, AccessPolicy.Action.READ_FINAL_REPORT),
+                AccessPolicy.Role.LEAD_AUDITOR, Set.of(AccessPolicy.Action.IMPORT_EVIDENCE,
+                        AccessPolicy.Action.READ_SOURCE_EVIDENCE, AccessPolicy.Action.REVIEW_FINDING,
+                        AccessPolicy.Action.FINALIZE_FINDING, AccessPolicy.Action.SCORE_FINDING,
+                        AccessPolicy.Action.APPROVE_REPORT, AccessPolicy.Action.READ_FINAL_REPORT,
+                        AccessPolicy.Action.EXPORT_REMEDIATION, AccessPolicy.Action.OVERRIDE_FINDING_PRIORITY),
+                AccessPolicy.Role.VIEWER, Set.of(AccessPolicy.Action.READ_FINAL_REPORT),
+                AccessPolicy.Role.CLIENT_VIEWER, Set.of(AccessPolicy.Action.READ_FINAL_REPORT),
+                AccessPolicy.Role.ADMINISTRATOR, Set.of(AccessPolicy.Action.MANAGE_MEMBERSHIPS));
+        var owned = new AccessPolicy.Resource(ORG_A, CLIENT_A, ENGAGEMENT_A, true);
+        var outsideGrants = java.util.List.of(
+                new AccessPolicy.Resource(ORG_A, CLIENT_B, ENGAGEMENT_A, true),
+                new AccessPolicy.Resource(ORG_A, CLIENT_A, ENGAGEMENT_B, true));
+        var foreign = new AccessPolicy.Resource(ORG_B, CLIENT_A, ENGAGEMENT_A, true);
+        var draft = new AccessPolicy.Resource(ORG_A, CLIENT_A, ENGAGEMENT_A, false);
+        var sessions = registry();
+        String token = sessions.issue(new SessionRegistry.Identity(USER_A, ORG_A)).token();
+
+        for (AccessPolicy.Role role : AccessPolicy.Role.values()) {
+            var principal = new AccessPolicy.Principal(ORG_A, role, Set.of(CLIENT_A), Set.of(ENGAGEMENT_A));
+            var guard = new TenantGuard(sessions, user -> USER_A.equals(user) ? principal : null);
+            for (AccessPolicy.Action action : AccessPolicy.Action.values()) {
+                String label = role + " " + action;
+                if (expected.get(role).contains(action)) {
+                    assertSame(principal, guard.require(token, action, owned), label);
+                } else {
+                    assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                            () -> guard.require(token, action, owned), label).getMessage());
+                }
+                assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                        () -> guard.require(token, action, foreign), label).getMessage());
+                if (action != AccessPolicy.Action.MANAGE_MEMBERSHIPS || role != AccessPolicy.Role.ADMINISTRATOR) {
+                    for (var resource : outsideGrants) {
+                        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                                () -> guard.require(token, action, resource), label).getMessage());
+                    }
+                }
+            }
+            assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class,
+                    () -> guard.require(token, AccessPolicy.Action.READ_FINAL_REPORT, draft)).getMessage());
+        }
+    }
 }

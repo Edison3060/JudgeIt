@@ -1813,3 +1813,12 @@ Specify the scoped authorization and CSRF regression matrix
 Test every current AccessPolicy action for auditor, lead auditor, viewer, client viewer and administrator against a saved membership. Resource checks include organization, client, engagement and final report state, with organization-only administration. The prototype HTTP mutation harness requires session-bound CSRF for POST, PUT, PATCH and DELETE and leaves the mutation counter untouched on denial. The isolated persistence case requires scoped upload and evidence read, denies cross-organization access and verifies row counts after missing CSRF and the ninth authenticated attempt. Spring's actual bootstrap remains health-only. Protected HTTP success statuses, production route enumeration, approved auth wiring, transport cookies and distributed rate limits remain review gates. Reviewed Spring Security CSRF guidance on 2026-11-28 at https://docs.spring.io/spring-security/reference/features/exploits/csrf.html.
 
 Parent `88e3bfa35d57e288887208ef8fb24c19277f8946`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-207).
+
+
+### 2026-11-28T14:07:44Z | JR-208 | IN REVIEW
+
+Add the persisted-scope role and action matrix
+
+TenantGuardTest independently enumerates all five roles and all current AccessPolicy actions. Asserts allowed and denied scoped actions, cross-organization denial even with matching grant IDs, client and engagement boundaries, and draft report denial. Organization-level membership administration remains a distinct permission. Test-only change; roll back by reverting the new test method. GitHub CI will compile and execute the exact matrix.
+
+Parent `c7c3a7684dee7521d51f59ecc275a38ee85309ca`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-208).
