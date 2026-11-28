@@ -208,7 +208,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-200 | Reject Finalized-only export and audit hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-200) | [ae12d0438e](https://github.com/Edison3060/JudgeIt/commit/ae12d0438e09a88578b47ea1c91cae0e1ebaecd8), draft PR #10. |
 | JR-201 | Confirm Import attack surface prerequisites | 21 | DONE | [Evidence](SESSION-21-SECURITY.md#jr-201) | 2026-11-28T14:05:27Z |
 | JR-202 | Specify Import attack surface contract | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-202) | 2026-11-28T14:05:57Z |
-| JR-203 | Implement Import attack surface slice | 21 | NOT STARTED | — | — |
+| JR-203 | Implement Import attack surface slice | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-203) | 2026-11-28T14:06:00Z |
 | JR-204 | Demonstrate Import attack surface valid flow | 21 | NOT STARTED | — | — |
 | JR-205 | Reject Import attack surface hostile or failure flow | 21 | NOT STARTED | — | — |
 | JR-206 | Confirm Authorization and CSRF matrix prerequisites | 21 | NOT STARTED | — | — |

@@ -1,9 +1,9 @@
 name: Phase 06 finding authoring checks
 on:
   push:
-    branches: [work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09, work/judgeit-phase-10]
+    branches: [work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09, work/judgeit-phase-10, work/judgeit-phase-11]
   pull_request:
-    branches: [work/judgeit-phase-05, work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09]
+    branches: [work/judgeit-phase-05, work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09, work/judgeit-phase-10]
 permissions:
   contents: read
 jobs:
@@ -54,10 +54,10 @@ jobs:
       - name: Session 04 fixture and OpenAPI checks
         run: python3 scripts/test-session-04-fixtures.py
       - name: Session 19 remediation handoff checks
-        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10'
+        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10' || github.ref_name == 'work/judgeit-phase-11' || github.head_ref == 'work/judgeit-phase-11'
         run: python3 scripts/test-session-19-remediation.py
       - name: Session 20 native remediation handoff checks
-        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10'
+        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10' || github.ref_name == 'work/judgeit-phase-11' || github.head_ref == 'work/judgeit-phase-11'
         run: python3 scripts/test-session-20-remediation.py
       - name: Show Java and Maven versions
         run: java -version && mvn -version

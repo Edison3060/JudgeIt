@@ -65,6 +65,14 @@ public final class SessionMutationGate {
     public Accepted validate(String sessionToken, String submittedCsrf, String method,
                              Kind kind, String contentType, long declaredBytes,
                              InputStream source) throws IOException {
+        int maximumBytes = kind == Kind.JSON ? MAX_JSON_BYTES : MAX_UPLOAD_BYTES;
+        return validate(sessionToken, submittedCsrf, method, kind, contentType, declaredBytes,
+                maximumBytes, source);
+    }
+
+    public Accepted validate(String sessionToken, String submittedCsrf, String method,
+                             Kind kind, String contentType, long declaredBytes,
+                             int maximumBytes, InputStream source) throws IOException {
         SessionRegistry.Identity identity = sessions.resolve(sessionToken)
                 .orElseThrow(() -> new SecurityException("UNAUTHENTICATED"));
         consumeAttempt(identity);
@@ -85,7 +93,10 @@ public final class SessionMutationGate {
         if (!required.equals(normalized)) {
             throw new IllegalArgumentException("UNSUPPORTED_MEDIA_TYPE");
         }
-        int limit = kind == Kind.JSON ? MAX_JSON_BYTES : MAX_UPLOAD_BYTES;
+        int limit = Math.min(maximumBytes, kind == Kind.JSON ? MAX_JSON_BYTES : MAX_UPLOAD_BYTES);
+        if (limit < 0) {
+            throw new IllegalArgumentException("INVALID_BYTE_LIMIT");
+        }
         if (declaredBytes < -1L) {
             throw new IllegalArgumentException("LENGTH_MISMATCH");
         }

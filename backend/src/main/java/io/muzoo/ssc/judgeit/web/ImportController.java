@@ -53,7 +53,7 @@ public final class ImportController {
         }
         try {
             var accepted = mutations.validate(sessionToken, csrfToken, "POST", Kind.UPLOAD,
-                    contentType, declaredBytes, body);
+                    contentType, declaredBytes, LegacyPLogItParser.MAX_BYTES, body);
             return imports.importUpload(accepted.payload(), scope, target.producerEngagementId(),
                     accepted.identity().userId());
         } catch (DataAccessException | TransactionException failure) {

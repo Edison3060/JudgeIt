@@ -1768,3 +1768,12 @@ Specify the bounded legacy import contract
 Use LegacyPLogItParser.MAX_BYTES (2,000,000 bytes) for both declared and streaming imports. Read at most cap plus one byte, return PAYLOAD_TOO_LARGE, and write no journal rows on rejection. Keep strict UTF-8, depth 32, token cap 200,000, bounded strings, attachment basenames and original UUIDs. Preserve Unicode names and Markdown as inert evidence text. Accept only the existing JSON upload representation, and keep archive extraction unsupported. Fixtures will exercise exact-cap padding, original UUIDs/digest, and an over-limit stream. The byte/depth/token bounds limit work per request. Wall-clock read deadlines, concurrent ingress, deployment latency and real producer privacy require owner/security acceptance. Reviewed FasterXML streaming constraints at https://github.com/FasterXML/jackson-core/blob/3.x/src/main/java/tools/jackson/core/StreamReadConstraints.java on 2026-11-28.
 
 Parent `774bc10eef3048cbd404975dbd5482b943107ad0`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-202).
+
+
+### 2026-11-28T14:06:00Z | JR-203 | IN REVIEW
+
+Enforce the parser cap while reading uploads
+
+ImportController now supplies the existing parser cap to SessionMutationGate's bounded read. The original gate entry point retains its JSON and upload ceilings. The overload clamps the caller-specified server limit to the generic ceiling. Declared oversize still rejects before reads, and lengthless uploads now stop after the parser cap plus one byte. The parser, immutable journal and frontend are unchanged by this slice. Roll back both Java edits together. The existing checks workflow now includes stacked Phase 11 and retains both remediation contract suites. CI compilation and runtime evidence follow in the validation checkpoints.
+
+Parent `0db7a029f3d09ce8e934ebff9b99b9e70be86671`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-203).
