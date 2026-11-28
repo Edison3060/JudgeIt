@@ -196,16 +196,16 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-188 | Implement Asset/finding cardinality slice | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-188) | JR-188 checkpoint |
 | JR-189 | Demonstrate Asset/finding cardinality valid flow | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-189) | JR-189 checkpoint |
 | JR-190 | Reject Asset/finding cardinality hostile or failure flow | 19 | IN REVIEW | [Evidence](SESSION-19-REMEDIATION.md#jr-190) | JR-190 checkpoint |
-| JR-191 | Confirm Score, priority and SLA serialization prerequisites | 20 | DONE | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-191) | Draft PR #10. |
-| JR-192 | Specify Score, priority and SLA serialization contract | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-192) | Draft PR #10. |
-| JR-193 | Implement Score, priority and SLA serialization slice | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-193) | Draft PR #10. |
-| JR-194 | Demonstrate Score, priority and SLA serialization valid flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-194) | Draft PR #10. |
-| JR-195 | Reject Score, priority and SLA serialization hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-195) | Draft PR #10. |
-| JR-196 | Confirm Finalized-only export and audit prerequisites | 20 | DONE | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-196) | Draft PR #10. |
-| JR-197 | Specify Finalized-only export and audit contract | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-197) | Draft PR #10. |
-| JR-198 | Implement Finalized-only export and audit slice | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-198) | Draft PR #10. |
-| JR-199 | Demonstrate Finalized-only export and audit valid flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-199) | Draft PR #10. |
-| JR-200 | Reject Finalized-only export and audit hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-200) | Draft PR #10. |
+| JR-191 | Confirm Score, priority and SLA serialization prerequisites | 20 | DONE | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-191) | [f035bd5e26](https://github.com/Edison3060/JudgeIt/commit/f035bd5e2670fd10880c02754fbe0d6c475f28e4), draft PR #10. |
+| JR-192 | Specify Score, priority and SLA serialization contract | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-192) | [b9228a625f](https://github.com/Edison3060/JudgeIt/commit/b9228a625fb9c3fd9fe1cdd0856c328d0156116e), draft PR #10. |
+| JR-193 | Implement Score, priority and SLA serialization slice | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-193) | [7b9b48794a](https://github.com/Edison3060/JudgeIt/commit/7b9b48794a59468eb77317db65d2d0836687e719), draft PR #10. |
+| JR-194 | Demonstrate Score, priority and SLA serialization valid flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-194) | [8ac301c749](https://github.com/Edison3060/JudgeIt/commit/8ac301c7492d07ab734f187b24d0372bbe1239f2), draft PR #10. |
+| JR-195 | Reject Score, priority and SLA serialization hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-195) | [4c1091cb4f](https://github.com/Edison3060/JudgeIt/commit/4c1091cb4f13469a34faa5a533f28dee78460e1b), draft PR #10. |
+| JR-196 | Confirm Finalized-only export and audit prerequisites | 20 | DONE | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-196) | [b0b3a4d875](https://github.com/Edison3060/JudgeIt/commit/b0b3a4d87527211fdb7a5a3f4808ccb3f98fbbe7), draft PR #10. |
+| JR-197 | Specify Finalized-only export and audit contract | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-197) | [63c21352d0](https://github.com/Edison3060/JudgeIt/commit/63c21352d05e7e7c192659ad71edf26929a0bdd4), draft PR #10. |
+| JR-198 | Implement Finalized-only export and audit slice | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-198) | [db0380b567](https://github.com/Edison3060/JudgeIt/commit/db0380b56758ae9f5f4ae82ae715b475476f1803), draft PR #10. |
+| JR-199 | Demonstrate Finalized-only export and audit valid flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-199) | [b48a51ddeb](https://github.com/Edison3060/JudgeIt/commit/b48a51ddebee1f4713c78269cf6145e9ec6c69a9), draft PR #10. |
+| JR-200 | Reject Finalized-only export and audit hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-200) | [ae12d0438e](https://github.com/Edison3060/JudgeIt/commit/ae12d0438e09a88578b47ea1c91cae0e1ebaecd8), draft PR #10. |
 | JR-201 | Confirm Import attack surface prerequisites | 21 | NOT STARTED | — | — |
 | JR-202 | Specify Import attack surface contract | 21 | NOT STARTED | — | — |
 | JR-203 | Implement Import attack surface slice | 21 | NOT STARTED | — | — |
