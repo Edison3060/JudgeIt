@@ -1662,3 +1662,11 @@ Reject ambiguous assets and duplicate provenance keys
 Isolated `RemediationExportServiceTest` passed 4/4 on JDK 21.0.13.1. Verified bidirectional ambiguity, duplicate asset bindings, repeated findings, duplicate pairs and log UUIDs, foreign scope, mismatched source links, and missing authorized bindings. Errors expose only stable categories; valid immutable results agree before and after failures. Python 3.12 `python3 scripts/test-session-19-remediation.py` passed 6/6 including duplicate finding/asset with changed dueAt. The pinned PatchIt preview smoke reran successfully and deferred ambiguity without selecting an asset. This candidate still needs signed mapping and schema, trusted finalized input, approved scoring and live acceptance. No database or ticket state was touched.
 
 Parent `4fb55192eeb88a137fabc4b9e679ea0ae73e8b76`. Reviewer: Builder Lead self-review. See [Session 19 evidence](SESSION-19-REMEDIATION.md#jr-190).
+
+### 2026-11-28T02:03:54Z | JR-191 | DONE
+
+Inventory scoring priority and deadline prerequisites
+
+Reviewed Phase 10 baseline `657b58a4491042ee996061e24a13df935add9af1`, product and suite specs, CvssAssessment, CvssValidator, FindingPriority, test-only SlaPresentation, and the current /0 schema and adapter. Git Trees showed the proposed RemediationTaskExport DTO is absent. Existing CVSS is 4.0 and uses explicit nomenclature, local priority is independently reasoned, and deadline projection carries exact UTC instants and a policy zone. PatchIt TaskParser and SLA schema at `1365a942174fb221b769eac1f4b9b83f881b7153` require 3.1 and enforce an exact field set. Wire compatibility, authoritative deadline/snapshot wiring, priority rationale disclosure, and trusted tenant/issuer and asset bindings require JudgeIt and PatchIt owner decisions. No executable or migration change in this source-only inventory.
+
+Parent `657b58a4491042ee996061e24a13df935add9af1`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-191).
