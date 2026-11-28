@@ -1710,3 +1710,11 @@ Inventory finalized export and audit prerequisites
 Verified against the Phase 10 tree and owning source that FindingReviewService implements scoped finalization, AccessPolicy and TenantGuard enforce LEAD_AUDITOR client/engagement grants for EXPORT_REMEDIATION, RemediationExportService projects identity only, and ReportApprovalService is a separate process-local report artifact precedent. No ExportRemediation page, live remediation endpoint, approved metadata snapshot adapter or durable remediation audit exists. Production migration stays V1 and V2–V13 are test-only. The owner must approve the snapshot, cross-tenant issuer and binding authority, privacy, retention and release path. No executable change in this source-only inventory.
 
 Parent `4c1091cb4f13469a34faa5a533f28dee78460e1b`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-196).
+
+### 2026-11-28T02:07:47Z | JR-197 | IN REVIEW
+
+Define finalized export and audit boundary
+
+Specified one authorized offline create for a trusted scope and exact requested finding revisions. Treat the snapshot adapter as a trusted server-only read port. Require FINALIZED state and scoped original provenance for each selected finding. Reject an entire invalid selection. Record actor, scope, export ID, time, exact finding revisions, row count and SHA-256 with the bytes, and give each deliberate export its own ID. Download retrieves the saved file behind the same policy with no new audit entry. Readiness for durable production use requires a consistent snapshot and transactional file/audit store, approved disclosure/retention, and reviewed HTTP/CSRF if exposed.
+
+Parent `b0b3a4d87527211fdb7a5a3f4808ccb3f98fbbe7`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-197).

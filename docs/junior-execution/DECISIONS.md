@@ -254,3 +254,7 @@ Keep JudgeIt’s UTC generation timestamp in its own bounded, versioned envelope
 ### DEC-2026-37 | PROVISIONAL | JR-192–JR-195 | Native CVSS and SLA handoff
 
 Use a separate JudgeIt-owned /1 format to preserve the original 4.0 assessment, separate priority, release-curated text and exact deadline context. Keep the /0 preview fixture isolated. Accept typed UTC instants with up to nine fractional digits and require a named policy zone. Product and privacy owners still approve disclosure, policy semantics and release; PatchIt owners still approve compatible consumption.
+
+### DEC-2026-38 | PROVISIONAL | JR-197–JR-200 | Scoped finalized export audit
+
+Use the existing scoped lead authority and a trusted revisioned snapshot port. Release only after every selected finding has passed scope, revision, state, provenance and metadata checks. A process-local bounded artifact and audit record commit together. Repeated downloads return the same receipt and bytes. Production requires an owner-approved durable adapter, authoritative identity and release checks.
