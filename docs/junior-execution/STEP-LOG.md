@@ -1686,3 +1686,11 @@ Project typed CVSS priority and deadline metadata
 Added RemediationTaskExport and typed inputs. Projection uses the existing CVSS validator and severity derivation, retains fixed decimal scale and exact timing, validates a named policy zone, and requires bounded explicitly curated text. JDK runtime 21.0.13.1 with ECJ 3.42.0 (`java -jar ecj.jar -21 -proc:none`) compiled the DTO and its owning dependencies, exit 0. Previous Session 19 Python suite passed 6/6. Local Maven test compilation failed resolving the Spring Boot 4.1.2 parent due to restricted DNS. Rolling back the isolated change requires reverting the DTO; no database or HTTP changes. Trusted upstream records and signed compatibility remain open.
 
 Parent `b9228a625fb9c3fd9fe1cdd0856c328d0156116e`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-193).
+
+### 2026-11-28T02:06:38Z | JR-194 | IN REVIEW
+
+Verify native remediation metadata round trip
+
+JUnit Console 1.13.4 selected RemediationTaskExportTest, 1/1 passed on Java 21.0.13.1 with Jackson 3.0.4. JSON round-trip retained UUIDs, asset reference, CVSS 4.0 and score 9.3, CRITICAL severity, HIGH priority and deadline 2026-12-01T12:00:00.123456789Z. Python `python3 scripts/test-session-20-remediation.py` passed 2/2 with the independently authored native sample and confirmed the legacy preview refuses the new version. Added the script to the existing Phase 10 CI branch filters. The round-trip exercised local readers on synthetic data; PatchIt compatibility remains open.
+
+Parent `7b9b48794a59468eb77317db65d2d0836687e719`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-194).

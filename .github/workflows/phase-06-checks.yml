@@ -56,6 +56,9 @@ jobs:
       - name: Session 19 remediation handoff checks
         if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10'
         run: python3 scripts/test-session-19-remediation.py
+      - name: Session 20 native remediation handoff checks
+        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10'
+        run: python3 scripts/test-session-20-remediation.py
       - name: Show Java and Maven versions
         run: java -version && mvn -version
       - name: Maven verify against isolated PostgreSQL16
