@@ -200,7 +200,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-192 | Specify Score, priority and SLA serialization contract | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-192) | Draft PR #10. |
 | JR-193 | Implement Score, priority and SLA serialization slice | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-193) | Draft PR #10. |
 | JR-194 | Demonstrate Score, priority and SLA serialization valid flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-194) | Draft PR #10. |
-| JR-195 | Reject Score, priority and SLA serialization hostile or failure flow | 20 | NOT STARTED | — | — |
+| JR-195 | Reject Score, priority and SLA serialization hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-195) | Draft PR #10. |
 | JR-196 | Confirm Finalized-only export and audit prerequisites | 20 | NOT STARTED | — | — |
 | JR-197 | Specify Finalized-only export and audit contract | 20 | NOT STARTED | — | — |
 | JR-198 | Implement Finalized-only export and audit slice | 20 | NOT STARTED | — | — |

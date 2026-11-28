@@ -1,6 +1,7 @@
 import json
 import sys
 import unittest
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -13,12 +14,20 @@ sys.path.insert(0, str(ROOT))
 from tools.remediation_contract import ContractError, to_patchit_preview
 
 
+FORMATS = FormatChecker()
+
+
+@FORMATS.checks("date-time", raises=ValueError)
+def valid_calendar_time(value):
+    return not isinstance(value, str) or datetime.fromisoformat(value).utcoffset() is not None
+
+
 class NativeRemediationContractTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         schema = json.loads((CONTRACTS / "remediation-tasks-v1.schema.json").read_bytes())
         Draft202012Validator.check_schema(schema)
-        cls.validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        cls.validator = Draft202012Validator(schema, format_checker=FORMATS)
         cls.valid = (FIXTURES / "valid-finalized.json").read_bytes()
 
     def test_native_reader_preserves_metadata(self):
@@ -35,6 +44,15 @@ class NativeRemediationContractTest(unittest.TestCase):
         self.assertEqual(task["dueAt"], "2026-12-01T12:00:00.123456789Z")
         self.assertEqual(task["policyVersion"], "sla/7")
         self.assertEqual(task["timezone"], "Asia/Bangkok")
+
+    def test_missing_score_and_non_utc_deadline_fail_schema_validation(self):
+        self.assertFalse(self.validator.is_valid(json.loads((FIXTURES / "missing-score.json").read_bytes())))
+        for invalid in ("2026-12-01T19:00:00+07:00", "2026-12-01T12:00:00", "2026-02-30T12:00:00Z"):
+            with self.subTest(due_at=invalid):
+                batch = json.loads(self.valid)
+                batch["tasks"][0]["dueAt"] = invalid
+                self.assertFalse(self.validator.is_valid(batch))
+        self.validator.validate(json.loads(self.valid))
 
     def test_native_batch_cannot_pass_through_legacy_preview(self):
         with self.assertRaisesRegex(ContractError, "^UNSUPPORTED_SCHEMA_VERSION$"):

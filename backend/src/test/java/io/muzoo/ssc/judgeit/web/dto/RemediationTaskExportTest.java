@@ -54,6 +54,28 @@ class RemediationTaskExportTest {
         assertFalse(decoded.has("engine"));
     }
 
+    @Test
+    void rejectsMissingScoreInvalidTimezoneAndMismatchedScoringMetadata() {
+        var deadline = new Deadline(START, DUE, "sla/7", "Asia/Bangkok");
+        var before = RemediationTaskExport.project(FINDING, List.of(LOG), "synthetic:server-a",
+                metadata(SCORE, deadline));
+
+        assertEquals("MISSING_CVSS_ASSESSMENT",
+                assertThrows(IllegalArgumentException.class, () -> metadata(null, deadline)).getMessage());
+        for (String badZone : List.of("+07:00", "Invalid/Zone", "")) {
+            assertEquals("INVALID_SLA_TIMEZONE", assertThrows(IllegalArgumentException.class,
+                    () -> new Deadline(START, DUE, "sla/7", badZone)).getMessage());
+        }
+        assertEquals("INVALID_SLA_ORDER", assertThrows(IllegalArgumentException.class,
+                () -> new Deadline(DUE, START, "sla/7", "Asia/Bangkok")).getMessage());
+        var inconsistent = new CvssAssessment(VECTOR, CvssAssessment.Nomenclature.BT,
+                SCORE.baseScore(), SCORE.score(), "synthetic");
+        assertEquals("INCONSISTENT_CVSS_NOMENCLATURE", assertThrows(IllegalArgumentException.class,
+                () -> metadata(inconsistent, deadline)).getMessage());
+        assertEquals(before, RemediationTaskExport.project(FINDING, List.of(LOG), "synthetic:server-a",
+                metadata(SCORE, deadline)));
+    }
+
     private static Metadata metadata(CvssAssessment score, Deadline deadline) {
         return new Metadata(score, Level.HIGH, "Isolated synthetic asset",
                 "Apply the approved configuration baseline", deadline);

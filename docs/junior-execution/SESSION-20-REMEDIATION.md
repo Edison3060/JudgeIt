@@ -17,3 +17,7 @@ Project typed CVSS priority and deadline metadata. **IN REVIEW**. Added Remediat
 ## JR-194
 
 Verify native remediation metadata round trip. **IN REVIEW**. JUnit Console 1.13.4 selected RemediationTaskExportTest, 1/1 passed on Java 21.0.13.1 with Jackson 3.0.4. JSON round-trip retained UUIDs, asset reference, CVSS 4.0 and score 9.3, CRITICAL severity, HIGH priority and deadline 2026-12-01T12:00:00.123456789Z. Python `python3 scripts/test-session-20-remediation.py` passed 2/2 with the independently authored native sample and confirmed the legacy preview refuses the new version. Added the script to the existing Phase 10 CI branch filters. The round-trip exercised local readers on synthetic data; PatchIt compatibility remains open.
+
+## JR-195
+
+Reject missing scores and invalid deadline context. **IN REVIEW**. JUnit RemediationTaskExportTest passed 2/2, including absent CVSS, inconsistent nomenclature, invalid named zone, numeric offset used as policy zone and reversed deadlines. The valid projection remained equal before and after rejection. The native Python suite initially accepted February 30 because the base jsonschema install lacked its optional date-time checker. Added an explicit calendar parser alongside the schema's UTC pattern. Repeated `python3 scripts/test-session-20-remediation.py` passed 3/3 and the legacy script passed 6/6. Rejections cover missing base score, invalid calendar date, missing zone and offset timestamp. Trusted source metadata and the signed downstream contract remain open.

@@ -6,7 +6,7 @@ Phase 10 stacks on unmerged [Phase 09 PR #9](https://github.com/Edison3060/Judge
 - JR-192 IN REVIEW. Specify Score, priority and SLA serialization contract
 - JR-193 IN REVIEW. Implement Score, priority and SLA serialization slice
 - JR-194 IN REVIEW. Demonstrate Score, priority and SLA serialization valid flow
-- JR-195 NOT STARTED. Reject Score, priority and SLA serialization hostile or failure flow
+- JR-195 IN REVIEW. Reject Score, priority and SLA serialization hostile or failure flow
 - JR-196 NOT STARTED. Confirm Finalized-only export and audit prerequisites
 - JR-197 NOT STARTED. Specify Finalized-only export and audit contract
 - JR-198 NOT STARTED. Implement Finalized-only export and audit slice
@@ -15,4 +15,4 @@ Phase 10 stacks on unmerged [Phase 09 PR #9](https://github.com/Edison3060/Judge
 
 [Verification](SESSION-20-REMEDIATION.md) records the commands, fixtures and unresolved checks. [PR #10](https://github.com/Edison3060/JudgeIt/pull/10) is draft. Approved issuer/tenant and asset binding, trusted snapshot wiring, scoring/SLA agreement, release/privacy review and authentic PLogIt/PatchIt acceptance remain open.
 
-Resume at JR-195 and verify rejection without partial output.
+Resume at JR-196 and inventory finalization, role and audit prerequisites.
