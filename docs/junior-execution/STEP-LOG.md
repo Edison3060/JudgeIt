@@ -1795,3 +1795,12 @@ Verify a rejected upload stops reading before journal writes
 Local Java gate smoke passed on inert over-limit bytes, with exactly 2,000,001 bytes consumed, PAYLOAD_TOO_LARGE returned and 31 bytes left unread. The PostgreSQL integration test adds the no-journal assertion against the actual adapter. Existing tests remain responsible for malformed/nested JSON, invalid names, inconsistent lengths and transactional rollback. No malicious artifacts or public endpoint used. Awaiting GitHub regression and deployment acceptance.
 
 Parent `c51393e3f04ae01b79c2cf2569340fe9f18545e9`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-205).
+
+
+### 2026-11-28T14:07:05Z | JR-206 | DONE
+
+Inventory current authorization and HTTP ownership
+
+Verified on the active phase branch that BootstrapSecurity registers a health-only filter chain and HealthController is the only registered business HTTP surface found across the PR source inventory. ImportController, EvidenceController, ReportController and FinalizedRemediationExport are separately callable Java adapters/services. AccessPolicy and TenantGuard load active membership and scoped grants. SessionMutationGate handles CSRF and local quotas. Existing BootstrapHttpTest runs actual Spring HTTP and SessionMutationGateHttpTest runs a synthetic loopback harness. Production route bindings, ownership resolution, secure cookie lifecycle and shared limits require owner/security and infrastructure approval. Source inventory checked directly, no production route acceptance implied.
+
+Parent `f5712b5b7f42f45c5ffec7296aa40d9692640959`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-206).
