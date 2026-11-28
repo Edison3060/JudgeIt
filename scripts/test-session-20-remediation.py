@@ -47,7 +47,8 @@ class NativeRemediationContractTest(unittest.TestCase):
 
     def test_missing_score_and_non_utc_deadline_fail_schema_validation(self):
         self.assertFalse(self.validator.is_valid(json.loads((FIXTURES / "missing-score.json").read_bytes())))
-        for invalid in ("2026-12-01T19:00:00+07:00", "2026-12-01T12:00:00", "2026-02-30T12:00:00Z"):
+        for invalid in ("2026-12-01T19:00:00+07:00", "2026-12-01T12:00:00", "2026-02-30T12:00:00Z",
+                        "0000-01-01T00:00:00Z", "+10000-01-01T00:00:00Z"):
             with self.subTest(due_at=invalid):
                 batch = json.loads(self.valid)
                 batch["tasks"][0]["dueAt"] = invalid

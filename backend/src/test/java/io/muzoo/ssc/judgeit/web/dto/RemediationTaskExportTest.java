@@ -68,6 +68,10 @@ class RemediationTaskExportTest {
         }
         assertEquals("INVALID_SLA_ORDER", assertThrows(IllegalArgumentException.class,
                 () -> new Deadline(DUE, START, "sla/7", "Asia/Bangkok")).getMessage());
+        for (String outOfRange : List.of("0000-01-01T00:00:00Z", "+10000-01-01T00:00:00Z")) {
+            assertEquals("INVALID_EXPORT_TIMESTAMP", assertThrows(IllegalArgumentException.class,
+                    () -> RemediationTaskExport.utc(Instant.parse(outOfRange))).getMessage());
+        }
         var inconsistent = new CvssAssessment(VECTOR, CvssAssessment.Nomenclature.BT,
                 SCORE.baseScore(), SCORE.score(), "synthetic");
         assertEquals("INCONSISTENT_CVSS_NOMENCLATURE", assertThrows(IllegalArgumentException.class,

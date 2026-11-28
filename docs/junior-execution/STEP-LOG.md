@@ -1742,3 +1742,7 @@ Verify export denial stale revisions and replay safety
 Targeted Java 21.0.13.1 and ECJ 3.42.0 regression compiled the actual source and ran JUnit Console 1.13.4 against FinalizedRemediationExportTest, RemediationExportServiceTest and RemediationTaskExportTest. All 11 passed. Denied nonlead and revoked sessions, mixed organizations and cross-engagement provenance, stale finding and metadata revisions, unfinalized states, incomplete selections and mismatched log IDs. A denied create performed no snapshot read. Invalid selections took no capacity and did not change a previously exported artifact. Sixteen concurrent downloads returned identical bytes and receipt with one total source read. Native and legacy Python commands passed 3/3 and 6/6. Outcome is provisional until trusted adapters, durable audit, privacy and genuine consumer approval pass. Phase 10 CI regression and handoff reconciliation are next.
 
 Parent `b48a51ddebee1f4713c78269cf6145e9ec6c69a9`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-200).
+
+### 2026-11-28T02:12:12Z | JR-195 | IN REVIEW | Final regression follow-up
+
+Final source review found Java Instant could represent year 0000 while the native Python calendar validator rejected it. Aligned the native producer and schema on UTC dates in years 0001–9999 and added year 0000 and +10000 tests. Targeted Java aggregate passed 11/11 and the native Python suite passed 3/3. Parent `ae12d0438e09a88578b47ea1c91cae0e1ebaecd8`. Builder Lead self-review.

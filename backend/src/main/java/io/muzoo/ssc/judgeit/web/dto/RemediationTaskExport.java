@@ -20,7 +20,7 @@ public record RemediationTaskExport(
 
     private static final CvssValidator CVSS = new CvssValidator();
     private static final Pattern POLICY_VERSION = Pattern.compile("[A-Za-z0-9._/-]{1,80}");
-    private static final Pattern INSTANT = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}T.*Z");
+    private static final Pattern INSTANT = Pattern.compile("(?!0000)[0-9]{4}-[0-9]{2}-[0-9]{2}T.*Z");
 
     public RemediationTaskExport {
         sourceLogIds = List.copyOf(sourceLogIds);
