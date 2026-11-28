@@ -205,7 +205,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-197 | Specify Finalized-only export and audit contract | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-197) | Draft PR #10. |
 | JR-198 | Implement Finalized-only export and audit slice | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-198) | Draft PR #10. |
 | JR-199 | Demonstrate Finalized-only export and audit valid flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-199) | Draft PR #10. |
-| JR-200 | Reject Finalized-only export and audit hostile or failure flow | 20 | NOT STARTED | — | — |
+| JR-200 | Reject Finalized-only export and audit hostile or failure flow | 20 | IN REVIEW | [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-200) | Draft PR #10. |
 | JR-201 | Confirm Import attack surface prerequisites | 21 | NOT STARTED | — | — |
 | JR-202 | Specify Import attack surface contract | 21 | NOT STARTED | — | — |
 | JR-203 | Implement Import attack surface slice | 21 | NOT STARTED | — | — |

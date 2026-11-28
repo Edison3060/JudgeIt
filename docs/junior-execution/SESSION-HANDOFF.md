@@ -11,8 +11,8 @@ Phase 10 stacks on unmerged [Phase 09 PR #9](https://github.com/Edison3060/Judge
 - JR-197 IN REVIEW. Specify Finalized-only export and audit contract
 - JR-198 IN REVIEW. Implement Finalized-only export and audit slice
 - JR-199 IN REVIEW. Demonstrate Finalized-only export and audit valid flow
-- JR-200 NOT STARTED. Reject Finalized-only export and audit hostile or failure flow
+- JR-200 IN REVIEW. Reject Finalized-only export and audit hostile or failure flow
 
 [Verification](SESSION-20-REMEDIATION.md) records the commands, fixtures and unresolved checks. [PR #10](https://github.com/Edison3060/JudgeIt/pull/10) is draft. Approved issuer/tenant and asset binding, trusted snapshot wiring, scoring/SLA agreement, release/privacy review and authentic PLogIt/PatchIt acceptance remain open.
 
-Resume at JR-200 for denial, mixed scope, stale metadata and concurrent download checks.
+All ten checkpoints are assessed. Verify exact-head Phase 10 push and PR CI, reconcile evidence, then persist the next assignment if eligible.
