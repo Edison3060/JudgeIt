@@ -1750,3 +1750,12 @@ Final source review found Java Instant could represent year 0000 while the nativ
 ### 2026-11-28T02:15:00Z | Session 20 | Phase 10 regression review
 
 [push CI](https://github.com/Edison3060/JudgeIt/actions/runs/46096899456) and tree-identical [draft PR CI](https://github.com/Edison3060/JudgeIt/actions/runs/46096903672) succeeded for `06707304d5cc28655e1bb54e2a35965e063f7cc6`. See [Session 20 evidence](SESSION-20-REMEDIATION.md#verified-session-checkpoint) for exact counts, sibling parser behavior and pending acceptance. All ten checkpoints remain assessed. Phase 10 is READY WITH PROVISIONAL INTEGRATION for subsequent development and PR #10 remains draft.
+
+
+### 2026-11-28T14:05:27Z | JR-201 | DONE
+
+Inventory the existing import boundary
+
+Reviewed the JudgeIt Product Spec, suite handoff research and active source at Phase 10 head `763125d27cb3b6f17f2bede8ae5ae258dfa27727`. GitHub contents reads verified ImportController (plain Java adapter), SessionMutationGate (2 MiB generic upload), LegacyPLogItParser (2,000,000 bytes, depth 32, 200,000 tokens), ImportAuditService, ImportRepository and the V3–V4 disposable migrations. Declared import length already uses the parser cap. A lengthless stream currently uses the wider generic cap. The UI renders evidence as text via React interpolation. BootstrapSecurity permits GET health only. Owner/security review controls issuer/engagement authority, read deadlines, ingress quotas, privacy and any future archive support. Expected source inventory and missing prereqs, observed by direct branch reads. No runtime acceptance inferred from inventory.
+
+Parent `763125d27cb3b6f17f2bede8ae5ae258dfa27727`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-201).
