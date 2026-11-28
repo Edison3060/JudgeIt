@@ -153,3 +153,7 @@ Session 19 evidence: the pinned PatchIt preview was compiled and executed agains
 ### INT-002 | Session 20 native score and finalized export
 
 JudgeIt’s provisional /1 uses native CVSS 4.0 and exact SLA fields, policy zone and curated text. Its schema and independent fixture are under contracts/. PatchIt’s pinned /0 and /1 parsers remain strict CVSS 3.1 consumers. The /0 fixture projection refuses the new format. Verify the approved native shape with the actual signed producer and authorized PatchIt intake under JR-226–230. Bind the snapshot, exact finalized metadata and trusted recipient tenant/issuer and asset references using approved server-owned data. The prototype commits an in-memory artifact and receipt together. It requires a durable transactional adapter, approved replay and retention policy and privacy acceptance before live use. INT-001 still requires authentic producer verification under JR-221–225.
+
+### INT-002 | Session 20 sibling parser verification
+
+The current PatchIt Phase 10 parser at `1dc6a22057365ba0ac2345f1dd88e9ee8b643356` is identical to the previously reviewed parser. The isolated source smoke accepted one legacy synthetic row and preserved both UUIDs. The same parser refused the native /1 sample. Preserve the single trusted engagement and issuer of the prototype until owners approve any cross-engagement disclosure and verify the durable producer and consumer adapters.

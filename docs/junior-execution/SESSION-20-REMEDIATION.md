@@ -45,3 +45,24 @@ Verify export denial stale revisions and replay safety. **IN REVIEW**. Targeted 
 ## JR-195 final review follow-up
 
 Final source review found Java Instant could represent year 0000 while the native Python calendar validator rejected it. Aligned the native producer and schema on UTC dates in years 0001–9999 and added year 0000 and +10000 tests. Targeted Java aggregate passed 11/11 and the native Python suite passed 3/3.
+
+## Verified session checkpoint
+
+Executable head `06707304d5cc28655e1bb54e2a35965e063f7cc6`. [push CI](https://github.com/Edison3060/JudgeIt/actions/runs/46096899456) checked out this exact SHA. [draft PR CI](https://github.com/Edison3060/JudgeIt/actions/runs/46096903672) tested merge ref `0397b0541222b9192119cb5006e4a743fe39b5ae`; GitHub reported the same tree `3c47192d30d3efdefbed231cadb6dae103feea82` for both. CI passed 113 JUnit tests with zero failures, errors or skips on isolated PostgreSQL 16.16, 19 Vitest tests, the TypeScript/Vite build, the headless Chrome evidence smoke, three native and six legacy Python contract tests and prior policy/OpenAPI checks. The local targeted suite passed 11 JUnit tests. The local Maven attempt could not resolve the existing Spring Boot parent because of restricted DNS; CI Maven 3.10.2 ran the full build and suite.\n
+### Sibling verification
+
+The [PatchIt Phase 10 parser](https://github.com/Edison3060/PatchIt/blob/1dc6a22057365ba0ac2345f1dd88e9ee8b643356/backend/src/main/java/io/muzoo/ssc/patchit/ingest/TaskParser.java) has the same blob as the prior pin. A disposable Java 21.0.13.1 and ECJ 3.42.0 harness compiled that source and invoked `TaskParser.parse(raw, tenant, issuer)` with the synthetic tenant and issuer. The Session 19 fixture projected using `to_patchit_preview` supplied one row retaining the expected original finding and log UUIDs. The Session 20 native fixture returned `Unexpected JSON object shape` under the same trusted context. The harness exercised parser behavior in memory. Authentic cross-app evidence, a signed native format, durable ingest and audit review are still pending.\n
+### Phase 10 and next session
+
+Phase 10 has four DONE inventories and sixteen IN REVIEW steps. [PR #10](https://github.com/Edison3060/JudgeIt/pull/10) remains draft and stacked on unmerged Phase 09. Release requires approved native CVSS/SLA exchange, trusted issuer/tenant and assets, durable scoped snapshots and artifact/audit storage, privacy and human security/release acceptance. The prototype restricts one file to one trusted engagement and issuer. Any cross-engagement disclosure requires approval before wiring. Local development can continue. Session 21 is JR-201–JR-210 on `work/judgeit-phase-11`, to stack on this Phase 10 branch.\n
+- JR-191 [f035bd5e26](https://github.com/Edison3060/JudgeIt/commit/f035bd5e2670fd10880c02754fbe0d6c475f28e4)
+- JR-192 [b9228a625f](https://github.com/Edison3060/JudgeIt/commit/b9228a625fb9c3fd9fe1cdd0856c328d0156116e)
+- JR-193 [7b9b48794a](https://github.com/Edison3060/JudgeIt/commit/7b9b48794a59468eb77317db65d2d0836687e719)
+- JR-194 [8ac301c749](https://github.com/Edison3060/JudgeIt/commit/8ac301c7492d07ab734f187b24d0372bbe1239f2)
+- JR-195 [4c1091cb4f](https://github.com/Edison3060/JudgeIt/commit/4c1091cb4f13469a34faa5a533f28dee78460e1b)
+- JR-196 [b0b3a4d875](https://github.com/Edison3060/JudgeIt/commit/b0b3a4d87527211fdb7a5a3f4808ccb3f98fbbe7)
+- JR-197 [63c21352d0](https://github.com/Edison3060/JudgeIt/commit/63c21352d05e7e7c192659ad71edf26929a0bdd4)
+- JR-198 [db0380b567](https://github.com/Edison3060/JudgeIt/commit/db0380b56758ae9f5f4ae82ae715b475476f1803)
+- JR-199 [b48a51ddeb](https://github.com/Edison3060/JudgeIt/commit/b48a51ddebee1f4713c78269cf6145e9ec6c69a9)
+- JR-200 [ae12d0438e](https://github.com/Edison3060/JudgeIt/commit/ae12d0438e09a88578b47ea1c91cae0e1ebaecd8)
+- JR-195 calendar review follow-up [06707304d5](https://github.com/Edison3060/JudgeIt/commit/06707304d5cc28655e1bb54e2a35965e063f7cc6)
