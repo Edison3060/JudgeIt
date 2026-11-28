@@ -1718,3 +1718,11 @@ Define finalized export and audit boundary
 Specified one authorized offline create for a trusted scope and exact requested finding revisions. Treat the snapshot adapter as a trusted server-only read port. Require FINALIZED state and scoped original provenance for each selected finding. Reject an entire invalid selection. Record actor, scope, export ID, time, exact finding revisions, row count and SHA-256 with the bytes, and give each deliberate export its own ID. Download retrieves the saved file behind the same policy with no new audit entry. Readiness for durable production use requires a consistent snapshot and transactional file/audit store, approved disclosure/retention, and reviewed HTTP/CSRF if exposed.
 
 Parent `b0b3a4d87527211fdb7a5a3f4808ccb3f98fbbe7`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-197).
+
+### 2026-11-28T02:09:10Z | JR-198 | IN REVIEW
+
+Build scoped finalized remediation export and audit
+
+Added the unregistered FinalizedRemediationExport service. It gates a consistent server-supplied snapshot with the existing export permission, requires an exact finalized revision and matching approved metadata binding, verifies source scope and exact source UUID membership, reuses the Phase 10 identity projector, and serializes a single immutable byte artifact with its audit receipt. Process-local synchronized create/download keeps bytes and receipt together and bounds retained exports. The actual source compiled with ECJ 3.42.0 on Java 21.0.13.1 alongside the real TenantGuard, ImportRepository, parser and dependencies, exit 0 with 16 existing compiler warnings. Rollback reverts the isolated class and tests. Live snapshot/asset authority, audit retention and failover, routes, UI, CSRF and approvals remain open.
+
+Parent `63c21352d05e7e7c192659ad71edf26929a0bdd4`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-198).
