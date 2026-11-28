@@ -55,3 +55,9 @@ TenantGuardTest independently enumerates all five roles and all current AccessPo
 **IN REVIEW. Exercise every supported mutation verb over loopback HTTP.**
 
 The existing loopback server sends authenticated, CSRF-bound POST, PUT, PATCH and DELETE, expecting HTTP 204 for each and four handler calls. TenantGuardTest covers each role and the import tests exercise service receipts and persisted IDs. Production still exposes only health and has no scoped 200/201 application response to validate. Existing Spring bootstrap test checks actual health 200 and private 403. Final CI and actual deployment route checks are separate gates.
+
+## JR-210
+
+**IN REVIEW. Verify cross-scope and rejected mutation outcomes.**
+
+Extended the actual Spring bootstrap evidence-path denial to GET, POST, PUT, PATCH and DELETE. The loopback test asserts each mutation receives 403/CSRF_INVALID without a handler call. The PostgreSQL test seeds an authorized import, checks the original UUID is readable within scope, denies a foreign-organization read, then checks missing token and the ninth attempt leave request bytes unread and expected journal row counts intact. Existing loopback rate test independently exercises 429. Live protected-route and deployment acceptance remain deferred; final CI pending.

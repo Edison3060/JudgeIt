@@ -1831,3 +1831,12 @@ Exercise every supported mutation verb over loopback HTTP
 The existing loopback server sends authenticated, CSRF-bound POST, PUT, PATCH and DELETE, expecting HTTP 204 for each and four handler calls. TenantGuardTest covers each role and the import tests exercise service receipts and persisted IDs. Production still exposes only health and has no scoped 200/201 application response to validate. Existing Spring bootstrap test checks actual health 200 and private 403. Final CI and actual deployment route checks are separate gates.
 
 Parent `ab1ac7a5761e643c86c19f5a898eeb1617863667`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-209).
+
+
+### 2026-11-28T14:08:21Z | JR-210 | IN REVIEW
+
+Verify cross-scope and rejected mutation outcomes
+
+Extended the actual Spring bootstrap evidence-path denial to GET, POST, PUT, PATCH and DELETE. The loopback test asserts each mutation receives 403/CSRF_INVALID without a handler call. The PostgreSQL test seeds an authorized import, checks the original UUID is readable within scope, denies a foreign-organization read, then checks missing token and the ninth attempt leave request bytes unread and expected journal row counts intact. Existing loopback rate test independently exercises 429. Live protected-route and deployment acceptance remain deferred; final CI pending.
+
+Parent `db49881e369b939c5b05c3b3ea3b57fb7a37dfc4`. Builder Lead self-review. [Session evidence](SESSION-21-SECURITY.md#jr-210).

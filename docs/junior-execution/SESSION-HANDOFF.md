@@ -11,5 +11,6 @@ Phase 11 stacks on unmerged [Phase 10 PR #10](https://github.com/Edison3060/Judg
 - JR-207 IN REVIEW. Specify the scoped authorization and CSRF regression matrix.
 - JR-208 IN REVIEW. Add the persisted-scope role and action matrix.
 - JR-209 IN REVIEW. Exercise every supported mutation verb over loopback HTTP.
+- JR-210 IN REVIEW. Verify cross-scope and rejected mutation outcomes.
 
 [Session 21 evidence](SESSION-21-SECURITY.md) records commands, boundaries and outstanding approvals. Production remains behind the health-only security bootstrap. Protected routes, approved issuer and tenant authority, configured read deadlines, real deployment rate limits, security/privacy acceptance and authentic PLogIt/PatchIt contracts remain open.

@@ -23,6 +23,7 @@ import io.muzoo.ssc.judgeit.security.SessionRegistry;
 import io.muzoo.ssc.judgeit.security.TenantGuard;
 import io.muzoo.ssc.judgeit.service.ImportAuditService;
 import io.muzoo.ssc.judgeit.service.ImportAuditService.SourceReference;
+import io.muzoo.ssc.judgeit.web.EvidenceController;
 import io.muzoo.ssc.judgeit.web.ImportController;
 import io.muzoo.ssc.judgeit.web.ImportController.ServerTarget;
 import org.flywaydb.core.Flyway;
@@ -250,6 +251,42 @@ class ImportUploadTest {
                 .getMessage());
         assertEquals(31, input.available());
         assertNothingPersisted();
+    }
+
+    @Test
+    void foreignReadMissingCsrfAndRateLimitLeaveExistingImportIntact() throws Exception {
+        byte[] file = ImportJournalPositiveTest.fixture();
+        var first = controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE,
+                file.length, new ByteArrayInputStream(file));
+        var evidence = new EvidenceController(
+                new TenantGuard(sessions, userId -> actor.equals(userId) ? principal : null),
+                new ImportRepository(dataSource, schema));
+        assertEquals(FIRST, evidence.detail(scope, session, FIRST).sourceLogId());
+        var foreign = new TrustedScope(UUID.randomUUID(), scope.clientId(), scope.engagementId(),
+                scope.issuerNamespace());
+        assertEquals("ACCESS_DENIED", assertThrows(SecurityException.class, () ->
+                evidence.detail(foreign, session, FIRST)).getMessage());
+
+        var noCsrf = new ByteArrayInputStream(file);
+        assertEquals("CSRF_INVALID", assertThrows(SecurityException.class, () ->
+                controller.upload(target, session, null, FILENAME, MEDIA_TYPE, file.length, noCsrf))
+                .getMessage());
+        assertEquals(file.length, noCsrf.available());
+        assertEquals(1L, count("ci_import_attempts"));
+
+        for (int attempt = 2; attempt < SessionMutationGate.MAX_ATTEMPTS_PER_MINUTE; attempt++) {
+            assertEquals(first.counts().batchId(), controller.upload(target, session, csrf,
+                    FILENAME, MEDIA_TYPE, file.length, new ByteArrayInputStream(file)).counts().batchId());
+        }
+        var rateLimited = new ByteArrayInputStream(file);
+        assertEquals("RATE_LIMITED", assertThrows(SecurityException.class, () ->
+                controller.upload(target, session, csrf, FILENAME, MEDIA_TYPE, file.length, rateLimited))
+                .getMessage());
+        assertEquals(file.length, rateLimited.available());
+        assertEquals(1L, count("ci_import_batches"));
+        assertEquals(2L, count("ci_source_logs"));
+        assertEquals(SessionMutationGate.MAX_ATTEMPTS_PER_MINUTE - 1L, count("ci_import_attempts"));
+        assertEquals(FIRST, evidence.detail(scope, session, FIRST).sourceLogId());
     }
 
     private void assertNothingPersisted() {

@@ -120,6 +120,22 @@ class SessionMutationGateHttpTest {
     }
 
     @Test
+    void allSupportedHttpMutationsWithoutCsrfFailBeforeHandler() throws Exception {
+        SessionRegistry sessions = sessions();
+        SessionMutationGate gate = new SessionMutationGate(sessions, CLOCK);
+        String token = sessions.issue(actor()).token();
+        try (Harness harness = new Harness(gate)) {
+            for (String method : java.util.List.of("POST", "PUT", "PATCH", "DELETE")) {
+                var response = harness.send(method, token, null, "application/json",
+                        "{}".getBytes(StandardCharsets.UTF_8));
+                assertEquals(403, response.statusCode(), method);
+                assertEquals("CSRF_INVALID", response.body(), method);
+            }
+            assertEquals(0, harness.accepted.get());
+        }
+    }
+
+    @Test
     void boundedBinaryUploadAndAcceptedBytesAreIndependentOfCallerMutation() throws Exception {
         SessionRegistry sessions = sessions();
         SessionMutationGate gate = new SessionMutationGate(sessions, CLOCK);
