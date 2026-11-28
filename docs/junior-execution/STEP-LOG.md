@@ -1670,3 +1670,11 @@ Inventory scoring priority and deadline prerequisites
 Reviewed Phase 10 baseline `657b58a4491042ee996061e24a13df935add9af1`, product and suite specs, CvssAssessment, CvssValidator, FindingPriority, test-only SlaPresentation, and the current /0 schema and adapter. Git Trees showed the proposed RemediationTaskExport DTO is absent. Existing CVSS is 4.0 and uses explicit nomenclature, local priority is independently reasoned, and deadline projection carries exact UTC instants and a policy zone. PatchIt TaskParser and SLA schema at `1365a942174fb221b769eac1f4b9b83f881b7153` require 3.1 and enforce an exact field set. Wire compatibility, authoritative deadline/snapshot wiring, priority rationale disclosure, and trusted tenant/issuer and asset bindings require JudgeIt and PatchIt owner decisions. No executable or migration change in this source-only inventory.
 
 Parent `657b58a4491042ee996061e24a13df935add9af1`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-191).
+
+### 2026-11-28T02:04:38Z | JR-192 | IN REVIEW
+
+Specify native CVSS and SLA export contract
+
+Added the provisional judgeit-remediation/1 schema and synthetic valid/missing-score JSON fixtures. Draft 2020-12 validation with Python jsonschema 4.26.0 accepted the valid file and rejected the missing base score. The native boundary preserves CVSS 4.0 version, validated vector, nomenclature, both scores, derived severity and independent priority; carries explicitly prepared disclosure copy and exact UTC deadline and source-event instants, policy version and named zone. The synthetic /0 adapter remains separate. Owner approval of the version, disclosure, authority bindings and PatchIt native compatibility remains open.
+
+Parent `f035bd5e2670fd10880c02754fbe0d6c475f28e4`. Builder Lead self-review. [Session 20 evidence](SESSION-20-REMEDIATION.md#jr-192).

@@ -250,3 +250,7 @@ Use PDFBox 3.0.8 with built-in Courier, bounded lines/pages/bytes and fixed meta
 ### 2026-11-27 | Session 19 provisional producer contract
 
 Keep JudgeIt’s UTC generation timestamp in its own bounded, versioned envelope. Use an explicit replaceable projection for the existing strict PatchIt /0 prototype instead of relaxing its parser or representing a synthetic success as approval. Open schema, issuer binding, disclosure, scoring, authorization and retention decisions remain with both application owners.
+
+### DEC-2026-37 | PROVISIONAL | JR-192–JR-195 | Native CVSS and SLA handoff
+
+Use a separate JudgeIt-owned /1 format to preserve the original 4.0 assessment, separate priority, release-curated text and exact deadline context. Keep the /0 preview fixture isolated. Accept typed UTC instants with up to nine fractional digits and require a named policy zone. Product and privacy owners still approve disclosure, policy semantics and release; PatchIt owners still approve compatible consumption.
