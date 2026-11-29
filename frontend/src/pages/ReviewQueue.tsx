@@ -37,7 +37,7 @@ export function ReviewQueue({ items, filter, onFilter, onRecord, onNext }: Props
         {dispositions.map((value) => <option key={value} value={value}>{labels[value]}</option>)}
       </select>
     </label>
-    {items.length === 0 ? <p>No evidence matches this filter.</p> : <ul>
+    {items.length === 0 ? <p role="status">No evidence matches this filter.</p> : <ul>
       {items.map(({ sourceLogId, title, sourceReviewState, review }) => <li key={sourceLogId}>
         <h2>{title ?? 'Untitled source log'}</h2>
         <dl>

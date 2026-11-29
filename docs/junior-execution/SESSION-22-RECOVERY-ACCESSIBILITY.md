@@ -36,3 +36,7 @@ The browser fixture exercises the real UI components with local synthetic state 
 
 Reference checked 2026-11-29. [WCAG 2.2 reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and [error identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification).
 
+
+## JR-218
+
+The real shell now provides an explicit keyboard focus target during loading and skip activation. CSS wraps long text and constrains form controls, with visible focus styles. Import file validation associates a text error with the input; transport failures retain the existing alert behavior. Empty review results are announced. After fetching three existing fixtures omitted from the initial local materialization, `npm --prefix frontend test` passed all 19 tests and `npm --prefix frontend run build` passed TypeScript and Vite. Browser and manual acceptance are separate.

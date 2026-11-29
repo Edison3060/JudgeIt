@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 interface ImportReceipt {
   sourceEngagementId: string
@@ -59,6 +59,9 @@ export function Imports({ submit }: { submit: (file: File, signal: AbortSignal) 
   const [file, setFile] = useState<File>()
   const [receipt, setReceipt] = useState<ImportReceipt>()
   const [error, setError] = useState('')
+  const [invalidFile, setInvalidFile] = useState(false)
+  const fileId = useId()
+  const errorId = useId()
   const [pending, setPending] = useState(false)
   const request = useRef<AbortController>()
 
@@ -69,8 +72,10 @@ export function Imports({ submit }: { submit: (file: File, signal: AbortSignal) 
     if (request.current) return
     setReceipt(undefined)
     setError('')
+    setInvalidFile(false)
     if (!file || !JSON_BASENAME.test(file.name)
       || file.size === 0 || file.size > MAX_BYTES) {
+      setInvalidFile(true)
       setError('Choose a nonempty JSON file up to 2 MB. Use letters, digits, spaces, hyphens or underscores in the name.')
       return
     }
@@ -93,17 +98,19 @@ export function Imports({ submit }: { submit: (file: File, signal: AbortSignal) 
   return <section className="panel">
     <h1>Import PLogIt evidence</h1>
     <form onSubmit={importFile}>
-      <label htmlFor="plogit-file">PLogIt JSON export</label>
-      <input id="plogit-file" type="file" accept=".json" disabled={pending}
+      <label htmlFor={fileId}>PLogIt JSON export</label>
+      <input id={fileId} type="file" accept=".json" disabled={pending}
+        aria-invalid={invalidFile || undefined} aria-describedby={invalidFile ? errorId : undefined}
         onChange={event => {
           setFile(event.currentTarget.files?.[0])
           setReceipt(undefined)
           setError('')
+          setInvalidFile(false)
         }} />
       <button type="submit" disabled={pending || !file}>Import evidence</button>
     </form>
     {pending && <p role="status">Importing evidence…</p>}
-    {error && <p role="alert">{error}</p>}
+    {error && <p id={errorId} role="alert">{error}</p>}
     {receipt && <section aria-label="Import receipt">
       <h2>Import receipt</h2>
       <p role="status">{receipt.counts.repeatedFile ? 'Existing batch reused.' : 'Import recorded.'}</p>

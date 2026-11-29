@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
 import { loadSession, revokeSession, type SessionResult } from './lib/auth'
 import { Login } from './pages/Login'
@@ -20,7 +20,9 @@ function PrivateRoutes({ session, retry, signOut }: {
   signOut: () => Promise<boolean>
 }) {
   if (session.kind === 'loading') {
-    return <div className="entry" role="status" aria-live="polite">Checking your session…</div>
+    return <div className="entry"><main id="main" tabIndex={-1}>
+      <p role="status">Checking your session…</p>
+    </main></div>
   }
   if (session.kind === 'error') {
     return <div className="entry"><main id="main" className="entry-panel" tabIndex={-1}>
@@ -59,7 +61,13 @@ export function App() {
   }, [session])
 
   return <BrowserRouter>
-    <a href="#main" className="skip-link entry-skip">Skip to main content</a>
+    <a href="#main" className="skip-link entry-skip" onClick={event => {
+      const main = document.getElementById('main')
+      if (main) {
+        event.preventDefault()
+        main.focus()
+      }
+    }}>Skip to main content</a>
     <Routes>
       <Route path="/login" element={<Login session={session} retry={retry} />} />
       <Route element={<PrivateRoutes session={session} retry={retry} signOut={signOut} />}>

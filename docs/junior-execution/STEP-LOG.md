@@ -1916,3 +1916,12 @@ Reference checked 2026-11-29. [WCAG 2.2 reflow](https://www.w3.org/WAI/WCAG22/Un
 
 
 Changed paths: `docs/junior-execution/DECISIONS.md`. Parent `4f87a5fb5ff92944af354ab67c2252f2929797ae`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-217).
+
+
+### 2026-11-29T02:04:29Z | JR-218 | IN REVIEW
+
+Implement reflow focus and accessible import errors
+
+The real shell now provides an explicit keyboard focus target during loading and skip activation. CSS wraps long text and constrains form controls, with visible focus styles. Import file validation associates a text error with the input; transport failures retain the existing alert behavior. Empty review results are announced. After fetching three existing fixtures omitted from the initial local materialization, `npm --prefix frontend test` passed all 19 tests and `npm --prefix frontend run build` passed TypeScript and Vite. Browser and manual acceptance are separate.
+
+Changed paths: `frontend/src/App.tsx`, `frontend/src/styles.css`, `frontend/src/pages/Imports.tsx`, `frontend/src/pages/ReviewQueue.tsx`. Parent `2fec0480c98a5194ad379449dd93d37b86efbb6c`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-218).

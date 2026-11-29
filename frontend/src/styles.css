@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root { font-family: ui-sans-serif, system-ui, sans-serif; color: #17233c; background: #f3f5f9; font-synthesis: none; }
-body { margin: 0; min-width: 280px; }
+body { margin: 0; overflow-wrap: anywhere; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { border: 1px solid #546785; background: white; color: #1c3156; padding: .65rem 1rem; border-radius: .45rem; font-weight: 650; cursor: pointer; }
 button:disabled { opacity: .6; cursor: progress; }
-a:focus-visible, button:focus-visible, main:focus-visible { outline: 3px solid #b36a12; outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, main:focus-visible { outline: 3px solid #b36a12; outline-offset: 3px; }
 .skip-link { position: absolute; left: .75rem; top: -8rem; padding: .75rem; background: white; color: #112d55; z-index: 10; }
 .skip-link:focus { top: .5rem; }
 .entry-skip { z-index: 20; }
@@ -23,13 +23,18 @@ h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.25; margin: .35rem 0 
 .wordmark { font-weight: 800; font-size: 1.4rem; letter-spacing: .015em; }
 .subtitle { display: block; color: #b8c9e0; font-size: .82rem; }
 .account { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.account { min-width: 0; }
 .account button { border-color: #a8b7d2; }
+.account button:focus-visible { outline-color: #ffd386; }
 .app-layout { display: grid; grid-template-columns: 13rem minmax(0,1fr); max-width: 90rem; margin: auto; gap: 1.2rem; padding: 1.25rem; }
 .navigation { display: flex; flex-direction: column; gap: .3rem; }
 .navigation a { display: block; color: #233f65; font-weight: 600; padding: .85rem .9rem; border-radius: .5rem; text-decoration: none; }
 .navigation a:hover { background: #e8eef7; }
 .navigation a.active { background: #dbe6f5; border-left: .25rem solid #285d9a; }
-main:focus { outline-offset: 6px; }
+main { min-width: 0; }
+main:focus { outline-offset: 3px; }
+.panel input, .panel select { max-width: 100%; }
+.panel form > label { display: block; }
 .panel { max-width: none; min-height: 13rem; }
 @media (max-width: 680px) {
   .topbar { align-items: flex-start; flex-direction: column; }

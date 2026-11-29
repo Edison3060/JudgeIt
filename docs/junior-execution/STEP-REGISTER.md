@@ -223,7 +223,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-215 | Reject Backup, rollback and audit retention hostile or failure flow | 22 | IN REVIEW | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-215) | 2026-11-29T02:03:02Z |
 | JR-216 | Confirm Accessible responsive client prerequisites | 22 | DONE | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-216) | 2026-11-29T02:03:05Z |
 | JR-217 | Specify Accessible responsive client contract | 22 | IN REVIEW | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-217) | 2026-11-29T02:03:30Z |
-| JR-218 | Implement Accessible responsive client slice | 22 | NOT STARTED | — | — |
+| JR-218 | Implement Accessible responsive client slice | 22 | IN REVIEW | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-218) | 2026-11-29T02:04:29Z |
 | JR-219 | Demonstrate Accessible responsive client valid flow | 22 | NOT STARTED | — | — |
 | JR-220 | Reject Accessible responsive client hostile or failure flow | 22 | NOT STARTED | — | — |
 | JR-221 | Confirm PLogIt → JudgeIt authentic fixture prerequisites | 23 | NOT STARTED | — | — |
