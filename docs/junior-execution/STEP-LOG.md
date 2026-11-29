@@ -1990,3 +1990,11 @@ Verify source UUIDs and missing-media disclosure
 Observed exact source UUIDs, review states, scope, computed digests, 2 selected / 4 total / 2 omitted, filename and missing media flag. The check uses a synthetic source-shaped file and parser output.
 
 Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `a9be648aab24d0c89ec743c2cf6c695a0bbe8691`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-224).
+
+### 2026-11-29T14:03:30Z | JR-225 | IN REVIEW
+
+Verify invalid legacy evidence cases
+
+Three local tests passed. Verified stable parser error codes and changed digests for altered content. The current harness is stateless and Phase 11 journal evidence is tracked separately.
+
+Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `scripts/test-session-23-handoffs.py`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `b18cb36968cd74df04dfec35c91c22831e4cc0e6`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-225).

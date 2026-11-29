@@ -17,3 +17,7 @@ Added a dependency-light offline acceptance harness to run the source-shaped fix
 ## JR-224
 
 `python3 scripts/test-session-23-handoffs.py` passed one case locally. It observed two selected logs from four, two omitted logs of unknown state, original UUIDs and states, unchanged file and per-log SHA-256, a retained filename and the missing-attachment flag. The parser-only harness does not exercise a live API or database. The previously verified Phase 11 isolated journal and browser suites exercise separate synthetic samples. Actual exporter bytes and protected receipt-to-browser verification remain pending.
+
+## JR-225
+
+The local suite passed three tests. It rejected a future envelope, inconsistent count, duplicate UUID, draft state and unverified media digest with the exact existing parser errors. A content change under the same UUID changed the file and affected log digests and left the second log unchanged. Staging the original again returned identical results and did not write files or mutate a database. Phase 11 already runs distinct synthetic journal cases for replay, competing imports, foreign scope and immutable source rows. Those journal cases were not rerun locally for this fixture. No signature or source authenticity is inferred from a digest comparison.

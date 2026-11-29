@@ -6,5 +6,6 @@ Phase 12 is stacked on [Phase 11 PR #11](https://github.com/Edison3060/JudgeIt/p
 - JR-222 IN REVIEW. Specify the legacy evidence fixture contract.
 - JR-223 IN REVIEW. Add offline evidence fixture harness.
 - JR-224 IN REVIEW. Verify source UUIDs and missing-media disclosure.
+- JR-225 IN REVIEW. Verify invalid legacy evidence cases.
 
-Next assigned step is JR-225. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.
+Next assigned step is JR-226. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.

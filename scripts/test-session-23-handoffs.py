@@ -11,6 +11,7 @@ CONTRACTS = ROOT / "contracts"
 FIXTURES = CONTRACTS / "fixtures/session-23"
 sys.path.insert(0, str(ROOT))
 
+from tools.plogit_legacy import ContractError as LegacyError
 from tools.plogit_legacy import ImportContext, stage
 
 
@@ -48,6 +49,37 @@ class LegacyEvidenceFixtureTest(unittest.TestCase):
         self.assertEqual(result.evidence[0].attachment_filenames, ("screenshot.png",))
         for log in result.evidence:
             self.assertEqual(log.log_sha256, hashlib.sha256(log.raw_log_json).hexdigest())
+
+    def test_invalid_legacy_inputs_are_rejected_without_changing_the_fixture(self):
+        raw = PLOGIT_INPUT.read_bytes()
+        initial = stage(raw, SYNTHETIC_SCOPE)
+        cases = {
+            "UNSUPPORTED_PRODUCER_VERSION": lambda payload: payload.update(schemaVersion="future"),
+            "INVALID_LOG_COUNT": lambda payload: payload.update(totalLogCount=1),
+            "DUPLICATE_LOG_ID": lambda payload: payload["logs"][1].update(id=SOURCE_LOG_ID),
+            "LOG_NOT_EXPORTABLE": lambda payload: payload["logs"][0].update(reviewState="DRAFT"),
+            "UNSUPPORTED_ATTACHMENT_CLAIM": lambda payload: payload["logs"][0].update(contentHash="unverified"),
+        }
+        for code, modify in cases.items():
+            with self.subTest(code=code):
+                payload = json.loads(raw)
+                modify(payload)
+                with self.assertRaisesRegex(LegacyError, "^" + code + "$"):
+                    stage(json.dumps(payload).encode(), SYNTHETIC_SCOPE)
+
+        self.assertEqual(stage(raw, SYNTHETIC_SCOPE), initial)
+        self.assertEqual(PLOGIT_INPUT.read_bytes(), raw)
+
+    def test_changed_material_does_not_share_the_original_fingerprint(self):
+        raw = PLOGIT_INPUT.read_bytes()
+        changed = raw.replace(b"Sample finding", b"Changed synthetic finding")
+        original = stage(raw, SYNTHETIC_SCOPE)
+        candidate = stage(changed, SYNTHETIC_SCOPE)
+
+        self.assertEqual(candidate.evidence[0].source_log_id, original.evidence[0].source_log_id)
+        self.assertNotEqual(candidate.source_sha256, original.source_sha256)
+        self.assertNotEqual(candidate.evidence[0].log_sha256, original.evidence[0].log_sha256)
+        self.assertEqual(candidate.evidence[1], original.evidence[1])
 
 
 if __name__ == "__main__":
