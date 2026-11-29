@@ -1966,3 +1966,11 @@ Inventory PLogIt exporter and JudgeIt intake
 Compared the pinned exporter and integration test with the Phase 11 parser, journal, authorization and migration paths. Found the legacy serializer and no producer-owned sanitized JSON artifact in the inspected tree. The inventory lists interface and review owners.
 
 Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `5ab49e54ec302b74d6ca3cf55d5e9383ec566e80`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-221).
+
+### 2026-11-29T14:02:23Z | JR-222 | IN REVIEW
+
+Specify the legacy evidence fixture contract
+
+Added an explicitly synthetic source-shaped fixture. Specified nil version, source UUIDs, omitted-state count, missing media, and trusted scope. The handoff schema and privacy approvals remain open.
+
+Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `contracts/fixtures/session-23/plogit-legacy-synthetic.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `2fdd3e4e71babb3b445cee9784bf79e0a9767293`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-222).

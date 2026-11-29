@@ -3,5 +3,6 @@
 Phase 12 is stacked on [Phase 11 PR #11](https://github.com/Edison3060/JudgeIt/pull/11) at `5ab49e54ec302b74d6ca3cf55d5e9383ec566e80`. The live controller owns resumption.
 
 - JR-221 DONE. Inventory PLogIt exporter and JudgeIt intake.
+- JR-222 IN REVIEW. Specify the legacy evidence fixture contract.
 
-Next assigned step is JR-222. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.
+Next assigned step is JR-223. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.

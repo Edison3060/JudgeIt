@@ -1,0 +1,55 @@
+{
+  "engagementId": 42,
+  "engagementName": "Synthetic handoff",
+  "description": null,
+  "startDate": "2026-11-05",
+  "dueDate": "2026-11-30",
+  "leaderName": "Synthetic lead",
+  "members": [],
+  "inScopeTargets": [],
+  "allowedHours": null,
+  "allowedTechniques": null,
+  "forbiddenTechniques": null,
+  "emergencyContacts": null,
+  "outOfScope": null,
+  "exportedAt": "2026-11-06T11:00:00Z",
+  "totalLogCount": 4,
+  "logs": [
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "createdAt": "2026-11-06T09:00:00Z",
+      "reviewState": "APPROVED",
+      "authorName": "Synthetic auditor",
+      "activityType": "RECON",
+      "title": "Sample finding",
+      "description": "**untrusted markdown**",
+      "result": null,
+      "target": null,
+      "toolUsed": null,
+      "outcome": "SUCCESS",
+      "tags": [],
+      "codeBlock": null,
+      "codeLanguage": null,
+      "attachmentFilenames": [
+        "screenshot.png"
+      ]
+    },
+    {
+      "id": "55555555-5555-4555-8555-555555555555",
+      "createdAt": "2026-11-06T10:00:00Z",
+      "reviewState": "EXPORTED",
+      "authorName": null,
+      "activityType": null,
+      "title": "Synthetic second",
+      "description": null,
+      "result": null,
+      "target": null,
+      "toolUsed": null,
+      "outcome": null,
+      "tags": [],
+      "codeBlock": null,
+      "codeLanguage": null,
+      "attachmentFilenames": []
+    }
+  ]
+}
