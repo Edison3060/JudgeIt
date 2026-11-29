@@ -1,0 +1,54 @@
+import hashlib
+import json
+import sys
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTRACTS = ROOT / "contracts"
+FIXTURES = CONTRACTS / "fixtures/session-23"
+sys.path.insert(0, str(ROOT))
+
+from tools.plogit_legacy import ImportContext, stage
+
+
+PLOGIT_INPUT = FIXTURES / "plogit-legacy-synthetic.json"
+SOURCE_LOG_ID = "44444444-4444-4444-8444-444444444444"
+SYNTHETIC_SCOPE = ImportContext(
+    "11111111-1111-4111-8111-111111111111",
+    "66666666-6666-4666-8666-666666666666",
+    "77777777-7777-4777-8777-777777777777",
+    "plogit-synthetic",
+)
+
+
+def validator(name):
+    schema = json.loads((CONTRACTS / name).read_bytes())
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema, format_checker=FormatChecker())
+
+
+class LegacyEvidenceFixtureTest(unittest.TestCase):
+    def test_legacy_shape_retains_ids_and_discloses_absence(self):
+        raw = PLOGIT_INPUT.read_bytes()
+        validator("plogit-legacy-v0.schema.json").validate(json.loads(raw))
+        result = stage(raw, SYNTHETIC_SCOPE)
+
+        self.assertEqual(result.context, SYNTHETIC_SCOPE)
+        self.assertEqual(result.source_engagement_id, 42)
+        self.assertEqual(result.source_sha256, hashlib.sha256(raw).hexdigest())
+        self.assertEqual((result.selected_log_count, result.producer_total_log_count, result.omitted_log_count), (2, 4, 2))
+        self.assertEqual(
+            [(log.source_log_id, log.review_state) for log in result.evidence],
+            [(SOURCE_LOG_ID, "APPROVED"), ("55555555-5555-4555-8555-555555555555", "EXPORTED")],
+        )
+        self.assertTrue(result.missing_attachment_bytes)
+        self.assertEqual(result.evidence[0].attachment_filenames, ("screenshot.png",))
+        for log in result.evidence:
+            self.assertEqual(log.log_sha256, hashlib.sha256(log.raw_log_json).hexdigest())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

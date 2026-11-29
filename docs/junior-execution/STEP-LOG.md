@@ -1974,3 +1974,11 @@ Specify the legacy evidence fixture contract
 Added an explicitly synthetic source-shaped fixture. Specified nil version, source UUIDs, omitted-state count, missing media, and trusted scope. The handoff schema and privacy approvals remain open.
 
 Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `contracts/fixtures/session-23/plogit-legacy-synthetic.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `2fdd3e4e71babb3b445cee9784bf79e0a9767293`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-222).
+
+### 2026-11-29T14:02:54Z | JR-223 | IN REVIEW
+
+Add offline evidence fixture harness
+
+Reused the existing parser and schema at the fixture boundary. Local Python suite executed with one pass and no new endpoint or data path.
+
+Changed paths: `scripts/test-session-23-handoffs.py`, `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `9b7c454efc6856c1002fef9e32588f19121be0c0`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-223).

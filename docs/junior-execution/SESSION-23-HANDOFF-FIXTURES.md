@@ -9,3 +9,8 @@ Reviewed PLogIt main tree `0fce5181a2265af5b37a8621d0156eb2eace21f8`. `ExportSer
 ## JR-222
 
 The first supported input is the unversioned PLogIt export described by `contracts/plogit-legacy-v0.schema.json`. Only `APPROVED` and `EXPORTED` records are present. The difference between the producer count and selected count represents records of unknown omitted state. Filenames carry no media bytes or authenticated content digests. JudgeIt preserves source UUIDs, hashes the received file locally and relies on server-resolved tenant, client, engagement and issuer. A local digest identifies the bytes received. Authenticity requires separate trusted producer evidence. The new fixture copies the serializer's full public field shape and uses exclusively synthetic values. It is not producer-emitted. Versioned envelopes, invalid counts and duplicate IDs fail the provisional contract. Tenant, issuer and privacy approval remain open.
+
+## JR-223
+
+Added a dependency-light offline acceptance harness to run the source-shaped fixture against the existing Draft 2020-12 schema and typed offline parser. No new service, migration, route, runtime dependency or trust binding was needed. JudgeIt owns the fixture and harness. Rollback is a revert of the fixture and test checkpoints and needs no database operation.
+
