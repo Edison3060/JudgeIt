@@ -1864,3 +1864,12 @@ Specify isolated recovery acceptance
 Defined archive integrity, tenant/evidence/finding and journal checks, rollback procedures, readmission controls, redaction boundaries and decision owners. Retention duration, RPO/RTO, legal holds, authoritative staging permissions and real report recovery need approval. The PostgreSQL 16 documentation confirms single-transaction restores stop on error.
 
 Changed paths: `docs/operations/recovery-drill.md`, `docs/junior-execution/DECISIONS.md`. Parent `36629ecbf3029c752bf2934d154ccaa728ede708`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-212).
+
+
+### 2026-11-29T02:01:50Z | JR-213 | IN REVIEW
+
+Implement disposable archive and restore commands
+
+Added a shell library for an isolated PostgreSQL 16 container, temporary owner-only artifacts, checksum validation, transactional restore and exact snapshot comparison. `sh -n scripts/session-22-recovery-lib.sh` passed. The integration drill and runtime results follow in JR-214 and JR-215.
+
+Changed paths: `scripts/session-22-recovery-lib.sh`. Parent `ccbc425266cb91e7bc2e1df3187c4614a22b72b9`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-213).

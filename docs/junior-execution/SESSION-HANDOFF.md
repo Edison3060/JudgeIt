@@ -4,5 +4,6 @@ Phase 11 continues on `work/judgeit-phase-11`, stacked on [Phase 10 PR #10](http
 
 - JR-211 DONE. Inventory recovery and retention prerequisites.
 - JR-212 IN REVIEW. Specify isolated recovery acceptance.
+- JR-213 IN REVIEW. Implement disposable archive and restore commands.
 
-[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Resume with JR-213.
+[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Resume with JR-214.

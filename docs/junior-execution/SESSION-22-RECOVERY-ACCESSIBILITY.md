@@ -9,3 +9,7 @@ The phase tree and source confirm Postgres 16 in Compose and CI. The application
 ## JR-212
 
 Defined archive integrity, tenant/evidence/finding and journal checks, rollback procedures, readmission controls, redaction boundaries and decision owners. Retention duration, RPO/RTO, legal holds, authoritative staging permissions and real report recovery need approval. The PostgreSQL 16 documentation confirms single-transaction restores stop on error.
+
+## JR-213
+
+Added a shell library for an isolated PostgreSQL 16 container, temporary owner-only artifacts, checksum validation, transactional restore and exact snapshot comparison. `sh -n scripts/session-22-recovery-lib.sh` passed. The integration drill and runtime results follow in JR-214 and JR-215.
