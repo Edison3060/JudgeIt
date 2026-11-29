@@ -1891,3 +1891,12 @@ Check restore rollback and journal integrity failures
 Added assertions for a transactional restore conflict with one untouched existing table, valid archive with missing journal association, archive digest mismatch, and rejection of a restored immutable journal update. Shell syntax passed. On retry with a scoped temporary directory, the runtime drill reported `docker: not found` locally. GitHub Actions runtime evidence is pending.
 
 Changed paths: `scripts/test-session-22-recovery.sh`. Parent `34f322cfe55869c7624738a10aecd6817166fc1d`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-215).
+
+
+### 2026-11-29T02:03:05Z | JR-216 | DONE
+
+Inventory client and accessibility prerequisites
+
+Reviewed App routes, AppShell, Login, Imports, ReviewQueue, EvidenceDetail, SLA and existing Chrome smoke. Live client only exposes protected empty states, and isolated import/review components have no release-approved transport. The report HTML renderer has semantic markup and the PDF exporter lacks verified assistive-technology support. CSS permits long values and native file controls to force overflow at narrow widths. AppShell uses route focus, with skip-link behavior untested in the existing browser script. Frontend owns reflow/focus fixes. Accessibility and product reviewers own assistive-technology acceptance and complete authenticated workflow.
+
+Changed paths: evidence records only. Parent `2d729db4a8acd8af1a6fb43c02daee3347919485`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-216).

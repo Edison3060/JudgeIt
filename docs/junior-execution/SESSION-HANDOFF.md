@@ -7,5 +7,6 @@ Phase 11 continues on `work/judgeit-phase-11`, stacked on [Phase 10 PR #10](http
 - JR-213 IN REVIEW. Implement disposable archive and restore commands.
 - JR-214 IN REVIEW. Exercise valid archive recovery with synthetic data.
 - JR-215 IN REVIEW. Check restore rollback and journal integrity failures.
+- JR-216 DONE. Inventory client and accessibility prerequisites.
 
-[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Resume with JR-216.
+[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Resume with JR-217.
