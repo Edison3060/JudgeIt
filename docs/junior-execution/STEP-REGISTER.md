@@ -220,7 +220,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-212 | Specify Backup, rollback and audit retention contract | 22 | IN REVIEW | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-212) | 2026-11-29T02:01:22Z |
 | JR-213 | Implement Backup, rollback and audit retention slice | 22 | IN REVIEW | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-213) | 2026-11-29T02:01:50Z |
 | JR-214 | Demonstrate Backup, rollback and audit retention valid flow | 22 | IN REVIEW | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-214) | 2026-11-29T02:02:33Z |
-| JR-215 | Reject Backup, rollback and audit retention hostile or failure flow | 22 | NOT STARTED | — | — |
+| JR-215 | Reject Backup, rollback and audit retention hostile or failure flow | 22 | IN REVIEW | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-215) | 2026-11-29T02:03:02Z |
 | JR-216 | Confirm Accessible responsive client prerequisites | 22 | NOT STARTED | — | — |
 | JR-217 | Specify Accessible responsive client contract | 22 | NOT STARTED | — | — |
 | JR-218 | Implement Accessible responsive client slice | 22 | NOT STARTED | — | — |

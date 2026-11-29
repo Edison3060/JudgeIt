@@ -1882,3 +1882,12 @@ Exercise valid archive recovery with synthetic data
 The drill builds test migrations V2/V3 and seeds one scoped tenant, original source UUID, import batch, linked finding and fixture-only report revision. The verifier requires one complete source snapshot, verifies digest and association invariants and compares exact rows after restore. Shell syntax passed. The local drill could not create a default temporary directory. PostgreSQL runtime evidence is pending GitHub Actions.
 
 Changed paths: `scripts/session-22-recovery-fixture.sql`, `scripts/session-22-recovery-snapshot.sql`, `scripts/test-session-22-recovery.sh`, `.github/workflows/phase-06-checks.yml`. Parent `5fc94d8e8cb8acd71f5cc5ec978570ee25623503`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-214).
+
+
+### 2026-11-29T02:03:02Z | JR-215 | IN REVIEW
+
+Check restore rollback and journal integrity failures
+
+Added assertions for a transactional restore conflict with one untouched existing table, valid archive with missing journal association, archive digest mismatch, and rejection of a restored immutable journal update. Shell syntax passed. On retry with a scoped temporary directory, the runtime drill reported `docker: not found` locally. GitHub Actions runtime evidence is pending.
+
+Changed paths: `scripts/test-session-22-recovery.sh`. Parent `34f322cfe55869c7624738a10aecd6817166fc1d`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-215).

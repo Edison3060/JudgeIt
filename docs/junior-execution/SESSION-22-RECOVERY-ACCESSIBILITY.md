@@ -17,3 +17,7 @@ Added a shell library for an isolated PostgreSQL 16 container, temporary owner-o
 ## JR-214
 
 The drill builds test migrations V2/V3 and seeds one scoped tenant, original source UUID, import batch, linked finding and fixture-only report revision. The verifier requires one complete source snapshot, verifies digest and association invariants and compares exact rows after restore. Shell syntax passed. The local drill could not create a default temporary directory. PostgreSQL runtime evidence is pending GitHub Actions.
+
+## JR-215
+
+Added assertions for a transactional restore conflict with one untouched existing table, valid archive with missing journal association, archive digest mismatch, and rejection of a restored immutable journal update. Shell syntax passed. On retry with a scoped temporary directory, the runtime drill reported `docker: not found` locally. GitHub Actions runtime evidence is pending.
