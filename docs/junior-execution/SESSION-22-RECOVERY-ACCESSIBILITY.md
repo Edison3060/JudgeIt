@@ -44,3 +44,7 @@ The real shell now provides an explicit keyboard focus target during loading and
 ## JR-219
 
 Local Chromium 131.0.6778.0 passed the browser fixture at 320px and 1280px. The checks used browser key events for skip, visible focus, navigation, import submission and review. Finding and report views showed the real empty states. The initial fixture had an overlength synthetic display name and used Enter on the import button. The final fixture met the session display-name cap and used Space for buttons. Reflow compares scroll width to the viewport client width, which excludes a vertical scrollbar. Real persistence and the live protected flow remain open.
+
+## JR-220
+
+Local Chromium 131.0.6778.0 passed at 320px and 1280px. A bad filename exposes the associated input error. A malformed import response clears invalid-file state and shows the generic alert, with no accepted receipt or queue mutation. Actual Tab events proceed from the file input through submission to the review select. The report empty state has no download action. Independent screen-reader review and live export failure remain pending. Fixed an assertion selector quoting error before the successful rerun.

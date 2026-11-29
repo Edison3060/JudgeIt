@@ -11,5 +11,6 @@ Phase 11 continues on `work/judgeit-phase-11`, stacked on [Phase 10 PR #10](http
 - JR-217 IN REVIEW. Specify responsive and accessible UI behavior.
 - JR-218 IN REVIEW. Implement reflow focus and accessible import errors.
 - JR-219 IN REVIEW. Exercise browser reflow keyboard and successful import review.
+- JR-220 IN REVIEW. Verify browser failure announcements and keyboard exit.
 
-[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Resume with JR-220.
+[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Reconcile CI, acceptance and the controller before starting Session 23.

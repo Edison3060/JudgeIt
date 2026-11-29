@@ -1934,3 +1934,12 @@ Exercise browser reflow keyboard and successful import review
 Local Chromium 131.0.6778.0 passed the browser fixture at 320px and 1280px. The checks used browser key events for skip, visible focus, navigation, import submission and review. Finding and report views showed the real empty states. The initial fixture had an overlength synthetic display name and used Enter on the import button. The final fixture met the session display-name cap and used Space for buttons. Reflow compares scroll width to the viewport client width, which excludes a vertical scrollbar. Real persistence and the live protected flow remain open.
 
 Changed paths: `frontend/browser-fixtures/session-22.html`, `frontend/browser-fixtures/session-22.tsx`, `frontend/browser-fixtures/run-session-22.mjs`, `.github/workflows/phase-06-checks.yml`. Parent `04fc2f9509fc25591daebe900e8afc89021a4e46`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-219).
+
+
+### 2026-11-29T02:07:58Z | JR-220 | IN REVIEW
+
+Verify browser failure announcements and keyboard exit
+
+Local Chromium 131.0.6778.0 passed at 320px and 1280px. A bad filename exposes the associated input error. A malformed import response clears invalid-file state and shows the generic alert, with no accepted receipt or queue mutation. Actual Tab events proceed from the file input through submission to the review select. The report empty state has no download action. Independent screen-reader review and live export failure remain pending. Fixed an assertion selector quoting error before the successful rerun.
+
+Changed paths: `frontend/browser-fixtures/run-session-22.mjs`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Parent `0338faf8d4ce395e8e00b26537f04fbcc8a5af19`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-220).

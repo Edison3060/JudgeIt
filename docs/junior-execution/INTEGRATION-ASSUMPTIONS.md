@@ -161,3 +161,7 @@ The current PatchIt Phase 10 parser at `1dc6a22057365ba0ac2345f1dd88e9ee8b643356
 ### Session 21 import and authorization regression
 
 INT-001 and INT-002 remain PROVISIONAL. JudgeIt applies its existing legacy JSON intake cap to lengthless requests. The exact-cap sample is the existing synthetic PLogIt fixture with inert whitespace padding. Its file hash and both original log UUIDs were checked in the isolated journal. No new producer field, version, dataset or live binding was introduced. The receiver, trusted issuer/tenant scope and native PatchIt acceptance still need genuine cross-app evidence. See SESSION-21-SECURITY.md.
+
+### Session 22 | Recovery and browser boundaries
+
+INT-001 and INT-002 remain PROVISIONAL. The recovery SQL reuses PostgreSQL test migrations and a synthetic source UUID. The browser reuses the synthetic receipt fixture, with in-memory review state and a test session response. No producer, recipient, API, schema, trusted authority or production retention policy changed. The fixture-only report snapshot rehearses database restore mechanics. A durable report store and authentic interoperability remain open. See SESSION-22-RECOVERY-ACCESSIBILITY.md.

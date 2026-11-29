@@ -68,7 +68,10 @@ async function run(socket, url) {
   const enter = () => key('Enter', 'Enter', 13)
   const space = () => key(' ', 'Space', 32)
   const tab = () => key('Tab', 'Tab', 9)
-  const reflow = () => evaluate('document.documentElement.scrollWidth === document.documentElement.clientWidth')
+  async function assertReflow() {
+    const widths = await evaluate('[document.documentElement.scrollWidth, document.documentElement.clientWidth]')
+    assert.equal(widths[0], widths[1], 'The page should not scroll horizontally')
+  }
   const heading = title => until(() => evaluate(`document.querySelector('h1')?.textContent === ${JSON.stringify(title)}`), title)
   const chooseFile = name => evaluate(`(() => {
     const transfer = new DataTransfer()
@@ -86,9 +89,7 @@ async function run(socket, url) {
 
   for (const width of [320, 1280]) {
     await open('shell', width, "document.querySelector('h1')?.textContent === 'Evidence queue'")
-    assert.equal(await reflow(), true, JSON.stringify(await evaluate(`Array.from(document.querySelectorAll('*'))
-      .filter(element => element.clientWidth && element.scrollWidth > element.clientWidth)
-      .map(element => [element.tagName, element.className, element.clientWidth, element.scrollWidth]).slice(0, 20)`)))
+    await assertReflow()
     await evaluate("document.querySelector('.skip-link').focus()")
     await enter()
     assert.equal(await evaluate('document.activeElement.id'), 'main')
@@ -112,9 +113,7 @@ async function run(socket, url) {
     await chooseFile('fixture.json')
     await submitImport()
     await until(() => evaluate("Boolean(document.querySelector('[aria-label=\"Import receipt\"]'))"), 'Missing validated import receipt')
-    assert.equal(await reflow(), true, JSON.stringify(await evaluate(`Array.from(document.querySelectorAll('*'))
-      .filter(element => element.clientWidth && element.scrollWidth > element.clientWidth)
-      .map(element => [element.tagName, element.className, element.clientWidth, element.scrollWidth]).slice(0, 20)`)))
+    await assertReflow()
     await evaluate("document.querySelector('select[name=disposition]').focus()")
     await key('ArrowDown', 'ArrowDown', 40)
     await tab()
@@ -122,6 +121,29 @@ async function run(socket, url) {
     await space()
     await until(() => evaluate("Array.from(document.querySelectorAll('dd')).some(dd => dd.textContent === 'Reviewed')"), 'Review action did not update the queue')
     console.log(`Accessible browser fixture passed at ${width}px: import, review, keyboard and truthful finding/report states`)
+
+    await open('error', width, "Boolean(document.querySelector('input[type=file]')) && location.search === '?mode=error'")
+    await chooseFile('fixture.txt')
+    await submitImport()
+    const fileError = await evaluate(`(() => {
+      const input = document.querySelector('input[type=file]')
+      const error = document.getElementById(input.getAttribute('aria-describedby'))
+      return [input.getAttribute('aria-invalid'), error?.getAttribute('role'), error?.textContent]
+    })()`)
+    assert.deepEqual(fileError.slice(0, 2), ['true', 'alert'])
+    assert.match(fileError[2], /Choose a nonempty JSON file/)
+    await chooseFile('fixture.json')
+    await submitImport()
+    assert.equal(await evaluate("document.querySelector('input[type=file]').hasAttribute('aria-invalid')"), false)
+    assert.equal(await evaluate("document.querySelector('[role=alert]').textContent"), 'The import could not be confirmed. No receipt is available.')
+    assert.equal(await evaluate(`document.querySelector('[aria-label="Import receipt"]') === null`), true)
+    assert.equal(await evaluate("document.querySelector('main [role=status]').textContent"), 'No evidence matches this filter.')
+    await evaluate("document.querySelector('input[type=file]').focus()")
+    await tab()
+    await tab()
+    assert.equal(await evaluate('document.activeElement.tagName'), 'SELECT')
+    await assertReflow()
+    console.log(`Browser failure fixture passed at ${width}px: error association, no receipt and keyboard exit`)
   }
 }
 
