@@ -1873,3 +1873,12 @@ Implement disposable archive and restore commands
 Added a shell library for an isolated PostgreSQL 16 container, temporary owner-only artifacts, checksum validation, transactional restore and exact snapshot comparison. `sh -n scripts/session-22-recovery-lib.sh` passed. The integration drill and runtime results follow in JR-214 and JR-215.
 
 Changed paths: `scripts/session-22-recovery-lib.sh`. Parent `ccbc425266cb91e7bc2e1df3187c4614a22b72b9`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-213).
+
+
+### 2026-11-29T02:02:33Z | JR-214 | IN REVIEW
+
+Exercise valid archive recovery with synthetic data
+
+The drill builds test migrations V2/V3 and seeds one scoped tenant, original source UUID, import batch, linked finding and fixture-only report revision. The verifier requires one complete source snapshot, verifies digest and association invariants and compares exact rows after restore. Shell syntax passed. The local drill could not create a default temporary directory. PostgreSQL runtime evidence is pending GitHub Actions.
+
+Changed paths: `scripts/session-22-recovery-fixture.sql`, `scripts/session-22-recovery-snapshot.sql`, `scripts/test-session-22-recovery.sh`, `.github/workflows/phase-06-checks.yml`. Parent `5fc94d8e8cb8acd71f5cc5ec978570ee25623503`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-214).

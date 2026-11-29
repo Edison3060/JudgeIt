@@ -64,6 +64,10 @@ jobs:
       - name: Maven verify against isolated PostgreSQL16
         run: mvn -B -ntp -f backend/pom.xml verify
 
+      - name: Verify the disposable recovery drill
+        if: github.ref_name == 'work/judgeit-phase-11' || github.head_ref == 'work/judgeit-phase-11'
+        run: sh scripts/test-session-22-recovery.sh
+
       - name: Set up Node.js 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
