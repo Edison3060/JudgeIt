@@ -266,3 +266,7 @@ Reuse the existing 2,000,000-byte parser limit at the import intake. Keep the ge
 ### Session 21 authorization coverage
 
 Exercise existing server policy, the isolated HTTP mutation harness and an isolated persistence adapter. Keep bootstrap routes closed while product/security approval of actual session and membership authority is pending. The in-process limit protects a single gate instance. A production limit must have an approved scope and backend.
+
+### Session 22 synthetic recovery
+
+Use a network-isolated disposable PostgreSQL server and a fresh restore target with exact fixture verification. Operations and Privacy own live recovery and retention. The report snapshot in this drill is fixture-only.

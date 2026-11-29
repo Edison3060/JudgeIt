@@ -1855,3 +1855,12 @@ Inventory recovery and retention prerequisites
 The phase tree and source confirm Postgres 16 in Compose and CI. The application migration is V1 only. Test-only V2/V3 create immutable source records and import journals. Finding records can be seeded against V2 and report approvals remain process-local, with no report snapshot migration. Existing Flyway tests cover transactional failure. The branch tree contains no operations runbook or backup harness. Operations owns recovery access and RPO/RTO. Privacy owns data classification, retention and redaction. The release reviewer owns rollback and serving approval. Planned evidence is synthetic CI recovery only.
 
 Changed paths: evidence records only. Parent `9ad6a510aacc0f422bbe62233103cc16bc5b79b7`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-211).
+
+
+### 2026-11-29T02:01:22Z | JR-212 | IN REVIEW
+
+Specify isolated recovery acceptance
+
+Defined archive integrity, tenant/evidence/finding and journal checks, rollback procedures, readmission controls, redaction boundaries and decision owners. Retention duration, RPO/RTO, legal holds, authoritative staging permissions and real report recovery need approval. The PostgreSQL 16 documentation confirms single-transaction restores stop on error.
+
+Changed paths: `docs/operations/recovery-drill.md`, `docs/junior-execution/DECISIONS.md`. Parent `36629ecbf3029c752bf2934d154ccaa728ede708`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-212).

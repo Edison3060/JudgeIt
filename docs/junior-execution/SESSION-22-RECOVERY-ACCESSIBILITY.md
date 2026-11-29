@@ -5,3 +5,7 @@ Phase 11 stacks on unmerged Phase 10 at `763125d27cb3b6f17f2bede8ae5ae258dfa2772
 ## JR-211
 
 The phase tree and source confirm Postgres 16 in Compose and CI. The application migration is V1 only. Test-only V2/V3 create immutable source records and import journals. Finding records can be seeded against V2 and report approvals remain process-local, with no report snapshot migration. Existing Flyway tests cover transactional failure. The branch tree contains no operations runbook or backup harness. Operations owns recovery access and RPO/RTO. Privacy owns data classification, retention and redaction. The release reviewer owns rollback and serving approval. Planned evidence is synthetic CI recovery only.
+
+## JR-212
+
+Defined archive integrity, tenant/evidence/finding and journal checks, rollback procedures, readmission controls, redaction boundaries and decision owners. Retention duration, RPO/RTO, legal holds, authoritative staging permissions and real report recovery need approval. The PostgreSQL 16 documentation confirms single-transaction restores stop on error.
