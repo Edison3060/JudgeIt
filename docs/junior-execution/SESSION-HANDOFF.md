@@ -10,5 +10,6 @@ Phase 11 continues on `work/judgeit-phase-11`, stacked on [Phase 10 PR #10](http
 - JR-216 DONE. Inventory client and accessibility prerequisites.
 - JR-217 IN REVIEW. Specify responsive and accessible UI behavior.
 - JR-218 IN REVIEW. Implement reflow focus and accessible import errors.
+- JR-219 IN REVIEW. Exercise browser reflow keyboard and successful import review.
 
-[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Resume with JR-219.
+[Session 22 evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md) records the tested boundaries. The live controller governs resumption. Resume with JR-220.

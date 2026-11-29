@@ -40,3 +40,7 @@ Reference checked 2026-11-29. [WCAG 2.2 reflow](https://www.w3.org/WAI/WCAG22/Un
 ## JR-218
 
 The real shell now provides an explicit keyboard focus target during loading and skip activation. CSS wraps long text and constrains form controls, with visible focus styles. Import file validation associates a text error with the input; transport failures retain the existing alert behavior. Empty review results are announced. After fetching three existing fixtures omitted from the initial local materialization, `npm --prefix frontend test` passed all 19 tests and `npm --prefix frontend run build` passed TypeScript and Vite. Browser and manual acceptance are separate.
+
+## JR-219
+
+Local Chromium 131.0.6778.0 passed the browser fixture at 320px and 1280px. The checks used browser key events for skip, visible focus, navigation, import submission and review. Finding and report views showed the real empty states. The initial fixture had an overlength synthetic display name and used Enter on the import button. The final fixture met the session display-name cap and used Space for buttons. Reflow compares scroll width to the viewport client width, which excludes a vertical scrollbar. Real persistence and the live protected flow remain open.

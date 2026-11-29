@@ -1925,3 +1925,12 @@ Implement reflow focus and accessible import errors
 The real shell now provides an explicit keyboard focus target during loading and skip activation. CSS wraps long text and constrains form controls, with visible focus styles. Import file validation associates a text error with the input; transport failures retain the existing alert behavior. Empty review results are announced. After fetching three existing fixtures omitted from the initial local materialization, `npm --prefix frontend test` passed all 19 tests and `npm --prefix frontend run build` passed TypeScript and Vite. Browser and manual acceptance are separate.
 
 Changed paths: `frontend/src/App.tsx`, `frontend/src/styles.css`, `frontend/src/pages/Imports.tsx`, `frontend/src/pages/ReviewQueue.tsx`. Parent `2fec0480c98a5194ad379449dd93d37b86efbb6c`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-218).
+
+
+### 2026-11-29T02:07:15Z | JR-219 | IN REVIEW
+
+Exercise browser reflow keyboard and successful import review
+
+Local Chromium 131.0.6778.0 passed the browser fixture at 320px and 1280px. The checks used browser key events for skip, visible focus, navigation, import submission and review. Finding and report views showed the real empty states. The initial fixture had an overlength synthetic display name and used Enter on the import button. The final fixture met the session display-name cap and used Space for buttons. Reflow compares scroll width to the viewport client width, which excludes a vertical scrollbar. Real persistence and the live protected flow remain open.
+
+Changed paths: `frontend/browser-fixtures/session-22.html`, `frontend/browser-fixtures/session-22.tsx`, `frontend/browser-fixtures/run-session-22.mjs`, `.github/workflows/phase-06-checks.yml`. Parent `04fc2f9509fc25591daebe900e8afc89021a4e46`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-219).
