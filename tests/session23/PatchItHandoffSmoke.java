@@ -32,6 +32,28 @@ public final class PatchItHandoffSmoke {
         require(store.reserveCalls == 1 && store.payloadWrites == 1 && store.candidateWrites == 2,
                 "initial journal writes");
         System.out.println("PATCHIT_SYNTHETIC_CANDIDATES=2 UUIDS_VECTOR_DEADLINE_PRESERVED");
+
+        var replay = service.importValidatedInternal(TENANT, ISSUER, projected);
+        require(replay.replayed() && replay.importBatchId().equals(first.importBatchId())
+                && replay.stagedRecordCount() == 2, "same batch receipt on repeat");
+        String unknownVersion = projected.replace("patchit-judgeit/0", "patchit-judgeit/23");
+        expectReject(() -> service.importValidatedInternal(TENANT, ISSUER, unknownVersion),
+                "Unsupported import contract");
+        String nativeExport = Files.readString(Path.of(args[1]));
+        expectReject(() -> service.importValidatedInternal(TENANT, ISSUER, nativeExport),
+                "Unexpected JSON object shape");
+        require(store.reserveCalls == 2 && store.payloadWrites == 1 && store.candidateWrites == 2
+                && store.byKey.size() == 1, "rejected inputs must leave one batch and two candidates");
+        System.out.println("PATCHIT_REPLAY_REUSED_BATCH UNKNOWN_AND_NATIVE_REJECTED_NO_NEW_WRITES");
+    }
+
+    private static void expectReject(Runnable attempt, String message) {
+        try {
+            attempt.run();
+            throw new AssertionError("expected rejection: " + message);
+        } catch (IllegalArgumentException rejected) {
+            require(message.equals(rejected.getMessage()), "rejection reason");
+        }
     }
 
     private static void require(boolean condition, String label) {

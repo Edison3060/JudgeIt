@@ -25,4 +25,4 @@ javac -d "$build" \
     "$sources/service/TaskImportService.java" \
     "$patchit/tests/session07/ImportServiceSmoke.java" \
     tests/session23/PatchItHandoffSmoke.java
-java -cp "$build" PatchItHandoffSmoke "$build/projected.json"
+java -cp "$build" PatchItHandoffSmoke "$build/projected.json" contracts/fixtures/session-20/valid-finalized.json

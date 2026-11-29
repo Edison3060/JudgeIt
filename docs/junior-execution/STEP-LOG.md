@@ -2030,3 +2030,11 @@ Verify synthetic producer and PatchIt candidate flow
 Verified local native schema validation and actual pinned PatchIt service receipt for two synthetic legacy candidates. Finding/source UUIDs, asset references, CVSS vector and UTC deadline were retained.
 
 Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `2b9d64b1809c0891a6eb9388dd78c4cbaaccf512`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-229).
+
+### 2026-11-29T14:06:34Z | JR-230 | IN REVIEW
+
+Verify replay and unsupported PatchIt input handling
+
+Identical synthetic projection reused the PatchIt batch. Rejected unknown and native versions before any new reservation or write. All local focused and legacy/native regressions passed after correcting local harness setup. Phase 12 draft PR #12 is stacked on Phase 11. The release gate stays open.
+
+Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `scripts/test-session-23-handoffs.py`, `scripts/test-session-23-patchit.sh`, `tests/session23/PatchItHandoffSmoke.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `383fe0ed60da1bb523944913468ead3edd47f165`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-230).

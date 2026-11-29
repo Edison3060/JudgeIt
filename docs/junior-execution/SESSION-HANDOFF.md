@@ -11,5 +11,6 @@ Phase 12 is stacked on [Phase 11 PR #11](https://github.com/Edison3060/JudgeIt/p
 - JR-227 IN REVIEW. Specify native and compatibility fixture expectations.
 - JR-228 IN REVIEW. Add isolated PatchIt intake smoke test.
 - JR-229 IN REVIEW. Verify synthetic producer and PatchIt candidate flow.
+- JR-230 IN REVIEW. Verify replay and unsupported PatchIt input handling.
 
-Next assigned step is JR-230. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.
+All ten steps assessed. Verify the phase head and review gates before saving the controller. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.

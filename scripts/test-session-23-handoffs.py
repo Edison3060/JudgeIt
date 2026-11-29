@@ -95,6 +95,7 @@ class RemediationFixtureTest(unittest.TestCase):
         self.assertEqual(task["assetRef"], "synthetic:server-a")
         self.assertTrue(task["cvssVector"].startswith("CVSS:4.0/"))
         self.assertEqual(task["dueAt"], "2026-12-01T12:00:00.123456789Z")
+        self.assertEqual(task["priority"], "HIGH")
         self.assertEqual(task["policyVersion"], "sla/7")
         self.assertEqual(task["timezone"], "Asia/Bangkok")
         with self.assertRaisesRegex(RemediationError, "^UNSUPPORTED_SCHEMA_VERSION$"):

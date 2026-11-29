@@ -165,3 +165,11 @@ INT-001 and INT-002 remain PROVISIONAL. JudgeIt applies its existing legacy JSON
 ### Session 22 | Recovery and browser boundaries
 
 INT-001 and INT-002 remain PROVISIONAL. The recovery SQL reuses PostgreSQL test migrations and a synthetic source UUID. The browser reuses the synthetic receipt fixture, with in-memory review state and a test session response. No producer, recipient, API, schema, trusted authority or production retention policy changed. The fixture-only report snapshot rehearses database restore mechanics. A durable report store and authentic interoperability remain open. See SESSION-22-RECOVERY-ACCESSIBILITY.md.
+
+### INT-001 and INT-002 | Session 23 offline fixtures
+
+INT-001 remains PROVISIONAL. The test models unversioned PLogIt serializer fields from `0fce5181a2265af5b37a8621d0156eb2eace21f8` and does not contact a producer or import an authorized export. It verifies the original UUIDs, absent media and unknown omitted states. Obtain a privacy-reviewed artifact from an authorized disposable PLogIt engagement and repeat the protected persisted JudgeIt flow with the trusted binding and UI warning.
+
+INT-002 remains PROVISIONAL. The native JudgeIt /1 fixture validates on its own with CVSS 4.0 and exact SLA context. PatchIt phase 11 `cb38b859c868c33cc3d3680e45acac42237ce244` stages the synthetic /0 projection using the real parser and service plus its in-memory journal double. The parser, service, repository contract and journal double are byte-identical at the rechecked phase head `d35337c8394939d454b342bbe8ef6b5dfcc4c5d4`. Replay reused the receipt and unknown/native versions made no reservation. Reconcile a signed native format and verified trusted issuer, tenant, assets, scores and deadlines before a durable authorized staging run. Ticket creation was outside the exercised candidate boundary.
+
+[Session 23 developer evidence](SESSION-23-HANDOFF-FIXTURES.md) and [Phase 12 draft PR](https://github.com/Edison3060/JudgeIt/pull/12).

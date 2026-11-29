@@ -274,3 +274,7 @@ Use a network-isolated disposable PostgreSQL server and a fresh restore target w
 ### Session 22 responsive client
 
 Use the existing design and real components. Test reflow and keyboard navigation with synthetic client state. Require an authorized end-to-end workflow and independent accessibility screening before release.
+
+### Session 23 offline fixture verification
+
+Use an explicitly synthetic, full-shape legacy PLogIt fixture and preserve the production parser and imports unchanged. Use the current native JudgeIt schema to test CVSS 4.0 and exact SLA data. Verify legacy CVSS 3.1 compatibility against the pinned downstream parser and service with PatchIt's existing in-memory journal fixture. Keep the two versions independent and require approved issuer/engagement binding, consented fixtures and contract decisions before opening production routes. Record unknown-version and replay behavior as local coverage only.
