@@ -1,0 +1,7 @@
+# Session 23 offline handoff evidence
+
+Phase 12 is stacked on Phase 11 commit `5ab49e54ec302b74d6ca3cf55d5e9383ec566e80` while [PR #11](https://github.com/Edison3060/JudgeIt/pull/11) awaits acceptance. The original Phase 12 release gate requires actual producer and consumer acceptance, security and deployment evidence.
+
+## JR-221
+
+Reviewed PLogIt main tree `0fce5181a2265af5b37a8621d0156eb2eace21f8`. `ExportService` selects approved logs and optionally previously exported logs, counts all engagement logs and records export transitions. `JsonReportStrategy` emits an unversioned JSON object with filenames only. `ExportIntegrationTest` covers the leader JSON response and export transition, and uses CSV to check state selection. It publishes no trusted sanitized JSON fixture in the checked tree. JudgeIt has `LegacyPLogItParser`, the import journal and isolated authorization and evidence tests. Local persistence proof uses Flyway V1–V3, where V2 and V3 are test migrations. PLogIt and JudgeIt owners must supply and approve an export from a disposable authorized engagement and the trusted issuer/engagement binding. Privacy must approve the fixture and media disclosure. Operations owns the Phase 11 and release gates.
