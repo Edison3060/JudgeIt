@@ -14,3 +14,6 @@ The first supported input is the unversioned PLogIt export described by `contrac
 
 Added a dependency-light offline acceptance harness to run the source-shaped fixture against the existing Draft 2020-12 schema and typed offline parser. No new service, migration, route, runtime dependency or trust binding was needed. JudgeIt owns the fixture and harness. Rollback is a revert of the fixture and test checkpoints and needs no database operation.
 
+## JR-224
+
+`python3 scripts/test-session-23-handoffs.py` passed one case locally. It observed two selected logs from four, two omitted logs of unknown state, original UUIDs and states, unchanged file and per-log SHA-256, a retained filename and the missing-attachment flag. The parser-only harness does not exercise a live API or database. The previously verified Phase 11 isolated journal and browser suites exercise separate synthetic samples. Actual exporter bytes and protected receipt-to-browser verification remain pending.
