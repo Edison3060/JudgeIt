@@ -29,3 +29,7 @@ Reviewed JudgeIt finalized export components and native and compatibility schema
 ## JR-227
 
 Use the existing native `judgeit-remediation/1` schema for the CVSS 4.0 and exact SLA metadata fixture. Keep the existing explicit `judgeit-remediation/0` to `patchit-judgeit/0` projection for synthetic receiver proof only. The compatibility fixture includes a specific CVSS 3.1 vector, two asset references for one finding, the same source-log UUID as the inbound fixture and a non-null UTC due date. The JudgeIt envelope keeps `generatedAt`. PatchIt's /0 input omits it and does not carry native SLA authority fields. Repeated identical imports must reuse the original journal receipt. Unsupported or unknown versions must never reserve an import slot. Keep scope, schema, privacy and ticket acceptance open pending the signed contract.
+
+## JR-228
+
+Added a read-only sibling-source harness. It takes a PatchIt source directory, projects the compatibility fixture using JudgeIt's existing adapter and builds PatchIt's actual parser and service with PatchIt's existing test annotations and in-memory journal. It writes generated material only to temporary files. No sibling repo files are changed, and no database or route is activated. Reverting the standalone tests removes the slice. Ran the local Python script, five tests passed. The first Java attempts found no scratch temp directory and no standalone `javac` launcher. Reran with a scratch working directory and the installed Java 21.0.13.1 compiler module, then observed a successful exit.

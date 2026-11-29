@@ -13,6 +13,8 @@ sys.path.insert(0, str(ROOT))
 
 from tools.plogit_legacy import ContractError as LegacyError
 from tools.plogit_legacy import ImportContext, stage
+from tools.remediation_contract import ContractError as RemediationError
+from tools.remediation_contract import to_patchit_preview, validate as validate_legacy_remediation
 
 
 PLOGIT_INPUT = FIXTURES / "plogit-legacy-synthetic.json"
@@ -80,6 +82,40 @@ class LegacyEvidenceFixtureTest(unittest.TestCase):
         self.assertNotEqual(candidate.source_sha256, original.source_sha256)
         self.assertNotEqual(candidate.evidence[0].log_sha256, original.evidence[0].log_sha256)
         self.assertEqual(candidate.evidence[1], original.evidence[1])
+
+
+class RemediationFixtureTest(unittest.TestCase):
+    def test_native_fixture_retains_cvss_and_exact_sla_fields(self):
+        raw = (CONTRACTS / "fixtures/session-20/valid-finalized.json").read_bytes()
+        batch = json.loads(raw)
+        validator("remediation-tasks-v1.schema.json").validate(batch)
+        [task] = batch["tasks"]
+        self.assertEqual(task["sourceFindingId"], "33333333-3333-4333-8333-333333333333")
+        self.assertEqual(task["sourceLogIds"], [SOURCE_LOG_ID])
+        self.assertEqual(task["assetRef"], "synthetic:server-a")
+        self.assertTrue(task["cvssVector"].startswith("CVSS:4.0/"))
+        self.assertEqual(task["dueAt"], "2026-12-01T12:00:00.123456789Z")
+        self.assertEqual(task["policyVersion"], "sla/7")
+        self.assertEqual(task["timezone"], "Asia/Bangkok")
+        with self.assertRaisesRegex(RemediationError, "^UNSUPPORTED_SCHEMA_VERSION$"):
+            to_patchit_preview(raw)
+
+    def test_legacy_projection_preserves_ids_assets_vector_and_due_date(self):
+        raw = (FIXTURES / "judgeit-legacy-synthetic.json").read_bytes()
+        source = validate_legacy_remediation(raw)
+        projection = json.loads(to_patchit_preview(raw))
+        self.assertEqual(projection["schemaVersion"], "patchit-judgeit/0")
+        self.assertNotIn("generatedAt", projection)
+        self.assertEqual(projection["tenantId"], source["tenantId"])
+        self.assertEqual(projection["exportId"], source["exportId"])
+        self.assertEqual(len(projection["tasks"]), 2)
+        for row, asset in zip(projection["tasks"], ("synthetic:server-a", "synthetic:server-b"), strict=True):
+            self.assertEqual(row["sourceFindingId"], "33333333-3333-4333-8333-333333333333")
+            self.assertEqual(row["sourceLogIds"], [SOURCE_LOG_ID])
+            self.assertEqual(row["assetRef"], asset)
+            self.assertTrue(row["cvssVector"].startswith("CVSS:3.1/"))
+            self.assertEqual(row["cvssScore"], 9.8)
+            self.assertEqual(row["dueAt"], "2026-12-01T12:00:00Z")
 
 
 if __name__ == "__main__":

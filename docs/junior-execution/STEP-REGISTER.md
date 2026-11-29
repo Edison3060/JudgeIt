@@ -233,7 +233,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-225 | Reject PLogIt → JudgeIt authentic fixture hostile or failure flow | 23 | IN REVIEW | [Evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-225) | 2026-11-29T14:03:30Z |
 | JR-226 | Confirm JudgeIt → PatchIt contract fixture prerequisites | 23 | DONE | [Evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-226) | 2026-11-29T14:03:33Z |
 | JR-227 | Specify JudgeIt → PatchIt contract fixture contract | 23 | IN REVIEW | [Evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-227) | 2026-11-29T14:03:50Z |
-| JR-228 | Implement JudgeIt → PatchIt contract fixture slice | 23 | NOT STARTED | — | — |
+| JR-228 | Implement JudgeIt → PatchIt contract fixture slice | 23 | IN REVIEW | [Evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-228) | 2026-11-29T14:04:59Z |
 | JR-229 | Demonstrate JudgeIt → PatchIt contract fixture valid flow | 23 | NOT STARTED | — | — |
 | JR-230 | Reject JudgeIt → PatchIt contract fixture hostile or failure flow | 23 | NOT STARTED | — | — |
 | JR-231 | Confirm Full CI and deployment gates prerequisites | 24 | NOT STARTED | — | — |

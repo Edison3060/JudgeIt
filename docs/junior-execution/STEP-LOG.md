@@ -2014,3 +2014,11 @@ Specify native and compatibility fixture expectations
 Added a synthetic two-asset /0 fixture with a specific UTC deadline. The native /1 fixture still carries CVSS 4.0, policy and exact SLA data. No score conversion or schema change was introduced.
 
 Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `contracts/fixtures/session-23/judgeit-legacy-synthetic.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `f2129d66edac3f86acf629c4415683715abe1aab`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-227).
+
+### 2026-11-29T14:04:59Z | JR-228 | IN REVIEW
+
+Add isolated PatchIt intake smoke test
+
+Built and ran the pinned PatchIt parser and service with upstream test stubs and journal. Python fixture tests passed. No runtime changes.
+
+Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `scripts/test-session-23-handoffs.py`, `scripts/test-session-23-patchit.sh`, `tests/session23/PatchItHandoffSmoke.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `e216bb0e38fddf647583a93e609fc08409510628`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-228).
