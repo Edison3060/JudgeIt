@@ -216,7 +216,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-208 | Implement Authorization and CSRF matrix slice | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-208), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/ab1ac7a5761e643c86c19f5a898eeb1617863667) | 2026-11-28T14:07:44Z |
 | JR-209 | Demonstrate Authorization and CSRF matrix valid flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-209), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/db49881e369b939c5b05c3b3ea3b57fb7a37dfc4) | 2026-11-28T14:08:18Z |
 | JR-210 | Reject Authorization and CSRF matrix hostile or failure flow | 21 | IN REVIEW | [Evidence](SESSION-21-SECURITY.md#jr-210), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/7f1abdab3ae8239dea43f2500758ff0dce3b724d) | 2026-11-28T14:08:21Z |
-| JR-211 | Confirm Backup, rollback and audit retention prerequisites | 22 | NOT STARTED | — | — |
+| JR-211 | Confirm Backup, rollback and audit retention prerequisites | 22 | DONE | [Evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-211) | 2026-11-29T02:01:05Z |
 | JR-212 | Specify Backup, rollback and audit retention contract | 22 | NOT STARTED | — | — |
 | JR-213 | Implement Backup, rollback and audit retention slice | 22 | NOT STARTED | — | — |
 | JR-214 | Demonstrate Backup, rollback and audit retention valid flow | 22 | NOT STARTED | — | — |
