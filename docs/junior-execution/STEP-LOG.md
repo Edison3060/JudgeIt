@@ -2006,3 +2006,11 @@ Inventory PatchIt intake and JudgeIt producer
 Verified both sides' owning source, test paths and migration scope. PatchIt supports its own strict /0 and /1 envelopes, and native JudgeIt /1 still needs contract reconciliation.
 
 Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `68e372b0f1677b3a1cc5080e4fd85dbe58a83004`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-226).
+
+### 2026-11-29T14:03:50Z | JR-227 | IN REVIEW
+
+Specify native and compatibility fixture expectations
+
+Added a synthetic two-asset /0 fixture with a specific UTC deadline. The native /1 fixture still carries CVSS 4.0, policy and exact SLA data. No score conversion or schema change was introduced.
+
+Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `contracts/fixtures/session-23/judgeit-legacy-synthetic.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `f2129d66edac3f86acf629c4415683715abe1aab`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-227).

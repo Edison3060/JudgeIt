@@ -8,5 +8,6 @@ Phase 12 is stacked on [Phase 11 PR #11](https://github.com/Edison3060/JudgeIt/p
 - JR-224 IN REVIEW. Verify source UUIDs and missing-media disclosure.
 - JR-225 IN REVIEW. Verify invalid legacy evidence cases.
 - JR-226 DONE. Inventory PatchIt intake and JudgeIt producer.
+- JR-227 IN REVIEW. Specify native and compatibility fixture expectations.
 
-Next assigned step is JR-227. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.
+Next assigned step is JR-228. See [session evidence](SESSION-23-HANDOFF-FIXTURES.md). INT-001 and INT-002 are provisional. Phase 11 sign-off and genuine production and release gates remain open.
