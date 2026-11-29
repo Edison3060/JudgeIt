@@ -2022,3 +2022,11 @@ Add isolated PatchIt intake smoke test
 Built and ran the pinned PatchIt parser and service with upstream test stubs and journal. Python fixture tests passed. No runtime changes.
 
 Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `scripts/test-session-23-handoffs.py`, `scripts/test-session-23-patchit.sh`, `tests/session23/PatchItHandoffSmoke.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `e216bb0e38fddf647583a93e609fc08409510628`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-228).
+
+### 2026-11-29T14:05:02Z | JR-229 | IN REVIEW
+
+Verify synthetic producer and PatchIt candidate flow
+
+Verified local native schema validation and actual pinned PatchIt service receipt for two synthetic legacy candidates. Finding/source UUIDs, asset references, CVSS vector and UTC deadline were retained.
+
+Changed paths: `docs/junior-execution/SESSION-23-HANDOFF-FIXTURES.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent `2b9d64b1809c0891a6eb9388dd78c4cbaaccf512`. Reviewed by the Builder Lead. [Session evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-229).

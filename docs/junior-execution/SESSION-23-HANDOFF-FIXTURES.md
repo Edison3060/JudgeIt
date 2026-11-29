@@ -33,3 +33,7 @@ Use the existing native `judgeit-remediation/1` schema for the CVSS 4.0 and exac
 ## JR-228
 
 Added a read-only sibling-source harness. It takes a PatchIt source directory, projects the compatibility fixture using JudgeIt's existing adapter and builds PatchIt's actual parser and service with PatchIt's existing test annotations and in-memory journal. It writes generated material only to temporary files. No sibling repo files are changed, and no database or route is activated. Reverting the standalone tests removes the slice. Ran the local Python script, five tests passed. The first Java attempts found no scratch temp directory and no standalone `javac` launcher. Reran with a scratch working directory and the installed Java 21.0.13.1 compiler module, then observed a successful exit.
+
+## JR-229
+
+`python3 scripts/test-session-23-handoffs.py` validated the native fixture and the legacy projection. The native fixture kept CVSS 4.0, priority supplied by the fixture contract, policy `sla/7`, timezone `Asia/Bangkok` and the exact nanosecond deadline. `sh scripts/test-session-23-patchit.sh <pinned-source>` printed `PATCHIT_SYNTHETIC_CANDIDATES=2 UUIDS_VECTOR_DEADLINE_PRESERVED`. The actual PatchIt parser preserved the finding and source UUIDs, both asset references, the 3.1 vector and the UTC SLA date. The actual service returned `PENDING_ASSET_REVIEW` and made one payload write and two candidate writes to the in-memory journal. Neither result asserts that PatchIt accepts the native /1 fixture or that these rows are durable tickets.
