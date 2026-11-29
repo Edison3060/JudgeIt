@@ -270,3 +270,7 @@ Exercise existing server policy, the isolated HTTP mutation harness and an isola
 ### Session 22 synthetic recovery
 
 Use a network-isolated disposable PostgreSQL server and a fresh restore target with exact fixture verification. Operations and Privacy own live recovery and retention. The report snapshot in this drill is fixture-only.
+
+### Session 22 responsive client
+
+Use the existing design and real components. Test reflow and keyboard navigation with synthetic client state. Require an authorized end-to-end workflow and independent accessibility screening before release.

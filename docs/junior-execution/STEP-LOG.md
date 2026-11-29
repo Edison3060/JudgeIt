@@ -1900,3 +1900,19 @@ Inventory client and accessibility prerequisites
 Reviewed App routes, AppShell, Login, Imports, ReviewQueue, EvidenceDetail, SLA and existing Chrome smoke. Live client only exposes protected empty states, and isolated import/review components have no release-approved transport. The report HTML renderer has semantic markup and the PDF exporter lacks verified assistive-technology support. CSS permits long values and native file controls to force overflow at narrow widths. AppShell uses route focus, with skip-link behavior untested in the existing browser script. Frontend owns reflow/focus fixes. Accessibility and product reviewers own assistive-technology acceptance and complete authenticated workflow.
 
 Changed paths: evidence records only. Parent `2d729db4a8acd8af1a6fb43c02daee3347919485`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-216).
+
+
+### 2026-11-29T02:03:30Z | JR-217 | IN REVIEW
+
+Specify responsive and accessible UI behavior
+
+## Responsive client contract
+
+Check the protected shell and isolated import and review components at 320 and 1280 CSS pixels. Long opaque IDs, exact evidence text and filenames remain readable without whole-page horizontal scrolling. Keep a visible keyboard focus outline, a working skip link to the main landmark, an accessible name for the file input and text errors. The input exposes `aria-invalid` and an associated error only for file validation failures. Failed transport leaves the receipt hidden and emits a plain-language alert. Findings and Reports remain truthful empty states where server workflow is unavailable.
+
+The browser fixture exercises the real UI components with local synthetic state and the real protected shell with a synthetic session response. A successful browser run proves those bounded interactions. The approved live import, review, finding and report path, screen-reader smoke including accessible exported reports, whole-application contrast review and a full WCAG assessment are open acceptance items.
+
+Reference checked 2026-11-29. [WCAG 2.2 reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and [error identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification).
+
+
+Changed paths: `docs/junior-execution/DECISIONS.md`. Parent `4f87a5fb5ff92944af354ab67c2252f2929797ae`. Reviewed by the Builder Lead. [Session evidence](SESSION-22-RECOVERY-ACCESSIBILITY.md#jr-217).
