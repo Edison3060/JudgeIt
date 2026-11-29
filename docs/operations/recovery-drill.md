@@ -9,6 +9,10 @@ This contract applies to synthetic fixtures in an isolated PostgreSQL 16 server.
 | Valid archive with incomplete journal | Independent source/journal validation fails and the target stays offline. |
 | Archive digest mismatch | The script rejects before invoking the restore command. |
 
+## Run the synthetic drill
+
+From the repository root, run `sh scripts/test-session-22-recovery.sh` with Docker and SHA-256 utilities available. The script creates and removes its own PostgreSQL container and databases. A passing run returns exit code zero and reports successful restore, journal immutability, rollback on conflict, incomplete journal rejection and archive checksum rejection. Other outcomes fail the drill.
+
 ## Recovery and release review
 
 Operations must approve backup ownership, backup cadence, RPO/RTO, restore privileges, key recovery, environment separation and a timed staging restore before connecting service traffic. Privacy must approve classification, encryption, backup retention, expiration, legal hold and redaction. The synthetic drill stores its artifacts only for the run. Handle real backups as sensitive evidence. Keep diagnostic output to non-sensitive outcomes and use named roles and protected storage in any approved staging design. Keep immutable source identifiers, hashes and audit rows intact. Privacy-approved redaction applies to disclosure copies and requires auditable tracking.
