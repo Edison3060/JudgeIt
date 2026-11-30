@@ -241,7 +241,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-233 | Implement Full CI and deployment gates slice | 24 | IN REVIEW | [Evidence](SESSION-24-RELEASE-GATES.md#jr-233) | 2026-11-30T02:13:24.487Z |
 | JR-234 | Demonstrate Full CI and deployment gates valid flow | 24 | IN REVIEW | [Evidence](SESSION-24-RELEASE-GATES.md#jr-234) | 2026-11-30T02:13:46.720Z |
 | JR-235 | Reject Full CI and deployment gates hostile or failure flow | 24 | IN REVIEW | [Evidence](SESSION-24-RELEASE-GATES.md#jr-235) | 2026-11-30T02:14:17.849Z |
-| JR-236 | Confirm Release evidence and handoff prerequisites | 24 | NOT STARTED | — | — |
+| JR-236 | Confirm Release evidence and handoff prerequisites | 24 | DONE | [Evidence](SESSION-24-RELEASE-GATES.md#jr-236) | 2026-11-30T02:14:34.306Z |
 | JR-237 | Specify Release evidence and handoff contract | 24 | NOT STARTED | — | — |
 | JR-238 | Implement Release evidence and handoff slice | 24 | NOT STARTED | — | — |
 | JR-239 | Demonstrate Release evidence and handoff valid flow | 24 | NOT STARTED | — | — |
