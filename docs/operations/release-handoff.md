@@ -4,7 +4,7 @@ Phase 12 [draft PR #12](https://github.com/Edison3060/JudgeIt/pull/12) stacks on
 
 ## Reproduce locally
 
-From the repository root at the candidate commit, use Java 21, Maven 3.9, Node 22, Docker and Chrome. Use a PostgreSQL 16 instance created solely for the run. Set Spring datasource URL, username and password to the disposable instance and set JUDGEIT_EPHEMERAL_SCHEMA_TESTS=true. Run:
+From the repository root at the candidate commit, use Java 21, Maven 3.9, Node 22, Docker and Chrome. Create a new PostgreSQL 16 instance solely for this test at `127.0.0.1:5432/judgeit_ci`. Set the Spring datasource URL to `jdbc:postgresql://127.0.0.1:5432/judgeit_ci` and use that instance's disposable credentials. The existing persistence tests require `JUDGEIT_EPHEMERAL_SCHEMA_TESTS=true` and `GITHUB_ACTIONS=true`. GitHub supplies the latter in CI. Set it locally only after verifying that the connection targets the newly created disposable instance. Run:
 
 ```sh
 mvn -B -ntp -f backend/pom.xml verify
