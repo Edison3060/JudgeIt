@@ -33,3 +33,7 @@ Reviewed the mirrored planning handoff, actual `SESSION-HANDOFF.md`, `STEP-REGIS
 ## JR-238
 
 Added `tools/release-handoff.mjs`, a bounded UTF-8 JSON CLI, a synthetic handoff example and Operations runbook. The checker accepts only known field names and displays stable gate codes. It reads a supplied file and emits a local verdict, has no network or mutation path, and never returns a release-success exit code. Executed the exact core function in the available JavaScript runtime and observed BLOCKED with 15 expected reasons for the synthetic record. The workspace launcher is still blocked, so the Node CLI entry point has not run locally. No runtime source, migration, production template or cross-app schema changed. Revert the checkpoint to remove the advisory checker and document. The Phase 12 acceptance decision remains with the named reviewers.
+
+## JR-239
+
+Replayed the committed example and seven contract cases against the exact checker implementation in the hosted JavaScript evaluator. The synthetic record was blocked with all required reasons. A complete staging-shaped test record returned REVIEW_REQUIRED, with no deployment or approval. The test suite is committed for `node --test` and connected to the frontend CI job. The runbook provides clean-checkout Maven, npm, browser, HTTP, Docker and recovery commands. A fresh end-to-end launch using those instructions and private staging infrastructure remains unverified because local shell launch fails and hosted jobs are not executing steps.

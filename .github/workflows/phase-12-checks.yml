@@ -81,6 +81,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm --prefix frontend install --no-audit --no-fund
+      - run: node --test tests/session24/release-handoff.test.mjs
       - run: npm --prefix frontend run lint
       - run: npm --prefix frontend test
       - run: npm --prefix frontend run build

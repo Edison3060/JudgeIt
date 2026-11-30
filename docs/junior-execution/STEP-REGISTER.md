@@ -244,5 +244,5 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-236 | Confirm Release evidence and handoff prerequisites | 24 | DONE | [Evidence](SESSION-24-RELEASE-GATES.md#jr-236) | 2026-11-30T02:14:34.306Z |
 | JR-237 | Specify Release evidence and handoff contract | 24 | IN REVIEW | [Evidence](SESSION-24-RELEASE-GATES.md#jr-237) | 2026-11-30T02:14:52.522Z |
 | JR-238 | Implement Release evidence and handoff slice | 24 | IN REVIEW | [Evidence](SESSION-24-RELEASE-GATES.md#jr-238) | 2026-11-30T02:16:05.607Z |
-| JR-239 | Demonstrate Release evidence and handoff valid flow | 24 | NOT STARTED | — | — |
+| JR-239 | Demonstrate Release evidence and handoff valid flow | 24 | IN REVIEW | [Evidence](SESSION-24-RELEASE-GATES.md#jr-239) | 2026-11-30T02:16:41.346Z |
 | JR-240 | Reject Release evidence and handoff hostile or failure flow | 24 | NOT STARTED | — | — |
