@@ -17,3 +17,7 @@ Added a read-only branch and stacked-PR workflow covering Maven with PostgreSQL,
 ## JR-234
 
 GitHub registered the push and stacked PR workflow for candidate `33d6be55cf2ebe65ecca99dc15d0b456b8864925` and created all four jobs per run. [Pull request run](https://github.com/Edison3060/JudgeIt/actions/runs/46339540907) was queued at the initial check. Local verification passed ESLint, 19 Vitest tests and the production frontend build on Node 24.22.3, plus 33 Python regression cases across Sessions 02, 04, 19, 20 and 23. A private staging host, approved credentials and trusted CA/issuer proof were unavailable. Disk exhaustion prevented launching the local Maven, PostgreSQL or Chrome checks after preparation. The hosted push run supplies strongest exact-commit evidence once complete. Browser synthetic tests, bootstrap HTTP and private staging TLS each have distinct acceptance criteria.
+
+## JR-235
+
+Five local configuration assertions passed. They verify Semgrep strict/error flags, both Trivy nonzero-on-finding flags, no bypass and no deploy permissions, loopback publication, and a 503/DOWN expectation after stopping the disposable database. Both hosted runs for `33d6be5` concluded failure with no executed steps in all four jobs. GitHub’s job log endpoint returned BlobNotFound. This establishes absent CI evidence, without identifying the failure cause or demonstrating an actual scanner, missing-secret or unhealthy-staging rejection. The release checker will give each missing gate a stable code. Missing release evidence never authorizes any deployment.
