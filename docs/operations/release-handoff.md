@@ -8,7 +8,7 @@ From the repository root at the candidate commit, use Java 21, Maven 3.9, Node 2
 
 ```sh
 mvn -B -ntp -f backend/pom.xml verify
-npm --prefix frontend install --no-audit --no-fund
+npm --prefix frontend ci --no-audit --no-fund
 npm --prefix frontend run lint
 npm --prefix frontend test
 npm --prefix frontend run build
@@ -19,7 +19,7 @@ docker build --tag judgeit-backend:ci backend
 sh scripts/test-session-24-runtime.sh judgeit-backend:ci
 ```
 
-The backend smoke expects `RUNTIME_BOOTSTRAP_OK` and `RUNTIME_DATABASE_FAILURE_CLOSED`. It starts synthetic containers with only a loopback HTTP port. The browser tests use synthetic data and the recovery drill works on a disposable database. The [Phase 12 workflow](../../.github/workflows/phase-12-checks.yml) specifies the full CI command list and pinned scanner inputs. Reproduce scanner output in an approved environment. The frontend installs directly pinned versions. Record the resolved tree and add a reviewed lockfile for repeatable CI.
+The backend smoke expects `RUNTIME_BOOTSTRAP_OK` and `RUNTIME_DATABASE_FAILURE_CLOSED`. It starts synthetic containers with only a loopback HTTP port. The browser tests use synthetic data and the recovery drill works on a disposable database. The [Phase 12 workflow](../../.github/workflows/phase-12-checks.yml) specifies the full CI command list and pinned scanner inputs. Reproduce scanner output in an approved environment. The frontend uses a committed npm lockfile with registry integrity records. Keep the lockfile in sync with package changes.
 
 ## Evidence and ownership
 

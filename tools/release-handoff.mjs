@@ -29,7 +29,7 @@ function record(value, keys, requireAll = true) {
 }
 
 function matches(value, pattern) {
-  return typeof value === 'string' && pattern.test(value)
+  return typeof value === 'string' && pattern.exec(value)?.[0] === value
 }
 
 function labels(items, pattern = LABEL) {

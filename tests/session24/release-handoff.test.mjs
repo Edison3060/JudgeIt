@@ -80,6 +80,7 @@ test('missing producer, privacy or operational evidence each independently block
 test('malformed references, unsigned extra fields and invalid JRs fail closed', () => {
   const malformed = [
     { ...fixture, acceptedJrs: ['JR-241'] },
+    { ...fixture, candidateSha: sha + '\n' },
     { ...fixture, acceptedJrs: ['JR-231', 'JR-231'] },
     { ...fixture, secretToken: 'inert-unit-test-string' },
     { ...fixture, evidence: { privacy: { sha, reference: '../outside' } } },
