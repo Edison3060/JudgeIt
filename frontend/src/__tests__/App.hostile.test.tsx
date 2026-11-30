@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { App } from '../App'
 
 const sessionReply = { authenticated: true, displayName: 'Synthetic Auditor', csrfToken: 'A'.repeat(43) }
