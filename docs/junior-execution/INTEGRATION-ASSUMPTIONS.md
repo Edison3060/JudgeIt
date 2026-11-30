@@ -173,3 +173,7 @@ INT-001 remains PROVISIONAL. The test models unversioned PLogIt serializer field
 INT-002 remains PROVISIONAL. The native JudgeIt /1 fixture validates on its own with CVSS 4.0 and exact SLA context. PatchIt phase 11 `cb38b859c868c33cc3d3680e45acac42237ce244` stages the synthetic /0 projection using the real parser and service plus its in-memory journal double. The parser, service, repository contract and journal double are byte-identical at the rechecked phase head `d35337c8394939d454b342bbe8ef6b5dfcc4c5d4`. Replay reused the receipt and unknown/native versions made no reservation. Reconcile a signed native format and verified trusted issuer, tenant, assets, scores and deadlines before a durable authorized staging run. Ticket creation was outside the exercised candidate boundary.
 
 [Session 23 developer evidence](SESSION-23-HANDOFF-FIXTURES.md) and [Phase 12 draft PR](https://github.com/Edison3060/JudgeIt/pull/12).
+
+### INT-001 and INT-002 | Session 24 release handoff
+
+Both integrations remain PROVISIONAL. The release handoff format references separate exact-candidate attestations for authentic PLogIt export, trusted protected JudgeIt import and signed native PatchIt durable staging. It carries only sanitized references and never authenticates a claimed reference or exchanges data across applications. The prior synthetic legacy and native schema labels, fixtures and UUID expectations are preserved. See [release handoff](../operations/release-handoff.md) for the owners and acceptance steps.

@@ -278,3 +278,7 @@ Use the existing design and real components. Test reflow and keyboard navigation
 ### Session 23 offline fixture verification
 
 Use an explicitly synthetic, full-shape legacy PLogIt fixture and preserve the production parser and imports unchanged. Use the current native JudgeIt schema to test CVSS 4.0 and exact SLA data. Verify legacy CVSS 3.1 compatibility against the pinned downstream parser and service with PatchIt's existing in-memory journal fixture. Keep the two versions independent and require approved issuer/engagement binding, consented fixtures and contract decisions before opening production routes. Record unknown-version and replay behavior as local coverage only.
+
+### Session 24 CI and release evidence
+
+Use a CI-only Phase 12 workflow and an offline versioned handoff check. CI exercises disposable PostgreSQL, the bootstrap backend and synthetic contracts. The checker reports missing evidence and always exits nonzero so it cannot be used as deployment authorization. A runner failure, absent exact-commit scan, unverified producer/consumer evidence, or missing independent approval leaves release blocked. Operations and Privacy own staging, secrets, recovery and retention decisions. The approved runtime frontend package, protected integrations and production authorization remain open. See [release handoff](../operations/release-handoff.md).
