@@ -4,15 +4,20 @@ Phase 12 [draft PR #12](https://github.com/Edison3060/JudgeIt/pull/12) stacks on
 
 ## Reproduce locally
 
-From the repository root at the candidate commit, use Java 21, Maven 3.9, Node 22, Docker and Chrome. Create a new PostgreSQL 16 instance solely for this test at `127.0.0.1:5432/judgeit_ci`. Set the Spring datasource URL to `jdbc:postgresql://127.0.0.1:5432/judgeit_ci` and use that instance's disposable credentials. The existing persistence tests require `JUDGEIT_EPHEMERAL_SCHEMA_TESTS=true` and `GITHUB_ACTIONS=true`. GitHub supplies the latter in CI. Set it locally only after verifying that the connection targets the newly created disposable instance. Run:
+From the repository root at the candidate commit, use Java 21, Maven 3.9, Node 22, Python 3.13 with `venv`, Docker and Chrome or Chromium. Create a new PostgreSQL 16 instance solely for this test at `127.0.0.1:5432/judgeit_ci`. Set the Spring datasource URL to `jdbc:postgresql://127.0.0.1:5432/judgeit_ci` and use that instance's disposable credentials. The existing persistence tests require `JUDGEIT_EPHEMERAL_SCHEMA_TESTS=true` and `GITHUB_ACTIONS=true`. GitHub supplies the latter in CI. Set it locally only after verifying that the connection targets the newly created disposable instance. Run:
 
 ```sh
+python3 -m venv .venv-judgeit-checks
+. .venv-judgeit-checks/bin/activate
+python3 -m pip install --disable-pip-version-check jsonschema==4.26.0
 mvn -B -ntp -f backend/pom.xml verify
+node --test tests/session24/release-handoff.test.mjs
 npm --prefix frontend ci --no-audit --no-fund
 npm --prefix frontend run lint
 npm --prefix frontend test
 npm --prefix frontend run build
 sh scripts/test-session-09-browser.sh
+node frontend/browser-fixtures/run-session-22.mjs "$(command -v google-chrome || command -v chromium)"
 sh scripts/test-session-22-recovery.sh
 python3 scripts/test-session-23-handoffs.py
 docker build --tag judgeit-backend:ci backend

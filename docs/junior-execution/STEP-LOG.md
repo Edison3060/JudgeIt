@@ -2126,3 +2126,7 @@ Changed paths: `tools/release-handoff.mjs`, `tests/session24/release-handoff.tes
 ### 2026-11-30T02:27:29.401Z | Session 24 | Phase 12 readiness review
 
 All ten JR checkpoints verified at the candidate head with two DONE and eight IN REVIEW. The local checks, earlier failed attempts and exact GitHub workflow outcomes are recorded in [review evidence](SESSION-24-RELEASE-GATES.md#final-verification-and-readiness). Hosted runners failed before executing steps, Trivy results are absent and private staging and approvals are open. Verdict NOT READY. Retain Session 24 and leave draft PR #12 unmerged. The Builder Lead reviewed the tracked evidence.
+
+### 2026-11-30T18:03:02.500Z | JR-234 / JR-235 / JR-239 / JR-240 | IN REVIEW follow-up
+
+Rechecked hosted CI, corrected the fresh-checkout instructions, and reran the synthetic release and handoff suite. The Phase 12 PR retry recorded four failed jobs and zero steps. Seven Node tests, five Python tests, three blocked CLI invocations and both shell syntax checks matched expectations. The Python partial checkout needed one additional tracked schema before it could run. Full [follow-up evidence](SESSION-24-RELEASE-GATES.md#session-24-follow-up) records the commands, versions, residual gates and retry reference. Reviewed by the Builder Lead. No status changes.
