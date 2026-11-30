@@ -237,7 +237,7 @@ Statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. For an e
 | JR-229 | Demonstrate JudgeIt → PatchIt contract fixture valid flow | 23 | IN REVIEW | [Evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-229), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/383fe0ed60da1bb523944913468ead3edd47f165) | 2026-11-29T14:05:02Z |
 | JR-230 | Reject JudgeIt → PatchIt contract fixture hostile or failure flow | 23 | IN REVIEW | [Evidence](SESSION-23-HANDOFF-FIXTURES.md#jr-230), [checkpoint](https://github.com/Edison3060/JudgeIt/commit/3017ee22db2e53ceadbc64c96f9dee4e5a284897) | 2026-11-29T14:06:34Z |
 | JR-231 | Confirm Full CI and deployment gates prerequisites | 24 | DONE | [Evidence](SESSION-24-RELEASE-GATES.md#jr-231) | 2026-11-30T02:08:37.369Z |
-| JR-232 | Specify Full CI and deployment gates contract | 24 | NOT STARTED | — | — |
+| JR-232 | Specify Full CI and deployment gates contract | 24 | IN REVIEW | [Evidence](SESSION-24-RELEASE-GATES.md#jr-232) | 2026-11-30T02:09:02.855Z |
 | JR-233 | Implement Full CI and deployment gates slice | 24 | NOT STARTED | — | — |
 | JR-234 | Demonstrate Full CI and deployment gates valid flow | 24 | NOT STARTED | — | — |
 | JR-235 | Reject Full CI and deployment gates hostile or failure flow | 24 | NOT STARTED | — | — |
