@@ -2136,3 +2136,19 @@ Rechecked hosted CI, corrected the fresh-checkout instructions, and reran the sy
 The hosted Trivy job loaded its databases and then exited 1 after Maven Central returned HTTP 429. Added pinned Java setup with the existing Maven cache configuration and resolved dependencies before the filesystem scan. Local YAML assertions passed. Hosted verification is pending. Reviewed by the Builder Lead. See [commands and result](SESSION-24-RELEASE-GATES.md#session-24-maven-resolution).
 
 Changed paths: `.github/workflows/phase-12-checks.yml`, `docs/junior-execution/SESSION-24-RELEASE-GATES.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`. Parent commit `527ab4f839cda2a376d10d0777f7b6d9acb1fee2`.
+
+### 2026-12-01T06:03:56.283Z | JR-234 | IN REVIEW
+
+Confirmed both hosted runs passed backend, frontend, Semgrep, filesystem and image Trivy and disposable Docker runtime. Private HTTPS and protected flow remain unverified. [Commands and evidence](SESSION-24-RELEASE-GATES.md#session-24-hosted-verification). Reviewed by the Builder Lead. Parent commit `33885a8d0fddbd01eed9ce1174472fc22acc0f76`.
+
+### 2026-12-01T06:03:56.283Z | JR-235 | IN REVIEW
+
+Observed the initial scan failure stop later steps and the patched runtime return 503/DOWN after stopping its database. Authorized private environment startup and secret enforcement remain unverified. [Commands and evidence](SESSION-24-RELEASE-GATES.md#session-24-hosted-verification). Reviewed by the Builder Lead. Parent commit `33885a8d0fddbd01eed9ce1174472fc22acc0f76`.
+
+### 2026-12-01T06:03:56.283Z | JR-239 | IN REVIEW
+
+Corrected the root README and Operations runbook. Checked README links against the tracked tree and verified the relevant hosted command results. The private staging handoff remains open. [Commands and evidence](SESSION-24-RELEASE-GATES.md#session-24-hosted-verification). Reviewed by the Builder Lead. Parent commit `33885a8d0fddbd01eed9ce1174472fc22acc0f76`.
+
+### 2026-12-01T06:03:56.283Z | JR-240 | IN REVIEW
+
+Seven Node and five Python tests passed. Three CLI cases exited 1 with the specified stable reasons. Both shell syntax checks passed. Authentic proof, Privacy and operational sign-off remain open. [Commands and evidence](SESSION-24-RELEASE-GATES.md#session-24-hosted-verification). Reviewed by the Builder Lead. Parent commit `33885a8d0fddbd01eed9ce1174472fc22acc0f76`.
