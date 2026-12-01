@@ -106,6 +106,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Set up Java 21 and restore Maven cache
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Resolve Maven dependencies for the filesystem scan
+        run: mvn -B -ntp -f backend/pom.xml dependency:resolve
       - name: Install checksum-pinned Trivy CLI
         run: |
           version=0.76.1
