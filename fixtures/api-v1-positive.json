@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "version": "v1",
+  "data": {
+    "findingId": "00000000-0000-4000-8000-000000000007",
+    "page": 0,
+    "size": 20,
+    "total": 1
+  },
+  "error": null
+}

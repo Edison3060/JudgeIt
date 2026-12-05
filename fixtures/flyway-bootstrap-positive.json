@@ -1,0 +1,23 @@
+{
+  "kind": "judgeit.flyway.bootstrap.positive.v1",
+  "database": "postgresql16 disposable CI",
+  "pre": {
+    "emptySchema": true
+  },
+  "expected": {
+    "firstApplied": 1,
+    "secondApplied": 0,
+    "table": "judgeit_bootstrap",
+    "columns": [
+      "marker_id",
+      "schema_revision",
+      "created_at"
+    ],
+    "row": {
+      "marker_id": 1,
+      "schema_revision": 1
+    },
+    "rowCount": 1,
+    "primaryIndex": "judgeit_bootstrap_pkey"
+  }
+}

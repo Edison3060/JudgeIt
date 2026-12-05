@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "judgeit.request.s06.v0",
+  "syntheticOnly": true,
+  "config": {
+    "jsonBytes": 1048576,
+    "uploadBytes": 2097152,
+    "requestsPerMinute": 8
+  },
+  "cases": [
+    {
+      "id": "post-json",
+      "method": "POST",
+      "type": "JSON",
+      "declaredBytes": 2,
+      "actualBytes": 2,
+      "session": "runtime-issued",
+      "csrf": "runtime-derived",
+      "expected": "ALLOW"
+    },
+    {
+      "id": "put-json",
+      "method": "PUT",
+      "type": "JSON",
+      "declaredBytes": 2,
+      "actualBytes": 2,
+      "session": "runtime-issued",
+      "csrf": "runtime-derived",
+      "expected": "ALLOW"
+    },
+    {
+      "id": "no-csrf",
+      "method": "POST",
+      "type": "JSON",
+      "session": "runtime-issued",
+      "csrf": null,
+      "expected": "CSRF_INVALID"
+    },
+    {
+      "id": "rotated-replay",
+      "method": "POST",
+      "type": "JSON",
+      "session": "rotated-old",
+      "csrf": "old",
+      "expected": "UNAUTHENTICATED"
+    },
+    {
+      "id": "oversized-json",
+      "method": "POST",
+      "type": "JSON",
+      "declaredBytes": 1048577,
+      "expected": "PAYLOAD_TOO_LARGE"
+    },
+    {
+      "id": "oversized-upload",
+      "method": "POST",
+      "type": "UPLOAD",
+      "declaredBytes": 2097153,
+      "expected": "PAYLOAD_TOO_LARGE"
+    },
+    {
+      "id": "length-mismatch",
+      "method": "PUT",
+      "type": "JSON",
+      "declaredBytes": 9,
+      "actualBytes": 2,
+      "expected": "LENGTH_MISMATCH"
+    },
+    {
+      "id": "wrong-content-type",
+      "method": "POST",
+      "type": "UPLOAD",
+      "mediaType": "text/html",
+      "expected": "UNSUPPORTED_MEDIA_TYPE"
+    },
+    {
+      "id": "high-rate",
+      "method": "POST",
+      "type": "UPLOAD",
+      "attempts": 9,
+      "expected": "RATE_LIMITED"
+    }
+  ]
+}

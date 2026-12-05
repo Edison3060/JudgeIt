@@ -1,0 +1,24 @@
+{
+  "kind": "judgeit.flyway.bootstrap.negative.v1",
+  "database": "postgresql16 disposable CI only",
+  "cases": [
+    {
+      "mutation": "Attempt schema_revision=99 in isolated schema",
+      "expected": "PostgreSQL CHECK rejects; existing marker remains schema_revision=1"
+    },
+    {
+      "mutation": "Modify isolated Flyway V1 history checksum",
+      "expected": "Flyway validation and migration both refuse; marker row remains unchanged"
+    },
+    {
+      "mutation": "V2 creates failed_migration_probe then violates marker primary key",
+      "expected": "PostgreSQL transaction rolls back V2 DDL/data; V1 marker and history survive"
+    }
+  ],
+  "forbidden": [
+    "flyway clean",
+    "automatic repair",
+    "production schema mutation"
+  ],
+  "enableOnlyWith": "JUDGEIT_EPHEMERAL_SCHEMA_TESTS=true and GitHub Actions judgeit_ci PostgreSQL16"
+}

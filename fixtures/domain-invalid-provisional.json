@@ -1,0 +1,11 @@
+{
+  "fixture": "judgeit.domain.ci.v0",
+  "synthetic": true,
+  "checks": [
+    "duplicate (org,client,engagement,issuer,source_log_id) is refused",
+    "orphan source_log_id link refused",
+    "cross-client finding_source_links reference refused",
+    "UPDATE, DELETE, TRUNCATE on imported source_logs refused"
+  ],
+  "expect": "SQL integrity violation; transaction rolled back; prior immutable evidence unchanged"
+}

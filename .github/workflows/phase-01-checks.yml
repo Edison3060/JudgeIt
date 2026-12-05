@@ -1,0 +1,32 @@
+name: Phase 01 policy and contract checks
+on:
+  pull_request:
+    branches: [work/judgeit-phase-01]
+  push:
+    branches: [work/judgeit-phase-01]
+permissions:
+  contents: read
+jobs:
+  policy-and-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Set up Java
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install schema validator
+        run: python3 -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Session 01 Java regressions
+        run: sh scripts/test-session-01.sh
+      - name: Session 02 positive negative and contract cases
+        run: sh scripts/test-session-02.sh

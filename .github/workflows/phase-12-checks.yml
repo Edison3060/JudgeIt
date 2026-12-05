@@ -1,0 +1,176 @@
+name: Phase 12 validation
+on:
+  push:
+    branches: [main, work/judgeit-phase-12]
+  pull_request:
+    branches: [main, work/judgeit-phase-11]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+        env:
+          POSTGRES_DB: judgeit_ci
+          POSTGRES_USER: judgeit_ci
+          POSTGRES_PASSWORD: synthetic-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U judgeit_ci -d judgeit_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/judgeit_ci
+      SPRING_DATASOURCE_USERNAME: judgeit_ci
+      SPRING_DATASOURCE_PASSWORD: synthetic-ci-only
+      JUDGEIT_EPHEMERAL_SCHEMA_TESTS: 'true'
+    steps:
+      - name: Checkout exact branch head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Java 21
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Install fixture validator
+        run: python3 -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Previous JDK policy test suite
+        run: sh scripts/test-session-01.sh
+      - name: Previous offline JSON and decision test suite
+        run: sh scripts/test-session-02.sh
+      - name: Session 04 fixture and OpenAPI checks
+        run: python3 scripts/test-session-04-fixtures.py
+      - name: Session 19 remediation handoff checks
+
+        run: python3 scripts/test-session-19-remediation.py
+      - name: Session 20 native remediation handoff checks
+
+        run: python3 scripts/test-session-20-remediation.py
+      - name: Show Java and Maven versions
+        run: java -version && mvn -version
+      - name: Maven verify against isolated PostgreSQL16
+        run: mvn -B -ntp -f backend/pom.xml verify
+
+      - name: Verify the disposable recovery drill
+
+        run: sh scripts/test-session-22-recovery.sh
+      - name: Session 23 handoff fixtures
+        run: python3 scripts/test-session-23-handoffs.py
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm --prefix frontend ci --no-audit --no-fund
+      - run: node --test tests/session24/release-handoff.test.mjs
+      - run: npm --prefix frontend run lint
+      - run: npm --prefix frontend test
+      - run: npm --prefix frontend run build
+      - run: sh scripts/test-session-09-browser.sh
+      - run: node frontend/browser-fixtures/run-session-22.mjs "$(command -v google-chrome || command -v chromium)"
+  semgrep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: semgrep/semgrep:latest@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: semgrep scan --config p/default --config p/owasp-top-ten --config p/secrets --metrics=off --strict --error
+  trivy-and-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Java 21 and restore Maven cache
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Resolve Maven dependencies for the filesystem scan
+        run: mvn -B -ntp -f backend/pom.xml dependency:resolve
+      - name: Install checksum-pinned Trivy CLI
+        run: |
+          version=0.76.1
+          archive="trivy_${version}_Linux-64bit.tar.gz"
+          checksums="trivy_${version}_checksums.txt"
+          release="https://github.com/aquasecurity/trivy/releases/download/v${version}"
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          curl -fsSL --retry 3 -o "$checksums" "$release/$checksums"
+          printf '%s  %s\n' 885debc41b570179e81af560e5f393a66be29b9ff8c52915674f3eb2304c535d "$checksums" | sha256sum --check
+          curl -fsSL --retry 3 -o "$archive" "$release/$archive"
+          checksum_line=$(awk -v file="$archive" '$2 == file {print}' "$checksums")
+          test -n "$checksum_line"
+          printf '%s\n' "$checksum_line" | sha256sum --check
+          tar -xzf "$archive" trivy
+          sudo install -m 0755 trivy /usr/local/bin/trivy
+          trivy --version
+      - run: trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 .
+      - run: docker build --tag judgeit-backend:ci backend
+      - run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 judgeit-backend:ci
+      - run: docker build --tag judgeit-frontend:ci frontend
+      - run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed judgeit-frontend:ci
+      - run: sh scripts/test-session-24-runtime.sh judgeit-backend:ci
+
+  deploy:
+    name: CD - Deploy to Production
+    needs: [backend, frontend, semgrep, trivy-and-runtime]
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Require trusted SSH host fingerprint
+        env:
+          PROD_SSH_HOST_FINGERPRINT: ${{ secrets.PROD_SSH_HOST_FINGERPRINT }}
+        run: |
+          if [[ ! "$PROD_SSH_HOST_FINGERPRINT" =~ ^SHA256:[A-Za-z0-9+/]{43}$ ]]; then
+            echo "::error::Configure PROD_SSH_HOST_FINGERPRINT with your verified server SSH host-key SHA256 fingerprint before deployment."
+            exit 1
+          fi
+      - name: SSH and Deploy
+        uses: appleboy/ssh-action@068c0c7a4e59a5ae12fb7cb454b05735d830c82b
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.PROD_HOST }}
+          username: ${{ secrets.PROD_USERNAME }}
+          key: ${{ secrets.PROD_SSH_KEY }}
+          fingerprint: ${{ secrets.PROD_SSH_HOST_FINGERPRINT }}
+          command_timeout: 20m
+          envs: DEPLOY_SHA
+          script: |
+            set -eu
+            cd ~/judgeit/Repo
+            git fetch --no-tags origin main
+            git checkout --detach "$DEPLOY_SHA"
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d --build

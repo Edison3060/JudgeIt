@@ -1,0 +1,21 @@
+{
+  "detail": {
+    "findingId": "f3ac3abe-28cb-46a3-b25e-47cebb403a2a",
+    "revision": "1",
+    "policyVersion": "1",
+    "timezone": "America/New_York",
+    "originalDueAt": "2026-11-02T13:00:00Z",
+    "dueAt": "2026-11-04T13:00:00Z",
+    "clockStatus": "ON_TRACK",
+    "asOf": "2026-11-01T10:00:00.000000000Z",
+    "overrideRationale": "Owner review"
+  },
+  "projection": {
+    "schemaVersion": "judgeit-sla-projection/0",
+    "sourceFindingId": "f3ac3abe-28cb-46a3-b25e-47cebb403a2a",
+    "policyVersion": "1",
+    "sourceEventAt": "2026-10-31T13:00:00Z",
+    "dueAt": "2026-11-04T13:00:00Z",
+    "timezone": "America/New_York"
+  }
+}

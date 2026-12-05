@@ -1,0 +1,35 @@
+{
+  "version": "judgeit.import.s07.test.v0",
+  "syntheticOnly": true,
+  "trustedScope": [
+    "organizationId",
+    "clientId",
+    "engagementId",
+    "issuerNamespace"
+  ],
+  "sourceApp": "PLOGIT",
+  "positive": {
+    "fixture": "fixtures/plogit-multilog.json",
+    "first": {
+      "newSources": 2,
+      "omitted": 2,
+      "repeat": false
+    },
+    "second": {
+      "newSources": 0,
+      "existingSources": 2,
+      "repeat": true
+    },
+    "batchCount": 1,
+    "sourceCount": 2
+  },
+  "negative": [
+    "same-file-cross-scope",
+    "modified-log-same-source-id",
+    "duplicate-source-key",
+    "sql-mutation",
+    "transaction-race"
+  ],
+  "realProducerVerification": "PENDING",
+  "productionMigration": "NONE"
+}

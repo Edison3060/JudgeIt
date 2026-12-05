@@ -1,0 +1,20 @@
+# Session07 JR067: test-only import journal and source identity contract
+
+Created 2026-11-11T19:35:13.207Z, reviewer Builder Lead. **PROVISIONAL**, not signed production tenancy, retention or provenance. Legacy producer source snapshot 28aa156 / existing contracts/plogit-legacy-v0.schema.json. Independent JudgeIt database only, one-way offline JSON, no public HTTP route. DEC-2026-04/06/14 pending. This augments V2 **test-only** domain, not main Flyway V1.
+
+## Typed internal boundary
+
+`ImportService(LegacyPLogItParser, ImportRepository).importOffline(byte[] source, TrustedImportScope scope)` produces an immutable `ImportReceipt(UUID batchId,int inserted,int alreadyPresent,int unknownOmitted,boolean repeatedFile)`. TrustedImportScope = `organizationId`, `clientId`, `engagementId` UUID and bounded `issuerNamespace` from server-owned authorization context; it must **never** be accepted as a producer claim or anonymous API parameter. PLogIt numeric engagementId separately retained as `source_engagement_id BIGINT`, `source_app = PLOGIT`, original log UUID as `source_log_id`. Parser output contains scoped file SHA256 and per-log SHA256 derived locally, no source signatures or attachment bytes. Missing `totalLogCount-logs.length` remains a known excluded count, not identities.
+
+## Isolated PostgreSQL16 journal V3 (test resources only)
+
+- Schema location `db/migration-session07/V3__ci_import_journal.sql`, used **only** with `db/migration` + `db/migration-provisional` in randomly named `judgeit_ci_...` ephemeral DB with CI env gate. Production uses V1 only. Prior Session04 tests still run V1+V2 only.
+- `ci_import_batches` immutable UUID `batch_id`, trusted composite scope, source_app, source engagement Long, local file SHA256, selected and omitted counts, timestamp. Global unique `file_sha256` to conservatively block exact byte replay across scopes in this synthetic policy. Same digest and same scope/engagement returns **same batchId** and no new records; hash across scopes fails with generic `IMPORT_SCOPE_CONFLICT` (no cross-tenant metadata). The global digest policy is provisional and owner must review legitimate cross-tenant duplication risk.
+- `ci_import_source_digests` composite scoped source key FK to immutable `ci_source_logs`, locally calculated log SHA256 and immutable trigger. A known source key with same log digest is reused, not rewritten. Different digest fails `IMPORT_CONTENT_CONFLICT` and transaction rolls back all new batch/links/source rows. This is content conflict, not a cryptographic producer attestation.
+- `ci_import_batch_sources` ties batch to exact scoped source keys using composite FKs and immutable triggers, no duplicate source links. Transaction commit is all-or-nothing. Source metadata and stored JSON are never overwritten. PostgreSQL unique collisions during parallel writes roll back rejected transaction; caller can safely retry when the first commits, no forced merge or silent skip.
+- All write SQL must be confined to validated isolated test schema, no production service bean. Protect original PLogIt UUID; no shared database, implicit tenant selection, retention deletion or file-system dereference. Rollback: drop only disposable test schema after review; do not ship migration V3 to production.
+
+## Tests expected JR069/070
+
+- Positive: multilog synthetic file imported twice with one batch, two source rows, two digest rows and two associations; return same batch ID on repeat, exactly two excluded unknown and one filename without bytes. Reserializing a different file with identical original source IDs/log content may create another batch but no duplicate source logs, if producer file hash differs. Recheck V1+V2+V3 history and unchanged JSON.
+- Negative: cross-tenant *identical file-byte* replay rejects without disclosing tenant; same source UUID with modified log content errors and no new partial batch; unauthorized source mutation SQL rejected; concurrent import duplicate cannot create multiple batches. Actual PLogIt producer cryptographic issuer validation, real tenant auth and signed privacy policy are **not** covered by synthetic SQL.

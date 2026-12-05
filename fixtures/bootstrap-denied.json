@@ -1,0 +1,16 @@
+{
+  "case": "bootstrap-negative",
+  "request": {
+    "method": "GET",
+    "path": "/api/private"
+  },
+  "expected": {
+    "status": 403,
+    "excludes": [
+      "stackTrace",
+      "password",
+      "jdbc:"
+    ]
+  },
+  "environment": "synthetic PostgreSQL16 CI only"
+}

@@ -1,0 +1,9 @@
+# Session 07 JR-061 legacy envelope parser inventory
+
+Verified 2026-11-11T19:26:23.282Z on stacked source base df25c56150abc9e19c1652cdd790088f5e5daef3. Reviewer: Builder Lead, direct GitHub source inspection.
+
+- Present: backend Spring Boot 4.1.2/Java 21 and Jackson3 (backend/pom.xml and ApiContractTest), Flyway V1 bootstrap, test-only provisional V2 source-identity and immutability schema, Python tools/plogit_legacy.py, consumer-only contracts/plogit-legacy-v0.schema.json and synthetic fixtures/plogit-empty.json + plogit-multilog.json.
+- Absent: backend/.../ingest/LegacyPLogItParser.java, ImportService, ImportRepository, test-only V3 journal, Java unit tests, any authenticated import controller, genuine PLogIt-exported samples, signed issuer/privacy/retention policy or producer-owned versioned schema.
+- Producer evidence: verified historical PLogIt JsonReportStrategy/ExportService source snapshot 28aa156 (Suite - Handoff Contracts and Evidence). JSON has positive numeric engagementId, engagementName, exportedAt, totalLogCount, logs; IDs are UUIDs, nullable text and date fields, review state APPROVED/EXPORTED; no schemaVersion, no attachment bytes or hashes. Missing excluded logs cannot be reconstructed. PLogIt cross-app acceptance remains absent.
+- Intended safe boundary: Java 21 in-memory parser of synthetic offline bytes, preserve UUID and raw JSON; a later **test-only** isolated Postgres V3 journal for idempotency. Production V1 and HTTP denyAll unchanged. Decision owners: privacy/product DEC-2026-04, issuer/tenant DEC-2026-06, PLogIt exporter owner. INT-001 stays PROVISIONAL.
+- Executable test: none required for inventory; previous validated source SHA bf6b40a36d490cd5051db5ba9e82ea0073ae34ae CI push 43024239200 and PR 43024249043 SUCCESS, but not evidence for Session07. Expected/actual code inventory verified via GitHub tree 208 entries, Java parser absent. Next JR062 contract.

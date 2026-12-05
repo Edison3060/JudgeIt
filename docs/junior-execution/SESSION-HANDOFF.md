@@ -1,31 +1,7 @@
-# JudgeIt: latest self-contained session handoff
+# JudgeIt Session 24 handoff
 
-**Initial baseline:** Not started. This file must be **rewritten and pushed after each JR checkpoint**, not only after the entire 10-step session. No task is automatically DONE just because a roadmap exists.
+**NOT READY.** All ten Session 24 steps were individually assessed on `work/judgeit-phase-12`. JR-231 and JR-236 are DONE. JR-232–235 and JR-237–240 remain IN REVIEW. [Draft PR #12](https://github.com/Edison3060/JudgeIt/pull/12) stacks on draft Phase 11.
 
-| Field | Current value |
-|---|---|
-| Active selected session | Not started |
-| Original phase / JR range | None until SESSION_NUMBER selected |
-| Current branch / last pushed commit | main / inspect live repository before executing |
-| Last attempted JR and current status | None |
-| DONE/VERIFIED-NO-CHANGE JR IDs | None evidenced yet |
-| In progress, in review or blocked JR IDs | None |
-| Phase PR and merge status | None |
-| Tests run (exact command, results, fixture) | None executed for JR work |
-| Migrations / schemas / modified source | No JR execution recorded |
-| Owner questions and recommendation | See DECISIONS.md and suite open-scoping spec |
-| Five-stage work phase (Intake/Strategy/Build/Refine/Handoff) | Intake |
-| Next eligible action | Receive session selection and inspect JR-001 prerequisites |
-| User sign-off before next session | Pending |
+The December 1 retry restored runner execution and showed Maven Central rate-limiting Trivy. The updated workflow resolves dependencies through Maven before scanning. [Push CI](https://github.com/Edison3060/JudgeIt/actions/runs/46587136012) and [stacked PR CI](https://github.com/Edison3060/JudgeIt/actions/runs/46587143224) passed on candidate `33885a8d0fddbd01eed9ce1174472fc22acc0f76` and the tree-identical merge ref. Both runs passed the backend and frontend suites, Semgrep, Trivy filesystem and image scans, Docker build, and loopback runtime probe. See [hosted verification](SESSION-24-RELEASE-GATES.md#session-24-hosted-verification) for test counts and observed outcomes.
 
-## Mandatory restart reads
-
-A new coding session must read AGENTS.md; SESSION-PROTOCOL.md; SESSION-INDEX.md; STEP-REGISTER.md; STEP-LOG.md; DECISIONS.md; this HANDOFF; the original phase file; project specs and actual code/test status. Verify the GitHub branch and last pushed commit before continuing.
-
-## Previous session summary
-
-_No session has run yet._
-
-## Exact continuation instruction
-
-Start or resume the user-chosen SESSION_NUMBER at its first unfinished eligible JR. Never infer completion from the previous chat or phase title.
+The [release runbook](../operations/release-handoff.md) names the owners and evidence for authorized private HTTPS, protected PLogIt import and native PatchIt staging. INT-001 and INT-002 remain provisional. Phase 11 acceptance, Privacy, Operations recovery and independent security and release review remain open. [CI for the documentation checkpoint](https://github.com/Edison3060/JudgeIt/actions/runs/46587597282) passed all four jobs. A local replay of the checker passed all seven Node tests and the synthetic CLI returned exit 1 with 15 blocking reasons. Resume Session 24 when the named staging or approval evidence is available. The numbered roadmap ends at JR-240. The control branch owns the saved assignment.

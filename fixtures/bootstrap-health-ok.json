@@ -1,0 +1,14 @@
+{
+  "case": "bootstrap-positive",
+  "request": {
+    "method": "GET",
+    "path": "/api/health"
+  },
+  "expected": {
+    "status": 200,
+    "body": {
+      "status": "UP"
+    }
+  },
+  "environment": "synthetic PostgreSQL16 CI only"
+}

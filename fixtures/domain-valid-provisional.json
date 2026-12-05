@@ -1,0 +1,19 @@
+{
+  "fixture": "judgeit.domain.ci.v0",
+  "synthetic": true,
+  "context": {
+    "organization_id": "00000000-0000-4000-8000-000000000001",
+    "client_id": "00000000-0000-4000-8000-000000000002",
+    "engagement_ids": [
+      "00000000-0000-4000-8000-000000000003",
+      "00000000-0000-4000-8000-000000000004"
+    ]
+  },
+  "issuer_namespace": "test-issuer",
+  "source_log_ids": [
+    "00000000-0000-4000-8000-000000000005",
+    "00000000-0000-4000-8000-000000000006"
+  ],
+  "finding_id": "00000000-0000-4000-8000-000000000007",
+  "expect": "both original source UUIDs associated with separate auditor UUID, no cross-client linkage"
+}

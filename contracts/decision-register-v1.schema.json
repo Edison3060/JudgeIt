@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://judgeit.local/contracts/decision-register-v1.schema.json",
+  "title": "JudgeIt pre-migration policy decision gate v1 (not owner approvals)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "decisions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "judgeit.decisions.v1"
+    },
+    "decisions": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "status",
+          "owner",
+          "version"
+        ],
+        "properties": {
+          "key": {
+            "enum": [
+              "findingLogCardinality",
+              "customerNamespace",
+              "cvssPolicy",
+              "slaCalendar",
+              "reportPolicy",
+              "evidencePrivacy"
+            ]
+          },
+          "status": {
+            "enum": [
+              "APPROVED",
+              "PROPOSED",
+              "BLOCKED"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,80}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "approvalRef": {
+            "type": "string",
+            "minLength": 5
+          },
+          "choice": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
