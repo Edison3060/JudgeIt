@@ -92,19 +92,19 @@ async function run(socket, url) {
     await assertReflow()
     await evaluate("document.querySelector('.skip-link').focus()")
     await enter()
-    assert.equal(await evaluate('document.activeElement.id'), 'main')
+    await until(() => evaluate("document.activeElement?.id === 'main'"), 'Focus did not move to #main')
     await evaluate("document.querySelector('nav a').focus()")
     await tab()
     assert.equal(await evaluate('document.activeElement.textContent'), 'Findings')
     assert.equal(await evaluate('getComputedStyle(document.activeElement).outlineStyle'), 'solid')
     await enter()
     await heading('Findings')
-    assert.equal(await evaluate('document.activeElement.id'), 'main')
+    await until(() => evaluate("document.activeElement?.id === 'main'"), 'Focus did not move to #main')
     await evaluate("document.querySelector('nav a.active').focus()")
     await tab()
     await enter()
     await heading('Reports')
-    assert.equal(await evaluate('document.activeElement.id'), 'main')
+    await until(() => evaluate("document.activeElement?.id === 'main'"), 'Focus did not move to #main')
     assert.equal(await evaluate("document.querySelector('main [role=status]').textContent"), 'No reviewed reports are available.')
     assert.equal(await evaluate("document.querySelector('main a[download], main button') === null"), true)
 
@@ -176,5 +176,5 @@ try {
     await closed
   }
   await vite?.close()
-  await rm(profile, { recursive: true, force: true })
+  await rm(profile, { recursive: true, force: true, maxRetries: 15, retryDelay: 100 })
 }
