@@ -1,7 +1,7 @@
 name: Phase 01 policy and contract checks
 on:
   pull_request:
-    branches: [main]
+    branches: [work/judgeit-phase-01]
   push:
     branches: [work/judgeit-phase-01]
 permissions:
