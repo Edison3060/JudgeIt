@@ -22,6 +22,14 @@ spring:
     init:
       mode: never
 server:
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        secure: ${JUDGEIT_COOKIE_SECURE:false}
+        same-site: lax
   error:
     include-message: never
     include-binding-errors: never
@@ -34,3 +42,6 @@ management:
   endpoint:
     health:
       show-details: never
+judgeit:
+  cors:
+    origins: ${APP_CORS_ORIGINS:}
