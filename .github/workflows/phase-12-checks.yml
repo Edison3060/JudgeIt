@@ -67,10 +67,10 @@ jobs:
           python-version: '3.13'
       - name: Semgrep SAST
         run: |
-          python3 -m venv "$RUNNER_TEMP/semgrep"
-          "$RUNNER_TEMP/semgrep/bin/python" -m pip install --disable-pip-version-check 'semgrep==1.187.0'
-          "$RUNNER_TEMP/semgrep/bin/semgrep" scan --config p/default --config p/owasp-top-ten --config p/secrets \
-            --metrics=off --strict --error
+          docker run --rm --entrypoint /bin/sh -e HOME=/tmp -e SEMGREP_SEND_METRICS=off \
+            -v "$PWD:/src:ro" -w /src \
+            semgrep/semgrep:latest@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6 \
+            -c 'git config --global --add safe.directory /src && semgrep scan --config p/default --config p/owasp-top-ten --config p/secrets --metrics=off --strict --error'
       - name: Frontend lint, test, and build
         run: |
           npm --prefix frontend ci --no-audit --no-fund
@@ -117,8 +117,10 @@ jobs:
       - name: Check whether production deploy is needed
         id: deploy_check
         if: github.ref == 'refs/heads/main'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "needed=true" >> "$GITHUB_OUTPUT"
           elif ! git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
             echo "needed=true" >> "$GITHUB_OUTPUT"
