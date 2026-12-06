@@ -1,9 +1,9 @@
-"""Fail-closed review gate for proposed schema-affecting JudgeIt decisions."""
+"""Fail-closed review gate for proposed schema-affecting Rescore decisions."""
 import json
 import re
 from pathlib import Path
 
-DECISION_VERSION = "judgeit.decisions.v1"
+DECISION_VERSION = "rescore.decisions.v1"
 REQUIRED = frozenset({"findingLogCardinality", "customerNamespace", "cvssPolicy",
                       "slaCalendar", "reportPolicy", "evidencePrivacy"})
 STATUS = frozenset({"APPROVED", "PROPOSED", "BLOCKED"})

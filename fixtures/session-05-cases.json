@@ -1,5 +1,5 @@
 {
-  "contract": "judgeit.auth.s05.v0",
+  "contract": "rescore.auth.s05.v0",
   "synthetic": true,
   "positive": [
     {

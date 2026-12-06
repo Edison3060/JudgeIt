@@ -73,12 +73,12 @@ export function Login({
               <path strokeLinecap="round" strokeLinejoin="round" d="M9.5 12.5l1.75 1.75L15 10.5" />
             </svg>
           </div>
-          <p className="eyebrow">JUDGEIT · AUDITOR</p>
+          <p className="eyebrow">RESCORE · AUDITOR</p>
           <h1 className="text-2xl font-bold text-text-strong mt-1">
             Audit evidence with a clear chain of custody
           </h1>
           <p className="text-text-muted text-sm mt-1">
-            Sign in to review PLogIt evidence, author findings, and export remediation tasks.
+            Sign in to review Research evidence, author findings, and export remediation tasks.
           </p>
         </div>
 

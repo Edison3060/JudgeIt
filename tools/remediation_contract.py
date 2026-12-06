@@ -7,7 +7,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 MAX_BYTES = 1_000_000
-PATCHIT_VERSION = "patchit-judgeit/0"
+RESOLVE_VERSION = "resolve-rescore/0"
 CONTRACT = Path(__file__).resolve().parents[1] / "contracts/remediation-tasks.schema.json"
 formats = FormatChecker()
 
@@ -82,10 +82,10 @@ def validate(raw):
     return batch
 
 
-def to_patchit_preview(raw):
+def to_resolve_preview(raw):
     batch = validate(raw)
     batch.pop("generatedAt")
-    batch["schemaVersion"] = PATCHIT_VERSION
+    batch["schemaVersion"] = RESOLVE_VERSION
     for row in batch["tasks"]:
         row["cvssScore"] = float(row["cvssScore"])
     result = json.dumps(batch, ensure_ascii=True, allow_nan=False, separators=(",", ":")).encode("utf-8")

@@ -1,18 +1,18 @@
 {
-  "schemaVersion": "judgeit.release-handoff/1",
+  "schemaVersion": "rescore.release-handoff/1",
   "candidateSha": "33d6be55cf2ebe65ecca99dc15d0b456b8864925",
   "environment": "synthetic",
   "acceptedJrs": [
     "JR-231"
   ],
   "contracts": [
-    "plogit-legacy-v0",
-    "judgeit-remediation/0",
-    "judgeit-remediation/1"
+    "research-legacy-v0",
+    "rescore-remediation/0",
+    "rescore-remediation/1"
   ],
   "fixturePaths": [
-    "contracts/fixtures/session-23/plogit-legacy-synthetic.json",
-    "contracts/fixtures/session-23/judgeit-legacy-synthetic.json",
+    "contracts/fixtures/session-23/research-legacy-synthetic.json",
+    "contracts/fixtures/session-23/rescore-legacy-synthetic.json",
     "contracts/fixtures/session-20/valid-finalized.json"
   ],
   "migrations": {

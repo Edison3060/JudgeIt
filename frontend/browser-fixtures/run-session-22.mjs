@@ -109,7 +109,7 @@ async function run(socket, url) {
     assert.equal(await evaluate("document.querySelector('main a[download], main button') === null"), true)
 
     await open('workflow', width, "Boolean(document.querySelector('input[type=file]'))")
-    assert.equal(await evaluate("document.querySelector('input[type=file]').labels[0].textContent"), 'PLogIt JSON export')
+    assert.equal(await evaluate("document.querySelector('input[type=file]').labels[0].textContent"), 'Research JSON export')
     await chooseFile('fixture.json')
     await submitImport()
     await until(() => evaluate("Boolean(document.querySelector('[aria-label=\"Import receipt\"]'))"), 'Missing validated import receipt')
@@ -147,7 +147,7 @@ async function run(socket, url) {
   }
 }
 
-const profile = await mkdtemp(join(tmpdir(), 'judgeit-browser-'))
+const profile = await mkdtemp(join(tmpdir(), 'rescore-browser-'))
 let vite
 let chrome
 let socket

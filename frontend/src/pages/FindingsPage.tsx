@@ -272,7 +272,7 @@ export function FindingsPage() {
                   rows={3}
                   value={remediation}
                   onChange={e => setRemediation(e.target.value)}
-                  placeholder="Actionable fix guidance exported to PatchIt"
+                  placeholder="Actionable fix guidance exported to Resolve"
                   className={inputClass}
                 />
               </label>
@@ -296,7 +296,7 @@ export function FindingsPage() {
               {evidence.length === 0 ? (
                 <p className="text-xs text-text-muted m-0">
                   No imported evidence yet.{' '}
-                  <Link to="/imports" className="text-primary underline">Import a PLogIt JSON export</Link> first.
+                  <Link to="/imports" className="text-primary underline">Import a Research JSON export</Link> first.
                 </p>
               ) : (
                 <div className="flex flex-col gap-1.5 max-h-40 overflow-y-auto">

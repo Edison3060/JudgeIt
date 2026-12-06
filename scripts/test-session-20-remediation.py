@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts"
 FIXTURES = CONTRACTS / "fixtures/session-20"
 sys.path.insert(0, str(ROOT))
-from tools.remediation_contract import ContractError, to_patchit_preview
+from tools.remediation_contract import ContractError, to_resolve_preview
 
 
 FORMATS = FormatChecker()
@@ -57,7 +57,7 @@ class NativeRemediationContractTest(unittest.TestCase):
 
     def test_native_batch_cannot_pass_through_legacy_preview(self):
         with self.assertRaisesRegex(ContractError, "^UNSUPPORTED_SCHEMA_VERSION$"):
-            to_patchit_preview(self.valid)
+            to_resolve_preview(self.valid)
 
 
 if __name__ == "__main__":

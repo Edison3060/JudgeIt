@@ -304,7 +304,7 @@ export function createEngagement(
       clientId: input.clientId,
       name: input.name,
       sourceEngagementId: input.sourceEngagementId ?? null,
-      issuerNamespace: input.issuerNamespace?.trim() || 'plogit',
+      issuerNamespace: input.issuerNamespace?.trim() || 'research',
     },
   })
 }

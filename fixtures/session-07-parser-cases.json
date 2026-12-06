@@ -1,16 +1,16 @@
 {
-  "version": "judgeit.plogit.legacy.v0",
+  "version": "rescore.research.legacy.v0",
   "syntheticOnly": true,
   "positive": [
     {
-      "fixture": "fixtures/plogit-multilog.json",
+      "fixture": "fixtures/research-multilog.json",
       "accepted": 2,
       "total": 4,
       "omitted": 2,
       "missingAttachmentBytes": true
     },
     {
-      "fixture": "fixtures/plogit-empty.json",
+      "fixture": "fixtures/research-empty.json",
       "accepted": 0,
       "total": 0,
       "omitted": 0,

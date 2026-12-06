@@ -1,4 +1,4 @@
-CREATE FUNCTION judgeit_reject_source_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION rescore_reject_source_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     RAISE EXCEPTION 'IMMUTABLE_SOURCE_LOG' USING ERRCODE = 'check_violation';
 END;
@@ -28,7 +28,7 @@ CREATE TABLE import_batches (
     engagement_id UUID NOT NULL,
     issuer_namespace VARCHAR(80) NOT NULL
         CHECK (issuer_namespace ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$'),
-    source_app VARCHAR(20) NOT NULL CHECK (source_app = 'PLOGIT'),
+    source_app VARCHAR(20) NOT NULL CHECK (source_app = 'RESEARCH'),
     source_engagement_id BIGINT NOT NULL CHECK (source_engagement_id > 0),
     source_filename VARCHAR(255) NOT NULL CHECK (length(trim(source_filename)) > 0),
     file_sha256 CHAR(64) NOT NULL CHECK (file_sha256 ~ '^[0-9a-f]{64}$'),
@@ -102,26 +102,26 @@ CREATE TABLE evidence_dispositions (
 );
 
 CREATE TRIGGER source_logs_no_update_delete BEFORE UPDATE OR DELETE ON source_logs
-    FOR EACH ROW EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH ROW EXECUTE FUNCTION rescore_reject_source_mutation();
 CREATE TRIGGER source_logs_no_truncate BEFORE TRUNCATE ON source_logs
-    FOR EACH STATEMENT EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH STATEMENT EXECUTE FUNCTION rescore_reject_source_mutation();
 
 CREATE TRIGGER import_batches_no_update_delete BEFORE UPDATE OR DELETE ON import_batches
-    FOR EACH ROW EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH ROW EXECUTE FUNCTION rescore_reject_source_mutation();
 CREATE TRIGGER import_batches_no_truncate BEFORE TRUNCATE ON import_batches
-    FOR EACH STATEMENT EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH STATEMENT EXECUTE FUNCTION rescore_reject_source_mutation();
 
 CREATE TRIGGER import_source_digests_no_update_delete BEFORE UPDATE OR DELETE ON import_source_digests
-    FOR EACH ROW EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH ROW EXECUTE FUNCTION rescore_reject_source_mutation();
 CREATE TRIGGER import_source_digests_no_truncate BEFORE TRUNCATE ON import_source_digests
-    FOR EACH STATEMENT EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH STATEMENT EXECUTE FUNCTION rescore_reject_source_mutation();
 
 CREATE TRIGGER import_batch_sources_no_update_delete BEFORE UPDATE OR DELETE ON import_batch_sources
-    FOR EACH ROW EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH ROW EXECUTE FUNCTION rescore_reject_source_mutation();
 CREATE TRIGGER import_batch_sources_no_truncate BEFORE TRUNCATE ON import_batch_sources
-    FOR EACH STATEMENT EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH STATEMENT EXECUTE FUNCTION rescore_reject_source_mutation();
 
 CREATE TRIGGER import_attempts_no_update_delete BEFORE UPDATE OR DELETE ON import_attempts
-    FOR EACH ROW EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH ROW EXECUTE FUNCTION rescore_reject_source_mutation();
 CREATE TRIGGER import_attempts_no_truncate BEFORE TRUNCATE ON import_attempts
-    FOR EACH STATEMENT EXECUTE FUNCTION judgeit_reject_source_mutation();
+    FOR EACH STATEMENT EXECUTE FUNCTION rescore_reject_source_mutation();

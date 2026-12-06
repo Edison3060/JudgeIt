@@ -68,7 +68,7 @@ class DecisionTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)/"doc.json"
-            p.write_text('{"schemaVersion":"judgeit.decisions.v1","schemaVersion":"v2"}')
+            p.write_text('{"schemaVersion":"rescore.decisions.v1","schemaVersion":"v2"}')
             with self.assertRaisesRegex(DecisionError, "DUPLICATE_JSON_KEY"):
                 load(p)
 

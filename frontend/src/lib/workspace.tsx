@@ -17,7 +17,7 @@ import {
 } from './api'
 import type { Viewer } from './auth'
 
-const SELECTED_ENGAGEMENT_KEY = 'judgeit-selected-engagement'
+const SELECTED_ENGAGEMENT_KEY = 'rescore-selected-engagement'
 
 export interface WorkspaceContextValue {
   viewer: Viewer

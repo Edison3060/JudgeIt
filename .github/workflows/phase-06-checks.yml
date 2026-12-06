@@ -1,9 +1,9 @@
 name: Phase 06 finding authoring checks
 on:
   push:
-    branches: [work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09, work/judgeit-phase-10, work/judgeit-phase-11]
+    branches: [work/rescore-phase-06, work/rescore-phase-07, work/rescore-phase-08, work/rescore-phase-09, work/rescore-phase-10, work/rescore-phase-11]
   pull_request:
-    branches: [work/judgeit-phase-05, work/judgeit-phase-06, work/judgeit-phase-07, work/judgeit-phase-08, work/judgeit-phase-09, work/judgeit-phase-10]
+    branches: [work/rescore-phase-05, work/rescore-phase-06, work/rescore-phase-07, work/rescore-phase-08, work/rescore-phase-09, work/rescore-phase-10]
 permissions:
   contents: read
 jobs:
@@ -14,21 +14,21 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: judgeit_ci
-          POSTGRES_USER: judgeit_ci
+          POSTGRES_DB: rescore_ci
+          POSTGRES_USER: rescore_ci
           POSTGRES_PASSWORD: synthetic-ci-only
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U judgeit_ci -d judgeit_ci"
+          --health-cmd "pg_isready -U rescore_ci -d rescore_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/judgeit_ci
-      SPRING_DATASOURCE_USERNAME: judgeit_ci
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/rescore_ci
+      SPRING_DATASOURCE_USERNAME: rescore_ci
       SPRING_DATASOURCE_PASSWORD: synthetic-ci-only
-      JUDGEIT_EPHEMERAL_SCHEMA_TESTS: 'true'
+      RESCORE_EPHEMERAL_SCHEMA_TESTS: 'true'
     steps:
       - name: Checkout exact branch head
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -54,10 +54,10 @@ jobs:
       - name: Session 04 fixture and OpenAPI checks
         run: python3 scripts/test-session-04-fixtures.py
       - name: Session 19 remediation handoff checks
-        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10' || github.ref_name == 'work/judgeit-phase-11' || github.head_ref == 'work/judgeit-phase-11'
+        if: github.ref_name == 'work/rescore-phase-10' || github.head_ref == 'work/rescore-phase-10' || github.ref_name == 'work/rescore-phase-11' || github.head_ref == 'work/rescore-phase-11'
         run: python3 scripts/test-session-19-remediation.py
       - name: Session 20 native remediation handoff checks
-        if: github.ref_name == 'work/judgeit-phase-10' || github.head_ref == 'work/judgeit-phase-10' || github.ref_name == 'work/judgeit-phase-11' || github.head_ref == 'work/judgeit-phase-11'
+        if: github.ref_name == 'work/rescore-phase-10' || github.head_ref == 'work/rescore-phase-10' || github.ref_name == 'work/rescore-phase-11' || github.head_ref == 'work/rescore-phase-11'
         run: python3 scripts/test-session-20-remediation.py
       - name: Show Java and Maven versions
         run: java -version && mvn -version
@@ -65,7 +65,7 @@ jobs:
         run: mvn -B -ntp -f backend/pom.xml verify
 
       - name: Verify the disposable recovery drill
-        if: github.ref_name == 'work/judgeit-phase-11' || github.head_ref == 'work/judgeit-phase-11'
+        if: github.ref_name == 'work/rescore-phase-11' || github.head_ref == 'work/rescore-phase-11'
         run: sh scripts/test-session-22-recovery.sh
 
       - name: Set up Node.js 22
@@ -81,5 +81,5 @@ jobs:
       - name: Verify evidence in headless Chrome
         run: sh scripts/test-session-09-browser.sh
       - name: Verify responsive keyboard and import workflow in Chrome
-        if: github.ref_name == 'work/judgeit-phase-11' || github.head_ref == 'work/judgeit-phase-11'
+        if: github.ref_name == 'work/rescore-phase-11' || github.head_ref == 'work/rescore-phase-11'
         run: node frontend/browser-fixtures/run-session-22.mjs "$(command -v google-chrome || command -v chromium)"

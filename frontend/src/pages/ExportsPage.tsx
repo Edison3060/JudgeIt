@@ -80,10 +80,10 @@ export function ExportsPage() {
   if (!ctx?.workspace || !ctx.activeEngagement) {
     return (
       <section className="panel">
-        <p className="eyebrow">JUDGEIT → PATCHIT HANDOFF</p>
-        <h1>PatchIt Exports</h1>
+        <p className="eyebrow">RESCORE → RESOLVE HANDOFF</p>
+        <h1>Resolve Exports</h1>
         <p role="status" className="muted">
-          Select an engagement to generate remediation task JSON bundles for PatchIt.
+          Select an engagement to generate remediation task JSON bundles for Resolve.
         </p>
       </section>
     )
@@ -92,12 +92,12 @@ export function ExportsPage() {
   return (
     <div className="flex flex-col gap-6">
       <section className="panel">
-        <p className="eyebrow">JUDGEIT → PATCHIT HANDOFF</p>
-        <h1 className="!mb-1">PatchIt Remediation Exports</h1>
+        <p className="eyebrow">RESCORE → RESOLVE HANDOFF</p>
+        <h1 className="!mb-1">Resolve Remediation Exports</h1>
         <p className="text-sm text-text-muted mb-5">
-          Generate a signed-schema <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">judgeit-remediation/1</code>{' '}
+          Generate a signed-schema <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">rescore-remediation/1</code>{' '}
           JSON bundle containing all finalized findings (with CVSS v4.0, SLA deadlines, and source log IDs) for upload into{' '}
-          <strong className="text-text-strong">PatchIt</strong>.
+          <strong className="text-text-strong">Resolve</strong>.
         </p>
 
         {notice && (
@@ -118,17 +118,17 @@ export function ExportsPage() {
                 type="text"
                 value={producerNamespace}
                 onChange={e => setProducerNamespace(e.target.value)}
-                placeholder={ctx.activeEngagement.issuerNamespace || 'plogit'}
+                placeholder={ctx.activeEngagement.issuerNamespace || 'research'}
                 className={inputClass}
               />
             </label>
             <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
-              Recipient PatchIt tenant UUID <span className="text-text-muted font-normal">(optional)</span>
+              Recipient Resolve tenant UUID <span className="text-text-muted font-normal">(optional)</span>
               <input
                 type="text"
                 value={recipientTenantId}
                 onChange={e => setRecipientTenantId(e.target.value)}
-                placeholder="Defaults to your JudgeIt organization UUID"
+                placeholder="Defaults to your Rescore organization UUID"
                 className={`${inputClass} font-mono text-xs`}
               />
             </label>
@@ -139,7 +139,7 @@ export function ExportsPage() {
               disabled={busy}
               className="px-4 py-2 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover disabled:opacity-50 transition-colors"
             >
-              {busy ? 'Generating export…' : 'Generate PatchIt JSON Export'}
+              {busy ? 'Generating export…' : 'Generate Resolve JSON Export'}
             </button>
           </div>
         </form>
@@ -179,7 +179,7 @@ export function ExportsPage() {
                   download
                   className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-primary-hover transition-colors shrink-0"
                 >
-                  Download JSON for PatchIt
+                  Download JSON for Resolve
                 </a>
               </div>
             ))}

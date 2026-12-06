@@ -26,21 +26,21 @@ jobs:
       postgres:
         image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
         env:
-          POSTGRES_DB: judgeit_ci
-          POSTGRES_USER: judgeit_ci
+          POSTGRES_DB: rescore_ci
+          POSTGRES_USER: rescore_ci
           POSTGRES_PASSWORD: synthetic-ci-only
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U judgeit_ci -d judgeit_ci"
+          --health-cmd "pg_isready -U rescore_ci -d rescore_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/judgeit_ci
-      SPRING_DATASOURCE_USERNAME: judgeit_ci
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/rescore_ci
+      SPRING_DATASOURCE_USERNAME: rescore_ci
       SPRING_DATASOURCE_PASSWORD: synthetic-ci-only
-      JUDGEIT_EPHEMERAL_SCHEMA_TESTS: 'true'
+      RESCORE_EPHEMERAL_SCHEMA_TESTS: 'true'
       SEMGREP_SEND_METRICS: "off"
     steps:
       - name: Checkout exact branch head
@@ -109,11 +109,11 @@ jobs:
       - name: Container image scans and runtime probe (main only)
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         run: |
-          docker build --tag judgeit-backend:ci backend
-          "$RUNNER_TEMP/trivy" image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 judgeit-backend:ci
-          docker build --tag judgeit-frontend:ci frontend
-          "$RUNNER_TEMP/trivy" image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed judgeit-frontend:ci
-          sh scripts/test-session-24-runtime.sh judgeit-backend:ci
+          docker build --tag rescore-backend:ci backend
+          "$RUNNER_TEMP/trivy" image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 rescore-backend:ci
+          docker build --tag rescore-frontend:ci frontend
+          "$RUNNER_TEMP/trivy" image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed rescore-frontend:ci
+          sh scripts/test-session-24-runtime.sh rescore-backend:ci
       - name: Check whether production deploy is needed
         id: deploy_check
         if: github.ref == 'refs/heads/main'
@@ -157,7 +157,7 @@ jobs:
           envs: DEPLOY_SHA
           script: |
             set -eu
-            cd ~/judgeit/Repo
+            cd ~/rescore/Repo
             git fetch --no-tags origin main
             git checkout --detach "$DEPLOY_SHA"
             docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d --build

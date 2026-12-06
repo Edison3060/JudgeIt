@@ -1,4 +1,4 @@
-# JudgeIt recovery drill
+# Rescore recovery drill
 
 This contract applies to synthetic fixtures in an isolated PostgreSQL 16 server. The drill creates separate source and target databases inside a disposable container with networking disabled. It records a custom-format logical archive in a private temporary directory, verifies SHA-256 and validates the restored rows before emitting a success marker. The expected data is derived from the seeded fixture and compared before and after restore. The app remains disconnected throughout.
 

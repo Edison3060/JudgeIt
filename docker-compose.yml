@@ -1,5 +1,5 @@
 # ============================================================
-# JudgeIt - local development stack.
+# Rescore - local development stack.
 #
 #   docker compose up -d db          # start ONLY Postgres (use this from day one)
 #   docker compose --profile app up --build   # full stack, once backend/ and frontend/
@@ -13,7 +13,7 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: judgeit-db
+    container_name: rescore-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -32,7 +32,7 @@ services:
   backend:
     profiles: ["app"]
     build: ./backend                 # needs backend/Dockerfile (Slice 1)
-    container_name: judgeit-backend
+    container_name: rescore-backend
     restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
@@ -54,7 +54,7 @@ services:
   frontend:
     profiles: ["app"]
     build: ./frontend                # needs frontend/Dockerfile (Slice 2)
-    container_name: judgeit-frontend
+    container_name: rescore-frontend
     restart: unless-stopped
     depends_on:
       - backend

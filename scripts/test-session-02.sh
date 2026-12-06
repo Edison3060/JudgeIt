@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 root = Path.cwd()
-checks = (("plogit-legacy-v0.schema.json", "plogit-empty.json"),
-          ("plogit-legacy-v0.schema.json", "plogit-multilog.json"),
+checks = (("research-legacy-v0.schema.json", "research-empty.json"),
+          ("research-legacy-v0.schema.json", "research-multilog.json"),
           ("decision-register-v1.schema.json", "decisions-proposed.json"))
 for schema_file in {entry[0] for entry in checks}:
     schema = json.loads((root / "contracts" / schema_file).read_text())

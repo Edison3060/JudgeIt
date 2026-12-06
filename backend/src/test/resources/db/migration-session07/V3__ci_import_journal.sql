@@ -13,7 +13,7 @@ CREATE TABLE ci_import_batches (
     FOREIGN KEY (organization_id, client_id, engagement_id)
         REFERENCES ci_engagements (organization_id, client_id, engagement_id) ON DELETE RESTRICT,
     CONSTRAINT ci_batch_issuer CHECK (issuer_namespace ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$'),
-    CONSTRAINT ci_batch_source CHECK (source_app = 'PLOGIT'),
+    CONSTRAINT ci_batch_source CHECK (source_app = 'RESEARCH'),
     CONSTRAINT ci_batch_engagement CHECK (source_engagement_id > 0),
     CONSTRAINT ci_batch_sha CHECK (file_sha256 ~ '^[0-9a-f]{64}$'),
     CONSTRAINT ci_batch_counts CHECK (selected_count >= 0 AND omitted_count >= 0),

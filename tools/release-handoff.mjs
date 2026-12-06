@@ -1,9 +1,9 @@
 export const CI_JOBS = ['backend', 'frontend', 'semgrep', 'trivy-and-runtime']
 
 export const RELEASE_EVIDENCE = {
-  plogitArtifact: 'MISSING_AUTHENTIC_PLOGIT_ARTIFACT',
+  researchArtifact: 'MISSING_AUTHENTIC_RESEARCH_ARTIFACT',
   protectedImport: 'MISSING_PROTECTED_IMPORT_PROOF',
-  patchitNative: 'MISSING_NATIVE_PATCHIT_PROOF',
+  resolveNative: 'MISSING_NATIVE_RESOLVE_PROOF',
   privateHttps: 'MISSING_PRIVATE_HTTPS_PROOF',
   privacy: 'MISSING_PRIVACY_SIGNOFF',
   operations: 'MISSING_OPERATIONS_PROOF',
@@ -50,7 +50,7 @@ function evidenceRecord(value) {
 
 function validHandoff(data) {
   return record(data, FIELDS)
-    && data.schemaVersion === 'judgeit.release-handoff/1'
+    && data.schemaVersion === 'rescore.release-handoff/1'
     && matches(data.candidateSha, SHA)
     && ['synthetic', 'staging'].includes(data.environment)
     && labels(data.acceptedJrs, JR)

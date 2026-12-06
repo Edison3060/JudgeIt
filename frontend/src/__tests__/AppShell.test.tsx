@@ -32,12 +32,12 @@ describe('AppShell layout, theme toggle, and suite navigation', () => {
     const toggle = screen.getByRole('button', { name: 'Switch to dark theme' })
     fireEvent.click(toggle)
     expect(document.documentElement.classList.contains('dark')).toBe(true)
-    expect(window.localStorage.getItem('judgeit-theme')).toBe('dark')
+    expect(window.localStorage.getItem('rescore-theme')).toBe('dark')
 
     const lightToggle = screen.getByRole('button', { name: 'Switch to light theme' })
     fireEvent.click(lightToggle)
     expect(document.documentElement.classList.contains('dark')).toBe(false)
-    expect(window.localStorage.getItem('judgeit-theme')).toBe('light')
+    expect(window.localStorage.getItem('rescore-theme')).toBe('light')
   })
 
   it('renders suite navigation links and preserves primary nav active class', () => {
@@ -60,8 +60,8 @@ describe('AppShell layout, theme toggle, and suite navigation', () => {
 
     const findingsLink = screen.getByRole('link', { name: 'Findings' })
     expect(findingsLink.classList.contains('active')).toBe(true)
-    expect(screen.getByRole('link', { name: 'PLogIt' }).getAttribute('href')).toBe('https://plogit.weilong.dev')
-    expect(screen.getByRole('link', { name: 'PatchIt' }).getAttribute('href')).toBe('https://patchit.weilong.dev')
-    expect(screen.getByRole('link', { name: 'GaugeIt' }).getAttribute('href')).toBe('https://gaugeit.weilong.dev')
+    expect(screen.getByRole('link', { name: 'Research' }).getAttribute('href')).toBe('https://research.weilong.dev')
+    expect(screen.getByRole('link', { name: 'Resolve' }).getAttribute('href')).toBe('https://resolve.weilong.dev')
+    expect(screen.getByRole('link', { name: 'Result' }).getAttribute('href')).toBe('https://result.weilong.dev')
   })
 })

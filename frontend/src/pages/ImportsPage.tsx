@@ -72,7 +72,7 @@ export function ImportsPage() {
       || candidate.size > MAX_BYTES
     ) {
       setSelectedFile(null)
-      setError('Choose a non-empty PLogIt .json export file up to 2 MB.')
+      setError('Choose a non-empty Research .json export file up to 2 MB.')
       return
     }
     setSelectedFile(candidate)
@@ -101,7 +101,7 @@ export function ImportsPage() {
       setError(
         err instanceof Error
           ? err.message
-          : 'Import failed. Verify this is an approved PLogIt JSON export.',
+          : 'Import failed. Verify this is an approved Research JSON export.',
       )
     } finally {
       setUploading(false)
@@ -112,9 +112,9 @@ export function ImportsPage() {
     return (
       <section className="panel">
         <p className="eyebrow">EVIDENCE INGEST</p>
-        <h1>Import PLogIt evidence</h1>
+        <h1>Import Research evidence</h1>
         <p role="status" className="muted">
-          Select or create an engagement in the top bar to import PLogIt JSON exports.
+          Select or create an engagement in the top bar to import Research JSON exports.
         </p>
       </section>
     )
@@ -125,13 +125,13 @@ export function ImportsPage() {
       <section className="panel">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
-            <p className="eyebrow">PLOGIT → JUDGEIT HANDOFF</p>
-            <h1 className="!mb-1">Import PLogIt evidence</h1>
+            <p className="eyebrow">RESEARCH → RESCORE HANDOFF</p>
+            <h1 className="!mb-1">Import Research evidence</h1>
             <p className="text-sm text-text-muted m-0">
               Upload an approved <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">*-evidence.json</code>{' '}
               export for <strong className="text-text-strong">{ctx.activeEngagement.name}</strong>.
               {ctx.activeEngagement.sourceEngagementId !== null && (
-                <> Bound to PLogIt engagement #{ctx.activeEngagement.sourceEngagementId}.</>
+                <> Bound to Research engagement #{ctx.activeEngagement.sourceEngagementId}.</>
               )}
             </p>
           </div>
@@ -164,7 +164,7 @@ export function ImportsPage() {
                 </svg>
               </div>
               <span className="text-sm font-semibold text-text-strong">
-                {selectedFile ? selectedFile.name : 'Drop a PLogIt JSON export here, or click to browse'}
+                {selectedFile ? selectedFile.name : 'Drop a Research JSON export here, or click to browse'}
               </span>
               <span className="text-xs text-text-muted">
                 {selectedFile
@@ -220,7 +220,7 @@ export function ImportsPage() {
                   {receipt.repeatedFile ? 'Existing batch reused (idempotent replay)' : 'Import recorded'}
                 </h2>
                 <p role="status" className="text-xs text-text-muted mt-0.5 m-0">
-                  {receipt.sourceFilename} · PLogIt engagement #{receipt.sourceEngagementId}
+                  {receipt.sourceFilename} · Research engagement #{receipt.sourceEngagementId}
                 </p>
               </div>
               <Link
@@ -261,7 +261,7 @@ export function ImportsPage() {
           <p role="status" className="text-sm text-text-muted">Loading import batches…</p>
         ) : batches.length === 0 ? (
           <p role="status" className="text-sm text-text-muted">
-            No PLogIt exports have been imported into this engagement yet.
+            No Research exports have been imported into this engagement yet.
           </p>
         ) : (
           <div className="overflow-x-auto">

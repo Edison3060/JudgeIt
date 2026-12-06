@@ -8,7 +8,7 @@ afterEach(cleanup)
 
 function selectFile() {
   const file = new File(['{}'], 'sample-evidence.json', { type: 'application/json' })
-  fireEvent.change(screen.getByLabelText('PLogIt JSON export'), { target: { files: [file] } })
+  fireEvent.change(screen.getByLabelText('Research JSON export'), { target: { files: [file] } })
   return file
 }
 
@@ -26,7 +26,7 @@ it('displays accepted and omitted counts, original UUIDs and the committed actor
     'Reused logs': '0',
     'Omitted upstream': '2',
     'Batch ID': receipt.counts.batchId,
-    'PLogIt engagement ID': '42',
+    'Research engagement ID': '42',
     'Import actor ID': receipt.audit.actorId,
     'Recorded at': receipt.audit.attemptedAt,
   })) {
@@ -59,7 +59,7 @@ it('clears earlier success and refuses to display an incomplete response', async
 it('uses bounded filename validation and shows a generic failure when the import rejects', async () => {
   const submit = vi.fn().mockRejectedValue(new Error('INTERNAL DETAIL'))
   render(<Imports submit={submit} />)
-  const input = screen.getByLabelText('PLogIt JSON export')
+  const input = screen.getByLabelText('Research JSON export')
   const unsafe = new File(['{}'], 'upload.js.json')
   fireEvent.change(input, { target: { files: [unsafe] } })
   const button = screen.getByRole('button', { name: 'Import evidence' })

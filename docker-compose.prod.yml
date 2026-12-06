@@ -1,5 +1,5 @@
 # ============================================================
-# JudgeIt - PRODUCTION override (server + domain + TLS).
+# Rescore - PRODUCTION override (server + domain + TLS).
 #
 # Run the full stack on a server. Requires APP_DOMAIN and ACME_EMAIL in .env
 # and a reverse proxy in front (Caddy template included, or your own Nginx).
@@ -20,7 +20,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: prod
       SERVER_FORWARD_HEADERS_STRATEGY: framework
-      JUDGEIT_COOKIE_SECURE: "true"
+      RESCORE_COOKIE_SECURE: "true"
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65.0 -Xms64m -Xmx384m"
     ports: !override
       - "127.0.0.1:8091:8080"        # only reachable via loopback
@@ -34,7 +34,7 @@ services:
   caddy:
     profiles: ["tls"]
     image: caddy:2-alpine
-    container_name: judgeit-caddy
+    container_name: rescore-caddy
     restart: unless-stopped
     depends_on:
       - backend

@@ -8,7 +8,7 @@ INSERT INTO ci_engagements VALUES (
 INSERT INTO ci_source_logs (
     organization_id, client_id, engagement_id, issuer_namespace, source_log_id, raw_log, file_sha256
 )
-SELECT organization_id, client_id, engagement_id, 'synthetic.plogit',
+SELECT organization_id, client_id, engagement_id, 'synthetic.research',
     '53f2d3a5-2a98-45ca-9ce5-8c78b9b21100', '{"title":"Synthetic recovery evidence"}',
     encode(sha256(convert_to('synthetic recovery file', 'UTF8')), 'hex')
 FROM ci_engagements;
@@ -17,7 +17,7 @@ INSERT INTO ci_import_batches (
     source_app, source_engagement_id, file_sha256, selected_count, omitted_count
 )
 SELECT '00000000-0000-0000-0000-000000000004', organization_id, client_id, engagement_id,
-    issuer_namespace, 'PLOGIT', 1, file_sha256, 1, 0
+    issuer_namespace, 'RESEARCH', 1, file_sha256, 1, 0
 FROM ci_source_logs;
 INSERT INTO ci_import_source_digests
 SELECT organization_id, client_id, engagement_id, issuer_namespace, source_log_id,

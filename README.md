@@ -1,34 +1,34 @@
-# JudgeIt
+# Rescore
 
 A web application for security assessors and auditors to ingest raw penetration-test evidence, triage and promote logs into formal findings, score severity with **CVSS v4.0**, attach CVE/CWE/OWASP references, generate approved PDF assessment reports, and export structured remediation tasks downstream.
 
-JudgeIt is stage 2 of a four-application security operations suite:
+Rescore is stage 2 of the **RES Suite**, a four-application security operations suite:
 
 ```mermaid
 flowchart LR
-    A["1. PLogIt (Pentest Logging)\ncapture activity\n+ evidence pack"] -->|"JSON export"| B["2. JudgeIt (Audit & Triage)\nCVSS v4.0, findings,\nPDF reports"]
-    B -->|"judgeit-remediation/1"| C["3. PatchIt (Remediation)\nassets, tickets, SLAs,\nretest verification"]
-    C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
+    A["1. Research (Pentest Logging)\ncapture activity\n+ evidence pack"] -->|"JSON export"| B["2. Rescore (Audit & Triage)\nCVSS v4.0, findings,\nPDF reports"]
+    B -->|"rescore-remediation/1"| C["3. Resolve (Remediation)\nassets, tickets, SLAs,\nretest verification"]
+    C -->|"resolve-posture-export/0"| D["4. Result (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
 ```
 
-- **Live suite**: [PLogIt](https://plogit.weilong.dev) | [JudgeIt](https://judgeit.weilong.dev) | [PatchIt](https://patchit.weilong.dev) | [GaugeIt](https://gaugeit.weilong.dev)
+- **Live suite**: [Research](https://research.weilong.dev) | [Rescore](https://rescore.weilong.dev) | [Resolve](https://resolve.weilong.dev) | [Result](https://result.weilong.dev)
 
-While **PLogIt** captures raw operator activity without judgment, **JudgeIt** is where technical judgment happens: evidence is reviewed, deduplicated, linked to findings, scored with CVSS v4.0, assigned SLA deadlines, approved into client-ready PDF reports, and handed off to **PatchIt** as an immutable `judgeit-remediation/1` task bundle.
+While **Research** captures raw operator activity without judgment, **Rescore** is where technical judgment happens: evidence is reviewed, deduplicated, linked to findings, scored with CVSS v4.0, assigned SLA deadlines, approved into client-ready PDF reports, and handed off to **Resolve** as an immutable `rescore-remediation/1` task bundle.
 
 <p align="center">
-  <img src=".github/assets/login.png" width="900" alt="JudgeIt sign-in page with email authentication and light/dark theme toggle" />
+  <img src=".github/assets/login.png" width="900" alt="Rescore sign-in page with email authentication and light/dark theme toggle" />
 </p>
 
 ## What it does
 
-JudgeIt organizes work by **Organization -> Client -> Engagement**, automatically provisioning a default workspace for new accounts so assessors can start importing evidence right away.
+Rescore organizes work by **Organization -> Client -> Engagement**, automatically provisioning a default workspace for new accounts so assessors can start importing evidence right away.
 
-### 1. Evidence import from PLogIt
+### 1. Evidence import from Research
 
-Assessors upload JSON evidence exports produced by PLogIt directly into an engagement. JudgeIt validates the bundle, deduplicates logs by content hash and source ID, records an immutable import batch receipt, and queues every imported log for triage.
+Assessors upload JSON evidence exports produced by Research directly into an engagement. Rescore validates the bundle, deduplicates logs by content hash and source ID, records an immutable import batch receipt, and queues every imported log for triage.
 
 <p align="center">
-  <img src=".github/assets/imports.png" width="900" alt="JudgeIt Imports view showing PLogIt JSON upload and immutable import batch history" />
+  <img src=".github/assets/imports.png" width="900" alt="Rescore Imports view showing Research JSON upload and immutable import batch history" />
 </p>
 
 ### 2. Evidence queue and triage
@@ -36,7 +36,7 @@ Assessors upload JSON evidence exports produced by PLogIt directly into an engag
 Imported logs appear in a filterable evidence queue (`UNTRIAGED`, `KEPT`, `DISMISSED`). Assessors inspect each log's command output, target, and notes, set its disposition, and promote confirmed issues into formal findings while preserving provenance links back to the original `sourceLogId` values.
 
 <p align="center">
-  <img src=".github/assets/evidence.png" width="900" alt="JudgeIt Evidence queue showing imported PLogIt logs ready for triage and promotion to findings" />
+  <img src=".github/assets/evidence.png" width="900" alt="Rescore Evidence queue showing imported Research logs ready for triage and promotion to findings" />
 </p>
 
 ### 3. Finding authoring, CVSS v4.0, and lifecycle
@@ -44,11 +44,11 @@ Imported logs appear in a filterable evidence queue (`UNTRIAGED`, `KEPT`, `DISMI
 Findings move through a strict server-enforced workflow (`DRAFT -> IN_REVIEW -> FINALIZED`, or `WITHDRAWN`). Every finding carries an affected `assetRef`, description, impact, remediation guidance, linked evidence logs, standard references (`CVE`, `CWE`, `OWASP`), an automatic **CVSS v4.0** score and severity rating, priority overrides with mandatory rationale, and SLA due dates derived from severity policy.
 
 <p align="center">
-  <img src=".github/assets/findings.png" width="900" alt="JudgeIt Findings workspace listing active security findings with CVSS v4.0 scores, severity badges, and statuses" />
+  <img src=".github/assets/findings.png" width="900" alt="Rescore Findings workspace listing active security findings with CVSS v4.0 scores, severity badges, and statuses" />
 </p>
 
 <p align="center">
-  <img src=".github/assets/finding-detail.png" width="900" alt="JudgeIt Finding detail page showing CVSS v4.0 vector calculation (9.3 CRITICAL), CWE-89 reference, and finalized lifecycle state" />
+  <img src=".github/assets/finding-detail.png" width="900" alt="Rescore Finding detail page showing CVSS v4.0 vector calculation (9.3 CRITICAL), CWE-89 reference, and finalized lifecycle state" />
 </p>
 
 | Status | Allowed transitions | Requirements |
@@ -57,23 +57,23 @@ Findings move through a strict server-enforced workflow (`DRAFT -> IN_REVIEW -> 
 | `IN_REVIEW` | `FINALIZED`, `DRAFT`, `WITHDRAWN` | CVSS v4.0 assessment and SLA deadline required before finalizing |
 | `FINALIZED` | `WITHDRAWN` | Immutable content; eligible for PDF reports and remediation exports |
 
-### 4. Approved PDF reports and remediation handoff to PatchIt
+### 4. Approved PDF reports and remediation handoff to Resolve
 
 Once findings are finalized, assessors generate a structured assessment report (executive summary, scope, methodology, limitations, and finalized findings), approve it, and download a formatted **PDF report** (`OpenHTMLtoPDF`).
 
-To hand off remediation work to engineering teams, JudgeIt generates a SHA-256-digested **`judgeit-remediation/1` JSON export** containing finalized findings, CVSS v4.0 metadata, remediation guidance, and UTC SLA deadlines, ready for direct import into [PatchIt](https://patchit.weilong.dev).
+To hand off remediation work to engineering teams, Rescore generates a SHA-256-digested **`rescore-remediation/1` JSON export** containing finalized findings, CVSS v4.0 metadata, remediation guidance, and UTC SLA deadlines, ready for direct import into [Resolve](https://resolve.weilong.dev).
 
 <p align="center">
-  <img src=".github/assets/reports.png" width="900" alt="JudgeIt Reports view showing approved PDF assessment reports ready for download" />
+  <img src=".github/assets/reports.png" width="900" alt="Rescore Reports view showing approved PDF assessment reports ready for download" />
 </p>
 
 <p align="center">
-  <img src=".github/assets/exports.png" width="900" alt="JudgeIt Remediation Exports view showing judgeit-remediation/1 bundles ready for PatchIt handoff" />
+  <img src=".github/assets/exports.png" width="900" alt="Rescore Remediation Exports view showing rescore-remediation/1 bundles ready for Resolve handoff" />
 </p>
 
 ## Architecture
 
-JudgeIt separates its React and Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`), served under a single origin via nginx and an optional Caddy HTTPS proxy.
+Rescore separates its React and Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`), served under a single origin via nginx and an optional Caddy HTTPS proxy.
 
 ```mermaid
 flowchart TD
@@ -90,7 +90,7 @@ flowchart TD
 | Backend | Spring Boot 4.1.2, Java 21, Maven, Spring JDBC |
 | Persistence | PostgreSQL 16, Flyway migrations |
 | Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, mutation/auth rate limiting |
-| Scoring and reporting | Native CVSS v4.0 calculator, OpenHTMLtoPDF (PDF reports), Jackson (`judgeit-remediation/1` JSON) |
+| Scoring and reporting | Native CVSS v4.0 calculator, OpenHTMLtoPDF (PDF reports), Jackson (`rescore-remediation/1` JSON) |
 | Frontend | React 18.3, Vite 6.4, TypeScript 5.9, Tailwind CSS 3.4 |
 | Containers and TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
 | CI/CD | GitHub Actions with PostgreSQL integration tests, Vitest + Playwright checks, Semgrep SAST, Trivy (FS + container scans), SSH CD |
@@ -100,7 +100,7 @@ flowchart TD
 - **Organization-scoped isolation**: Every client, engagement, evidence item, finding, report, and export query is scoped to the authenticated user's `organization_id` on the server.
 - **Anti-enumeration auth and rate limiting**: Registration returns a generic `202 Accepted` without revealing existing emails, login returns a single generic failure, and `SessionMutationGate` throttles auth and mutation traffic (`429 Too Many Requests`).
 - **CSRF and browser defenses**: Synchronizer CSRF tokens (`X-CSRF-Token`) are required on all state-changing requests. Nginx serves strict Content Security Policy, `X-Frame-Options: DENY`, and `server_tokens off`.
-- **Immutable provenance**: Imported PLogIt payloads, finalized findings, approved reports, and remediation exports store SHA-256 digests so silent tampering is rejected.
+- **Immutable provenance**: Imported Research payloads, finalized findings, approved reports, and remediation exports store SHA-256 digests so silent tampering is rejected.
 
 ## Running it locally
 
@@ -127,7 +127,7 @@ Enable the opt-in Caddy `tls` profile in `.env` on your deployment host:
 
 ```dotenv
 APP_ENABLE_TLS=true
-APP_DOMAIN=judgeit.example.com
+APP_DOMAIN=rescore.example.com
 ACME_EMAIL=admin@example.com
 ```
 
@@ -147,7 +147,7 @@ Every push runs backend JUnit/PostgreSQL tests, frontend ESLint/TypeScript/Vites
 |---|---|
 | `backend/` | Spring Boot API, CVSS v4.0 engine, PDF report generator, Flyway migrations, tests |
 | `frontend/` | React 18 + Vite 6 + TypeScript + Tailwind CSS SPA |
-| `contracts/` | JSON schema specifications for PLogIt import and `judgeit-remediation/1` export |
+| `contracts/` | JSON schema specifications for Research import and `rescore-remediation/1` export |
 | `docker-compose.yml` / `docker-compose.prod.yml` | Development and production Compose stacks |
 | `Caddyfile` | Optional production HTTPS proxy and security headers |
 | `.env.example` | Documented environment template |

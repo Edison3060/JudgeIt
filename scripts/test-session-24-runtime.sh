@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-image=${1:?pass the JudgeIt image under test}
+image=${1:?pass the Rescore image under test}
 network=
 database=
 backend=
@@ -30,14 +30,14 @@ trap 'exit 1' INT TERM
 test "$(docker image inspect --format '{{.Config.User}}' "$image")" = 10001:10001 ||
   fail RUNTIME_USER_NOT_VERIFIED
 
-network=$(docker network create "judgeit-runtime-$(basename "$work")")
+network=$(docker network create "rescore-runtime-$(basename "$work")")
 database=$(docker run --detach --network "$network" --network-alias db \
-  --env POSTGRES_DB=judgeit_ci --env POSTGRES_USER=judgeit_ci \
+  --env POSTGRES_DB=rescore_ci --env POSTGRES_USER=rescore_ci \
   --env POSTGRES_PASSWORD=synthetic-ci-only \
   postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea)
 
 for attempt in $(seq 1 30); do
-  if docker exec "$database" pg_isready -h 127.0.0.1 -U judgeit_ci -d judgeit_ci >/dev/null 2>&1; then
+  if docker exec "$database" pg_isready -h 127.0.0.1 -U rescore_ci -d rescore_ci >/dev/null 2>&1; then
     break
   fi
   test "$attempt" -lt 30 || fail RUNTIME_DATABASE_NOT_READY
@@ -45,8 +45,8 @@ for attempt in $(seq 1 30); do
 done
 
 backend=$(docker run --detach --network "$network" --publish 127.0.0.1::8080 \
-  --env SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/judgeit_ci \
-  --env SPRING_DATASOURCE_USERNAME=judgeit_ci \
+  --env SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/rescore_ci \
+  --env SPRING_DATASOURCE_USERNAME=rescore_ci \
   --env SPRING_DATASOURCE_PASSWORD=synthetic-ci-only "$image")
 endpoint="http://$(docker port "$backend" 8080/tcp)/api"
 case "$endpoint" in

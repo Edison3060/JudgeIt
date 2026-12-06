@@ -20,7 +20,7 @@ CREATE TABLE engagements (
     engagement_id UUID NOT NULL,
     name VARCHAR(200) NOT NULL CHECK (length(trim(name)) > 0),
     source_engagement_id BIGINT CHECK (source_engagement_id IS NULL OR source_engagement_id > 0),
-    issuer_namespace VARCHAR(80) NOT NULL DEFAULT 'plogit'
+    issuer_namespace VARCHAR(80) NOT NULL DEFAULT 'research'
         CHECK (issuer_namespace ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$'),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (organization_id, client_id, engagement_id),

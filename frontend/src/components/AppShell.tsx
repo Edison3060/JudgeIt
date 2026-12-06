@@ -5,17 +5,17 @@ import { useTheme } from '../lib/theme'
 import { useWorkspace } from '../lib/workspace'
 
 const SUITE_LINKS = [
-  { name: 'PLogIt', subtitle: 'Logging', href: 'https://plogit.weilong.dev', current: false },
-  { name: 'JudgeIt', subtitle: 'Findings', href: 'https://judgeit.weilong.dev', current: true },
-  { name: 'PatchIt', subtitle: 'Remediation', href: 'https://patchit.weilong.dev', current: false },
-  { name: 'GaugeIt', subtitle: 'Executive', href: 'https://gaugeit.weilong.dev', current: false },
+  { name: 'Research', subtitle: 'Logging', href: 'https://research.weilong.dev', current: false },
+  { name: 'Rescore', subtitle: 'Findings', href: 'https://rescore.weilong.dev', current: true },
+  { name: 'Resolve', subtitle: 'Remediation', href: 'https://resolve.weilong.dev', current: false },
+  { name: 'Result', subtitle: 'Executive', href: 'https://result.weilong.dev', current: false },
 ] as const
 
 function pageLabel(pathname: string): string {
   if (pathname.startsWith('/findings')) return 'Findings'
   if (pathname.startsWith('/reports')) return 'Reports'
   if (pathname.startsWith('/imports')) return 'Imports'
-  if (pathname.startsWith('/exports')) return 'PatchIt Exports'
+  if (pathname.startsWith('/exports')) return 'Resolve Exports'
   return 'Evidence queue'
 }
 
@@ -117,7 +117,7 @@ export function AppShell({ viewer, onSignOut }: {
               </svg>
             </div>
             <div className="min-w-0">
-              <div className="font-semibold text-base leading-none tracking-tight text-white truncate">JudgeIt</div>
+              <div className="font-semibold text-base leading-none tracking-tight text-white truncate">Rescore</div>
               <div className="text-[10px] text-white/55 uppercase tracking-wider mt-1 truncate">
                 {workspaceCtx?.workspace?.organizationName ?? 'Auditor workspace'}
               </div>

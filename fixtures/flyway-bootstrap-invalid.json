@@ -1,5 +1,5 @@
 {
-  "kind": "judgeit.flyway.bootstrap.negative.v1",
+  "kind": "rescore.flyway.bootstrap.negative.v1",
   "database": "postgresql16 disposable CI only",
   "cases": [
     {
@@ -20,5 +20,5 @@
     "automatic repair",
     "production schema mutation"
   ],
-  "enableOnlyWith": "JUDGEIT_EPHEMERAL_SCHEMA_TESTS=true and GitHub Actions judgeit_ci PostgreSQL16"
+  "enableOnlyWith": "RESCORE_EPHEMERAL_SCHEMA_TESTS=true and GitHub Actions rescore_ci PostgreSQL16"
 }

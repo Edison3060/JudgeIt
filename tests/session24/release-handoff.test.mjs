@@ -48,10 +48,10 @@ test('candidate and attestation SHA mismatches cannot inherit readiness', () => 
   })
   const record = stagingRecord()
   record.ci.backend.sha = otherSha
-  record.evidence.plogitArtifact.sha = otherSha
+  record.evidence.researchArtifact.sha = otherSha
   assert.deepEqual(assessRelease(record, sha), {
     status: 'BLOCKED',
-    reasons: ['CI_GATE_NOT_VERIFIED:backend', 'MISSING_AUTHENTIC_PLOGIT_ARTIFACT'],
+    reasons: ['CI_GATE_NOT_VERIFIED:backend', 'MISSING_AUTHENTIC_RESEARCH_ARTIFACT'],
   })
 })
 
@@ -68,7 +68,7 @@ test('scanner failure and absent or skipped jobs fail closed', () => {
 })
 
 test('missing producer, privacy or operational evidence each independently blocks', () => {
-  for (const gate of ['plogitArtifact', 'privacy', 'operations', 'privateHttps']) {
+  for (const gate of ['researchArtifact', 'privacy', 'operations', 'privateHttps']) {
     const record = stagingRecord()
     delete record.evidence[gate]
     assert.deepEqual(assessRelease(record, sha), {

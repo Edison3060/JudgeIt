@@ -33,7 +33,7 @@ const WORKSPACE = {
           clientId: CLIENT_ID,
           name: 'Initial Engagement',
           sourceEngagementId: 12,
-          issuerNamespace: 'plogit',
+          issuerNamespace: 'research',
           sourceLogCount: 1,
           findingCount: 1,
         },

@@ -16,7 +16,7 @@ class Session04ContractFixtures(unittest.TestCase):
     def test_domain_positive_preserves_independent_uuid_namespaces(self):
         example = fixture("domain-valid-provisional.json")
         self.assertTrue(example["synthetic"])
-        self.assertEqual("judgeit.domain.ci.v0", example["fixture"])
+        self.assertEqual("rescore.domain.ci.v0", example["fixture"])
         self.assertEqual(2, len(example["source_log_ids"]))
         self.assertEqual(2, len(example["context"]["engagement_ids"]))
         self.assertNotIn(example["finding_id"], example["source_log_ids"])
@@ -49,7 +49,7 @@ class Session04ContractFixtures(unittest.TestCase):
             self.assertIn(case["expectedStatus"], {400, 422, 500})
 
     def test_openapi_draft_does_not_invent_public_private_routes(self):
-        with (ROOT / "contracts/judgeit-api-v1-provisional.openapi.json").open(encoding="utf-8") as handle:
+        with (ROOT / "contracts/rescore-api-v1-provisional.openapi.json").open(encoding="utf-8") as handle:
             contract = json.load(handle)
         self.assertEqual("3.1.0", contract["openapi"])
         self.assertEqual(["/api/health"], list(contract["paths"]))

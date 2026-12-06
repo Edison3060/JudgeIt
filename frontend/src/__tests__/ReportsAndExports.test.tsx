@@ -33,7 +33,7 @@ const WORKSPACE = {
           clientId: CLIENT_ID,
           name: 'Initial Engagement',
           sourceEngagementId: 12,
-          issuerNamespace: 'plogit',
+          issuerNamespace: 'research',
           sourceLogCount: 1,
           findingCount: 1,
         },
@@ -49,7 +49,7 @@ afterEach(() => {
   window.history.replaceState({}, '', '/')
 })
 
-describe('Reports and PatchIt Exports UI', () => {
+describe('Reports and Resolve Exports UI', () => {
   it('generates and approves a client PDF report and exposes download link', async () => {
     window.history.pushState({}, '', '/reports')
     const draftReport = {
@@ -100,7 +100,7 @@ describe('Reports and PatchIt Exports UI', () => {
     expect(downloadLink.getAttribute('href')).toBe(`/api/v1/engagements/${ENG_ID}/reports/${REPORT_ID}/pdf`)
   })
 
-  it('generates a judgeit-remediation/1 export and exposes download link for PatchIt', async () => {
+  it('generates a rescore-remediation/1 export and exposes download link for Resolve', async () => {
     window.history.pushState({}, '', '/exports')
     const fetchMock = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
       if (url === '/api/session') return { status: 200, ok: true, json: async () => AUTH_SESSION }
@@ -115,7 +115,7 @@ describe('Reports and PatchIt Exports UI', () => {
           json: async () => ({
             exportId: EXPORT_ID,
             engagementId: ENG_ID,
-            schemaVersion: 'judgeit-remediation/1',
+            schemaVersion: 'rescore-remediation/1',
             taskCount: 2,
             payloadSha256: 'c'.repeat(64),
             exportedBy: AUTH_SESSION.userId,
@@ -129,9 +129,9 @@ describe('Reports and PatchIt Exports UI', () => {
 
     render(<App />)
     await screen.findByText(/No remediation exports have been generated/)
-    fireEvent.click(screen.getByRole('button', { name: 'Generate PatchIt JSON Export' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Generate Resolve JSON Export' }))
     expect(await screen.findByText('2 remediation tasks')).toBeTruthy()
-    const downloadLink = screen.getByRole('link', { name: 'Download JSON for PatchIt' })
+    const downloadLink = screen.getByRole('link', { name: 'Download JSON for Resolve' })
     expect(downloadLink.getAttribute('href')).toBe(
       `/api/v1/engagements/${ENG_ID}/exports/${EXPORT_ID}/download`,
     )

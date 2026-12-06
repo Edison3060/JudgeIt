@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "judgeit.request.s06.v0",
+  "schemaVersion": "rescore.request.s06.v0",
   "syntheticOnly": true,
   "config": {
     "jsonBytes": 1048576,

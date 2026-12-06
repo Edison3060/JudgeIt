@@ -77,7 +77,7 @@ export function Register({ session }: { session: SessionResult | { kind: 'loadin
               <path strokeLinecap="round" strokeLinejoin="round" d="M20 8v6m3-3h-6" />
             </svg>
           </div>
-          <p className="eyebrow">JUDGEIT · AUDITOR</p>
+          <p className="eyebrow">RESCORE · AUDITOR</p>
           <h1 className="text-2xl font-bold text-text-strong mt-1">Create account</h1>
           <p className="text-text-muted text-sm mt-1">
             Sets up your organization, default client, initial engagement, and SLA defaults automatically.

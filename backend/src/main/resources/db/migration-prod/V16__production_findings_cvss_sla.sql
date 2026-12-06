@@ -185,18 +185,18 @@ CREATE TABLE sla_extensions (
         REFERENCES sla_assignments (organization_id, client_id, finding_id) ON DELETE RESTRICT
 );
 
-CREATE FUNCTION judgeit_reject_sla_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION rescore_reject_sla_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     RAISE EXCEPTION 'IMMUTABLE_SLA_HISTORY' USING ERRCODE = 'check_violation';
 END;
 $$;
 
 CREATE TRIGGER sla_assignments_no_update_delete BEFORE UPDATE OR DELETE ON sla_assignments
-    FOR EACH ROW EXECUTE FUNCTION judgeit_reject_sla_mutation();
+    FOR EACH ROW EXECUTE FUNCTION rescore_reject_sla_mutation();
 CREATE TRIGGER sla_assignments_no_truncate BEFORE TRUNCATE ON sla_assignments
-    FOR EACH STATEMENT EXECUTE FUNCTION judgeit_reject_sla_mutation();
+    FOR EACH STATEMENT EXECUTE FUNCTION rescore_reject_sla_mutation();
 
 CREATE TRIGGER sla_extensions_no_update_delete BEFORE UPDATE OR DELETE ON sla_extensions
-    FOR EACH ROW EXECUTE FUNCTION judgeit_reject_sla_mutation();
+    FOR EACH ROW EXECUTE FUNCTION rescore_reject_sla_mutation();
 CREATE TRIGGER sla_extensions_no_truncate BEFORE TRUNCATE ON sla_extensions
-    FOR EACH STATEMENT EXECUTE FUNCTION judgeit_reject_sla_mutation();
+    FOR EACH STATEMENT EXECUTE FUNCTION rescore_reject_sla_mutation();

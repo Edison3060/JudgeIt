@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const STORAGE_KEY = 'judgeit-theme'
+const STORAGE_KEY = 'rescore-theme'
 
 export type ThemeMode = 'light' | 'dark'
 

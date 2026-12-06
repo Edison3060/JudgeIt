@@ -1,5 +1,5 @@
 {
-  "fixture": "judgeit.domain.ci.v0",
+  "fixture": "rescore.domain.ci.v0",
   "synthetic": true,
   "checks": [
     "duplicate (org,client,engagement,issuer,source_log_id) is refused",

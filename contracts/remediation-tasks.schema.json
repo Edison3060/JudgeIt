@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://judgeit.invalid/contracts/remediation-tasks.schema.json",
-  "title": "JudgeIt provisional offline remediation batch",
+  "$id": "https://rescore.invalid/contracts/remediation-tasks.schema.json",
+  "title": "Rescore provisional offline remediation batch",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,10 +15,10 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "judgeit-remediation/0"
+      "const": "rescore-remediation/0"
     },
     "sourceApp": {
-      "const": "JudgeIt"
+      "const": "Rescore"
     },
     "producerNamespace": {
       "type": "string",

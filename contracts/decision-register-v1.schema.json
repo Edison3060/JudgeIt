@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://judgeit.local/contracts/decision-register-v1.schema.json",
-  "title": "JudgeIt pre-migration policy decision gate v1 (not owner approvals)",
+  "$id": "https://rescore.local/contracts/decision-register-v1.schema.json",
+  "title": "Rescore pre-migration policy decision gate v1 (not owner approvals)",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -9,7 +9,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "judgeit.decisions.v1"
+      "const": "rescore.decisions.v1"
     },
     "decisions": {
       "type": "array",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://judgeit.invalid/contracts/remediation-tasks-v1.schema.json",
-  "title": "JudgeIt provisional finalized remediation batch",
+  "$id": "https://rescore.invalid/contracts/remediation-tasks-v1.schema.json",
+  "title": "Rescore provisional finalized remediation batch",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,10 +15,10 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "judgeit-remediation/1"
+      "const": "rescore-remediation/1"
     },
     "sourceApp": {
-      "const": "JudgeIt"
+      "const": "Rescore"
     },
     "producerNamespace": {
       "type": "string",

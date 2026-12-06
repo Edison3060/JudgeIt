@@ -28,7 +28,7 @@ CREATE TABLE remediation_exports (
     engagement_id UUID NOT NULL,
     issuer_namespace VARCHAR(80) NOT NULL
         CHECK (issuer_namespace ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$'),
-    schema_version VARCHAR(40) NOT NULL CHECK (schema_version = 'judgeit-remediation/1'),
+    schema_version VARCHAR(40) NOT NULL CHECK (schema_version = 'rescore-remediation/1'),
     task_count INTEGER NOT NULL CHECK (task_count >= 0),
     payload_sha256 CHAR(64) NOT NULL CHECK (payload_sha256 ~ '^[0-9a-f]{64}$'),
     payload_json JSONB NOT NULL,

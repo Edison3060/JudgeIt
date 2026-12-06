@@ -1,5 +1,5 @@
 {
-  "version": "judgeit.import.s07.test.v0",
+  "version": "rescore.import.s07.test.v0",
   "syntheticOnly": true,
   "trustedScope": [
     "organizationId",
@@ -7,9 +7,9 @@
     "engagementId",
     "issuerNamespace"
   ],
-  "sourceApp": "PLOGIT",
+  "sourceApp": "RESEARCH",
   "positive": {
-    "fixture": "fixtures/plogit-multilog.json",
+    "fixture": "fixtures/research-multilog.json",
     "first": {
       "newSources": 2,
       "omitted": 2,

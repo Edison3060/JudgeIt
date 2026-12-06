@@ -11,19 +11,19 @@ CONTRACTS = ROOT / "contracts"
 FIXTURES = CONTRACTS / "fixtures/session-23"
 sys.path.insert(0, str(ROOT))
 
-from tools.plogit_legacy import ContractError as LegacyError
-from tools.plogit_legacy import ImportContext, stage
+from tools.research_legacy import ContractError as LegacyError
+from tools.research_legacy import ImportContext, stage
 from tools.remediation_contract import ContractError as RemediationError
-from tools.remediation_contract import to_patchit_preview, validate as validate_legacy_remediation
+from tools.remediation_contract import to_resolve_preview, validate as validate_legacy_remediation
 
 
-PLOGIT_INPUT = FIXTURES / "plogit-legacy-synthetic.json"
+RESEARCH_INPUT = FIXTURES / "research-legacy-synthetic.json"
 SOURCE_LOG_ID = "44444444-4444-4444-8444-444444444444"
 SYNTHETIC_SCOPE = ImportContext(
     "11111111-1111-4111-8111-111111111111",
     "66666666-6666-4666-8666-666666666666",
     "77777777-7777-4777-8777-777777777777",
-    "plogit-synthetic",
+    "research-synthetic",
 )
 
 
@@ -35,8 +35,8 @@ def validator(name):
 
 class LegacyEvidenceFixtureTest(unittest.TestCase):
     def test_legacy_shape_retains_ids_and_discloses_absence(self):
-        raw = PLOGIT_INPUT.read_bytes()
-        validator("plogit-legacy-v0.schema.json").validate(json.loads(raw))
+        raw = RESEARCH_INPUT.read_bytes()
+        validator("research-legacy-v0.schema.json").validate(json.loads(raw))
         result = stage(raw, SYNTHETIC_SCOPE)
 
         self.assertEqual(result.context, SYNTHETIC_SCOPE)
@@ -53,7 +53,7 @@ class LegacyEvidenceFixtureTest(unittest.TestCase):
             self.assertEqual(log.log_sha256, hashlib.sha256(log.raw_log_json).hexdigest())
 
     def test_invalid_legacy_inputs_are_rejected_without_changing_the_fixture(self):
-        raw = PLOGIT_INPUT.read_bytes()
+        raw = RESEARCH_INPUT.read_bytes()
         initial = stage(raw, SYNTHETIC_SCOPE)
         cases = {
             "UNSUPPORTED_PRODUCER_VERSION": lambda payload: payload.update(schemaVersion="future"),
@@ -70,10 +70,10 @@ class LegacyEvidenceFixtureTest(unittest.TestCase):
                     stage(json.dumps(payload).encode(), SYNTHETIC_SCOPE)
 
         self.assertEqual(stage(raw, SYNTHETIC_SCOPE), initial)
-        self.assertEqual(PLOGIT_INPUT.read_bytes(), raw)
+        self.assertEqual(RESEARCH_INPUT.read_bytes(), raw)
 
     def test_changed_material_does_not_share_the_original_fingerprint(self):
-        raw = PLOGIT_INPUT.read_bytes()
+        raw = RESEARCH_INPUT.read_bytes()
         changed = raw.replace(b"Sample finding", b"Changed synthetic finding")
         original = stage(raw, SYNTHETIC_SCOPE)
         candidate = stage(changed, SYNTHETIC_SCOPE)
@@ -99,13 +99,13 @@ class RemediationFixtureTest(unittest.TestCase):
         self.assertEqual(task["policyVersion"], "sla/7")
         self.assertEqual(task["timezone"], "Asia/Bangkok")
         with self.assertRaisesRegex(RemediationError, "^UNSUPPORTED_SCHEMA_VERSION$"):
-            to_patchit_preview(raw)
+            to_resolve_preview(raw)
 
     def test_legacy_projection_preserves_ids_assets_vector_and_due_date(self):
-        raw = (FIXTURES / "judgeit-legacy-synthetic.json").read_bytes()
+        raw = (FIXTURES / "rescore-legacy-synthetic.json").read_bytes()
         source = validate_legacy_remediation(raw)
-        projection = json.loads(to_patchit_preview(raw))
-        self.assertEqual(projection["schemaVersion"], "patchit-judgeit/0")
+        projection = json.loads(to_resolve_preview(raw))
+        self.assertEqual(projection["schemaVersion"], "resolve-rescore/0")
         self.assertNotIn("generatedAt", projection)
         self.assertEqual(projection["tenantId"], source["tenantId"])
         self.assertEqual(projection["exportId"], source["exportId"])

@@ -34,7 +34,7 @@ const WORKSPACE = {
           clientId: CLIENT_ID,
           name: 'Initial Engagement',
           sourceEngagementId: null,
-          issuerNamespace: 'plogit',
+          issuerNamespace: 'research',
           sourceLogCount: 0,
           findingCount: 0,
         },
@@ -50,7 +50,7 @@ afterEach(() => {
   window.history.replaceState({}, '', '/')
 })
 
-describe('Production Auth, Workspace switcher, and PLogIt Imports page', () => {
+describe('Production Auth, Workspace switcher, and Research Imports page', () => {
   it('signs in with CSRF bootstrap and loads workspace engagement switcher', async () => {
     window.history.pushState({}, '', '/login')
     const fetchMock = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
@@ -115,7 +115,7 @@ describe('Production Auth, Workspace switcher, and PLogIt Imports page', () => {
     await waitFor(() => expect(window.location.pathname).toBe('/login'))
   })
 
-  it('uploads a PLogIt JSON file on /imports and renders receipt and batch history', async () => {
+  it('uploads a Research JSON file on /imports and renders receipt and batch history', async () => {
     window.history.pushState({}, '', '/imports')
     let uploaded = false
     const fetchMock = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
@@ -168,7 +168,7 @@ describe('Production Auth, Workspace switcher, and PLogIt Imports page', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     render(<App />)
-    expect(await screen.findByRole('heading', { name: 'Import PLogIt evidence' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Import Research evidence' })).toBeTruthy()
     const file = new File(['{"engagementId":12}'], 'q4.audit-evidence.json', { type: 'application/json' })
     const input = document.querySelector('input[type="file"]') as HTMLInputElement
     fireEvent.change(input, { target: { files: [file] } })

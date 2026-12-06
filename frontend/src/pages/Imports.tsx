@@ -96,9 +96,9 @@ export function Imports({ submit }: { submit: (file: File, signal: AbortSignal) 
   }
 
   return <section className="panel">
-    <h1>Import PLogIt evidence</h1>
+    <h1>Import Research evidence</h1>
     <form onSubmit={importFile}>
-      <label htmlFor={fileId}>PLogIt JSON export</label>
+      <label htmlFor={fileId}>Research JSON export</label>
       <input id={fileId} type="file" accept=".json" disabled={pending}
         aria-invalid={invalidFile || undefined} aria-describedby={invalidFile ? errorId : undefined}
         onChange={event => {
@@ -116,7 +116,7 @@ export function Imports({ submit }: { submit: (file: File, signal: AbortSignal) 
       <p role="status">{receipt.counts.repeatedFile ? 'Existing batch reused.' : 'Import recorded.'}</p>
       <dl>
         <dt>Batch ID</dt><dd>{receipt.counts.batchId}</dd>
-        <dt>PLogIt engagement ID</dt><dd>{receipt.sourceEngagementId}</dd>
+        <dt>Research engagement ID</dt><dd>{receipt.sourceEngagementId}</dd>
         <dt>New logs</dt><dd>{receipt.counts.newSourceLogs}</dd>
         <dt>Reused logs</dt><dd>{receipt.counts.reusedSourceLogs}</dd>
         <dt>Omitted upstream</dt><dd>{receipt.counts.unknownOmittedLogs}</dd>

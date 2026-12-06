@@ -1,6 +1,6 @@
 spring:
   application:
-    name: judgeit
+    name: rescore
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
@@ -32,7 +32,7 @@ server:
       timeout: 30m
       cookie:
         http-only: true
-        secure: ${JUDGEIT_COOKIE_SECURE:false}
+        secure: ${RESCORE_COOKIE_SECURE:false}
         same-site: lax
   error:
     include-message: never
@@ -46,6 +46,6 @@ management:
   endpoint:
     health:
       show-details: never
-judgeit:
+rescore:
   cors:
     origins: ${APP_CORS_ORIGINS:}

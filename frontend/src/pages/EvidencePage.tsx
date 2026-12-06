@@ -129,7 +129,7 @@ export function EvidencePage() {
         <p className="eyebrow">AUDIT WORKSPACE</p>
         <h1>Evidence queue</h1>
         <p role="status" className="muted">
-          No evidence loaded. Import a PLogIt JSON export to begin review.
+          No evidence loaded. Import a Research JSON export to begin review.
         </p>
       </section>
     )
@@ -143,7 +143,7 @@ export function EvidencePage() {
             <p className="eyebrow">IMMUTABLE SOURCE EVIDENCE</p>
             <h1 className="!mb-1">Evidence queue</h1>
             <p className="text-sm text-text-muted m-0">
-              Review imported PLogIt logs for <strong className="text-text-strong">{ctx.activeEngagement.name}</strong>{' '}
+              Review imported Research logs for <strong className="text-text-strong">{ctx.activeEngagement.name}</strong>{' '}
               and promote actionable observations to draft findings.
             </p>
           </div>
@@ -151,7 +151,7 @@ export function EvidencePage() {
             to="/imports"
             className="px-3.5 py-2 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover transition-colors"
           >
-            Import PLogIt JSON
+            Import Research JSON
           </Link>
         </div>
 
@@ -192,7 +192,7 @@ export function EvidencePage() {
         ) : items.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border-default p-8 text-center">
             <p role="status" className="text-sm text-text-muted m-0">
-              No evidence matches this filter. Import an approved PLogIt JSON export to populate the queue.
+              No evidence matches this filter. Import an approved Research JSON export to populate the queue.
             </p>
           </div>
         ) : (
@@ -328,7 +328,7 @@ export function EvidencePage() {
                     ) : (
                       <>
                         <p className="text-xs text-text-muted m-0 mb-1.5">
-                          Attachment metadata only. File contents are unavailable in PLogIt JSON exports.
+                          Attachment metadata only. File contents are unavailable in Research JSON exports.
                         </p>
                         <ul className="list-disc pl-5 text-xs text-text-strong m-0">
                           {detail.attachmentFilenames.map((name, idx) => (
