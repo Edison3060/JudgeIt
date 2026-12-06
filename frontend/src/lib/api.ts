@@ -46,6 +46,176 @@ export interface ImportBatchSummary {
   importedAt: string
 }
 
+export type EvidenceDisposition = 'PENDING' | 'REVIEWED' | 'LINKED' | 'NOT_ACTIONABLE'
+
+export interface EvidenceSummary {
+  sourceLogId: string
+  title: string | null
+  activityType: string | null
+  outcome: string | null
+  target: string | null
+  authorName: string | null
+  createdAt: string
+  reviewState: string
+  tags: string[]
+  attachmentFilenames: string[]
+  disposition: EvidenceDisposition
+  dispositionRevision: number
+  linkedFindingCount: number
+  fileSha256: string
+  importedAt: string
+}
+
+export interface DispositionHistoryEntry {
+  revision: number
+  disposition: EvidenceDisposition
+  actorId: string
+  decidedAt: string
+}
+
+export interface LinkedFindingSummary {
+  findingId: string
+  title: string
+  status: string
+}
+
+export interface ProvenanceInfo {
+  batchId: string
+  sourceFilename: string
+  fileSha256: string
+  importedAt: string
+}
+
+export interface EvidenceDetailView {
+  sourceLogId: string
+  engagementId: string
+  title: string | null
+  activityType: string | null
+  outcome: string | null
+  target: string | null
+  toolUsed: string | null
+  authorName: string | null
+  createdAt: string
+  reviewState: string
+  description: string | null
+  result: string | null
+  codeBlock: string | null
+  codeLanguage: string | null
+  tags: string[]
+  attachmentFilenames: string[]
+  disposition: EvidenceDisposition
+  dispositionRevision: number
+  dispositionHistory: DispositionHistoryEntry[]
+  linkedFindings: LinkedFindingSummary[]
+  provenance: ProvenanceInfo
+}
+
+export interface DispositionView {
+  sourceLogId: string
+  disposition: EvidenceDisposition
+  revision: number
+  decidedAt: string
+}
+
+export type FindingStatus = 'DRAFT' | 'IN_REVIEW' | 'FINALIZED' | 'WITHDRAWN'
+export type FindingPriority = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW'
+
+export interface CvssView {
+  standardVersion: string
+  vector: string
+  nomenclature: string
+  baseScore: number
+  score: number
+  severity: string
+  engine: string
+  findingRevision: number
+  recordedAt: string
+}
+
+export interface ReferenceView {
+  type: string
+  identifier: string
+  source: string
+  link: string | null
+  verifiedOn: string
+}
+
+export interface ReviewAuditEntry {
+  revision: number
+  actorId: string
+  priorStatus: string
+  resultStatus: string
+  recordedAt: string
+}
+
+export interface PriorityAuditEntry {
+  findingRevision: number
+  priorPriority: string | null
+  priority: string
+  rationale: string
+  recordedBy: string
+  recordedAt: string
+}
+
+export interface SlaExtensionEntry {
+  revision: number
+  priorDueAt: string
+  dueAt: string
+  actorId: string
+  rationale: string
+  recordedAt: string
+}
+
+export interface SlaView {
+  policyVersion: number
+  priority: string
+  timezone: string
+  startedAt: string
+  originalDueAt: string
+  effectiveDueAt: string
+  extensions: SlaExtensionEntry[]
+}
+
+export interface FindingSummary {
+  findingId: string
+  engagementId: string
+  title: string
+  assetRef: string
+  status: FindingStatus
+  revision: number
+  priority: string | null
+  cvssScore: number | null
+  severity: string | null
+  effectiveDueAt: string | null
+  sourceLogCount: number
+  referenceCount: number
+  createdAt: string
+  updatedAt: string
+}
+
+export interface FindingDetail {
+  findingId: string
+  engagementId: string
+  title: string
+  assetRef: string
+  description: string
+  impact: string
+  remediation: string
+  status: FindingStatus
+  revision: number
+  priority: string | null
+  priorityRationale: string | null
+  sourceLogIds: string[]
+  cvss: CvssView | null
+  references: ReferenceView[]
+  reviewAudit: ReviewAuditEntry[]
+  priorityAudit: PriorityAuditEntry[]
+  sla: SlaView | null
+  createdBy: string
+  createdAt: string
+  updatedAt: string
+}
+
 export class ApiError extends Error {
   readonly status: number
   readonly code?: string
@@ -64,7 +234,7 @@ async function parseError(response: Response): Promise<ApiError> {
   const code = body?.code || body?.error
   const fallback =
     response.status === 409
-      ? 'Conflict: this resource or engagement binding already exists.'
+      ? 'Conflict: this resource or state transition is not allowed.'
       : response.status === 400
         ? 'The request could not be validated. Please check your input.'
         : response.status === 422
@@ -168,4 +338,192 @@ export async function uploadImportFile(
     throw await parseError(response)
   }
   return (await response.json()) as ProductionImportReceipt
+}
+
+export function listEvidence(
+  engagementId: string,
+  disposition?: EvidenceDisposition | '',
+  signal?: AbortSignal,
+): Promise<EvidenceSummary[]> {
+  const query = disposition ? `?disposition=${encodeURIComponent(disposition)}` : ''
+  return apiJson<EvidenceSummary[]>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/evidence${query}`,
+    { signal },
+  )
+}
+
+export function getEvidenceDetail(
+  engagementId: string,
+  sourceLogId: string,
+  signal?: AbortSignal,
+): Promise<EvidenceDetailView> {
+  return apiJson<EvidenceDetailView>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/evidence/${encodeURIComponent(sourceLogId)}`,
+    { signal },
+  )
+}
+
+export function updateEvidenceDisposition(
+  engagementId: string,
+  sourceLogId: string,
+  csrfToken: string,
+  disposition: EvidenceDisposition,
+): Promise<DispositionView> {
+  return apiJson<DispositionView>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/evidence/${encodeURIComponent(sourceLogId)}/disposition`,
+    {
+      method: 'PUT',
+      csrfToken,
+      body: { disposition },
+    },
+  )
+}
+
+export function listFindings(engagementId: string, signal?: AbortSignal): Promise<FindingSummary[]> {
+  return apiJson<FindingSummary[]>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings`,
+    { signal },
+  )
+}
+
+export function createFinding(
+  engagementId: string,
+  csrfToken: string,
+  input: {
+    title: string
+    assetRef: string
+    description: string
+    impact: string
+    remediation: string
+    sourceLogIds: string[]
+    cvssVector?: string
+    priority?: string
+    priorityRationale?: string
+  },
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings`,
+    {
+      method: 'POST',
+      csrfToken,
+      body: input,
+    },
+  )
+}
+
+export function getFinding(
+  engagementId: string,
+  findingId: string,
+  signal?: AbortSignal,
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings/${encodeURIComponent(findingId)}`,
+    { signal },
+  )
+}
+
+export function updateDraftFinding(
+  engagementId: string,
+  findingId: string,
+  csrfToken: string,
+  input: {
+    title: string
+    assetRef: string
+    description: string
+    impact: string
+    remediation: string
+    sourceLogIds: string[]
+  },
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings/${encodeURIComponent(findingId)}`,
+    {
+      method: 'PUT',
+      csrfToken,
+      body: input,
+    },
+  )
+}
+
+export function recordFindingCvss(
+  engagementId: string,
+  findingId: string,
+  csrfToken: string,
+  vector: string,
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings/${encodeURIComponent(findingId)}/cvss`,
+    {
+      method: 'PUT',
+      csrfToken,
+      body: { vector },
+    },
+  )
+}
+
+export function addFindingReference(
+  engagementId: string,
+  findingId: string,
+  csrfToken: string,
+  type: 'CVE' | 'CWE' | 'OWASP',
+  identifier: string,
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings/${encodeURIComponent(findingId)}/references`,
+    {
+      method: 'POST',
+      csrfToken,
+      body: { type, identifier },
+    },
+  )
+}
+
+export function overrideFindingPriority(
+  engagementId: string,
+  findingId: string,
+  csrfToken: string,
+  priority: FindingPriority,
+  rationale: string,
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings/${encodeURIComponent(findingId)}/priority`,
+    {
+      method: 'PUT',
+      csrfToken,
+      body: { priority, rationale },
+    },
+  )
+}
+
+export function transitionFindingStatus(
+  engagementId: string,
+  findingId: string,
+  csrfToken: string,
+  targetStatus: FindingStatus,
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings/${encodeURIComponent(findingId)}/transition`,
+    {
+      method: 'POST',
+      csrfToken,
+      body: { targetStatus },
+    },
+  )
+}
+
+export function extendFindingSla(
+  engagementId: string,
+  findingId: string,
+  csrfToken: string,
+  dueAt: string,
+  rationale: string,
+): Promise<FindingDetail> {
+  return apiJson<FindingDetail>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/findings/${encodeURIComponent(findingId)}/sla/extensions`,
+    {
+      method: 'POST',
+      csrfToken,
+      body: { dueAt, rationale },
+    },
+  )
 }

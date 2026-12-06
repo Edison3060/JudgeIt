@@ -3,6 +3,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
 import { loadSession, revokeSession, type SessionResult, type Viewer } from './lib/auth'
 import { WorkspaceProvider } from './lib/workspace'
+import { EvidencePage } from './pages/EvidencePage'
+import { FindingDetailPage } from './pages/FindingDetailPage'
+import { FindingsPage } from './pages/FindingsPage'
 import { ImportsPage } from './pages/ImportsPage'
 import { Login } from './pages/Login'
 import { Register } from './pages/Register'
@@ -109,8 +112,10 @@ export function App() {
         />
         <Route path="/register" element={<Register session={session} />} />
         <Route element={<PrivateRoutes session={session} retry={retry} signOut={signOut} />}>
-          <Route path="/evidence" element={<EmptyPage title="Evidence queue" description="No evidence loaded. Import a PLogIt JSON export to begin review." />} />
-          <Route path="/findings" element={<EmptyPage title="Findings" description="No findings have been loaded." />} />
+          <Route path="/evidence" element={<EvidencePage />} />
+          <Route path="/evidence/:sourceLogId" element={<EvidencePage />} />
+          <Route path="/findings" element={<FindingsPage />} />
+          <Route path="/findings/:findingId" element={<FindingDetailPage />} />
           <Route path="/reports" element={<EmptyPage title="Reports" description="No reviewed reports are available." />} />
           <Route path="/imports" element={<ImportsPage />} />
         </Route>
