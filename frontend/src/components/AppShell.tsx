@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { Viewer } from '../lib/auth'
 import { useTheme } from '../lib/theme'
+import { useWorkspace } from '../lib/workspace'
 
 const SUITE_LINKS = [
   { name: 'PLogIt', subtitle: 'Logging', href: 'https://plogit.weilong.dev', current: false },
@@ -26,8 +27,15 @@ export function AppShell({ viewer, onSignOut }: {
   const location = useLocation()
   const navigate = useNavigate()
   const { theme, toggleTheme } = useTheme()
+  const workspaceCtx = useWorkspace()
   const [signingOut, setSigningOut] = useState(false)
   const [logoutError, setLogoutError] = useState(false)
+
+  const [createMode, setCreateMode] = useState<'none' | 'client' | 'engagement'>('none')
+  const [newName, setNewName] = useState('')
+  const [targetClientId, setTargetClientId] = useState('')
+  const [createError, setCreateError] = useState('')
+  const [creating, setCreating] = useState(false)
 
   useEffect(() => {
     main.current?.focus()
@@ -43,6 +51,49 @@ export function AppShell({ viewer, onSignOut }: {
     else setLogoutError(true)
   }
 
+  function openCreate(mode: 'client' | 'engagement') {
+    setCreateError('')
+    setNewName('')
+    if (mode === 'engagement') {
+      const defaultClient =
+        workspaceCtx?.activeClient?.clientId
+        ?? workspaceCtx?.workspace?.clients[0]?.clientId
+        ?? ''
+      setTargetClientId(defaultClient)
+    }
+    setCreateMode(mode)
+  }
+
+  async function handleCreateSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!workspaceCtx || creating) return
+    const trimmed = newName.trim()
+    if (!trimmed) {
+      setCreateError('Please enter a name.')
+      return
+    }
+    setCreating(true)
+    setCreateError('')
+    try {
+      if (createMode === 'client') {
+        await workspaceCtx.addClient(trimmed)
+      } else if (createMode === 'engagement') {
+        if (!targetClientId) {
+          setCreateError('Select a client first.')
+          setCreating(false)
+          return
+        }
+        await workspaceCtx.addEngagement({ clientId: targetClientId, name: trimmed })
+      }
+      setCreateMode('none')
+      setNewName('')
+    } catch (err) {
+      setCreateError(err instanceof Error ? err.message : 'Unable to save changes.')
+    } finally {
+      setCreating(false)
+    }
+  }
+
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
       isActive
@@ -51,6 +102,8 @@ export function AppShell({ viewer, onSignOut }: {
     }`
 
   const initial = (viewer.displayName.trim().charAt(0) || 'A').toUpperCase()
+  const clients = workspaceCtx?.workspace?.clients ?? []
+  const hasRealWorkspace = Boolean(workspaceCtx?.workspace)
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-bg-app text-text">
@@ -66,7 +119,7 @@ export function AppShell({ viewer, onSignOut }: {
             <div className="min-w-0">
               <div className="font-semibold text-base leading-none tracking-tight text-white truncate">JudgeIt</div>
               <div className="text-[10px] text-white/55 uppercase tracking-wider mt-1 truncate">
-                Auditor workspace
+                {workspaceCtx?.workspace?.organizationName ?? 'Auditor workspace'}
               </div>
             </div>
           </div>
@@ -101,6 +154,7 @@ export function AppShell({ viewer, onSignOut }: {
           <NavLink to="/evidence" className={navClass}>Evidence queue</NavLink>
           <NavLink to="/findings" className={navClass}>Findings</NavLink>
           <NavLink to="/reports" className={navClass}>Reports</NavLink>
+          <NavLink to="/imports" className={navClass}>Imports</NavLink>
         </nav>
 
         <div className="hidden md:block px-3 py-3 border-t border-white/10">
@@ -159,18 +213,107 @@ export function AppShell({ viewer, onSignOut }: {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="hidden md:flex sticky top-0 z-20 bg-bg-canvas border-b border-border-subtle h-16 items-center px-6 justify-between gap-4">
-          <div className="flex items-center gap-2 min-w-0">
+        <header className="sticky top-0 z-20 bg-bg-canvas border-b border-border-subtle px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <span className="text-sm font-semibold text-text-strong truncate">
               {pageLabel(location.pathname)}
             </span>
           </div>
-          <div className="flex items-center gap-3 text-xs text-text-muted shrink-0">
-            <span className="px-2.5 py-1 rounded-full bg-bg-inset text-text-muted font-medium">
-              CVSS v4.0 · Immutable Evidence
-            </span>
-          </div>
+
+          {hasRealWorkspace && workspaceCtx && (
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <label className="flex items-center gap-2 text-xs text-text-muted min-w-0">
+                <span className="sr-only">Active engagement</span>
+                <select
+                  aria-label="Active engagement"
+                  value={workspaceCtx.activeEngagement?.engagementId ?? ''}
+                  onChange={e => workspaceCtx.selectEngagement(e.target.value)}
+                  className="bg-bg-card border border-border-default rounded-lg px-2.5 py-1.5 text-xs font-medium text-text-strong max-w-[14rem] sm:max-w-xs truncate"
+                >
+                  {clients.map(client => (
+                    <optgroup key={client.clientId} label={client.name}>
+                      {client.engagements.map(eng => (
+                        <option key={eng.engagementId} value={eng.engagementId}>
+                          {eng.name} ({eng.sourceLogCount} logs · {eng.findingCount} findings)
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                onClick={() => openCreate('engagement')}
+                className="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-border-default bg-bg-card text-text-strong hover:bg-bg-inset transition-colors"
+              >
+                + Engagement
+              </button>
+              <button
+                type="button"
+                onClick={() => openCreate('client')}
+                className="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-border-default bg-bg-card text-text-muted hover:text-text-strong hover:bg-bg-inset transition-colors"
+              >
+                + Client
+              </button>
+            </div>
+          )}
         </header>
+
+        {createMode !== 'none' && (
+          <div className="bg-bg-card border-b border-border-subtle px-4 md:px-6 py-3">
+            <form onSubmit={handleCreateSubmit} className="max-w-3xl flex flex-wrap items-end gap-3">
+              {createMode === 'engagement' && (
+                <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
+                  Client
+                  <select
+                    value={targetClientId}
+                    onChange={e => setTargetClientId(e.target.value)}
+                    className="bg-bg-canvas border border-border-default rounded-lg px-2.5 py-1.5 text-sm text-text-strong"
+                  >
+                    {clients.map(client => (
+                      <option key={client.clientId} value={client.clientId}>
+                        {client.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <label className="flex flex-col gap-1 text-xs font-medium text-text-strong flex-1 min-w-[12rem]">
+                {createMode === 'client' ? 'New client name' : 'New engagement name'}
+                <input
+                  type="text"
+                  value={newName}
+                  onChange={e => setNewName(e.target.value)}
+                  required
+                  maxLength={160}
+                  placeholder={createMode === 'client' ? 'e.g. Contoso Ltd' : 'e.g. Q4 External Pentest'}
+                  className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
+                />
+              </label>
+              <div className="flex items-center gap-2">
+                <button
+                  type="submit"
+                  disabled={creating}
+                  className="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover disabled:opacity-50 transition-colors"
+                >
+                  {creating ? 'Saving…' : 'Create'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCreateMode('none')}
+                  className="px-3 py-1.5 rounded-lg text-sm font-medium border border-border-default bg-bg-canvas text-text-muted hover:text-text-strong transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+              {createError && (
+                <p role="alert" className="w-full text-xs text-danger font-medium m-0">
+                  {createError}
+                </p>
+              )}
+            </form>
+          </div>
+        )}
 
         <main id="main" tabIndex={-1} ref={main} className="flex-1 p-4 md:p-6 lg:p-8 min-w-0">
           {logoutError && (
