@@ -4,23 +4,15 @@ import { AppShell } from './components/AppShell'
 import { loadSession, revokeSession, type SessionResult, type Viewer } from './lib/auth'
 import { WorkspaceProvider } from './lib/workspace'
 import { EvidencePage } from './pages/EvidencePage'
+import { ExportsPage } from './pages/ExportsPage'
 import { FindingDetailPage } from './pages/FindingDetailPage'
 import { FindingsPage } from './pages/FindingsPage'
 import { ImportsPage } from './pages/ImportsPage'
 import { Login } from './pages/Login'
 import { Register } from './pages/Register'
+import { ReportsPage } from './pages/ReportsPage'
 
 type ClientState = SessionResult | { kind: 'loading' }
-
-function EmptyPage({ title, description }: { title: string; description: string }) {
-  return (
-    <section className="panel">
-      <p className="eyebrow">AUDIT WORKSPACE</p>
-      <h1>{title}</h1>
-      <p role="status" className="muted">{description}</p>
-    </section>
-  )
-}
 
 function PrivateRoutes({ session, retry, signOut }: {
   session: ClientState
@@ -116,8 +108,9 @@ export function App() {
           <Route path="/evidence/:sourceLogId" element={<EvidencePage />} />
           <Route path="/findings" element={<FindingsPage />} />
           <Route path="/findings/:findingId" element={<FindingDetailPage />} />
-          <Route path="/reports" element={<EmptyPage title="Reports" description="No reviewed reports are available." />} />
+          <Route path="/reports" element={<ReportsPage />} />
           <Route path="/imports" element={<ImportsPage />} />
+          <Route path="/exports" element={<ExportsPage />} />
         </Route>
         <Route path="/" element={<Navigate to="/evidence" replace />} />
         <Route

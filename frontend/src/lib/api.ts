@@ -527,3 +527,104 @@ export function extendFindingSla(
     },
   )
 }
+
+export interface ReportSummary {
+  reportId: string
+  engagementId: string
+  title: string
+  status: 'DRAFT' | 'APPROVED'
+  findingCount: number
+  contentSha256: string
+  createdBy: string
+  approvedBy: string | null
+  createdAt: string
+  approvedAt: string | null
+}
+
+export interface RemediationExportSummary {
+  exportId: string
+  engagementId: string
+  schemaVersion: string
+  taskCount: number
+  payloadSha256: string
+  exportedBy: string
+  exportedAt: string
+}
+
+export function listReports(engagementId: string, signal?: AbortSignal): Promise<ReportSummary[]> {
+  return apiJson<ReportSummary[]>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/reports`,
+    { signal },
+  )
+}
+
+export function generateReport(
+  engagementId: string,
+  csrfToken: string,
+  input: {
+    title?: string
+    executiveSummary?: string
+    scope?: string
+    methodology?: string
+    limitations?: string
+  },
+): Promise<ReportSummary> {
+  return apiJson<ReportSummary>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/reports`,
+    {
+      method: 'POST',
+      csrfToken,
+      body: input,
+    },
+  )
+}
+
+export function approveReport(
+  engagementId: string,
+  reportId: string,
+  csrfToken: string,
+): Promise<ReportSummary> {
+  return apiJson<ReportSummary>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/reports/${encodeURIComponent(reportId)}/approve`,
+    {
+      method: 'POST',
+      csrfToken,
+    },
+  )
+}
+
+export function reportPdfUrl(engagementId: string, reportId: string): string {
+  return `/api/v1/engagements/${encodeURIComponent(engagementId)}/reports/${encodeURIComponent(reportId)}/pdf`
+}
+
+export function listExports(
+  engagementId: string,
+  signal?: AbortSignal,
+): Promise<RemediationExportSummary[]> {
+  return apiJson<RemediationExportSummary[]>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/exports`,
+    { signal },
+  )
+}
+
+export function createRemediationExport(
+  engagementId: string,
+  csrfToken: string,
+  input: { producerNamespace?: string; recipientTenantId?: string },
+): Promise<RemediationExportSummary> {
+  return apiJson<RemediationExportSummary>(
+    `/api/v1/engagements/${encodeURIComponent(engagementId)}/exports/remediation`,
+    {
+      method: 'POST',
+      csrfToken,
+      body: {
+        producerNamespace: input.producerNamespace?.trim() || undefined,
+        recipientTenantId: input.recipientTenantId?.trim() || undefined,
+      },
+    },
+  )
+}
+
+export function remediationExportDownloadUrl(engagementId: string, exportId: string): string {
+  return `/api/v1/engagements/${encodeURIComponent(engagementId)}/exports/${encodeURIComponent(exportId)}/download`
+}
