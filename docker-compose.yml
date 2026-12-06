@@ -49,7 +49,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
 
   frontend:
     profiles: ["app"]
@@ -59,7 +59,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "5173:80"                    # static build served by nginx on :80
+      - "127.0.0.1:5173:8080"        # static build served by non-root nginx on :8080
 
 volumes:
   pgdata:
