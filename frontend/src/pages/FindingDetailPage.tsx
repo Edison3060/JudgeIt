@@ -492,7 +492,7 @@ export function FindingDetailPage() {
             <h2 className="!mt-0 mb-2">Priority Override</h2>
             <p className="text-xs text-text-muted mb-2">
               Current priority: <strong className="text-text-strong">{finding.priority ?? 'Not set'}</strong>
-              {finding.priorityRationale ? ` — ${finding.priorityRationale}` : ''}
+              {finding.priorityRationale ? `: ${finding.priorityRationale}` : ''}
             </p>
             {finding.status !== 'FINALIZED' && finding.status !== 'WITHDRAWN' && (
               <form onSubmit={handleOverridePriority} className="flex flex-col gap-2">
