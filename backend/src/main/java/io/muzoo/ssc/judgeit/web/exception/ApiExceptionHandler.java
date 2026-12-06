@@ -8,6 +8,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -19,7 +21,9 @@ public class ApiExceptionHandler {
     @ExceptionHandler({
             HttpMessageNotReadableException.class,
             MethodArgumentTypeMismatchException.class,
-            MethodArgumentNotValidException.class
+            MethodArgumentNotValidException.class,
+            MaxUploadSizeExceededException.class,
+            MissingServletRequestPartException.class
     })
     public ResponseEntity<ApiEnvelope<Void>> invalidRequest(Exception ignored) {
         return safe(ApiErrorKind.BAD_REQUEST);
