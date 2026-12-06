@@ -1,24 +1,154 @@
 # JudgeIt
 
-**Phase 12 status: release on hold.** This branch contains a runnable Spring Boot backend with a PostgreSQL bootstrap migration, a React/Vite client, and CI. The backend exposes `/api/health` and denies other requests. The branch also contains isolated implementations and tests for evidence provenance, findings, CVSS, SLA, report review, and one-way remediation JSON. Protected product workflows and authentic cross-app handoffs still require acceptance. See the [current handoff](docs/junior-execution/SESSION-HANDOFF.md) and [release runbook](docs/operations/release-handoff.md).
+A web application for security assessors and auditors to ingest raw penetration-test evidence, triage and promote logs into formal findings, score severity with **CVSS v4.0**, attach CVE/CWE/OWASP references, generate approved PDF assessment reports, and export structured remediation tasks downstream.
 
-This repository is the independent **JudgeIt application** in the RES suite. It is intentionally separate from the master planning repository and the other application codebases. Each app owns its own database, and the approved baseline exchanges JSON **offline and one-way**.
+JudgeIt is Stage 2 of a four-application security operations suite:
 
-## Session 01 policy smoke test
+```mermaid
+flowchart LR
+    A["1. PLogIt (Pentest Logging)\ncapture activity\n+ evidence pack"] -->|"JSON export"| B["2. JudgeIt (Audit & Triage)\nCVSS v4.0, findings,\nPDF reports"]
+    B -->|"judgeit-remediation/1"| C["3. PatchIt (Remediation)\nassets, tickets, SLAs,\nretest verification"]
+    C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
+```
 
-With a Java 21 JDK installed, run `sh scripts/test-session-01.sh` from the repository root. The script compiles the isolated policy classes and synthetic fixtures in a temporary directory; it does not start a server, use customer data or connect to PostgreSQL. The 2026-11-06 local run passed 37 domain policy assertions and 16 provisional offline-adapter assertions. See [Session 01 contracts](docs/junior-execution/SESSION-01-CONTRACTS.md), [provisional external-app assumptions](docs/junior-execution/EXTERNAL-APP-ASSUMPTIONS.md) and [handoff](docs/junior-execution/SESSION-HANDOFF.md) for remaining integration acceptance gates.
+- **Live Suite**: [PLogIt](https://plogit.weilong.dev) · [JudgeIt](https://judgeit.weilong.dev) · [PatchIt](https://patchit.weilong.dev) · [GaugeIt](https://gaugeit.weilong.dev)
 
-## Session 02 synthetic import and decision contract checks
+While **PLogIt** captures raw operator activity without judgment, **JudgeIt** is where technical judgment happens: evidence is reviewed, deduplicated, linked to findings, scored with CVSS v4.0, assigned SLA deadlines, approved into client-ready PDF reports, and handed off to **PatchIt** as an immutable `judgeit-remediation/1` task bundle.
 
-With Python 3.13, JDK21 and `jsonschema==4.26.0`, run `sh scripts/test-session-01.sh` then `sh scripts/test-session-02.sh` at repository root. The second script runs 14 Python unit test methods and checks two Draft 2020-12 schemas against three **synthetic** fixtures. The Session 02 GitHub Actions workflow pins external actions to immutable SHAs and exercises both sessions on PRs/pushes; GitHub Actions [run 42228354311](https://github.com/Edison3060/JudgeIt/actions/runs/42228354311) completed successfully on commit `77dc062`, including the Session 01 JDK21 suite and all 14 Python tests; rerun checks for later commits separately. The PLogIt consumer parser has a 2 MB bound and rejects unsupported states, duplicate UUIDs, unsafe filenames and unversioned contract violations, but cannot read image attachment bytes because the real producer does not include them.
+<p align="center">
+  <img src=".github/assets/login.png" width="900" alt="JudgeIt sign-in page with email authentication and light/dark theme toggle" />
+</p>
 
-The six-owner decision register is a reviewable proposal, not actual owner-approved product policy. A JSON status field labelled APPROVED never suffices to unlock a migration: an independent trusted approval reference is required. [Draft Phase 01 PR #1](https://github.com/Edison3060/JudgeIt/pull/1) tracks that phase’s acceptance debt.
+## What it does
 
-## Start here
+JudgeIt organizes work by **Organization → Client → Engagement**, automatically provisioning a default workspace for new accounts so assessors can start importing evidence immediately.
 
-1. Read [local planning guide](planning/README.md) and the [full 240-task Junior roadmap](planning/RES-application-plan/JudgeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/README.md).
-2. Review the [current suite research](planning/RES-application-plan/Suite%20-%20Research%20Refresh%202026-11-02.md), the [master specification](planning/RES-application-plan/Suite%20-%20Master%20Spec.md), and [unresolved scoping choices](planning/RES-application-plan/Suite%20-%20To%20Be%20Scoped.md).
-3. Read the application's Product Spec, Build Plan, HANDOFF, rules and complete Junior roadmap before writing code.
-4. Follow the [Builder Lead playbook](https://github.com/Edison3060/JudgeIt/blob/control/session-state/docs/junior-execution/BUILDER-LEAD-PLAYBOOK.md) and read the [live session controller](https://github.com/Edison3060/JudgeIt/blob/control/session-state/docs/junior-execution/SESSION-CONTROL.md) before taking an assignment. Production deployments require separate approval.
+### 1. Evidence import from PLogIt
 
-The root `Caddyfile` and `docker-compose*.yml` are deployment scaffolding. Use the release runbook for disposable local checks and the evidence required for private HTTPS staging.
+Assessors upload JSON evidence exports produced by PLogIt directly into an engagement. JudgeIt validates the bundle, deduplicates logs by content hash and source ID, records an immutable import batch receipt, and queues every imported log for triage.
+
+<p align="center">
+  <img src=".github/assets/imports.png" width="900" alt="JudgeIt Imports view showing PLogIt JSON upload and immutable import batch history" />
+</p>
+
+### 2. Evidence queue & triage
+
+Imported logs appear in a filterable evidence queue (`UNTRIAGED`, `KEPT`, `DISMISSED`). Assessors inspect each log's command output, target, and notes, set its disposition, and promote confirmed issues directly into formal findings while preserving full provenance links back to the original `sourceLogId`s.
+
+<p align="center">
+  <img src=".github/assets/evidence.png" width="900" alt="JudgeIt Evidence queue showing imported PLogIt logs ready for triage and promotion to findings" />
+</p>
+
+### 3. Finding authoring, CVSS v4.0 & lifecycle
+
+Findings move through a strict server-enforced workflow (`DRAFT → IN_REVIEW → FINALIZED`, or `WITHDRAWN`). Every finding carries an affected `assetRef`, description, impact, remediation guidance, linked evidence logs, standard references (`CVE`, `CWE`, `OWASP`), an automatic **CVSS v4.0** score and severity rating, priority overrides with mandatory rationale, and SLA due dates derived from severity policy.
+
+<p align="center">
+  <img src=".github/assets/findings.png" width="900" alt="JudgeIt Findings workspace listing active security findings with CVSS v4.0 scores, severity badges, and statuses" />
+</p>
+
+<p align="center">
+  <img src=".github/assets/finding-detail.png" width="900" alt="JudgeIt Finding detail page showing CVSS v4.0 vector calculation (9.3 CRITICAL), CWE-89 reference, and finalized lifecycle state" />
+</p>
+
+| Status | Allowed Transitions | Requirements |
+|---|---|---|
+| `DRAFT` | `IN_REVIEW`, `WITHDRAWN` | Title, asset reference, description, impact, remediation, and linked evidence |
+| `IN_REVIEW` | `FINALIZED`, `DRAFT`, `WITHDRAWN` | CVSS v4.0 assessment and SLA deadline required before finalizing |
+| `FINALIZED` | `WITHDRAWN` | Immutable content; eligible for PDF reports and remediation exports |
+
+### 4. Approved PDF reports & remediation handoff to PatchIt
+
+Once findings are finalized, assessors generate a structured assessment report (executive summary, scope, methodology, limitations, and finalized findings), approve it, and download a formatted **PDF report** (`OpenHTMLtoPDF`).
+
+To hand off remediation work to engineering teams, JudgeIt generates a signed-hash **`judgeit-remediation/1` JSON export** containing finalized findings, CVSS v4.0 metadata, remediation guidance, and UTC SLA deadlines — ready for direct import into **[PatchIt](https://patchit.weilong.dev)**.
+
+<p align="center">
+  <img src=".github/assets/reports.png" width="900" alt="JudgeIt Reports view showing approved PDF assessment reports ready for download" />
+</p>
+
+<p align="center">
+  <img src=".github/assets/exports.png" width="900" alt="JudgeIt Remediation Exports view showing judgeit-remediation/1 bundles ready for PatchIt handoff" />
+</p>
+
+## Architecture
+
+JudgeIt separates its React + Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`), served under a single origin via nginx and an optional Caddy HTTPS proxy.
+
+```mermaid
+flowchart TD
+    Browser["Browser\nReact SPA (Vite + Tailwind)"] -->|"same-origin HTTPS"| Proxy
+    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS · SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
+    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nJDBC · Flyway · CVSS v4.0 Engine"]
+    Backend --> DB[("PostgreSQL 16")]
+```
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Backend | Spring Boot 3.5, Java 21, Maven, Spring JDBC |
+| Persistence | PostgreSQL 16, Flyway migrations |
+| Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, mutation/auth rate limiting |
+| Scoring & Reporting | Native CVSS v4.0 calculator, OpenHTMLtoPDF (PDF reports), Jackson (`judgeit-remediation/1` JSON) |
+| Frontend | React 18, Vite 6, TypeScript, Tailwind CSS 3.4 |
+| Containers & TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
+| CI/CD | GitHub Actions with PostgreSQL integration tests, Vitest + Playwright checks, Semgrep SAST, Trivy (FS + container scans), SSH CD |
+
+## Security
+
+- **Organization-scoped isolation**: Every client, engagement, evidence item, finding, report, and export query is scoped to the authenticated user's `organization_id` on the server.
+- **Anti-enumeration auth & rate limiting**: Registration returns a generic `202 Accepted` without revealing existing emails; login returns a single generic failure; `SessionMutationGate` enforces per-session/IP mutation and auth throttling (`429 Too Many Requests`).
+- **CSRF & browser defenses**: Synchronizer CSRF tokens (`X-CSRF-Token`) required on all state-changing requests; strict nginx Content Security Policy, `X-Frame-Options: DENY`, and `server_tokens off`.
+- **Immutable provenance**: Imported PLogIt payloads, finalized findings, approved reports, and remediation exports store SHA-256 digests and resist silent tampering.
+
+## Running it locally
+
+Docker and Docker Compose are the only prerequisites:
+
+```bash
+# 1. Configure environment variables
+cp .env.example .env
+# Edit .env and set POSTGRES_PASSWORD and APP_SESSION_SECRET
+
+# 2. Start PostgreSQL, backend, and frontend
+docker compose --profile app up --build
+```
+
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:8080`
+- PostgreSQL: `127.0.0.1:5432`
+
+For direct local development, run `docker compose up -d db`, then `mvn spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
+
+## Production HTTPS
+
+Enable the opt-in Caddy `tls` profile in `.env` on your deployment host:
+
+```dotenv
+APP_ENABLE_TLS=true
+APP_DOMAIN=judgeit.example.com
+ACME_EMAIL=admin@example.com
+```
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app --profile tls up -d --build
+```
+
+If an external host proxy handles TLS, keep `APP_ENABLE_TLS=false` and route `/api/*` unchanged to the loopback backend port and all other paths to the frontend nginx container.
+
+## Continuous integration
+
+Every push runs backend JUnit/PostgreSQL tests, frontend ESLint/TypeScript/Vitest/Vite builds, Semgrep SAST, Trivy dependency and container image vulnerability scans, and automated SSH host-key pinned deployment on `main`.
+
+## Project layout
+
+| Path | Description |
+|---|---|
+| `backend/` | Spring Boot API, CVSS v4.0 engine, PDF report generator, Flyway migrations, tests |
+| `frontend/` | React 18 + Vite 6 + TypeScript + Tailwind CSS SPA |
+| `contracts/` | JSON schema specifications for PLogIt import and `judgeit-remediation/1` export |
+| `docker-compose.yml` / `docker-compose.prod.yml` | Development and production Compose stacks |
+| `Caddyfile` | Optional production HTTPS proxy and security headers |
+| `.env.example` | Documented environment template |
+| `.github/workflows/` | CI/CD pipeline (tests, Semgrep, Trivy, container scans, SSH CD) |
