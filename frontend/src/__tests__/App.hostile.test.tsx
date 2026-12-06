@@ -21,7 +21,7 @@ describe('Session 06 protected shell hostile synthetic fixtures', () => {
       expect(await screen.findByRole('heading', { name: 'Audit evidence with a clear chain of custody' })).toBeTruthy()
       expect(window.location.pathname).toBe('/login')
       expect(screen.queryByRole('heading', { name: 'Evidence queue' })).toBeNull()
-      expect(screen.getByText(/Sign-in is not enabled yet/)).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy()
       expect(fetchMock.mock.calls[0][1]).toMatchObject({ credentials: 'same-origin', cache: 'no-store' })
     })
   }
