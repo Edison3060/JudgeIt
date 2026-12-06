@@ -2,7 +2,7 @@
 
 A web application for security assessors and auditors to ingest raw penetration-test evidence, triage and promote logs into formal findings, score severity with **CVSS v4.0**, attach CVE/CWE/OWASP references, generate approved PDF assessment reports, and export structured remediation tasks downstream.
 
-JudgeIt is Stage 2 of a four-application security operations suite:
+JudgeIt is stage 2 of a four-application security operations suite:
 
 ```mermaid
 flowchart LR
@@ -11,7 +11,7 @@ flowchart LR
     C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
 ```
 
-- **Live Suite**: [PLogIt](https://plogit.weilong.dev) · [JudgeIt](https://judgeit.weilong.dev) · [PatchIt](https://patchit.weilong.dev) · [GaugeIt](https://gaugeit.weilong.dev)
+- **Live suite**: [PLogIt](https://plogit.weilong.dev) | [JudgeIt](https://judgeit.weilong.dev) | [PatchIt](https://patchit.weilong.dev) | [GaugeIt](https://gaugeit.weilong.dev)
 
 While **PLogIt** captures raw operator activity without judgment, **JudgeIt** is where technical judgment happens: evidence is reviewed, deduplicated, linked to findings, scored with CVSS v4.0, assigned SLA deadlines, approved into client-ready PDF reports, and handed off to **PatchIt** as an immutable `judgeit-remediation/1` task bundle.
 
@@ -21,7 +21,7 @@ While **PLogIt** captures raw operator activity without judgment, **JudgeIt** is
 
 ## What it does
 
-JudgeIt organizes work by **Organization → Client → Engagement**, automatically provisioning a default workspace for new accounts so assessors can start importing evidence immediately.
+JudgeIt organizes work by **Organization -> Client -> Engagement**, automatically provisioning a default workspace for new accounts so assessors can start importing evidence right away.
 
 ### 1. Evidence import from PLogIt
 
@@ -31,17 +31,17 @@ Assessors upload JSON evidence exports produced by PLogIt directly into an engag
   <img src=".github/assets/imports.png" width="900" alt="JudgeIt Imports view showing PLogIt JSON upload and immutable import batch history" />
 </p>
 
-### 2. Evidence queue & triage
+### 2. Evidence queue and triage
 
-Imported logs appear in a filterable evidence queue (`UNTRIAGED`, `KEPT`, `DISMISSED`). Assessors inspect each log's command output, target, and notes, set its disposition, and promote confirmed issues directly into formal findings while preserving full provenance links back to the original `sourceLogId`s.
+Imported logs appear in a filterable evidence queue (`UNTRIAGED`, `KEPT`, `DISMISSED`). Assessors inspect each log's command output, target, and notes, set its disposition, and promote confirmed issues into formal findings while preserving provenance links back to the original `sourceLogId` values.
 
 <p align="center">
   <img src=".github/assets/evidence.png" width="900" alt="JudgeIt Evidence queue showing imported PLogIt logs ready for triage and promotion to findings" />
 </p>
 
-### 3. Finding authoring, CVSS v4.0 & lifecycle
+### 3. Finding authoring, CVSS v4.0, and lifecycle
 
-Findings move through a strict server-enforced workflow (`DRAFT → IN_REVIEW → FINALIZED`, or `WITHDRAWN`). Every finding carries an affected `assetRef`, description, impact, remediation guidance, linked evidence logs, standard references (`CVE`, `CWE`, `OWASP`), an automatic **CVSS v4.0** score and severity rating, priority overrides with mandatory rationale, and SLA due dates derived from severity policy.
+Findings move through a strict server-enforced workflow (`DRAFT -> IN_REVIEW -> FINALIZED`, or `WITHDRAWN`). Every finding carries an affected `assetRef`, description, impact, remediation guidance, linked evidence logs, standard references (`CVE`, `CWE`, `OWASP`), an automatic **CVSS v4.0** score and severity rating, priority overrides with mandatory rationale, and SLA due dates derived from severity policy.
 
 <p align="center">
   <img src=".github/assets/findings.png" width="900" alt="JudgeIt Findings workspace listing active security findings with CVSS v4.0 scores, severity badges, and statuses" />
@@ -51,17 +51,17 @@ Findings move through a strict server-enforced workflow (`DRAFT → IN_REVIEW �
   <img src=".github/assets/finding-detail.png" width="900" alt="JudgeIt Finding detail page showing CVSS v4.0 vector calculation (9.3 CRITICAL), CWE-89 reference, and finalized lifecycle state" />
 </p>
 
-| Status | Allowed Transitions | Requirements |
+| Status | Allowed transitions | Requirements |
 |---|---|---|
 | `DRAFT` | `IN_REVIEW`, `WITHDRAWN` | Title, asset reference, description, impact, remediation, and linked evidence |
 | `IN_REVIEW` | `FINALIZED`, `DRAFT`, `WITHDRAWN` | CVSS v4.0 assessment and SLA deadline required before finalizing |
 | `FINALIZED` | `WITHDRAWN` | Immutable content; eligible for PDF reports and remediation exports |
 
-### 4. Approved PDF reports & remediation handoff to PatchIt
+### 4. Approved PDF reports and remediation handoff to PatchIt
 
 Once findings are finalized, assessors generate a structured assessment report (executive summary, scope, methodology, limitations, and finalized findings), approve it, and download a formatted **PDF report** (`OpenHTMLtoPDF`).
 
-To hand off remediation work to engineering teams, JudgeIt generates a signed-hash **`judgeit-remediation/1` JSON export** containing finalized findings, CVSS v4.0 metadata, remediation guidance, and UTC SLA deadlines — ready for direct import into **[PatchIt](https://patchit.weilong.dev)**.
+To hand off remediation work to engineering teams, JudgeIt generates a SHA-256-digested **`judgeit-remediation/1` JSON export** containing finalized findings, CVSS v4.0 metadata, remediation guidance, and UTC SLA deadlines, ready for direct import into [PatchIt](https://patchit.weilong.dev).
 
 <p align="center">
   <img src=".github/assets/reports.png" width="900" alt="JudgeIt Reports view showing approved PDF assessment reports ready for download" />
@@ -73,13 +73,13 @@ To hand off remediation work to engineering teams, JudgeIt generates a signed-ha
 
 ## Architecture
 
-JudgeIt separates its React + Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`), served under a single origin via nginx and an optional Caddy HTTPS proxy.
+JudgeIt separates its React and Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`), served under a single origin via nginx and an optional Caddy HTTPS proxy.
 
 ```mermaid
 flowchart TD
     Browser["Browser\nReact SPA (Vite + Tailwind)"] -->|"same-origin HTTPS"| Proxy
-    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS · SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
-    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nJDBC · Flyway · CVSS v4.0 Engine"]
+    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS, SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
+    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nJDBC, Flyway, CVSS v4.0 Engine"]
     Backend --> DB[("PostgreSQL 16")]
 ```
 
@@ -87,20 +87,20 @@ flowchart TD
 
 | Area | Technology |
 |---|---|
-| Backend | Spring Boot 3.5, Java 21, Maven, Spring JDBC |
+| Backend | Spring Boot 4.1.2, Java 21, Maven, Spring JDBC |
 | Persistence | PostgreSQL 16, Flyway migrations |
 | Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, mutation/auth rate limiting |
-| Scoring & Reporting | Native CVSS v4.0 calculator, OpenHTMLtoPDF (PDF reports), Jackson (`judgeit-remediation/1` JSON) |
-| Frontend | React 18, Vite 6, TypeScript, Tailwind CSS 3.4 |
-| Containers & TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
+| Scoring and reporting | Native CVSS v4.0 calculator, OpenHTMLtoPDF (PDF reports), Jackson (`judgeit-remediation/1` JSON) |
+| Frontend | React 18.3, Vite 6.4, TypeScript 5.9, Tailwind CSS 3.4 |
+| Containers and TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
 | CI/CD | GitHub Actions with PostgreSQL integration tests, Vitest + Playwright checks, Semgrep SAST, Trivy (FS + container scans), SSH CD |
 
 ## Security
 
 - **Organization-scoped isolation**: Every client, engagement, evidence item, finding, report, and export query is scoped to the authenticated user's `organization_id` on the server.
-- **Anti-enumeration auth & rate limiting**: Registration returns a generic `202 Accepted` without revealing existing emails; login returns a single generic failure; `SessionMutationGate` enforces per-session/IP mutation and auth throttling (`429 Too Many Requests`).
-- **CSRF & browser defenses**: Synchronizer CSRF tokens (`X-CSRF-Token`) required on all state-changing requests; strict nginx Content Security Policy, `X-Frame-Options: DENY`, and `server_tokens off`.
-- **Immutable provenance**: Imported PLogIt payloads, finalized findings, approved reports, and remediation exports store SHA-256 digests and resist silent tampering.
+- **Anti-enumeration auth and rate limiting**: Registration returns a generic `202 Accepted` without revealing existing emails, login returns a single generic failure, and `SessionMutationGate` throttles auth and mutation traffic (`429 Too Many Requests`).
+- **CSRF and browser defenses**: Synchronizer CSRF tokens (`X-CSRF-Token`) are required on all state-changing requests. Nginx serves strict Content Security Policy, `X-Frame-Options: DENY`, and `server_tokens off`.
+- **Immutable provenance**: Imported PLogIt payloads, finalized findings, approved reports, and remediation exports store SHA-256 digests so silent tampering is rejected.
 
 ## Running it locally
 
@@ -115,8 +115,8 @@ cp .env.example .env
 docker compose --profile app up --build
 ```
 
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:8080`
+- Frontend: `http://127.0.0.1:5173`
+- Backend API: `http://127.0.0.1:8080`
 - PostgreSQL: `127.0.0.1:5432`
 
 For direct local development, run `docker compose up -d db`, then `mvn spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
@@ -139,7 +139,7 @@ If an external host proxy handles TLS, keep `APP_ENABLE_TLS=false` and route `/a
 
 ## Continuous integration
 
-Every push runs backend JUnit/PostgreSQL tests, frontend ESLint/TypeScript/Vitest/Vite builds, Semgrep SAST, Trivy dependency and container image vulnerability scans, and automated SSH host-key pinned deployment on `main`.
+Every push runs backend JUnit/PostgreSQL tests, frontend ESLint/TypeScript/Vitest/Vite builds, Semgrep SAST, Trivy dependency and container image vulnerability scans, and SSH host-key pinned deployment on `main`.
 
 ## Project layout
 
