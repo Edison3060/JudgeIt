@@ -177,3 +177,10 @@ INT-002 remains PROVISIONAL. The native JudgeIt /1 fixture validates on its own 
 ### INT-001 and INT-002 | Session 24 release handoff
 
 Both integrations remain PROVISIONAL. The release handoff format references separate exact-candidate attestations for authentic PLogIt export, trusted protected JudgeIt import and signed native PatchIt durable staging. It carries only sanitized references and never authenticates a claimed reference or exchanges data across applications. The prior synthetic legacy and native schema labels, fixtures and UUID expectations are preserved. See [release handoff](../operations/release-handoff.md) for the owners and acceptance steps.
+
+### INT-001 and INT-002 | Production backend PR 1 milestone (`feat/production-backend`)
+
+- **Backend implementation landed (still PROVISIONAL across apps):**
+  - Production Flyway migrations `V14`–`V17` (`db/migration-prod`) backing organizations, BCrypt user accounts/self-registration (`SessionCsrfRepository` + `X-CSRF-Token`), workspaces/clients/engagements, PLogIt evidence ingest (`PLogItEvidenceParser` + `ProductionImportController`), immutable evidence review (`ProductionEvidenceService`), findings with CVSS v4.0, references, priority/SLA (`ProductionFindingsService`), PDF report generation/approval, and `judgeit-remediation/1` export (`ProductionReportExportController`).
+  - `PLogItEvidenceParser` accepts normalized `PLogIt` `JsonReportStrategy` arrays (`members`, `inScopeTargets`, `tags`, `attachmentFilenames` as `[]` or nullable), dotted/`_`-prefixed `.json` upload names, and canonical log digest checks excluding mutable `reviewState`.
+- **Verification scope & status:** Verified against PostgreSQL 16 integration tests (`AuthAndWorkspaceHttpTest`, `ProductionImportAndEvidenceHttpTest`, `ProductionFindingsReportsExportHttpTest`, `ProductionSchemaMigrationTest`). Both `INT-001` (`PLogIt -> JudgeIt`) and `INT-002` (`JudgeIt -> PatchIt`, awaiting `PatchIt` native `judgeit-remediation/1` consumer updates and the `JudgeIt` React frontend) remain **PROVISIONAL** until the full live 4-app end-to-end walkthrough succeeds.

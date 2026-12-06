@@ -20,6 +20,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: prod
       SERVER_FORWARD_HEADERS_STRATEGY: framework
+      JUDGEIT_COOKIE_SECURE: "true"
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65.0 -Xms64m -Xmx384m"
     ports: !override
       - "127.0.0.1:8091:8080"        # only reachable via loopback
