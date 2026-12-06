@@ -157,6 +157,30 @@ jobs:
           envs: DEPLOY_SHA
           script: |
             set -eu
+            if [ ! -d ~/rescore/Repo ] && [ -d ~/judgeit/Repo ]; then
+              mkdir -p ~/backups
+              (
+                cd ~/judgeit/Repo
+                set -a
+                [ -f .env ] && . ./.env
+                set +a
+                docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T db \
+                  pg_dump -U "${POSTGRES_USER:-judgeit}" "${POSTGRES_DB:-judgeit}" \
+                  > ~/backups/judgeit-pre-cutover.sql 2>/dev/null || true
+                docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app down -v || true
+              )
+              mv ~/judgeit ~/rescore
+              git -C ~/rescore/Repo remote set-url origin https://github.com/Edison3060/RES-Rescore.git
+              if [ -f ~/rescore/Repo/.env ]; then
+                sed -i -E \
+                  -e 's/^POSTGRES_DB=.*/POSTGRES_DB=rescore/' \
+                  -e 's/^POSTGRES_USER=.*/POSTGRES_USER=rescore/' \
+                  -e 's|judgeit\.weilong\.dev|rescore.weilong.dev|g' \
+                  -e 's|@judgeit\.local|@rescore.local|g' \
+                  -e 's/^JUDGEIT_/RESCORE_/' \
+                  ~/rescore/Repo/.env
+              fi
+            fi
             cd ~/rescore/Repo
             git fetch --no-tags origin main
             git checkout --detach "$DEPLOY_SHA"
