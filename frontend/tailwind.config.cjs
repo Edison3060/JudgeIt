@@ -22,6 +22,7 @@ module.exports = {
         },
         border: {
           DEFAULT: 'var(--border-default)',
+          default: 'var(--border-default)',
           subtle: 'var(--border-subtle)',
           strong: 'var(--border-strong)',
         },

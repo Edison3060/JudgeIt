@@ -16,7 +16,7 @@ function pageLabel(pathname: string): string {
   if (pathname.startsWith('/reports')) return 'Reports'
   if (pathname.startsWith('/imports')) return 'Imports'
   if (pathname.startsWith('/exports')) return 'Resolve Exports'
-  return 'Evidence queue'
+  return 'Evidence Queue'
 }
 
 export function AppShell({ viewer, onSignOut }: {
@@ -97,7 +97,7 @@ export function AppShell({ viewer, onSignOut }: {
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
       isActive
-        ? 'active bg-primary text-white shadow-xs'
+        ? 'active bg-primary text-white shadow-sm'
         : 'text-white/75 hover:bg-white/10 hover:text-white'
     }`
 
@@ -110,10 +110,10 @@ export function AppShell({ viewer, onSignOut }: {
       <aside className="w-full md:w-64 md:sticky md:top-0 md:h-screen shrink-0 bg-bg-header text-white flex flex-col border-b md:border-b-0 md:border-r border-white/10">
         <div className="flex items-center justify-between gap-3 px-4 md:px-5 py-3.5 md:h-16 border-b border-white/10 min-w-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
-              <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9.5 12.5l1.75 1.75L15 10.5" />
+            <div className="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" />
+                <path d="M9 12l2 2 4-4" />
               </svg>
             </div>
             <div className="min-w-0">
@@ -132,13 +132,13 @@ export function AppShell({ viewer, onSignOut }: {
             className="w-8 h-8 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-white/80 hover:text-white flex items-center justify-center shrink-0 transition-colors"
           >
             {theme === 'dark' ? (
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
-                <path strokeLinecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
               </svg>
             ) : (
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
           </button>
@@ -151,7 +151,7 @@ export function AppShell({ viewer, onSignOut }: {
           <p className="hidden md:block px-3 text-[10px] uppercase tracking-wider text-white/45 mb-1">
             Audit Workflow
           </p>
-          <NavLink to="/evidence" className={navClass}>Evidence queue</NavLink>
+          <NavLink to="/evidence" className={navClass}>Evidence Queue</NavLink>
           <NavLink to="/findings" className={navClass}>Findings</NavLink>
           <NavLink to="/reports" className={navClass}>Reports</NavLink>
           <NavLink to="/imports" className={navClass}>Imports</NavLink>
@@ -160,7 +160,7 @@ export function AppShell({ viewer, onSignOut }: {
 
         <div className="hidden md:block px-3 py-3 border-t border-white/10">
           <p className="px-3 text-[10px] uppercase tracking-wider text-white/45 mb-1.5">
-            Security Suite
+            RES Suite
           </p>
           <div className="grid grid-cols-2 gap-1.5">
             {SUITE_LINKS.map(app => (
@@ -205,8 +205,10 @@ export function AppShell({ viewer, onSignOut }: {
             disabled={signingOut}
             className="px-3 py-2 rounded-lg text-sm font-medium text-white/80 hover:bg-danger hover:text-white border border-white/15 md:border-transparent transition-colors disabled:opacity-50 text-left flex items-center justify-center md:justify-start gap-2 shrink-0"
           >
-            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H9m4 8H6a2 2 0 01-2-2V6a2 2 0 012-2h7" />
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
             </svg>
             <span>{signingOut ? 'Signing out…' : 'Sign out'}</span>
           </button>
@@ -214,9 +216,9 @@ export function AppShell({ viewer, onSignOut }: {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 bg-bg-canvas border-b border-border-subtle px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 bg-bg-canvas border-b border-border-subtle h-16 px-4 md:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-sm font-semibold text-text-strong truncate">
+            <span className="text-lg font-semibold text-text-strong truncate">
               {pageLabel(location.pathname)}
             </span>
           </div>
