@@ -78,7 +78,7 @@ export function Register({ session }: { session: SessionResult | { kind: 'loadin
             </svg>
           </div>
           <p className="eyebrow">RESCORE · AUDITOR</p>
-          <h1 className="text-2xl font-bold text-text-strong mt-1">Create account</h1>
+          <h1 className="text-2xl font-bold text-text-strong mt-1">Create your Rescore account</h1>
           <p className="text-text-muted text-sm mt-1">
             Sets up your organization, default client, initial engagement, and SLA defaults automatically.
           </p>
@@ -170,7 +170,7 @@ export function Register({ session }: { session: SessionResult | { kind: 'loadin
               disabled={submitting}
               className="bg-primary text-white rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-primary-hover disabled:opacity-50 transition-colors mt-1"
             >
-              {submitting ? 'Creating account…' : 'Create account'}
+              {submitting ? 'Creating account...' : 'Create account'}
             </button>
           </form>
         </div>

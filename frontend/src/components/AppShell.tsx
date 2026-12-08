@@ -155,7 +155,7 @@ export function AppShell({ viewer, onSignOut }: {
           <NavLink to="/findings" className={navClass}>Findings</NavLink>
           <NavLink to="/reports" className={navClass}>Reports</NavLink>
           <NavLink to="/imports" className={navClass}>Imports</NavLink>
-          <NavLink to="/exports" className={navClass}>Exports</NavLink>
+          <NavLink to="/exports" className={navClass}>Resolve Exports</NavLink>
         </nav>
 
         <div className="hidden md:block px-3 py-3 border-t border-white/10">

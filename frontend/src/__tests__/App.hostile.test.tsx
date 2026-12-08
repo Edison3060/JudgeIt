@@ -18,7 +18,7 @@ describe('Session 06 protected shell hostile synthetic fixtures', () => {
       vi.stubGlobal('fetch', fetchMock)
       render(<App />)
 
-      expect(await screen.findByRole('heading', { name: 'Audit evidence with a clear chain of custody' })).toBeTruthy()
+      expect(await screen.findByRole('heading', { name: 'Sign in to Rescore' })).toBeTruthy()
       expect(window.location.pathname).toBe('/login')
       expect(screen.queryByRole('heading', { name: 'Evidence queue' })).toBeNull()
       expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy()

@@ -112,4 +112,24 @@ describe('AppShell layout, theme toggle, and suite navigation', () => {
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
     fetchSpy.mockRestore()
   })
+
+  it('defaults to dark theme when prefers-color-scheme: dark matches and no saved theme exists', async () => {
+    const matchMediaMock = vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-color-scheme: dark)',
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }))
+    vi.stubGlobal('matchMedia', matchMediaMock)
+
+    const { initTheme } = await import('../lib/theme')
+    expect(initTheme()).toBe('dark')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+
+    vi.unstubAllGlobals()
+  })
 })

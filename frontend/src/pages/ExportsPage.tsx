@@ -93,7 +93,7 @@ export function ExportsPage() {
     <div className="flex flex-col gap-6">
       <section className="panel">
         <p className="eyebrow">RESCORE → RESOLVE HANDOFF</p>
-        <h1 className="!mb-1">Resolve Remediation Exports</h1>
+        <h1 className="!mb-1">Resolve Exports</h1>
         <p className="text-sm text-text-muted mb-5">
           Generate a signed-schema <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">rescore-remediation/1</code>{' '}
           JSON bundle containing all finalized findings (with CVSS v4.0, SLA deadlines, and source log IDs) for upload into{' '}

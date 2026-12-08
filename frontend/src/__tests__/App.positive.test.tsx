@@ -44,7 +44,7 @@ describe('Session 06 protected shell positive fixture only', () => {
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'Evidence queue' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
-    expect(await screen.findByRole('heading', { name: /Audit evidence with a clear chain of custody/ })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Sign in to Rescore' })).toBeTruthy()
     await waitFor(() => expect(window.location.pathname).toBe('/login'))
     const logout = fetchMock.mock.calls.find(call => call[0] === '/api/session/logout')
     expect(logout?.[1]).toMatchObject({

@@ -116,10 +116,12 @@ export function App() {
         <Route
           path="*"
           element={
-            <main id="main" className="entry-panel" tabIndex={-1}>
-              <h1>Page not found</h1>
-              <p>This address has no content.</p>
-            </main>
+            <div className="entry">
+              <main id="main" className="entry-panel" tabIndex={-1}>
+                <h1>Page not found</h1>
+                <p>This address has no content.</p>
+              </main>
+            </div>
           }
         />
       </Routes>

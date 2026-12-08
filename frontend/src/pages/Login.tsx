@@ -75,10 +75,10 @@ export function Login({
           </div>
           <p className="eyebrow">RESCORE · AUDITOR</p>
           <h1 className="text-2xl font-bold text-text-strong mt-1">
-            Audit evidence with a clear chain of custody
+            Sign in to Rescore
           </h1>
           <p className="text-text-muted text-sm mt-1">
-            Sign in to review Research evidence, author findings, and export remediation tasks.
+            Sign in to your audit and triage workspace.
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export function Login({
                   disabled={submitting}
                   className="bg-primary text-white rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-primary-hover disabled:opacity-50 transition-colors mt-1"
                 >
-                  {submitting ? 'Signing in…' : 'Sign in'}
+                  {submitting ? 'Signing in...' : 'Sign in'}
                 </button>
               </form>
             </>
@@ -154,9 +154,9 @@ export function Login({
         </div>
 
         <p className="text-text-muted text-sm mt-6 text-center">
-          No account yet?{' '}
+          No account?{' '}
           <Link to="/register" className="text-primary font-medium hover:underline">
-            Create an auditor workspace
+            Create one
           </Link>
         </p>
       </main>
