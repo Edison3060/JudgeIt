@@ -322,6 +322,18 @@ export function AppShell({ viewer, onSignOut }: {
               Sign-out could not be confirmed. Your session may still be active.
             </p>
           )}
+          {workspaceCtx?.error && (
+            <div className="notice error mb-4 flex flex-wrap items-center justify-between gap-2" role="alert">
+              <span>{workspaceCtx.error}</span>
+              <button
+                type="button"
+                onClick={() => void workspaceCtx.refreshWorkspace()}
+                className="px-2.5 py-1 rounded-md text-xs font-medium border border-current/25 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              >
+                Retry
+              </button>
+            </div>
+          )}
           <div className="max-w-6xl mx-auto min-w-0">
             <Outlet />
           </div>

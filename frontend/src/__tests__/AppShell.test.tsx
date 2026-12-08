@@ -64,4 +64,52 @@ describe('AppShell layout, theme toggle, and suite navigation', () => {
     expect(screen.getByRole('link', { name: 'Resolve' }).getAttribute('href')).toBe('https://resolve.weilong.dev')
     expect(screen.getByRole('link', { name: 'Result' }).getAttribute('href')).toBe('https://result.weilong.dev')
   })
+
+  it('renders workspace load errors in an alert banner', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ok: false,
+          data: null,
+          error: { code: 'INTERNAL_ERROR', message: 'Workspace service unavailable' },
+        }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } },
+      ),
+    )
+
+    const { WorkspaceProvider } = await import('../lib/workspace')
+    render(
+      <MemoryRouter initialEntries={['/evidence']}>
+        <WorkspaceProvider
+          viewer={{
+            displayName: 'Lead Auditor',
+            csrfToken: 'A'.repeat(43),
+            organizationId: 'org-1',
+          }}
+        >
+          <Routes>
+            <Route
+              element={
+                <AppShell
+                  viewer={{
+                    displayName: 'Lead Auditor',
+                    csrfToken: 'A'.repeat(43),
+                    organizationId: 'org-1',
+                  }}
+                  onSignOut={vi.fn().mockResolvedValue(true)}
+                />
+              }
+            >
+              <Route path="/evidence" element={<h1>Evidence queue</h1>} />
+            </Route>
+          </Routes>
+        </WorkspaceProvider>
+      </MemoryRouter>,
+    )
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('Workspace service unavailable')
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
+    fetchSpy.mockRestore()
+  })
 })

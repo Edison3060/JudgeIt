@@ -227,11 +227,25 @@ export class ApiError extends Error {
   }
 }
 
+interface ApiErrorBody {
+  error?: string | { code?: string; message?: string } | null
+  message?: string
+  code?: string
+}
+
 async function parseError(response: Response): Promise<ApiError> {
-  const body = (await response.json().catch(() => null)) as
-    | { error?: string; message?: string; code?: string }
-    | null
-  const code = body?.code || body?.error
+  const body = (await response.json().catch(() => null)) as ApiErrorBody | null
+  const nestedError =
+    body?.error && typeof body.error === 'object' ? body.error : null
+  const code =
+    (typeof nestedError?.code === 'string' && nestedError.code) ||
+    (typeof body?.code === 'string' && body.code) ||
+    (typeof body?.error === 'string' && body.error) ||
+    undefined
+  const serverMessage =
+    (typeof nestedError?.message === 'string' && nestedError.message) ||
+    (typeof body?.message === 'string' && body.message) ||
+    undefined
   const fallback =
     response.status === 409
       ? 'Conflict: this resource or state transition is not allowed.'
@@ -244,7 +258,7 @@ async function parseError(response: Response): Promise<ApiError> {
             : response.status === 404
               ? 'The requested resource was not found.'
               : `Request failed (HTTP ${response.status}).`
-  return new ApiError(response.status, body?.message || fallback, code)
+  return new ApiError(response.status, serverMessage || fallback, code)
 }
 
 export async function apiJson<T>(
