@@ -6,6 +6,7 @@ COPY src ./src
 RUN mvn -B -ntp -DskipTests package
 
 FROM eclipse-temurin:21-jre
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /build/target/rescore-backend-0.1.0-SNAPSHOT.jar /app/rescore.jar
 USER 10001:10001
