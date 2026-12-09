@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { Viewer } from '../lib/auth'
 import { useTheme } from '../lib/theme'
@@ -25,12 +25,14 @@ export function AppShell({ viewer, onSignOut }: {
   onSignOut: () => Promise<boolean>
 }) {
   const main = useRef<HTMLElement>(null)
+  const navRef = useRef<HTMLElement>(null)
   const location = useLocation()
   const navigate = useNavigate()
   const { theme, toggleTheme } = useTheme()
   const workspaceCtx = useWorkspace()
   const [signingOut, setSigningOut] = useState(false)
   const [logoutError, setLogoutError] = useState(false)
+  const [navIndicator, setNavIndicator] = useState({ top: 0, height: 0, ready: false })
 
   const [createMode, setCreateMode] = useState<'none' | 'client' | 'engagement'>('none')
   const [newName, setNewName] = useState('')
@@ -40,6 +42,28 @@ export function AppShell({ viewer, onSignOut }: {
 
   useEffect(() => {
     main.current?.focus()
+  }, [location.pathname])
+
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+
+    const update = () => {
+      const activeEl = nav.querySelector<HTMLElement>('a[aria-current="page"]')
+      if (activeEl && activeEl.offsetHeight > 0) {
+        setNavIndicator({
+          top: activeEl.offsetTop,
+          height: activeEl.offsetHeight,
+          ready: true,
+        })
+      } else {
+        setNavIndicator(prev => (prev.ready ? { ...prev, ready: false } : prev))
+      }
+    }
+
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
   }, [location.pathname])
 
   async function signOut() {
@@ -96,9 +120,9 @@ export function AppShell({ viewer, onSignOut }: {
   }
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+    `relative z-10 flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
       isActive
-        ? 'active bg-primary text-white shadow-sm'
+        ? `active text-white ${navIndicator.ready ? 'bg-primary md:bg-transparent shadow-sm md:shadow-none' : 'bg-primary shadow-sm'}`
         : 'text-white/75 hover:bg-white/10 hover:text-white'
     }`
 
@@ -137,9 +161,21 @@ export function AppShell({ viewer, onSignOut }: {
         </div>
 
         <nav
+          ref={navRef}
           aria-label="Primary navigation"
-          className="px-3 py-3 md:py-4 flex flex-wrap md:flex-col gap-1 md:flex-1 md:overflow-y-auto"
+          className="relative px-3 py-3 md:py-4 flex flex-wrap md:flex-col gap-1 md:flex-1 md:overflow-y-auto"
         >
+          {navIndicator.ready && (
+            <span
+              aria-hidden="true"
+              className="hidden md:block pointer-events-none absolute left-3 right-3 top-0 z-0 rounded-lg bg-primary shadow-sm"
+              style={{
+                transform: `translateY(${navIndicator.top}px)`,
+                height: `${navIndicator.height}px`,
+                transition: 'transform 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1)',
+              }}
+            />
+          )}
           <p className="hidden md:block px-3 text-[10px] uppercase tracking-wider text-white/45 mb-1">
             Audit Workflow
           </p>
