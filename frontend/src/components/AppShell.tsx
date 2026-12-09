@@ -35,6 +35,7 @@ export function AppShell({ viewer, onSignOut }: {
   const [navIndicator, setNavIndicator] = useState({ top: 0, height: 0, ready: false })
 
   const [createMode, setCreateMode] = useState<'none' | 'client' | 'engagement'>('none')
+  const [lastCreateMode, setLastCreateMode] = useState<'client' | 'engagement'>('engagement')
   const [newName, setNewName] = useState('')
   const [targetClientId, setTargetClientId] = useState('')
   const [createError, setCreateError] = useState('')
@@ -86,6 +87,7 @@ export function AppShell({ viewer, onSignOut }: {
         ?? ''
       setTargetClientId(defaultClient)
     }
+    setLastCreateMode(mode)
     setCreateMode(mode)
   }
 
@@ -290,59 +292,71 @@ export function AppShell({ viewer, onSignOut }: {
           )}
         </header>
 
-        {createMode !== 'none' && (
-          <div className="bg-bg-card border-b border-border-subtle px-4 md:px-6 py-3">
-            <form onSubmit={handleCreateSubmit} className="max-w-3xl flex flex-wrap items-end gap-3">
-              {createMode === 'engagement' && (
-                <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
-                  Client
-                  <select
-                    value={targetClientId}
-                    onChange={e => setTargetClientId(e.target.value)}
-                    className="bg-bg-canvas border border-border-default rounded-lg px-2.5 py-1.5 text-sm text-text-strong"
-                  >
-                    {clients.map(client => (
-                      <option key={client.clientId} value={client.clientId}>
-                        {client.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              <label className="flex flex-col gap-1 text-xs font-medium text-text-strong flex-1 min-w-[12rem]">
-                {createMode === 'client' ? 'New client name' : 'New engagement name'}
-                <input
-                  type="text"
-                  value={newName}
-                  onChange={e => setNewName(e.target.value)}
-                  required
-                  maxLength={160}
-                  placeholder={createMode === 'client' ? 'e.g. Contoso Ltd' : 'e.g. Q4 External Pentest'}
-                  className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
-                />
-              </label>
-              <div className="flex items-center gap-2">
-                <button
-                  type="submit"
-                  disabled={creating}
-                  className="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover disabled:opacity-50 transition-colors"
-                >
-                  {creating ? 'Saving…' : 'Create'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCreateMode('none')}
-                  className="px-3 py-1.5 rounded-lg text-sm font-medium border border-border-default bg-bg-canvas text-text-muted hover:text-text-strong transition-colors"
-                >
-                  Cancel
-                </button>
+        {hasRealWorkspace && (
+          <div
+            className={`res-expand ${createMode === 'none' ? 'pointer-events-none' : ''}`}
+            data-open={createMode !== 'none' ? 'true' : 'false'}
+            aria-hidden={createMode === 'none'}
+          >
+            <div>
+              <div className="bg-bg-card border-b border-border-subtle px-4 md:px-6 py-3">
+                <form onSubmit={handleCreateSubmit} className="max-w-3xl flex flex-wrap items-end gap-3">
+                  {(createMode === 'engagement' || (createMode === 'none' && lastCreateMode === 'engagement')) && (
+                    <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
+                      Client
+                      <select
+                        value={targetClientId}
+                        onChange={e => setTargetClientId(e.target.value)}
+                        tabIndex={createMode === 'none' ? -1 : undefined}
+                        className="bg-bg-canvas border border-border-default rounded-lg px-2.5 py-1.5 text-sm text-text-strong"
+                      >
+                        {clients.map(client => (
+                          <option key={client.clientId} value={client.clientId}>
+                            {client.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <label className="flex flex-col gap-1 text-xs font-medium text-text-strong flex-1 min-w-[12rem]">
+                    {(createMode === 'none' ? lastCreateMode : createMode) === 'client' ? 'New client name' : 'New engagement name'}
+                    <input
+                      type="text"
+                      value={newName}
+                      onChange={e => setNewName(e.target.value)}
+                      required
+                      maxLength={160}
+                      tabIndex={createMode === 'none' ? -1 : undefined}
+                      placeholder={(createMode === 'none' ? lastCreateMode : createMode) === 'client' ? 'e.g. Contoso Ltd' : 'e.g. Q4 External Pentest'}
+                      className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
+                    />
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      disabled={creating}
+                      tabIndex={createMode === 'none' ? -1 : undefined}
+                      className="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover disabled:opacity-50 transition-colors"
+                    >
+                      {creating ? 'Saving…' : 'Create'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCreateMode('none')}
+                      tabIndex={createMode === 'none' ? -1 : undefined}
+                      className="px-3 py-1.5 rounded-lg text-sm font-medium border border-border-default bg-bg-canvas text-text-muted hover:text-text-strong transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                  {createError && (
+                    <p role="alert" className="w-full text-xs text-danger font-medium m-0">
+                      {createError}
+                    </p>
+                  )}
+                </form>
               </div>
-              {createError && (
-                <p role="alert" className="w-full text-xs text-danger font-medium m-0">
-                  {createError}
-                </p>
-              )}
-            </form>
+            </div>
           </div>
         )}
 

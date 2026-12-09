@@ -9,6 +9,7 @@ import {
   type EvidenceSummary,
 } from '../lib/api'
 import { useWorkspace } from '../lib/workspace'
+import { AnimatedNumber } from '../components/AnimatedNumber'
 
 const DISPOSITION_LABELS: Record<EvidenceDisposition, string> = {
   PENDING: 'Pending',
@@ -229,7 +230,7 @@ export function EvidencePage() {
                       <span>State: {item.reviewState}</span>
                       {item.linkedFindingCount > 0 && (
                         <span className="text-success font-medium">
-                          {item.linkedFindingCount} finding{item.linkedFindingCount === 1 ? '' : 's'}
+                          <AnimatedNumber value={item.linkedFindingCount} /> finding{item.linkedFindingCount === 1 ? '' : 's'}
                         </span>
                       )}
                     </div>

@@ -10,6 +10,7 @@ import {
   type FindingSummary,
 } from '../lib/api'
 import { useWorkspace } from '../lib/workspace'
+import { AnimatedNumber } from '../components/AnimatedNumber'
 
 const STATUS_STYLES: Record<FindingStatus, string> = {
   DRAFT: 'bg-bg-inset text-text-muted',
@@ -189,19 +190,19 @@ export function FindingsPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
           <div className="rounded-lg border border-border-subtle bg-bg-app p-3">
             <div className="text-xs text-text-muted">Total</div>
-            <div className="text-xl font-bold text-text-strong">{counts.total}</div>
+            <div className="text-xl font-bold text-text-strong"><AnimatedNumber value={counts.total} /></div>
           </div>
           <div className="rounded-lg border border-border-subtle bg-bg-app p-3">
             <div className="text-xs text-text-muted">Draft</div>
-            <div className="text-xl font-bold text-text-strong">{counts.draft}</div>
+            <div className="text-xl font-bold text-text-strong"><AnimatedNumber value={counts.draft} /></div>
           </div>
           <div className="rounded-lg border border-border-subtle bg-bg-app p-3">
             <div className="text-xs text-text-muted">In review</div>
-            <div className="text-xl font-bold text-warning">{counts.inReview}</div>
+            <div className="text-xl font-bold text-warning"><AnimatedNumber value={counts.inReview} /></div>
           </div>
           <div className="rounded-lg border border-border-subtle bg-bg-app p-3">
             <div className="text-xs text-text-muted">Finalized</div>
-            <div className="text-xl font-bold text-success">{counts.finalized}</div>
+            <div className="text-xl font-bold text-success"><AnimatedNumber value={counts.finalized} /></div>
           </div>
         </div>
 
